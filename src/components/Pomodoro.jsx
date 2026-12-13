@@ -35,7 +35,7 @@ export default function Pomodoro({userId,subjects=[]}){
     if(!timer.running||!timer.endsAt)return;
     const tick=()=>{
       const remainingMs=Math.max(0,timer.endsAt-Date.now());
-      if(remainingMs>0){setTimer(current=>({...current,remainingMs}));return;}
+      if(remainingMs>0){const displayedRemaining=Math.ceil(remainingMs/1000)*1000;setTimer(current=>current.remainingMs===displayedRemaining?current:{...current,remainingMs:displayedRemaining});return;}
       if(completionLock.current)return;
       completionLock.current=true;
       const finishedPhase=timer.phase;
