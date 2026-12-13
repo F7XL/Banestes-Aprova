@@ -7,16 +7,30 @@ on:
     branches: [main, "fix/**"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      - name: Commit generated npm lockfile
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ -f package-lock.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: add npm lockfile"
+              git push origin "HEAD:${GITHUB_HEAD_REF}"
+            fi
+          fi
