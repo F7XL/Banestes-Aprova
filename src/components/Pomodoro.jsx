@@ -1,130 +1,39 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {Play,Pause,RotateCcw,SkipForward,Timer,CheckCircle2,BookOpen} from 'lucide-react';
+import {Play,Pause,RotateCcw,SkipForward,Timer,X,ChevronDown,ChevronUp,BookOpen,CheckCircle2,Settings2} from 'lucide-react';
 
 const DURATIONS={focus:25*60,short:5*60,long:15*60};
 const LABELS={focus:'Foco',short:'Pausa curta',long:'Pausa longa'};
 const STORAGE='banestes-pomodoro-';
-
-function readState(key){
-  try{
-    const value=JSON.parse(localStorage.getItem(key)||'null');
-    if(value&&['focus','short','long'].includes(value.phase)&&Number.isFinite(value.remainingMs))return value;
-  }catch{}
-  return {phase:'focus',remainingMs:DURATIONS.focus,running:false,endsAt:null,cycles:0};
-}
-function readHistory(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];}catch{return [];}}
-
-function formatTime(ms){
-  const seconds=Math.max(0,Math.ceil(ms/1000));
-  return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
-}
+function readState(key){try{const v=JSON.parse(localStorage.getItem(key)||'null');if(v&&['focus','short','long'].includes(v.phase)&&Number.isFinite(v.remainingMs))return v;}catch{}return {phase:'focus',remainingMs:DURATIONS.focus,running:false,endsAt:null,cycles:0};}
+function readHistory(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch{return [];}}
+function formatTime(ms){const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 
 export default function Pomodoro({userId,subjects=[]}){
-  const stateKey=STORAGE+userId;
-  const historyKey=stateKey+'-history';
-  const [timer,setTimer]=useState(()=>readState(stateKey));
-  const [history,setHistory]=useState(()=>readHistory(historyKey));
-  const [subject,setSubject]=useState('');
-  const [notice,setNotice]=useState('');
-  const completionLock=useRef(false);
-
-  useEffect(()=>{try{localStorage.setItem(stateKey,JSON.stringify(timer));}catch{}},[stateKey,timer]);
-  useEffect(()=>{try{localStorage.setItem(historyKey,JSON.stringify(history.slice(0,100)));}catch{}},[historyKey,history]);
-
-  useEffect(()=>{
-    if(!timer.running||!timer.endsAt)return;
-    const tick=()=>{
-      const remainingMs=Math.max(0,timer.endsAt-Date.now());
-      if(remainingMs>0){const displayedRemaining=Math.ceil(remainingMs/1000)*1000;setTimer(current=>current.remainingMs===displayedRemaining?current:{...current,remainingMs:displayedRemaining});return;}
-      if(completionLock.current)return;
-      completionLock.current=true;
-      const finishedPhase=timer.phase;
-      const nextCycles=finishedPhase==='focus'?timer.cycles+1:timer.cycles;
-      if(finishedPhase==='focus'){
-        const record={id:Date.now(),date:new Date().toISOString(),subject:subject||'Estudo geral',minutes:25};
-        setHistory(current=>[record,...current].slice(0,100));
-        setNotice('Bloco de foco concluído. Faça uma pausa.');
-      }else{
-        setNotice('Pausa concluída. Hora de voltar aos estudos.');
-      }
-      const nextPhase=finishedPhase==='focus'?(nextCycles%4===0?'long':'short'):'focus';
-      setTimer({phase:nextPhase,remainingMs:DURATIONS[nextPhase],running:false,endsAt:null,cycles:nextCycles});
-    };
-    const interval=setInterval(tick,250);
-    tick();
-    return()=>clearInterval(interval);
-  },[timer.running,timer.endsAt,timer.phase,timer.cycles,subject]);
-
-  const start=()=>{
-    completionLock.current=false;
-    setNotice('');
-    setTimer(current=>({...current,running:true,endsAt:Date.now()+current.remainingMs}));
-  };
-  const pause=()=>{
-    setTimer(current=>({...current,running:false,remainingMs:Math.max(0,current.endsAt?current.endsAt-Date.now():current.remainingMs),endsAt:null}));
-  };
-  const reset=()=>{
-    completionLock.current=false;
-    setNotice('');
-    setTimer(current=>({...current,running:false,remainingMs:DURATIONS[current.phase],endsAt:null}));
-  };
-  const skip=()=>{
-    completionLock.current=false;
-    setNotice('');
-    setTimer(current=>{
-      const cycles=current.phase==='focus'?current.cycles+1:current.cycles;
-      const phase=current.phase==='focus'?(cycles%4===0?'long':'short'):'focus';
-      return {phase,remainingMs:DURATIONS[phase],running:false,endsAt:null,cycles};
-    });
-  };
-  const todayMinutes=useMemo(()=>{
-    const today=new Date().toLocaleDateString('en-CA');
-    return history.filter(item=>new Date(item.date).toLocaleDateString('en-CA')===today).reduce((sum,item)=>sum+(item.minutes||25),0);
-  },[history]);
-  const todaySessions=history.filter(item=>new Date(item.date).toDateString()===new Date().toDateString()).length;
-  const progress=1-timer.remainingMs/DURATIONS[timer.phase];
-  const circumference=2*Math.PI*92;
-
-  return <div className="pomodoro-page">
-    <section className="pomodoro-intro">
-      <div><span className="pomodoro-kicker">GESTÃO DE TEMPO</span><h1>Pomodoro</h1><p>Estude em blocos de concentração, faça pausas e acompanhe seu tempo de foco.</p></div>
-      <div className="pomodoro-intro-icon"><Timer size={30}/></div>
-    </section>
-    <section className="pomodoro-layout">
-      <div className="pomodoro-main-card">
-        <div className="pomodoro-tabs">{Object.entries(LABELS).map(([key,label])=><button key={key} className={timer.phase===key?'selected':''} onClick={()=>{completionLock.current=false;setNotice('');setTimer({phase:key,remainingMs:DURATIONS[key],running:false,endsAt:null,cycles:timer.cycles});}}>{label}</button>)}</div>
-        <div className="pomodoro-clock">
-          <svg viewBox="0 0 220 220" role="img" aria-label={`Tempo restante: ${formatTime(timer.remainingMs)}`}>
-            <circle cx="110" cy="110" r="92" className="pomodoro-track"/>
-            <circle cx="110" cy="110" r="92" className="pomodoro-progress" strokeDasharray={circumference} strokeDashoffset={circumference*Math.max(0,Math.min(1,progress))}/>
-          </svg>
-          <div className="pomodoro-time"><strong>{formatTime(timer.remainingMs)}</strong><span>{LABELS[timer.phase]}</span></div>
-        </div>
-        <div className="pomodoro-controls">
-          {timer.running?<button className="primary" onClick={pause}><Pause size={17}/> Pausar</button>:<button className="primary" onClick={start}><Play size={17}/> {timer.remainingMs===DURATIONS[timer.phase]?'Iniciar':'Continuar'}</button>}
-          <button className="secondary" onClick={reset} aria-label="Reiniciar etapa"><RotateCcw size={17}/> Reiniciar</button>
-          <button className="secondary" onClick={skip}><SkipForward size={17}/> Pular</button>
-        </div>
-        {notice&&<p className="pomodoro-notice" role="status">{notice}</p>}
-        <div className="pomodoro-cycle"><span>Ciclos de foco</span><div>{[0,1,2,3].map(i=><i key={i} className={i<timer.cycles%4?'done':''}/>)}</div><b>{timer.cycles} concluídos</b></div>
-      </div>
-      <aside className="pomodoro-side">
-        <div className="pomodoro-side-card">
-          <span className="pomodoro-kicker">SESSÃO ATUAL</span><label htmlFor="pomodoro-subject">Matéria estudada</label>
-          <select id="pomodoro-subject" value={subject} onChange={e=>setSubject(e.target.value)}><option value="">Estudo geral</option>{subjects.map(item=><option key={item.id} value={item.name}>{item.name}</option>)}</select>
-          <p className="pomodoro-hint"><BookOpen size={14}/> Selecione a disciplina antes de iniciar o bloco de foco.</p>
-        </div>
-        <div className="pomodoro-side-card">
-          <span className="pomodoro-kicker">HOJE</span><div className="pomodoro-today"><div><strong>{Math.floor(todayMinutes/60)}h {todayMinutes%60}min</strong><span>tempo de foco</span></div><div><strong>{todaySessions}</strong><span>blocos concluídos</span></div></div>
-        </div>
-        <div className="pomodoro-side-card">
-          <span className="pomodoro-kicker">MÉTODO</span><div className="pomodoro-method"><p><b>25 min</b> de concentração</p><p><b>5 min</b> de pausa curta</p><p><b>15 min</b> após quatro blocos</p></div><small className="pomodoro-hint">O cronômetro usa o horário final para continuar correto quando o navegador fica em segundo plano.</small>
-        </div>
-      </aside>
-    </section>
-    <section className="pomodoro-history">
-      <div className="pomodoro-history-head"><div><span className="pomodoro-kicker">ACOMPANHAMENTO</span><h2>Blocos recentes</h2></div><span>{history.length} registros neste dispositivo</span></div>
-      {history.length?<div className="pomodoro-history-list">{history.slice(0,8).map(item=><div key={item.id}><CheckCircle2 size={17}/><span><b>{item.subject}</b><small>{new Date(item.date).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></span><strong>{item.minutes} min</strong></div>)}</div>:<p className="pomodoro-empty">Seus blocos concluídos aparecerão aqui.</p>}
-    </section>
-  </div>;
+ const stateKey=STORAGE+userId,historyKey=stateKey+'-history';
+ const [timer,setTimer]=useState(()=>readState(stateKey)),[history,setHistory]=useState(()=>readHistory(historyKey));
+ const [subject,setSubject]=useState(''),[notice,setNotice]=useState(''),[open,setOpen]=useState(false),[details,setDetails]=useState(false);
+ const completionLock=useRef(false);
+ useEffect(()=>{try{localStorage.setItem(stateKey,JSON.stringify(timer));}catch{}},[stateKey,timer]);
+ useEffect(()=>{try{localStorage.setItem(historyKey,JSON.stringify(history.slice(0,100)));}catch{}},[historyKey,history]);
+ useEffect(()=>{if(!timer.running||!timer.endsAt)return;const tick=()=>{const left=Math.max(0,timer.endsAt-Date.now());if(left>0){const shown=Math.ceil(left/1000)*1000;setTimer(v=>v.remainingMs===shown?v:{...v,remainingMs:shown});return;}if(completionLock.current)return;completionLock.current=true;const phase=timer.phase,cycles=phase==='focus'?timer.cycles+1:timer.cycles;if(phase==='focus'){setHistory(v=>[{id:Date.now(),date:new Date().toISOString(),subject:subject||'Estudo geral',minutes:25},...v].slice(0,100));setNotice('Bloco concluído. Faça uma pausa.');}else setNotice('Pausa concluída. Volte aos estudos.');const next=phase==='focus'?(cycles%4===0?'long':'short'):'focus';setTimer({phase:next,remainingMs:DURATIONS[next],running:false,endsAt:null,cycles});};const id=setInterval(tick,250);tick();return()=>clearInterval(id);},[timer.running,timer.endsAt,timer.phase,timer.cycles,subject]);
+ const start=()=>{completionLock.current=false;setNotice('');setTimer(v=>({...v,running:true,endsAt:Date.now()+v.remainingMs}));};
+ const pause=()=>setTimer(v=>({...v,running:false,remainingMs:Math.max(0,v.endsAt? v.endsAt-Date.now():v.remainingMs),endsAt:null}));
+ const reset=()=>{completionLock.current=false;setNotice('');setTimer(v=>({...v,running:false,remainingMs:DURATIONS[v.phase],endsAt:null}));};
+ const skip=()=>{completionLock.current=false;setNotice('');setTimer(v=>{const cycles=v.phase==='focus'?v.cycles+1:v.cycles;const next=v.phase==='focus'?(cycles%4===0?'long':'short'):'focus';return {phase:next,remainingMs:DURATIONS[next],running:false,endsAt:null,cycles};});};
+ const today=history.filter(x=>new Date(x.date).toDateString()===new Date().toDateString());
+ const todayMinutes=today.reduce((sum,x)=>sum+(x.minutes||25),0);
+ const progress=1-timer.remainingMs/DURATIONS[timer.phase],circ=2*Math.PI*42;
+ return <div className="pomodoro-float-root">
+  {!open?<button className="pomodoro-launcher" onClick={()=>setOpen(true)} aria-label="Abrir Pomodoro"><Timer size={21}/><span>{timer.running?formatTime(timer.remainingMs):'Pomodoro'}</span><i className={timer.running?'is-running':''}/></button>:
+  <section className="pomodoro-float" aria-label="Widget Pomodoro">
+   <header className="pomodoro-float-head"><div><span className="pomodoro-kicker">BANESTES APROVA</span><b><Timer size={15}/> Pomodoro</b></div><button onClick={()=>setOpen(false)} aria-label="Minimizar Pomodoro"><X size={18}/></button></header>
+   <div className="pomodoro-float-tabs">{Object.entries(LABELS).map(([key,label])=><button key={key} className={timer.phase===key?'selected':''} onClick={()=>{completionLock.current=false;setNotice('');setTimer(v=>({phase:key,remainingMs:DURATIONS[key],running:false,endsAt:null,cycles:v.cycles}));}}>{label}</button>)}</div>
+   <div className="pomodoro-float-clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" className="pomodoro-float-track"/><circle cx="50" cy="50" r="42" className="pomodoro-float-progress" strokeDasharray={circ} strokeDashoffset={circ*Math.max(0,Math.min(1,progress))}/></svg><div><strong>{formatTime(timer.remainingMs)}</strong><small>{LABELS[timer.phase]}</small></div></div>
+   <div className="pomodoro-float-controls">{timer.running?<button className="primary" onClick={pause}><Pause size={16}/> Pausar</button>:<button className="primary" onClick={start}><Play size={16}/> {timer.remainingMs===DURATIONS[timer.phase]?'Iniciar':'Continuar'}</button>}<button className="secondary" onClick={reset} title="Reiniciar"><RotateCcw size={16}/></button><button className="secondary" onClick={skip} title="Pular etapa"><SkipForward size={16}/></button></div>
+   {notice&&<p className="pomodoro-float-notice" role="status">{notice}</p>}
+   <button className="pomodoro-details-toggle" onClick={()=>setDetails(v=>!v)}><Settings2 size={14}/> Matéria e acompanhamento {details?<ChevronUp size={14}/>:<ChevronDown size={14}/>}</button>
+   {details&&<div className="pomodoro-float-details"><label htmlFor="pomodoro-subject"><BookOpen size={14}/> Matéria estudada</label><select id="pomodoro-subject" value={subject} onChange={e=>setSubject(e.target.value)}><option value="">Estudo geral</option>{subjects.map(s=><option key={s.id} value={s.name}>{s.name}</option>)}</select><div className="pomodoro-float-today"><span><b>{todayMinutes} min</b> estudados hoje</span><span><b>{today.length}</b> blocos concluídos</span></div><div className="pomodoro-float-history">{history.slice(0,3).map(x=><div key={x.id}><CheckCircle2 size={13}/><span>{x.subject}</span><small>{new Date(x.date).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div>)}{!history.length&&<small>Nenhum bloco concluído ainda.</small>}</div></div>}
+   <footer className="pomodoro-float-foot"><span>{timer.cycles} blocos de foco concluídos</span><span>25 / 5 / 15 min</span></footer>
+  </section>}
+ </div>;
 }
