@@ -22,9 +22,9 @@ export function calculateWeightedScore(questions, answers) {
     (sum, question, index) => sum + (answers[index] === question.correct ? 1 : 0),
     0,
   );
-  const maxWeight = questions.reduce((sum, question) => sum + Number(question.weight || 1), 0);
+  const maxWeight = questions.reduce((sum, question) => sum + Number(question.weight ?? 1), 0);
   const earnedWeight = questions.reduce(
-    (sum, question, index) => sum + (answers[index] === question.correct ? Number(question.weight || 1) : 0),
+    (sum, question, index) => sum + (answers[index] === question.correct ? Number(question.weight ?? 1) : 0),
     0,
   );
   return {
