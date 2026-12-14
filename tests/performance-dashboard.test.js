@@ -51,6 +51,28 @@ test('converts mock results and recorded sessions into dashboard metrics', () =>
   assert.equal(result.study.sessionTypes.study, 1);
 });
 
+test('uses local calendar dates for weekly buckets across UTC boundaries', () => {
+  const previousTz = process.env.TZ;
+  process.env.TZ = 'Asia/Tokyo';
+  try {
+    const localMonday = Date.parse('2026-12-14T00:30:00+09:00');
+    const result = buildPerformanceDashboard({
+      subjects, topics, questions,
+      attempts: [{
+        question_id: 'q1',
+        is_correct: true,
+        attempted_at: '2026-12-14T00:10:00+09:00',
+      }],
+      now: localMonday,
+    });
+    assert.equal(result.weekly.at(-1).week, '2026-12-14');
+    assert.equal(result.weekly.at(-1).total, 1);
+  } finally {
+    if (previousTz === undefined) delete process.env.TZ;
+    else process.env.TZ = previousTz;
+  }
+});
+
 test('handles an empty history without inventing a score', () => {
   const result = buildPerformanceDashboard({ now });
   assert.equal(result.overall.accuracy, null);
