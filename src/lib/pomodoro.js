@@ -39,11 +39,16 @@ export function isPomodoroSession(row) {
   try { return JSON.parse(row.notes || '{}').source === 'pomodoro'; } catch { return false; }
 }
 
+function localDateKey(value) {
+  const date = new Date(value);
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+}
+
 export function getDailyFocusMinutes(sessions = [], localSessions = [], now = Date.now()) {
-  const dateKey = new Date(now).toLocaleDateString('en-CA');
-  const cloud = sessions.filter((row) => isPomodoroSession(row) && row.started_at && new Date(row.started_at).toLocaleDateString('en-CA') === dateKey)
+  const dateKey = localDateKey(now);
+  const cloud = sessions.filter((row) => isPomodoroSession(row) && row.started_at && localDateKey(row.started_at) === dateKey)
     .reduce((sum, row) => sum + Math.max(0, Number(row.duration_seconds) || 0), 0) / 60;
-  const unsynced = localSessions.filter((row) => !row.synced && row.date && new Date(row.date).toLocaleDateString('en-CA') === dateKey)
+  const unsynced = localSessions.filter((row) => !row.synced && row.date && localDateKey(row.date) === dateKey)
     .reduce((sum, row) => sum + Math.max(0, Number(row.minutes) || 0), 0);
   return Math.round(cloud + unsynced);
 }
