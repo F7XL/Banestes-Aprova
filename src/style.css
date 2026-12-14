@@ -166,3 +166,8 @@ a{color:var(--link)}
 .pomodoro-float{max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain}
 .pomodoro-float::-webkit-scrollbar{width:5px}
 .pomodoro-float::-webkit-scrollbar-thumb{background:#3a5662;border-radius:8px}
+
+/* O atalho de reabertura permanece ancorado à janela quando o painel é minimizado. */
+.pomodoro-float-root.is-minimized{position:fixed!important;right:22px!important;bottom:22px!important;left:auto!important;top:auto!important;z-index:1100}
+.pomodoro-float-root.is-minimized .pomodoro-launcher{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.pomodoro-float-root.is-expanded{z-index:1100}
