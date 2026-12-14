@@ -247,3 +247,17 @@ a{color:var(--link)}
 .glossary-list{max-height:620px;overflow:auto;padding-right:3px}
 .glossary-note{margin:13px 2px 0;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:600px){.glossary-list{max-height:70vh}.glossary-search{min-height:44px}}
+
+/* Checklist final do edital: progresso individual e itens marcáveis. */
+.library-checklist{margin:26px 0 32px}
+.checklist-progress{margin:14px 0 16px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.checklist-progress-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--text);font-size:12px}
+.checklist-progress-copy span{color:var(--muted);font-variant-numeric:tabular-nums}
+.checklist-progress-track{height:7px;margin-top:10px;border-radius:99px;background:var(--surface-2,var(--border));overflow:hidden}
+.checklist-progress-track span{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .2s ease}
+.checklist-items{gap:0}
+.checklist-item{display:flex;align-items:flex-start;gap:11px;padding:10px 2px;border-bottom:1px solid var(--border);font-size:13px;line-height:1.55;color:var(--text);cursor:pointer}
+.checklist-item:last-child{border-bottom:0}
+.checklist-item input{width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.checklist-item:has(input:checked) span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+@media(max-width:600px){.checklist-progress{padding:12px}.checklist-item{font-size:12px;padding:9px 1px}}
