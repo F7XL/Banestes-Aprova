@@ -52,3 +52,16 @@ test('identifies review topics and respects the requested result limit', () => {
   assert.equal(result.length, 3);
   assert.equal(result.find((item) => item.topicId === 't2').category, 'reinforce');
 });
+
+
+test('does not classify unanswered exam items as weak topics', () => {
+  const attempts = [
+    { question_id: 'q2', selected_option: null, is_correct: false, attempted_at: '2026-12-14T10:00:00.000Z' },
+    { question_id: 'q2', selected_option: '', is_correct: false, attempted_at: '2026-12-14T11:00:00.000Z' },
+  ];
+  const result = summarizeTopicPerformance({ topics, subjects, questions, attempts, now });
+  const credit = result.find((item) => item.topicId === 't2');
+  assert.equal(credit.total, 0);
+  assert.equal(credit.correct, 0);
+  assert.equal(credit.category, 'new');
+});
