@@ -70,3 +70,28 @@ test('accepts only a 70-question draft with an answer map', () => {
   assert.equal(isValidMockDraft({ questions: [], answers: {} }), false);
   assert.equal(isValidMockDraft({ questions: Array(70).fill({}), answers: [] }), false);
 });
+
+test('queues only valid offline attempts belonging to the active user', async () => {
+  const { getPendingTopicAttemptRows } = await import('../src/lib/study-utils.js');
+  const valid = { source: 'local-practice-offline', user_id: 'user-a', question_id: '123e4567-e89b-42d3-a456-426614174000', attempted_at: '2026-12-14T12:00:00.000Z' };
+  assert.deepEqual(getPendingTopicAttemptRows([valid, { ...valid, user_id: 'user-b' }, { ...valid, source: 'local-practice' }, { ...valid, question_id: 'not-a-uuid' }, { ...valid, attempted_at: 'invalid' }], 'user-a'), [valid]);
+});
+
+test('groups offline question attempts by timestamp for safe idempotent retries', async () => {
+  const { groupTopicAttemptRowsByTimestamp, getTopicAttemptKey } = await import('../src/lib/study-utils.js');
+  const a = { question_id: 'q1', attempted_at: '2026-12-14T12:00:00.000Z' };
+  const b = { question_id: 'q2', attempted_at: '2026-12-14T12:00:00.000Z' };
+  const c = { question_id: 'q3', attempted_at: '2026-12-14T12:05:00.000Z' };
+  const groups = groupTopicAttemptRowsByTimestamp([a, b, c]);
+  assert.equal(groups.size, 2);
+  assert.deepEqual(groups.get(a.attempted_at), [a, b]);
+  assert.equal(getTopicAttemptKey(a), 'q1|2026-12-14T12:00:00.000Z');
+});
+
+test('removes only synchronized offline rows and preserves local-only practice history', async () => {
+  const { removeSyncedTopicAttemptRows, getTopicAttemptKey } = await import('../src/lib/study-utils.js');
+  const synced = { source: 'local-practice-offline', question_id: 'q1', attempted_at: '2026-12-14T12:00:00.000Z' };
+  const pending = { source: 'local-practice-offline', question_id: 'q2', attempted_at: '2026-12-14T12:00:00.000Z' };
+  const localOnly = { source: 'local-practice', question_id: 'local-q', attempted_at: '2026-12-14T12:00:00.000Z' };
+  assert.deepEqual(removeSyncedTopicAttemptRows([synced, pending, localOnly], new Set([getTopicAttemptKey(synced)])), [pending, localOnly]);
+});
