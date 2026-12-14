@@ -234,3 +234,16 @@ a{color:var(--link)}
 .library-material-body p{margin:0}
 .library-material>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(max-width:600px){.library-material>summary{padding:13px 14px;min-height:60px}.library-material-body{padding:14px}}
+
+
+/* Glossário: busca e consulta expansível no padrão visual da Biblioteca. */
+.library-glossary{margin:26px 0 32px}
+.glossary-search{display:flex;align-items:center;gap:10px;margin:14px 0 8px;padding:0 13px;min-height:46px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted)}
+.glossary-search svg{flex:none}
+.glossary-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px}
+.glossary-search input::placeholder{color:var(--muted)}
+.glossary-search button{border:0;background:transparent;color:var(--link);font:600 12px inherit;cursor:pointer;padding:8px}
+.glossary-count{margin:8px 2px 12px;color:var(--muted);font-size:11px}
+.glossary-list{max-height:620px;overflow:auto;padding-right:3px}
+.glossary-note{margin:13px 2px 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:600px){.glossary-list{max-height:70vh}.glossary-search{min-height:44px}}
