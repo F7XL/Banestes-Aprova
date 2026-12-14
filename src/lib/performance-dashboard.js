@@ -17,6 +17,12 @@ function startOfWeek(timestamp) {
 }
 
 export function buildPerformanceDashboard({ subjects = [], topics = [], questions = [], attempts = [], mockHistory = [], sessions = [], now = Date.now() }) {
+  subjects = Array.isArray(subjects) ? subjects : [];
+  topics = Array.isArray(topics) ? topics : [];
+  questions = Array.isArray(questions) ? questions : [];
+  attempts = Array.isArray(attempts) ? attempts : [];
+  mockHistory = Array.isArray(mockHistory) ? mockHistory : [];
+  sessions = Array.isArray(sessions) ? sessions : [];
   const questionById = new Map(questions.map((question) => [question.id, question]));
   const topicById = new Map(topics.map((topic) => [topic.id, topic]));
   const subjectById = new Map(subjects.map((subject) => [subject.id, subject]));
@@ -76,9 +82,8 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
     .map((item) => {
       // weighted is the normalized score on a 0–10 scale; earnedWeight is the raw weighted points.
       // Older history records also stored earnedWeight, but this fallback preserves records without it.
-      const earnedWeight = Number.isFinite(Number(item.earnedWeight))
-        ? Number(item.earnedWeight)
-        : Number(item.weighted) * Number(item.maxWeight) / 10;
+      const hasEarnedWeight = item.earnedWeight !== null && item.earnedWeight !== undefined && item.earnedWeight !== '' && Number.isFinite(Number(item.earnedWeight));
+      const earnedWeight = hasEarnedWeight ? Number(item.earnedWeight) : Number(item.weighted) * Number(item.maxWeight) / 10;
       return {
         date: item.date,
         earnedWeight,

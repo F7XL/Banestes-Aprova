@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /** Keeps Supabase session and password-login state outside the application shell. */
 export function canApplyInitialSession(active, authEventReceived) {
@@ -10,6 +10,7 @@ export function useAuth(supabase, onInitError) {
   const [password, setPassword] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState('');
+  const signingIn = useRef(false);
 
   useEffect(() => {
     if (!supabase) {
@@ -48,6 +49,8 @@ export function useAuth(supabase, onInitError) {
     event.preventDefault();
     if (!supabase) return;
 
+    if (signingIn.current) return;
+    signingIn.current = true;
     setAuthBusy(true);
     setAuthError('');
     try {
@@ -56,12 +59,22 @@ export function useAuth(supabase, onInitError) {
     } catch (error) {
       setAuthError(error?.message || 'Não foi possível entrar. Tente novamente.');
     } finally {
+      signingIn.current = false;
       setAuthBusy(false);
     }
   }
 
-  function signOut() {
-    return supabase?.auth.signOut();
+  async function signOut() {
+    if (!supabase) return { error: new Error('Serviço de autenticação indisponível.') };
+    setAuthError('');
+    try {
+      const result = await supabase.auth.signOut();
+      if (result.error) setAuthError('Não foi possível encerrar a sessão: ' + result.error.message);
+      return result;
+    } catch (error) {
+      setAuthError('Falha ao encerrar a sessão: ' + (error?.message || 'erro inesperado'));
+      return { error };
+    }
   }
 
   return {

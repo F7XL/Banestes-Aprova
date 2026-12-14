@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { appendUserQueueItems, mutateUserQueue, removeUserQueueItems } from '../src/lib/user-queue.js';
+function makeStorage(){const values=new Map();return{getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)};}
+test('serializa operações concorrentes sem perder itens',async()=>{const s=makeStorage();const rows=Array.from({length:40},(_,i)=>({id:String(i),user_id:'u1'}));const results=await Promise.all(rows.map(row=>appendUserQueueItems(s,'q','u1',[row],{ownerField:'user_id'})));assert.ok(results.every(r=>r.ok));assert.equal(JSON.parse(s.getItem('q')).length,40);});
+test('reconcilia a fila atual e preserva itens novos',async()=>{const s=makeStorage();await appendUserQueueItems(s,'q','u1',[{id:'synced',user_id:'u1'}],{ownerField:'user_id'});await appendUserQueueItems(s,'q','u1',[{id:'new',user_id:'u1'}],{ownerField:'user_id'});const r=await removeUserQueueItems(s,'q','u1',['synced'],{ownerField:'user_id'});assert.ok(r.ok);assert.deepEqual(JSON.parse(s.getItem('q')).map(x=>x.id),['new']);});
+test('isola mutações por usuário',async()=>{const s=makeStorage();await appendUserQueueItems(s,'q','u1',[{id:'a',userId:'u1'}]);await appendUserQueueItems(s,'q','u2',[{id:'b',userId:'u2'}]);await mutateUserQueue(s,'q','u1',()=>[],{ownerField:'userId'});assert.deepEqual(JSON.parse(s.getItem('q')).map(x=>x.id),['b']);});
