@@ -548,7 +548,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
  const todayDate=new Date();
  const todayKey=[todayDate.getFullYear(),String(todayDate.getMonth()+1).padStart(2,'0'),String(todayDate.getDate()).padStart(2,'0')].join('-');
  const isToday=(value)=>{if(!value)return false;const date=new Date(value);return Number.isFinite(date.getTime())&&[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')===todayKey;};
- const todayAttempts=performanceAttempts.filter(item=>isToday(item.attempted_at)&&item.selected_option!=null&&String(item.selected_option).trim()!=='');
+ const todayAttempts=performanceAttempts.filter(item=>isToday(item.attempted_at)&&(!Object.prototype.hasOwnProperty.call(item,'selected_option')||(item.selected_option!=null&&String(item.selected_option).trim()!=='')));
  const todayCorrect=todayAttempts.filter(item=>item.is_correct===true).length;
  const todayAccuracy=todayAttempts.length?Math.round(todayCorrect/todayAttempts.length*100):null;
  const todayStudyRows=studySessions.filter(item=>item.session_type==='study'&&isToday(item.started_at));
