@@ -42,13 +42,13 @@ test('ignores attempts older than 90 days and unknown question IDs', () => {
   assert.equal(result.find((item) => item.topicId === 't1').category, 'new');
 });
 
-test('marks stronger performance for spaced review and returns a bounded list', () => {
+test('identifies review topics and respects the requested result limit', () => {
   const attempts = Array.from({ length: 5 }, (_, index) => ({
     question_id: 'q2',
-    is_correct: true,
+    is_correct: index < 4,
     attempted_at: new Date(now - index * 1000).toISOString(),
   }));
-  const result = summarizeTopicPerformance({ topics, subjects, questions, attempts, completed: { t3: true }, now, limit: 2 });
-  assert.equal(result.length, 2);
-  assert.equal(result.find((item) => item.topicId === 't2').category, 'maintain');
+  const result = summarizeTopicPerformance({ topics, subjects, questions, attempts, completed: { t3: true }, now, limit: 3 });
+  assert.equal(result.length, 3);
+  assert.equal(result.find((item) => item.topicId === 't2').category, 'reinforce');
 });
