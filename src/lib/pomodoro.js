@@ -1,5 +1,6 @@
 export const POMODORO_DURATIONS = Object.freeze({ focus: 25 * 60 * 1000, short: 5 * 60 * 1000, long: 15 * 60 * 1000 });
 export const POMODORO_STORAGE_VERSION = 2;
+export const POMODORO_SESSION_TYPES = Object.freeze(['study', 'pomodoro_focus']);
 const PHASES = new Set(Object.keys(POMODORO_DURATIONS));
 
 export function createPomodoroState() {
