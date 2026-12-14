@@ -53,3 +53,12 @@ export function getDailyFocusMinutes(sessions = [], localSessions = [], now = Da
     .reduce((sum, row) => sum + Math.max(0, Number(row.minutes) || 0), 0);
   return Math.round(cloud + unsynced);
 }
+
+export function clampPomodoroPosition(position, viewport, widget, margin = 8) {
+  const maxX = Math.max(margin, Number(viewport.width) - Number(widget.width) - margin);
+  const maxY = Math.max(margin, Number(viewport.height) - Number(widget.height) - margin);
+  return {
+    x: Math.min(maxX, Math.max(margin, Number(position.x) || margin)),
+    y: Math.min(maxY, Math.max(margin, Number(position.y) || margin)),
+  };
+}
