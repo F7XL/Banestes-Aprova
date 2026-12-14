@@ -95,3 +95,16 @@ export function calculateAdaptiveTargetHours({ sessions = [], today = new Date()
   const futureHours = (remainingTodayMinutes + futureDays * maxDailyMinutes) / 60;
   return Math.round((studiedHours + futureHours) * 100) / 100;
 }
+
+
+/** Resolves the selected capacity mode without self-referencing derived state. */
+export function resolveAdaptiveDailyCapacity({ mode = 'auto', automaticMinutes = 120, manualMinutes = 120, fallbackMinutes = 120 } = {}) {
+  const normalize = (value, fallback) => {
+    const numeric = Number(value);
+    const safe = Number.isFinite(numeric) && numeric > 0 ? numeric : fallback;
+    return Math.max(30, Math.min(600, safe));
+  };
+  return mode === 'manual'
+    ? normalize(manualMinutes, normalize(fallbackMinutes, 120))
+    : normalize(automaticMinutes, normalize(fallbackMinutes, 120));
+}

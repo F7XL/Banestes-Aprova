@@ -95,3 +95,13 @@ test('removes only synchronized offline rows and preserves local-only practice h
   const localOnly = { source: 'local-practice', question_id: 'local-q', attempted_at: '2026-12-14T12:00:00.000Z' };
   assert.deepEqual(removeSyncedTopicAttemptRows([synced, pending, localOnly], new Set([getTopicAttemptKey(synced)])), [pending, localOnly]);
 });
+
+
+test('preserves rapid consecutive topic toggles when each action uses the latest state', async () => {
+  const { toggleProgressState } = await import('../src/lib/study-utils.js');
+  let state = {};
+  state = toggleProgressState(state, 'topic-a');
+  state = toggleProgressState(state, 'topic-b');
+  state = toggleProgressState(state, 'topic-a');
+  assert.deepEqual(state, { 'topic-a': false, 'topic-b': true });
+});

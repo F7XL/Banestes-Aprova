@@ -77,3 +77,16 @@ test('converts a manual daily target into a total target while preserving comple
   });
   assert.equal(total, 40.5);
 });
+
+
+test('uses the configured manual daily capacity when manual mode is selected', async () => {
+  const { resolveAdaptiveDailyCapacity } = await import('../src/lib/adaptive-study-plan.js');
+  assert.equal(resolveAdaptiveDailyCapacity({ mode: 'manual', manualMinutes: 75, automaticMinutes: 180 }), 75);
+});
+
+test('uses a safe fallback for invalid manual capacity without a TDZ/self-reference', async () => {
+  const { resolveAdaptiveDailyCapacity } = await import('../src/lib/adaptive-study-plan.js');
+  assert.equal(resolveAdaptiveDailyCapacity({ mode: 'manual', manualMinutes: Number.NaN, fallbackMinutes: 120 }), 120);
+  assert.equal(resolveAdaptiveDailyCapacity({ mode: 'manual', manualMinutes: 0, fallbackMinutes: 90 }), 90);
+  assert.equal(resolveAdaptiveDailyCapacity({ mode: 'auto', automaticMinutes: 150, manualMinutes: 75 }), 150);
+});
