@@ -77,3 +77,14 @@ test('ignores attempts with invalid or future timestamps', () => {
   assert.equal(crase.category, 'new');
   assert.equal(crase.lastAttemptAt, null);
 });
+
+test('uses topic-scoped local practice attempts when question IDs are not in the database', () => {
+  const attempts = [
+    { topic_id: 't1', question_id: 'local-1', is_correct: false, selected_option: 'B', attempted_at: '2026-12-13T10:00:00.000Z' },
+    { topic_id: 't1', question_id: 'local-2', is_correct: false, selected_option: 'A', attempted_at: '2026-12-13T11:00:00.000Z' },
+  ];
+  const result = summarizeTopicPerformance({ topics, subjects, questions: [], attempts, now });
+  assert.equal(result.find((item) => item.topicId === 't1').total, 2);
+  assert.equal(result.find((item) => item.topicId === 't1').accuracy, 0);
+  assert.equal(result.find((item) => item.topicId === 't1').category, 'weak');
+});

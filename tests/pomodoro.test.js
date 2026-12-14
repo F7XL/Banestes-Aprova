@@ -89,3 +89,24 @@ test('clamps the draggable widget inside the visible viewport', async () => {
     { x: 8, y: 8 },
   );
 });
+
+test('selects only unfinished local Pomodoro sessions for retry', async () => {
+  const { getPendingPomodoroSessions } = await import('../src/lib/pomodoro.js');
+  const pending = { id: 'local-1', date: '2026-12-14T12:25:00.000Z', synced: false };
+  const synced = { id: 'local-2', date: '2026-12-14T11:25:00.000Z', synced: true };
+  const invalid = { id: 'local-3', synced: false };
+  assert.deepEqual(getPendingPomodoroSessions([pending, synced, invalid]), [pending]);
+});
+
+test('recovers valid Pomodoro timestamps and migrates older entries without start times', async () => {
+  const { getPomodoroSessionTimes } = await import('../src/lib/pomodoro.js');
+  assert.deepEqual(getPomodoroSessionTimes({ startedAt: '2026-12-14T12:00:00.000Z', endedAt: '2026-12-14T12:25:00.000Z' }), {
+    startedAt: '2026-12-14T12:00:00.000Z',
+    endedAt: '2026-12-14T12:25:00.000Z',
+  });
+  assert.deepEqual(getPomodoroSessionTimes({ date: '2026-12-14T12:25:00.000Z' }), {
+    startedAt: '2026-12-14T12:00:00.000Z',
+    endedAt: '2026-12-14T12:25:00.000Z',
+  });
+  assert.equal(getPomodoroSessionTimes({ date: 'invalid' }), null);
+});

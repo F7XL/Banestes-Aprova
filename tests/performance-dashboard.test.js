@@ -94,3 +94,16 @@ test('excludes unanswered mock-exam items from accuracy and topic errors', () =>
   assert.equal(result.topicErrors.length, 0);
   assert.equal(result.hasAttemptData, false);
 });
+
+test('includes topic-scoped local practice attempts without database question rows', () => {
+  const result = buildPerformanceDashboard({
+    subjects, topics, questions: [],
+    attempts: [
+      { topic_id: 't1', question_id: 'local-1', is_correct: true, selected_option: 'A', attempted_at: '2026-12-14T10:00:00.000Z' },
+      { topic_id: 't1', question_id: 'local-2', is_correct: false, selected_option: 'B', attempted_at: '2026-12-14T11:00:00.000Z' },
+    ],
+    now,
+  });
+  assert.deepEqual(result.overall, { total: 2, correct: 1, accuracy: 50 });
+  assert.equal(result.subjects.find((row) => row.subjectId === 's1').accuracy, 50);
+});

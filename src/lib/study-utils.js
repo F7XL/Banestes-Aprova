@@ -61,3 +61,35 @@ export function isValidMockDraft(value) {
     !Array.isArray(value.answers),
   );
 }
+
+const DATABASE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export function getPendingTopicAttemptRows(rows, userId) {
+  return (Array.isArray(rows) ? rows : []).filter((row) =>
+    row?.source === 'local-practice-offline' &&
+    row.user_id === userId &&
+    DATABASE_UUID.test(String(row.question_id || '')) &&
+    typeof row.attempted_at === 'string' &&
+    Number.isFinite(Date.parse(row.attempted_at)),
+  );
+}
+
+export function groupTopicAttemptRowsByTimestamp(rows) {
+  const groups = new Map();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const group = groups.get(row.attempted_at) || [];
+    group.push(row);
+    groups.set(row.attempted_at, group);
+  }
+  return groups;
+}
+
+export function getTopicAttemptKey(row) {
+  return String(row?.question_id || '') + '|' + String(row?.attempted_at || '');
+}
+
+export function removeSyncedTopicAttemptRows(rows, syncedKeys) {
+  return (Array.isArray(rows) ? rows : []).filter((row) =>
+    row?.source !== 'local-practice-offline' || !syncedKeys.has(getTopicAttemptKey(row)),
+  );
+}

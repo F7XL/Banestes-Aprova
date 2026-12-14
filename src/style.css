@@ -10,16 +10,16 @@
 /* BANESTES APROVA — ETAPA 1: tema escuro global */
 :root{
   color-scheme:dark;
-  --bg:#0b161d;
-  --header:#061015;
-  --card:#14252f;
-  --accent:#183747;
-  --border:#2b4553;
-  --text:#e8f1f3;
-  --muted:#a9bfc8;
-  --primary:#f2b441;
-  --primary-text:#142d3a;
-  --link:#5fc7a8;
+  --bg:#111b21;
+  --header:#0d171d;
+  --card:#1a2931;
+  --accent:#22343c;
+  --border:#354750;
+  --text:#d8e1e4;
+  --muted:#9aabb1;
+  --primary:#8eaa9f;
+  --primary-text:#142820;
+  --link:#82b5a5;
   --quiz-correct-bg:#12372a;
   --quiz-correct-border:#5fc7a8;
   --quiz-wrong-bg:#3d1f1c;
@@ -171,3 +171,128 @@ a{color:var(--link)}
 .pomodoro-float-root.is-minimized{position:fixed!important;right:22px!important;bottom:22px!important;left:auto!important;top:auto!important;z-index:1100}
 .pomodoro-float-root.is-minimized .pomodoro-launcher{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 .pomodoro-float-root.is-expanded{z-index:1100}
+
+/* Campos da carga horária adaptativa: contraste consistente no tema escuro */
+.resource-card .resource-grid label.stat{display:block;color:var(--text);font-weight:700;line-height:1.5}
+.resource-card .resource-grid input,.resource-card .resource-grid select{display:block;width:100%;min-width:0;margin-top:10px;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--header);color:var(--text);font:600 16px 'DM Sans',sans-serif;outline:none;color-scheme:dark}
+.resource-card .resource-grid input:focus,.resource-card .resource-grid select:focus{border-color:var(--link);box-shadow:0 0 0 3px #5fc7a833}
+.resource-card .resource-grid label.stat small{display:block;margin-top:7px;color:var(--muted);font-size:11px;font-weight:400}
+@media(max-width:700px){.resource-card .resource-grid{grid-template-columns:1fr!important}.resource-card .resource-grid label.stat{min-width:0}.resource-card .resource-grid input,.resource-card .resource-grid select{font-size:16px}}
+
+
+/* Plano intensivo: campos integrados ao tema, sem cartões brancos de alto contraste. */
+.resource-card .resource-grid label.stat{background:var(--accent);border:1px solid var(--border);color:var(--text);box-shadow:none}
+.resource-card .resource-grid input,.resource-card .resource-grid select{background:#17252c;color:var(--text);border-color:#3b5059;box-shadow:none;color-scheme:dark}
+.resource-card .resource-grid input[readonly]{background:#1c2c33;color:#afc0c5;opacity:1}
+.resource-card .resource-grid input:focus,.resource-card .resource-grid select:focus{border-color:#789b90;box-shadow:0 0 0 2px #789b9022}
+.resource-card .resource-grid label.stat small{color:#9aabb1}
+.resource-card .secondary{background:#263942;border-color:#40535c;color:#a8c5ba}
+.resource-card .secondary:hover{background:#30454e;color:#d8e1e4}
+.resource-card .primary{background:#8eaa9f;border-color:#8eaa9f;color:#142820}
+.resource-card .primary:hover{background:#a0b9af}
+@media(max-width:700px){.resource-card .resource-grid label.stat{padding:14px 15px}.resource-card .resource-grid input,.resource-card .resource-grid select{background:#17252c}}
+
+
+/* Atualidades: conteúdo editorial legível, sem exibir marcação Markdown ou JSON. */
+.briefing-markdown{display:grid;gap:9px;color:var(--text);line-height:1.72;overflow-wrap:anywhere}
+.briefing-markdown p{margin:0;color:var(--text)}
+.briefing-markdown h2,.briefing-markdown h3,.briefing-markdown h4{margin:10px 0 0;color:var(--text);line-height:1.35}
+.briefing-markdown h2{font-size:19px}.briefing-markdown h3{font-size:16px}.briefing-markdown h4{font-size:14px}
+.briefing-markdown strong,.briefing-facts strong{color:var(--text);font-weight:700}
+.briefing-list-item{padding-left:12px;color:var(--text);line-height:1.65}
+.briefing-spacer{height:3px}
+.briefing-facts{display:grid;gap:8px;margin:12px 0;padding-left:22px;color:var(--text);line-height:1.65}
+.briefing-facts time{color:var(--muted);font-size:12px;font-weight:700}
+
+
+/* Biblioteca: atalhos claros para áreas existentes e foco nos arquivos. */
+.library-shortcuts{margin:24px 0 30px}
+.library-shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.library-shortcut{display:flex;align-items:center;gap:14px;min-width:0;padding:18px;text-align:left;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.library-shortcut:hover{border-color:var(--accent);background:var(--surface-2,var(--surface))}
+.library-shortcut>span:nth-child(2){display:grid;gap:5px;flex:1;min-width:0}
+.library-shortcut b{font-size:14px}
+.library-shortcut small{color:var(--muted);line-height:1.5;font-size:12px}
+.library-shortcut>.resource-icon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:var(--surface-2,var(--surface));color:var(--accent)}
+.library-shortcut>svg:last-child{flex:0 0 auto;color:var(--muted)}
+.library-note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:900px){.library-shortcut-grid{grid-template-columns:1fr}}
+
+
+/* Biblioteca: materiais recolhidos até o usuário solicitar a leitura. */
+.library-material-accordions{display:grid;gap:9px}
+.library-material{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.library-material>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 17px;cursor:pointer;list-style:none;min-height:66px}
+.library-material>summary::-webkit-details-marker{display:none}
+.library-material-heading{display:grid;gap:5px;min-width:0}
+.library-material-heading b{font-size:14px;line-height:1.4;color:var(--text)}
+.library-material-heading small{font-size:12px;line-height:1.4;color:var(--muted)}
+.library-material-chevron{width:18px;height:18px;flex:0 0 auto;color:var(--muted);transition:transform .18s ease}
+.library-material[open]>summary{border-bottom:1px solid var(--border);background:var(--surface-2,var(--surface))}
+.library-material[open] .library-material-chevron{transform:rotate(180deg)}
+.library-material-body{padding:16px 18px;display:grid;gap:12px;color:var(--text);line-height:1.65}
+.library-material-body p{margin:0}
+.library-material>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+@media(max-width:600px){.library-material>summary{padding:13px 14px;min-height:60px}.library-material-body{padding:14px}}
+
+
+/* Glossário: busca e consulta expansível no padrão visual da Biblioteca. */
+.library-glossary{margin:26px 0 32px}
+.glossary-search{display:flex;align-items:center;gap:10px;margin:14px 0 8px;padding:0 13px;min-height:46px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted)}
+.glossary-search svg{flex:none}
+.glossary-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px}
+.glossary-search input::placeholder{color:var(--muted)}
+.glossary-search button{border:0;background:transparent;color:var(--link);font:600 12px inherit;cursor:pointer;padding:8px}
+.glossary-count{margin:8px 2px 12px;color:var(--muted);font-size:11px}
+.glossary-list{max-height:620px;overflow:auto;padding-right:3px}
+.glossary-note{margin:13px 2px 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:600px){.glossary-list{max-height:70vh}.glossary-search{min-height:44px}}
+
+
+/* Filtros do edital verticalizado */
+.plan-topic-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,240px);gap:10px;margin:16px 0 10px}
+.plan-topic-search,.plan-topic-status{display:flex;align-items:center;gap:9px;min-width:0;padding:0 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.plan-topic-search{color:var(--muted)}
+.plan-topic-search input,.plan-topic-status select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:11px 0}
+.plan-topic-search button{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;cursor:pointer}
+.plan-topic-status span{color:var(--muted);font-size:12px;white-space:nowrap}
+.plan-topic-results{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 1px 12px;color:var(--muted);font-size:12px}
+.plan-topic-results b{color:var(--text)}
+@media(max-width:600px){.plan-topic-filters{grid-template-columns:1fr}.plan-topic-status{min-height:42px}}
+
+
+/* Calendário adaptativo: um dia aberto por vez, com foco no conteúdo atual. */
+.study-calendar-list{display:grid;gap:9px;margin:0 0 24px}
+.study-calendar-day{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.study-calendar-day>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;padding:13px 17px;cursor:pointer;list-style:none}
+.study-calendar-day>summary::-webkit-details-marker{display:none}
+.study-calendar-heading{display:grid;gap:5px;min-width:0}
+.study-calendar-heading time{color:var(--muted);font-size:11px;font-weight:700;text-transform:capitalize}
+.study-calendar-heading b{color:var(--text);font-size:14px;line-height:1.45;font-weight:650}
+.study-calendar-chevron{width:18px;height:18px;flex:none;color:var(--muted);transition:transform .18s ease}
+.study-calendar-day[open]>summary{border-bottom:1px solid var(--border);background:var(--surface-2,var(--surface))}
+.study-calendar-day[open] .study-calendar-chevron{transform:rotate(180deg)}
+.study-calendar-content{display:grid;gap:12px;padding:15px 17px;color:var(--text)}
+.study-calendar-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.study-calendar-meta .eyebrow{margin:0}
+.study-calendar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.study-calendar-day>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+@media(max-width:600px){.study-calendar-day>summary{min-height:60px;padding:12px 14px}.study-calendar-content{padding:13px 14px}.study-calendar-actions{display:grid;grid-template-columns:1fr}.study-calendar-actions button{text-align:left;white-space:normal;height:auto;min-height:40px}}
+
+/* Roteiro da véspera: consulta compacta e hierarquia de leitura. */
+.library-eve{margin:26px 0 32px}
+.eve-main{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.eve-main>summary{min-height:68px}
+.eve-body{display:grid;gap:18px}
+.eve-alert{padding:14px 16px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface-2,var(--surface))}
+.eve-alert p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.eve-section{display:grid;gap:9px}
+.eve-section h3{margin:0;color:var(--text);font-size:15px}
+.eve-section ul{display:grid;gap:8px;margin:0;padding-left:20px;color:var(--text);font-size:13px;line-height:1.65}
+.eve-section li::marker{color:var(--accent)}
+.eve-time-table{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.eve-time-table>div{display:grid;gap:5px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2,var(--surface))}
+.eve-time-table b{font-size:11px;color:var(--muted)}
+.eve-time-table strong{font-size:19px;color:var(--text);font-variant-numeric:tabular-nums}
+.eve-time-table small,.eve-footnote{font-size:11px;color:var(--muted);line-height:1.55}
+.eve-footnote{margin:0}
