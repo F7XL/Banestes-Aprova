@@ -38,7 +38,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  },[history,cloudSessions,subjects]);
 
  useEffect(()=>{setCloudSessions(sessions);},[sessions]);
- useEffect(()=>{let active=true;if(!supabase||!userId)return;supabase.from('study_sessions').select('*').eq('user_id',userId).eq('session_type','study').order('started_at',{ascending:false}).limit(100).then(({data,error})=>{if(active&&!error&&Array.isArray(data))setCloudSessions(data.filter(isPomodoroSession));});return()=>{active=false;};},[supabase,userId]);
+ useEffect(()=>{let active=true;if(!supabase||!userId)return;supabase.from('study_sessions').select('*').eq('user_id',userId).in('session_type',['study','pomodoro_focus']).order('started_at',{ascending:false}).limit(100).then(({data,error})=>{if(active&&!error&&Array.isArray(data))setCloudSessions(data.filter(isPomodoroSession));});return()=>{active=false;};},[supabase,userId]);
  useEffect(()=>{try{localStorage.setItem(stateKey,JSON.stringify(timer));}catch{}},[stateKey,timer]);
  useEffect(()=>{try{localStorage.setItem(historyKey,JSON.stringify(history.slice(0,HISTORY_LIMIT)));}catch{}},[historyKey,history]);
  useEffect(()=>{if(!timer.running)return;const id=setInterval(()=>setNow(Date.now()),200);return()=>clearInterval(id);},[timer.running,timer.endsAt]);
