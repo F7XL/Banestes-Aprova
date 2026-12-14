@@ -15,7 +15,7 @@ export function normalizePomodoroState(value, now = Date.now()) {
   if (value.running) {
     const endsAt = Number(value.endsAt);
     if (!Number.isFinite(endsAt) || endsAt <= now) {
-      return { ...createPomodoroState(), phase: value.phase, remainingMs: 0, cycles, focusStartedAt: value.focusStartedAt || null };
+      return { version: POMODORO_STORAGE_VERSION, phase: value.phase, remainingMs: 0, running: true, endsAt: now, focusStartedAt: value.focusStartedAt || null, cycles };
     }
     return { version: POMODORO_STORAGE_VERSION, phase: value.phase, remainingMs: Math.min(duration, Math.max(0, endsAt - now)), running: true, endsAt, focusStartedAt: value.focusStartedAt || null, cycles };
   }
