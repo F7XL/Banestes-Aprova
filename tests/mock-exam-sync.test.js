@@ -1,0 +1,154 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  createMockExamSyncRecord,
+  mockExamOutboxKey,
+  readMockExamOutbox,
+  writeMockExamOutbox,
+  syncMockExamRecord,
+} from '../src/lib/mock-exam-sync.js';
+
+const userId = '00000000-0000-4000-8000-000000000099';
+const questionId = '00000000-0000-4000-8000-000000000001';
+const result = {
+  id: '00000000-0000-4000-8000-000000000077',
+  date: '2026-12-14T10:00:00.000Z',
+  correct: 1,
+  total: 1,
+  weighted: 10,
+  earnedWeight: 1,
+  maxWeight: 1,
+  durationSeconds: 60,
+  subjectBreakdown: [],
+};
+const attempts = [{
+  user_id: userId,
+  question_id: questionId,
+  selected_option: 'A',
+  is_correct: true,
+  attempted_at: result.date,
+}];
+
+function makeRecord() {
+  return createMockExamSyncRecord({
+    result,
+    userId,
+    startedAt: '2026-12-14T09:59:00.000Z',
+    endedAt: result.date,
+    durationSeconds: 60,
+    attempts,
+  });
+}
+
+function fakeSupabase({ failAttemptInsert = false } = {}) {
+  const state = { sessions: [], attempts: [], calls: [], failAttemptInsert };
+  return {
+    state,
+    from(table) {
+      const filters = {};
+      let inserted = null;
+      const builder = {
+        select() { return this; },
+        eq(key, value) { filters[key] = value; return this; },
+        in(key, value) { filters[key] = value; return this; },
+        insert(value) { inserted = value; return this; },
+        maybeSingle() {
+          const row = state[table].find((item) => Object.entries(filters).every(([key, value]) => item[key] === value));
+          state.calls.push({ table, operation: 'maybeSingle' });
+          return Promise.resolve({ data: row || null, error: null });
+        },
+        single() {
+          state.calls.push({ table, operation: 'insert' });
+          if (table !== 'study_sessions') return Promise.resolve({ data: null, error: new Error('Unexpected single insert') });
+          const row = { id: 'session-1', ...inserted };
+          state.sessions.push(row);
+          return Promise.resolve({ data: row, error: null });
+        },
+        then(resolve, reject) {
+          state.calls.push({ table, operation: inserted ? 'insert' : 'select' });
+          if (inserted) {
+            if (table === 'question_attempts' && state.failAttemptInsert) {
+              state.failAttemptInsert = false;
+              return Promise.resolve({ data: null, error: new Error('temporary insert failure') }).then(resolve, reject);
+            }
+            state[table].push(...(Array.isArray(inserted) ? inserted : [inserted]));
+            return Promise.resolve({ data: null, error: null }).then(resolve, reject);
+          }
+          const rows = state[table].filter((item) => Object.entries(filters).every(([key, value]) =>
+            Array.isArray(value) ? value.includes(item[key]) : item[key] === value
+          ));
+          return Promise.resolve({ data: rows, error: null }).then(resolve, reject);
+        },
+      };
+      return builder;
+    },
+  };
+}
+
+test('outbox is isolated by user and survives storage round trips', () => {
+  const values = new Map();
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+  };
+  const record = makeRecord();
+  assert.equal(writeMockExamOutbox(storage, userId, [record]), true);
+  assert.equal(mockExamOutboxKey(userId), `banestes-mock-sync-outbox-${userId}`);
+  assert.deepEqual(readMockExamOutbox(storage, userId), [record]);
+  assert.deepEqual(readMockExamOutbox(storage, 'another-user'), []);
+});
+
+test('sync creates one session and persists its id before inserting attempts', async () => {
+  const supabase = fakeSupabase();
+  let savedRecord = null;
+  const synced = await syncMockExamRecord({
+    supabase,
+    record: makeRecord(),
+    onSessionPersisted: async (record) => { savedRecord = record; },
+  });
+  assert.equal(supabase.state.sessions.length, 1);
+  assert.equal(supabase.state.attempts.length, 1);
+  assert.equal(savedRecord.sessionId, 'session-1');
+  assert.equal(synced.sessionRow.id, 'session-1');
+});
+
+test('retry after an attempt failure reuses the session and does not duplicate attempts', async () => {
+  const supabase = fakeSupabase({ failAttemptInsert: true });
+  let queued = makeRecord();
+  await assert.rejects(
+    syncMockExamRecord({
+      supabase,
+      record: queued,
+      onSessionPersisted: async (record) => { queued = record; },
+    }),
+    /temporary insert failure/,
+  );
+  assert.equal(queued.sessionId, 'session-1');
+  assert.equal(supabase.state.sessions.length, 1);
+
+  await syncMockExamRecord({
+    supabase,
+    record: queued,
+    onSessionPersisted: async (record) => { queued = record; },
+  });
+  assert.equal(supabase.state.sessions.length, 1);
+  assert.equal(supabase.state.attempts.length, 1);
+});
+
+test('retry discovers an already-created session and existing attempts after a lost response', async () => {
+  const supabase = fakeSupabase();
+  const first = makeRecord();
+  const notes = JSON.stringify(first.notes);
+  supabase.state.sessions.push({
+    id: 'session-existing',
+    ...first.session,
+    notes,
+  });
+  supabase.state.attempts.push(...first.attempts);
+
+  const synced = await syncMockExamRecord({ supabase, record: first });
+  assert.equal(synced.sessionRow.id, 'session-existing');
+  assert.equal(supabase.state.sessions.length, 1);
+  assert.equal(supabase.state.attempts.length, 1);
+  assert.equal(supabase.state.calls.filter((call) => call.operation === 'insert').length, 0);
+});
