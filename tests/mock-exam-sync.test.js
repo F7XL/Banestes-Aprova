@@ -49,7 +49,7 @@ function fakeSupabase({ failAttemptInsert = false } = {}) {
       const filters = {};
       let inserted = null;
       const builder = {
-        select() { return this; },
+        select(columns) { state.calls.push({ table, operation: 'select-columns', columns }); return this; },
         eq(key, value) { filters[key] = value; return this; },
         in(key, value) { filters[key] = value; return this; },
         insert(value) { inserted = value; return this; },
@@ -97,6 +97,18 @@ test('outbox is isolated by user and survives storage round trips', () => {
   assert.equal(mockExamOutboxKey(userId), `banestes-mock-sync-outbox-${userId}`);
   assert.deepEqual(readMockExamOutbox(storage, userId), [record]);
   assert.deepEqual(readMockExamOutbox(storage, 'another-user'), []);
+});
+
+test('idempotency query uses only columns present in question_attempts', async () => {
+  const supabase = fakeSupabase();
+  await syncMockExamRecord({ supabase, record: makeRecord() });
+  const query = supabase.state.calls.find((call) => call.table === 'question_attempts' && call.operation === 'select-columns');
+  assert.ok(query);
+  assert.match(query.columns, /question_id/);
+  assert.match(query.columns, /attempted_at/);
+  assert.match(query.columns, /selected_option/);
+  assert.match(query.columns, /is_correct/);
+  assert.doesNotMatch(query.columns, /topic_id/);
 });
 
 test('sync creates one session and persists its id before inserting attempts', async () => {
