@@ -217,3 +217,20 @@ a{color:var(--link)}
 .library-shortcut>svg:last-child{flex:0 0 auto;color:var(--muted)}
 .library-note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.6}
 @media(max-width:900px){.library-shortcut-grid{grid-template-columns:1fr}}
+
+
+/* Biblioteca: materiais recolhidos até o usuário solicitar a leitura. */
+.library-material-accordions{display:grid;gap:9px}
+.library-material{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.library-material>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 17px;cursor:pointer;list-style:none;min-height:66px}
+.library-material>summary::-webkit-details-marker{display:none}
+.library-material-heading{display:grid;gap:5px;min-width:0}
+.library-material-heading b{font-size:14px;line-height:1.4;color:var(--text)}
+.library-material-heading small{font-size:12px;line-height:1.4;color:var(--muted)}
+.library-material-chevron{width:18px;height:18px;flex:0 0 auto;color:var(--muted);transition:transform .18s ease}
+.library-material[open]>summary{border-bottom:1px solid var(--border);background:var(--surface-2,var(--surface))}
+.library-material[open] .library-material-chevron{transform:rotate(180deg)}
+.library-material-body{padding:16px 18px;display:grid;gap:12px;color:var(--text);line-height:1.65}
+.library-material-body p{margin:0}
+.library-material>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+@media(max-width:600px){.library-material>summary{padding:13px 14px;min-height:60px}.library-material-body{padding:14px}}
