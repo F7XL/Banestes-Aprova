@@ -32,7 +32,8 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
    const saved=JSON.parse(localStorage.getItem(positionKey)||'null');
    if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
     const root=document.querySelector('.pomodoro-float-root');
-    const width=root?.offsetWidth||340,height=root?.offsetHeight||480;
+    const panel=root?.querySelector('.pomodoro-float');
+    const width=panel?.offsetWidth||Math.min(340,window.innerWidth-24),height=panel?.offsetHeight||Math.min(480,window.innerHeight-24);
     setPosition(clampPomodoroPosition(saved,{width:window.innerWidth,height:window.innerHeight},{width,height}));
    }
   }catch{}
@@ -41,7 +42,9 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
   const resize=()=>{
    const root=document.querySelector('.pomodoro-float-root');
    if(!root)return;
-   setPosition(current=>current?clampPomodoroPosition(current,{width:window.innerWidth,height:window.innerHeight},{width:root.offsetWidth,height:root.offsetHeight}):current);
+   const panel=root.querySelector('.pomodoro-float');
+   const width=panel?.offsetWidth||Math.min(340,window.innerWidth-24),height=panel?.offsetHeight||Math.min(480,window.innerHeight-24);
+   setPosition(current=>current?clampPomodoroPosition(current,{width:window.innerWidth,height:window.innerHeight},{width,height}):current);
   };
   window.addEventListener('resize',resize);
   return()=>window.removeEventListener('resize',resize);
