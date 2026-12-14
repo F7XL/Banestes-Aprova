@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+/** Keeps Supabase session and password-login state outside the application shell. */
 export function useAuth(supabase, onInitError) {
   const [session, setSession] = useState(null);
   const [email, setEmail] = useState('');
