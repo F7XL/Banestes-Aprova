@@ -124,3 +124,87 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(prefers-reduced-motion:reduce){
   .pomodoro-launcher,.glossary-search,.glossary-search button{transition:none}
 }
+
+
+/* Ajuste fino após validação visual — medida e ritmo de leitura. */
+:root{
+  --reading-measure:64ch;
+  --border:#32434a;
+  --surface:#1d2a30;
+  --surface-2:#223139;
+  --accent:#293a41;
+}
+
+/* A medida curta aplica-se somente ao conteúdo editorial; layouts de dados não entram aqui. */
+.lesson-intro,
+.lesson-section p,
+.lesson-example p,
+.topic-body p,
+.topic-description,
+.library-material-body > p,
+.library-material-body .eve-alert,
+.eve-section > p,
+.eve-section > ul,
+.eve-footnote,
+.briefing-markdown,
+.briefing-facts,
+.glossary-note,
+.library-note,
+.resource-detail,
+.quiz-explanation{
+  max-width:64ch;
+  line-height:1.62;
+}
+
+/* Mais separação entre unidades de leitura, sem aumentar a densidade de controles. */
+.lesson-sections{gap:18px}
+.lesson-section{padding-block:20px}
+.lesson-section p + p,.lesson-example p + p,.topic-body p + p{margin-top:13px}
+.lesson-example{margin-block:21px;padding-block:19px}
+.lesson-quiz{margin-top:26px}
+.quiz-question{padding-block:19px}
+.quiz-options{gap:11px;margin-top:14px}
+.quiz-explanation{margin-top:13px;padding-block:14px}
+
+.library-material-accordions{gap:14px}
+.library-material-body{padding-block:23px;gap:19px}
+.glossary-list{padding-block:5px}
+.glossary-note{margin-top:20px}
+.glossary-count{margin-block:11px 17px}
+
+.briefing-markdown{gap:17px;line-height:1.62}
+.briefing-markdown p,.briefing-list-item{line-height:1.62;margin-block:4px}
+.briefing-markdown h2{margin-top:20px}
+.briefing-markdown h3{margin-top:17px}
+.briefing-markdown h4{margin-top:14px}
+.briefing-facts{gap:15px;line-height:1.62}
+
+.eve-body{gap:26px}
+.eve-section{gap:15px}
+.eve-section ul{line-height:1.62;gap:14px}
+.eve-alert{padding-block:20px}
+.eve-footnote{margin-top:19px;line-height:1.62}
+
+.topic-body{padding-block:19px;margin-bottom:20px}
+.topic-body p + p{margin-top:13px}
+.topic-list{padding-block:10px 15px}
+.topic-toggle{padding-block:16px}
+.plan-topic-filters{margin-block:21px 15px}
+.plan-topic-results{margin-bottom:18px}
+
+/* Superfícies e contornos menos marcados; o texto principal permanece inalterado. */
+.lesson-section,.lesson-example,.lesson-quiz,.library-material-body,
+.eve-alert,.topic-body,.glossary-list,.pomodoro-float{
+  border-color:var(--border);
+}
+.glossary-search,.plan-topic-search,.plan-topic-status{
+  background:var(--surface-2);
+  border-color:var(--border);
+}
+.pomodoro-launcher{
+  background:#1d3037;
+  border-color:#344951;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{
+  background:#253b43;
+}
