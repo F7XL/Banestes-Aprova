@@ -73,6 +73,25 @@ test('uses local calendar dates for weekly buckets across UTC boundaries', () =>
   }
 });
 
+test('treats null earnedWeight as missing but preserves an explicit zero', () => {
+  const result = buildPerformanceDashboard({
+    mockHistory: [
+      { date: '2026-12-13T10:00:00.000Z', weighted: 7, earnedWeight: null, maxWeight: 10 },
+      { date: '2026-12-14T10:00:00.000Z', weighted: 0, earnedWeight: 0, maxWeight: 10 },
+    ], now,
+  });
+  assert.equal(result.mockTrend[0].earnedWeight, 7);
+  assert.equal(result.mockTrend[0].accuracy, 70);
+  assert.equal(result.mockTrend[1].earnedWeight, 0);
+  assert.equal(result.mockTrend[1].accuracy, 0);
+});
+
+test('handles null collections without throwing', () => {
+  const result = buildPerformanceDashboard({ subjects: null, topics: null, questions: null, attempts: null, mockHistory: null, sessions: null, now });
+  assert.equal(result.overall.total, 0);
+  assert.equal(result.study.sessions, 0);
+});
+
 test('handles an empty history without inventing a score', () => {
   const result = buildPerformanceDashboard({ now });
   assert.equal(result.overall.accuracy, null);

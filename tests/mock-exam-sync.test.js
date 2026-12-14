@@ -154,6 +154,15 @@ test('retry discovers an already-created session and existing attempts after a l
   assert.equal(supabase.state.calls.filter((call) => call.operation === 'insert').length, 0);
 });
 
+test('rejects an existing attempt with a conflicting payload instead of silently deduplicating it', async () => {
+  const supabase = fakeSupabase();
+  const record = makeRecord();
+  supabase.state.attempts.push({ ...record.attempts[0], selected_option: 'B' });
+  await assert.rejects(syncMockExamRecord({ supabase, record }), /dados diferentes/);
+  assert.equal(supabase.state.sessions.length, 1);
+  assert.equal(supabase.state.attempts.length, 1);
+});
+
 test('rejects an unavailable local storage target instead of claiming the queue was saved', () => {
   assert.equal(writeMockExamOutbox(null, userId, [makeRecord()]), false);
 });
