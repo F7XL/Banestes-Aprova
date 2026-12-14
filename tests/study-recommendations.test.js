@@ -65,3 +65,15 @@ test('does not classify unanswered exam items as weak topics', () => {
   assert.equal(credit.correct, 0);
   assert.equal(credit.category, 'new');
 });
+
+test('ignores attempts with invalid or future timestamps', () => {
+  const attempts = [
+    { question_id: 'q1', is_correct: false, attempted_at: 'not-a-date' },
+    { question_id: 'q1', is_correct: false, attempted_at: '2026-12-15T10:00:00.000Z' },
+  ];
+  const result = summarizeTopicPerformance({ topics, subjects, questions, attempts, now });
+  const crase = result.find((item) => item.topicId === 't1');
+  assert.equal(crase.total, 0);
+  assert.equal(crase.category, 'new');
+  assert.equal(crase.lastAttemptAt, null);
+});
