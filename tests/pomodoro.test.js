@@ -31,3 +31,22 @@ test('counts synced and unsynced focus sessions for the current day only', () =>
   const local = [{ date: '2026-12-14T12:00:00.000Z', minutes: 25, synced: false }, { date: '2026-12-14T12:30:00.000Z', minutes: 25, synced: true }];
   assert.equal(getDailyFocusMinutes(sessions, local, now), 50);
 });
+
+
+test('recognizes Pomodoro cloud sessions using the existing study session type', async () => {
+  const { isPomodoroSession } = await import('../src/lib/pomodoro.js');
+  assert.equal(isPomodoroSession({ session_type: 'study', notes: JSON.stringify({ source: 'pomodoro' }) }), true);
+  assert.equal(isPomodoroSession({ session_type: 'study', notes: JSON.stringify({ source: 'manual' }) }), false);
+  assert.equal(isPomodoroSession({ session_type: 'pomodoro_focus', notes: '{}' }), true);
+  assert.equal(isPomodoroSession({ session_type: 'simulated_exam', notes: JSON.stringify({ source: 'pomodoro' }) }), false);
+});
+
+test('counts Pomodoro focus stored as study sessions by source metadata', () => {
+  const now = new Date('2026-12-14T15:00:00.000Z').getTime();
+  const sessions = [
+    { session_type: 'study', started_at: '2026-12-14T10:00:00.000Z', duration_seconds: 1500, notes: JSON.stringify({ source: 'pomodoro' }) },
+    { session_type: 'study', started_at: '2026-12-14T11:00:00.000Z', duration_seconds: 3600, notes: JSON.stringify({ source: 'manual' }) },
+    { session_type: 'simulated_exam', started_at: '2026-12-14T12:00:00.000Z', duration_seconds: 5000, notes: JSON.stringify({ source: 'pomodoro' }) }
+  ];
+  assert.equal(getDailyFocusMinutes(sessions, [], now), 25);
+});
