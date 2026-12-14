@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Play,Pause,RotateCcw,SkipForward,Timer,X,ChevronDown,ChevronUp,BookOpen,CheckCircle2,Settings2,Target,Cloud,CloudOff} from 'lucide-react';
-import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodoroRemainingMs,formatPomodoroTime,getDailyFocusMinutes,isPomodoroSession,POMODORO_SESSION_TYPES,clampPomodoroPosition} from '../lib/pomodoro.js';
+import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodoroRemainingMs,formatPomodoroTime,getDailyFocusMinutes,isPomodoroSession,POMODORO_SESSION_TYPES,clampPomodoroPosition,getPendingPomodoroSessions,getPomodoroSessionTimes} from '../lib/pomodoro.js';
 
 const LABELS={focus:'Foco',short:'Pausa curta',long:'Pausa longa'};
 const STORAGE='banestes-pomodoro-v2-';
@@ -141,10 +141,10 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  }
  async function retryPendingFocusSessions(){
   if(!supabase||!userId||!navigator.onLine)return;
-  for(const row of history.filter(item=>!item.synced)){
-   const endedAt=row.endedAt||row.date;
-   const startedAt=row.startedAt||new Date(Date.parse(endedAt)-25*60*1000).toISOString();
-   await persistFocusSession({id:row.id,startedAt,endedAt,subjectId:row.subjectId||null,subjectName:row.subject||'Estudo geral'});
+  for(const row of getPendingPomodoroSessions(history)){
+   const times=getPomodoroSessionTimes(row);
+   if(!times)continue;
+   await persistFocusSession({id:row.id,...times,subjectId:row.subjectId||null,subjectName:row.subject||'Estudo geral'});
   }
  }
 
