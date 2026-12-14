@@ -72,3 +72,8 @@ test('counts Pomodoro focus stored as study sessions by source metadata', () => 
   ];
   assert.equal(getDailyFocusMinutes(sessions, [], now), 25);
 });
+
+test('queries both legacy and current Pomodoro session types', async () => {
+  const { POMODORO_SESSION_TYPES } = await import('../src/lib/pomodoro.js');
+  assert.deepEqual(POMODORO_SESSION_TYPES, ['study', 'pomodoro_focus']);
+});
