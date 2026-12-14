@@ -77,3 +77,15 @@ test('queries both legacy and current Pomodoro session types', async () => {
   const { POMODORO_SESSION_TYPES } = await import('../src/lib/pomodoro.js');
   assert.deepEqual(POMODORO_SESSION_TYPES, ['study', 'pomodoro_focus']);
 });
+
+test('clamps the draggable widget inside the visible viewport', async () => {
+  const { clampPomodoroPosition } = await import('../src/lib/pomodoro.js');
+  assert.deepEqual(
+    clampPomodoroPosition({ x: 900, y: -20 }, { width: 1200, height: 800 }, { width: 340, height: 480 }),
+    { x: 852, y: 8 },
+  );
+  assert.deepEqual(
+    clampPomodoroPosition({ x: 0, y: 0 }, { width: 320, height: 900 }, { width: 300, height: 500 }),
+    { x: 8, y: 8 },
+  );
+});
