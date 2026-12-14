@@ -504,19 +504,14 @@ const finishMockExamLock=useRef(false),syncingMockExamLock=useRef(false);
       }
      });
      record=savedRecord;
+     const previousQueue=queue;
      queue=queue.filter(item=>item.id!==record.id);
-     if(!writeMockExamOutbox(localStorage,userId,queue))throw new Error('A sincronização terminou, mas não foi possível atualizar a fila local.');
+     if(!writeMockExamOutbox(localStorage,userId,queue)){queue=previousQueue;throw new Error('A sincronização terminou, mas não foi possível atualizar a fila local.');}
      const persisted={...record.result,id:sessionRow.id,clientExamId:record.id,date:sessionRow.started_at,durationSeconds:sessionRow.duration_seconds};
      const localHistory=readStoredJson(localStorage,'banestes-mock-history-'+userId,[]);
      const updated=[persisted,...localHistory.filter(item=>item.id!==record.id&&item.clientExamId!==record.id&&item.id!==sessionRow.id)].slice(0,20);
      writeStoredJson(localStorage,'banestes-mock-history-'+userId,updated);
      setMockHistory(updated);
-     setStudySessions(previous=>[sessionRow,...previous.filter(row=>row.id!==sessionRow.id)].slice(0,200));
-     setPerformanceAttempts(previous=>{
-      const existing=new Set(previous.map(row=>row.question_id+'|'+row.attempted_at));
-      const fresh=record.attempts.filter(row=>!existing.has(row.question_id+'|'+row.attempted_at));
-      return [...fresh,...previous].slice(0,1000);
-     });
     }catch(e){
      setError('O resultado do simulado está preservado neste dispositivo. A sincronização permanece pendente: '+(e?.message||'erro inesperado'));
     }
