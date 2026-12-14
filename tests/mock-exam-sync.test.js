@@ -42,6 +42,7 @@ function makeRecord() {
 
 function fakeSupabase({ failAttemptInsert = false } = {}) {
   const state = { sessions: [], attempts: [], calls: [], failAttemptInsert };
+  const rowsFor = (table) => table === 'study_sessions' ? state.sessions : state.attempts;
   return {
     state,
     from(table) {
@@ -53,7 +54,7 @@ function fakeSupabase({ failAttemptInsert = false } = {}) {
         in(key, value) { filters[key] = value; return this; },
         insert(value) { inserted = value; return this; },
         maybeSingle() {
-          const row = state[table].find((item) => Object.entries(filters).every(([key, value]) => item[key] === value));
+          const row = rowsFor(table).find((item) => Object.entries(filters).every(([key, value]) => item[key] === value));
           state.calls.push({ table, operation: 'maybeSingle' });
           return Promise.resolve({ data: row || null, error: null });
         },
@@ -71,10 +72,10 @@ function fakeSupabase({ failAttemptInsert = false } = {}) {
               state.failAttemptInsert = false;
               return Promise.resolve({ data: null, error: new Error('temporary insert failure') }).then(resolve, reject);
             }
-            state[table].push(...(Array.isArray(inserted) ? inserted : [inserted]));
+            rowsFor(table).push(...(Array.isArray(inserted) ? inserted : [inserted]));
             return Promise.resolve({ data: null, error: null }).then(resolve, reject);
           }
-          const rows = state[table].filter((item) => Object.entries(filters).every(([key, value]) =>
+          const rows = rowsFor(table).filter((item) => Object.entries(filters).every(([key, value]) =>
             Array.isArray(value) ? value.includes(item[key]) : item[key] === value
           ));
           return Promise.resolve({ data: rows, error: null }).then(resolve, reject);
