@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import { useAuth } from './hooks/useAuth.js';
 import Pomodoro from './components/Pomodoro.jsx';
-import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,removeSyncedTopicAttemptRows} from './lib/study-utils.js';
+import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,removeSyncedTopicAttemptRows,toggleProgressState} from './lib/study-utils.js';
 import {buildMockExam,calculateSubjectBreakdown,formatExamTime,remainingExamSeconds,buildQuestionAttemptRows,EXAM_DURATION_SECONDS} from './lib/mock-exam.js';
 import {createMockExamSyncRecord,readMockExamOutbox,writeMockExamOutbox,syncMockExamRecord} from './lib/mock-exam-sync.js';
 import { usePerformance } from './hooks/usePerformance.js';
@@ -626,12 +626,12 @@ export default function App(){
  const userId=session?.user?.id;
  const [todayDate,setTodayDate]=useState(()=>new Date());
 const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),activeUserIdRef=useRef(userId||null);
- const syncingTopicAttemptUsers=useRef(new Set());
+ const syncingTopicAttemptUsers=useRef(new Set()),progressSyncQueuesRef=useRef(new Map());
  const doneRef=useRef(done),cycleStateRef=useRef(cycleState);
  activeUserIdRef.current=userId||null;
  doneRef.current=done;
  cycleStateRef.current=cycleState;
- async function syncPendingMockExams(userId=session?.user?.id){
+ async function syncPendingMockExams(userId){
   if(!userId||!supabase||activeUserIdRef.current!==userId||syncingMockExamUsers.current.has(userId))return;
   syncingMockExamUsers.current.add(userId);
   let queue=readMockExamOutbox(localStorage,userId);
@@ -704,13 +704,12 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
   }finally{syncingTopicAttemptUsers.current.delete(userId);}
  }
  useEffect(()=>{
-  if(!session||!supabase)return;
-  const userId=session.user.id;
+  if(!userId||!supabase)return;
   const retry=()=>void syncPendingTopicAttempts(userId);
   retry();
   window.addEventListener('online',retry);
   return()=>window.removeEventListener('online',retry);
- },[session?.user?.id]);
+ },[userId]);
   useEffect(()=>{if(!userId||!supabase)return;let active=true;setPendingMockSync(false);(async()=>{setLoading(true);setError('');const [s,t,m,b,q,p,sessionRows,attemptRows]=await Promise.all([supabase.from('subjects').select('*').eq('is_published',true).order('sort_order'),supabase.from('topics').select('*').eq('is_published',true).order('sort_order'),supabase.from('source_materials').select('id,title,source_type,publisher,edition,file_name,page_count,access_scope,storage_path,notes').order('created_at',{ascending:false}),supabase.from('market_briefings').select('id,slug,title,section,content_md,key_facts,exam_focus,source_name,source_url,source_published_at,verified_at').eq('is_current',true).order('sort_order'),supabase.from('questions').select('id,topic_id,prompt,options,correct_option,explanation,source_reference,difficulty').eq('is_published',true),supabase.from('topic_progress').select('topic_id,status,last_studied_at').eq('user_id',userId),supabase.from('study_sessions').select('id,started_at,ended_at,duration_seconds,session_type,subject_id,notes').eq('user_id',userId).order('started_at',{ascending:false}).limit(200),supabase.from('question_attempts').select('question_id,selected_option,is_correct,attempted_at,time_spent_seconds').eq('user_id',userId).order('attempted_at',{ascending:false}).limit(1000)]);if(!active||activeUserIdRef.current!==userId)return;if(s.error||t.error){setError(s.error?.message||t.error?.message);setLoading(false);return;}const queryErrors=[m,b,q,p,sessionRows,attemptRows].filter(x=>x.error).map(x=>x.error.message);if(queryErrors.length)setError('Algumas informações não puderam ser carregadas: '+queryErrors.join(' · '));setSubjects(s.data||[]);setTopics(t.data||[]);setMaterials(m.data||[]);setBriefings(b.data||[]);setTopicQuestions(q.data||[]);const localAttempts=readStoredJson(localStorage,'banestes-local-question-attempts-'+userId,[]);setPerformanceAttempts([...localAttempts,...(attemptRows.data||[])].sort((a,b)=>Date.parse(b.attempted_at)-Date.parse(a.attempted_at)).slice(0,1000));setTopicProgressRows(p.data||[]);const restoredCycle=readStoredJson(localStorage,'banestes-study-cycle-'+userId,{cursor:0,reviewedAtByTopic:{}});cycleStateRef.current=restoredCycle;setCycleState(restoredCycle);setStudySessions(sessionRows.data||[]);const examRows={data:(sessionRows.data||[]).filter(row=>row.session_type==='simulated_exam'),error:sessionRows.error};const key='banestes-progress-'+userId;const localDone=readStoredJson(localStorage,key,{});const remoteRows=p.data||[];const remoteDone=Object.fromEntries(remoteRows.map(row=>[row.topic_id,row.status==='completed']));const remoteIds=new Set(remoteRows.map(row=>row.topic_id));const mergedDone={...localDone,...remoteDone};doneRef.current=mergedDone;setDone(mergedDone);const validTopicIds=new Set((t.data||[]).map(topic=>topic.id));const migrationRows=Object.entries(localDone).filter(([id])=>validTopicIds.has(id)&&!remoteIds.has(id)).map(([topic_id,isDone])=>({user_id:userId,topic_id,status:isDone?'completed':'not_started',last_studied_at:isDone?new Date().toISOString():null}));if(migrationRows.length){const {error:migrationError}=await supabase.from('topic_progress').upsert(migrationRows,{onConflict:'user_id,topic_id'});if(!active||activeUserIdRef.current!==userId)return;if(migrationError)setError('O progresso local foi mantido, mas não foi possível sincronizá-lo: '+migrationError.message);}if(!active||activeUserIdRef.current!==userId)return;const localHistory=readStoredJson(localStorage,'banestes-mock-history-'+userId,[]);
 const remoteHistory=(examRows.data||[]).map(row=>{let details={};try{details=JSON.parse(row.notes||'{}');}catch{}return {...details,id:row.id,date:row.started_at,durationSeconds:row.duration_seconds};});
 const mergedHistory=[...remoteHistory,...localHistory.filter(item=>!remoteHistory.some(remote=>remote.id===item.id||remote.clientExamId===item.id))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,20);
@@ -722,14 +721,19 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
  const studyCycle=useMemo(()=>buildStudyCycle({topics,subjects,questions:topicQuestions,attempts:performanceAttempts,completed:done,progress:topicProgressRows,reviewState:cycleState,cursor:cycleState.cursor}),[topics,subjects,topicQuestions,performanceAttempts,done,topicProgressRows,cycleState]);
  const mark=(id)=>{
   if(!userId)return;
-  const nextValue=!Boolean(doneRef.current[id]);
-  const next={...doneRef.current,[id]:nextValue};
+  const next=toggleProgressState(doneRef.current,id);
+  const nextValue=next[id];
   doneRef.current=next;
   setDone(previous=>({...previous,[id]:nextValue}));
   writeStoredJson(localStorage,'banestes-progress-'+userId,next);
-  void supabase.from('topic_progress').upsert({user_id:userId,topic_id:id,status:nextValue?'completed':'not_started',last_studied_at:nextValue?new Date().toISOString():null},{onConflict:'user_id,topic_id'}).then(({error})=>{
+  const previousSync=progressSyncQueuesRef.current.get(id)||Promise.resolve();
+  const nextSync=previousSync.catch(()=>{}).then(()=>supabase.from('topic_progress').upsert({user_id:userId,topic_id:id,status:nextValue?'completed':'not_started',last_studied_at:nextValue?new Date().toISOString():null},{onConflict:'user_id,topic_id'}));
+  progressSyncQueuesRef.current.set(id,nextSync);
+  void nextSync.then(({error})=>{
    if(error&&activeUserIdRef.current===userId)setError('O progresso foi salvo neste dispositivo, mas a sincronização falhou: '+error.message);
-  }).catch(e=>{if(activeUserIdRef.current===userId)setError('O progresso foi salvo neste dispositivo, mas a sincronização falhou: '+(e?.message||'erro inesperado'));});
+  }).catch(e=>{if(activeUserIdRef.current===userId)setError('O progresso foi salvo neste dispositivo, mas a sincronização falhou: '+(e?.message||'erro inesperado'));}).finally(()=>{
+   if(progressSyncQueuesRef.current.get(id)===nextSync)progressSyncQueuesRef.current.delete(id);
+  });
  };
  const saveCycleState=(nextOrUpdater)=>{
   if(!userId)return;
