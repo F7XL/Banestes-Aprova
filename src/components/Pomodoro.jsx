@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Play,Pause,RotateCcw,SkipForward,Timer,X,ChevronDown,ChevronUp,BookOpen,CheckCircle2,Settings2,Target,Cloud,CloudOff} from 'lucide-react';
-import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodoroRemainingMs,formatPomodoroTime,getDailyFocusMinutes} from '../lib/pomodoro.js';
+import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodoroRemainingMs,formatPomodoroTime,getDailyFocusMinutes,isPomodoroSession} from '../lib/pomodoro.js';
 
 const LABELS={focus:'Foco',short:'Pausa curta',long:'Pausa longa'};
 const STORAGE='banestes-pomodoro-v2-';
@@ -27,18 +27,18 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  const remainingMs=getPomodoroRemainingMs(timer,now);
  const todayMinutes=getDailyFocusMinutes(cloudSessions,history,now);
  const todayKey=getLocalDateKey(now);
- const todayCloudCount=cloudSessions.filter(row=>row.session_type==='pomodoro_focus'&&row.started_at&&getLocalDateKey(row.started_at)===todayKey).length;
+ const todayCloudCount=cloudSessions.filter(row=>isPomodoroSession(row)&&row.started_at&&getLocalDateKey(row.started_at)===todayKey).length;
  const todayLocalCount=history.filter(row=>!row.synced&&row.date&&getLocalDateKey(row.date)===todayKey).length;
  const todayCount=todayCloudCount+todayLocalCount;
  const progress=Math.max(0,Math.min(1,1-remainingMs/POMODORO_DURATIONS[timer.phase]));
  const circumference=2*Math.PI*42;
  const historyItems=useMemo(()=>{
-  const cloud=cloudSessions.filter(row=>row.session_type==='pomodoro_focus').map(row=>({id:row.id,date:row.started_at,subject:getSessionSubject(row,subjects),minutes:Math.round((Number(row.duration_seconds)||0)/60),synced:true}));
+  const cloud=cloudSessions.filter(isPomodoroSession).map(row=>({id:row.id,date:row.started_at,subject:getSessionSubject(row,subjects),minutes:Math.round((Number(row.duration_seconds)||0)/60),synced:true}));
   return [...history.filter(row=>!row.synced),...cloud].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,5);
  },[history,cloudSessions,subjects]);
 
  useEffect(()=>{setCloudSessions(sessions);},[sessions]);
- useEffect(()=>{let active=true;if(!supabase||!userId)return;supabase.from('study_sessions').select('*').eq('user_id',userId).eq('session_type','pomodoro_focus').order('started_at',{ascending:false}).limit(100).then(({data,error})=>{if(active&&!error&&Array.isArray(data))setCloudSessions(data);});return()=>{active=false;};},[supabase,userId]);
+ useEffect(()=>{let active=true;if(!supabase||!userId)return;supabase.from('study_sessions').select('*').eq('user_id',userId).eq('session_type','study').order('started_at',{ascending:false}).limit(100).then(({data,error})=>{if(active&&!error&&Array.isArray(data))setCloudSessions(data.filter(isPomodoroSession));});return()=>{active=false;};},[supabase,userId]);
  useEffect(()=>{try{localStorage.setItem(stateKey,JSON.stringify(timer));}catch{}},[stateKey,timer]);
  useEffect(()=>{try{localStorage.setItem(historyKey,JSON.stringify(history.slice(0,HISTORY_LIMIT)));}catch{}},[historyKey,history]);
  useEffect(()=>{if(!timer.running)return;const id=setInterval(()=>setNow(Date.now()),200);return()=>clearInterval(id);},[timer.running,timer.endsAt]);
@@ -64,7 +64,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
   try{
    const {data,error}=await supabase.from('study_sessions').insert({
     user_id:userId,subject_id:chosenSubjectId,started_at:startedAt,ended_at:endedAt,
-    duration_seconds:1500,session_type:'pomodoro_focus',
+    duration_seconds:1500,session_type:'study',
     notes:JSON.stringify({source:'pomodoro',subjectName,focusMinutes:25})
    }).select('*').single();
    if(error)throw error;
