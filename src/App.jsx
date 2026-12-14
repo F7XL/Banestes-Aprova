@@ -1,5 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import { lessonBank } from './data/lesson-bank.js';
+import { glossaryTerms } from './data/glossary-terms.js';
 import { useAuth } from './hooks/useAuth.js';
 import Pomodoro from './components/Pomodoro.jsx';
 import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,removeSyncedTopicAttemptRows,toggleProgressState} from './lib/study-utils.js';
@@ -482,79 +483,7 @@ function renderBriefingContent(value){
  const lines=String(parsed??'').split(/\r?\n/);return <div className="briefing-markdown">{lines.map((line,index)=>{const text=line.trim();if(!text)return <div className="briefing-spacer" key={index}/>;const heading=text.match(/^(#{1,3})\s+(.+)$/);if(heading){const Tag=heading[1].length===1?'h2':heading[1].length===2?'h3':'h4';return <Tag key={index}>{renderBriefingInline(heading[2])}</Tag>;}if(/^[-*]\s+/.test(text))return <div className="briefing-list-item" key={index}>• {renderBriefingInline(text.replace(/^[-*]\s+/,''))}</div>;if(/^\d+[.)]\s+/.test(text))return <div className="briefing-list-item" key={index}>{renderBriefingInline(text)}</div>;return <p key={index}>{renderBriefingInline(text)}</p>;})}</div>;
 }
 const extra=[{title:'Simulado completo',sub:'70 questões · Capítulo 10',icon:'clipboard',desc:'Simulado geral para revisar os conteúdos das nove disciplinas. Use o modo de prova, controle o tempo e revise os itens errados.'},{title:'Glossário Bancário e Securitário',sub:'Capítulo 11',icon:'book',desc:'Consulta rápida de conceitos, siglas e termos usados no sistema financeiro e securitário.'},{title:'Plano de Estudo — 8 semanas',sub:'Capítulo 12',icon:'calendar',desc:'Organização semanal de matérias, revisões e simulados. Ajuste a distribuição conforme seu desempenho.'},{title:'Controle de Desempenho',sub:'Capítulo 13',icon:'chart',desc:'Acompanhe tópicos estudados, revisões e resultados dos simulados.'},{title:'Checklist Final do Edital',sub:'Capítulo 14',icon:'check',desc:'Lista de conferência para verificar a cobertura do conteúdo programático antes da prova.'},{title:'Véspera da Prova',sub:'Capítulo 15',icon:'cap',desc:'Roteiro de revisão final, documentos, logística e preparação para o dia da prova.'}];
-const glossaryTerms=[
-['Agente superavitário / deficitário','Quem tem recursos sobrando (poupador) / quem precisa de recursos (tomador).'],
-['Alienação fiduciária','Garantia em que a propriedade do bem fica com o credor até a quitação; o devedor mantém a posse.'],
-['Amortização','Parcela da prestação que reduz o saldo devedor (o principal).'],
-['ANPD','Agência Nacional de Proteção de Dados — fiscaliza a LGPD.'],
-['Apólice','Documento que formaliza o contrato de seguro.'],
-['Arranjo de pagamento','Conjunto de regras de um serviço de pagamento, como Pix e bandeiras de cartão.'],
-['Aval','Garantia pessoal dada em título de crédito.'],
-['Bancassurance','Distribuição de seguros, previdência e capitalização pela rede bancária.'],
-['Basileia','Acordos internacionais de capital e liquidez para bancos.'],
-['BATNA (MAPAN)','Melhor alternativa à negociação de um acordo.'],
-['Beneficiário final','Pessoa natural que, em última instância, controla ou se beneficia de uma pessoa jurídica (referência de 25%).'],
-['Cadastro Positivo','Histórico de pagamentos do consumidor, com inclusão automática e direito de exclusão.'],
-['CCB','Cédula de Crédito Bancário — título executivo do crédito bancário.'],
-['CCF','Cadastro de Emitentes de Cheques sem Fundos (motivos 12, 13 e 14).'],
-['CDB','Certificado de Depósito Bancário — renda fixa com FGC.'],
-['CDI / DI','Taxa média dos empréstimos entre instituições; referência da renda fixa.'],
-['CET','Custo Efetivo Total: juros, tarifas, tributos e seguros, em percentual ao ano.'],
-['Churn','Taxa de evasão de clientes.'],
-['CMN','Conselho Monetário Nacional — órgão normativo máximo do SFN.'],
-['COAF','Unidade de inteligência financeira; recebe comunicações de operações suspeitas.'],
-['Compliance','Função de cumprir e fazer cumprir leis, normas e padrões éticos.'],
-['Compulsório','Parcela dos depósitos recolhida ao Banco Central.'],
-['Consórcio','Autofinanciamento em grupo, com contemplação por sorteio ou lance, sem juros.'],
-['Copom','Comitê de Política Monetária do BC — define a meta da Selic.'],
-['Correspondente','Empresa contratada para atender em nome do banco, como lotéricas e estabelecimentos comerciais.'],
-['Cosseguro','Divisão de um risco entre várias seguradoras.'],
-['CRM','Gestão do relacionamento com clientes (estratégia e tecnologia).'],
-['Cross-selling','Oferta de produtos complementares.'],
-['CVM','Comissão de Valores Mobiliários — regula o mercado de capitais.'],
-['Debênture','Título de dívida emitido por sociedade anônima.'],
-['Desconto comercial','Desconto “por fora”, calculado sobre o valor nominal.'],
-['Drex','Plataforma do Banco Central para tokenização em registro distribuído.'],
-['ESG','Critérios ambientais, sociais e de governança.'],
-['Estipulante','Quem contrata seguro coletivo em favor de um grupo.'],
-['FGC','Fundo Garantidor de Créditos — a apostila indica cobertura de até R$ 250 mil por CPF por instituição.'],
-['Franquia','Parte do prejuízo que fica a cargo do segurado.'],
-['Greenwashing','Divulgação enganosa de práticas ambientais.'],
-['Indenização','Valor pago pela seguradora ao ocorrer o sinistro.'],
-['Instituição de pagamento','Gere contas de pagamento e instrumentos, sem conceder empréstimos (conforme resumo da apostila).'],
-['IPCA','Índice oficial de inflação (IBGE), base da meta.'],
-['KYC / KYE / KYP','Conheça seu cliente / funcionário / parceiro.'],
-['LCI / LCA','Letras de Crédito Imobiliário / do Agronegócio — a apostila indica isenção de IR para pessoa física e cobertura do FGC.'],
-['LGPD','Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018).'],
-['MED','Mecanismo Especial de Devolução do Pix (fraude ou falha operacional).'],
-['Meta contínua','Sistema de meta de inflação apurado mês a mês (a apostila registra 3% ± 1,5 ponto percentual).'],
-['Mutualismo','Princípio pelo qual muitos contribuem para cobrir os sinistros de poucos.'],
-['NPS','Net Promoter Score: percentual de promotores menos percentual de detratores.'],
-['Omnichannel','Integração total dos canais de atendimento.'],
-['Open Finance','Compartilhamento padronizado de dados e serviços mediante consentimento.'],
-['Ouvidoria','Última instância interna de reclamações (a apostila registra prazo de 10 dias úteis).'],
-['PEP','Pessoa exposta politicamente (a apostila indica até 5 anos após o cargo).'],
-['PGBL / VGBL','Planos de previdência aberta: dedutível (IR sobre o total) / não dedutível (IR sobre rendimentos), conforme a síntese da apostila.'],
-['Pix Automático','Pagamentos recorrentes com autorização única.'],
-['Portabilidade','Transferência de crédito, salário, previdência ou dados para outra instituição.'],
-['Prêmio','Valor pago pelo segurado à seguradora.'],
-['Price (Sistema Francês)','Sistema de amortização com prestações constantes e amortização crescente.'],
-['PRSAC','Política de Responsabilidade Social, Ambiental e Climática (Resolução CMN nº 4.945/2021).'],
-['Res. CMN nº 4.966/2021','Norma sobre instrumentos financeiros: perda esperada, custo amortizado, VJORA, VJR e três estágios.'],
-['Resseguro','Transferência de risco da seguradora ao ressegurador.'],
-['SAC (amortização)','Sistema de Amortização Constante: prestações decrescentes.'],
-['SCD / SEP','Fintechs de crédito: recursos próprios / empréstimo entre pessoas.'],
-['Selic','Taxa básica de juros; também denomina o sistema de custódia de títulos públicos.'],
-['Sinistro','Ocorrência do risco coberto pelo seguro.'],
-['Spread','Diferença entre a taxa de aplicação e a taxa de captação.'],
-['Suitability','Adequação do produto ao perfil do cliente.'],
-['Susep','Superintendência de Seguros Privados — fiscaliza seguros, capitalização e previdência aberta.'],
-['Taxa real','Rendimento descontada a inflação: (1 + taxa aparente) ÷ (1 + inflação) − 1.'],
-['Título de capitalização','Acumulação com sorteios; não é investimento.'],
-['Venda casada','Condicionar um produto à compra de outro — prática abusiva.'],
-['VET','Valor Efetivo Total da operação de câmbio.'],
-['ZOPA','Zona de possível acordo em negociação.']
-];
+
 function EveDayMaterial(){
  const sections=[
   {title:'Na véspera: revisão e preparação',items:[
