@@ -117,7 +117,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
   syncingFocusIds.current.add(id);
   try{
    const notes=JSON.stringify({source:'pomodoro',subjectName,focusMinutes:25});
-   const existing=await supabase.from('study_sessions').select('*').eq('user_id',userId).eq('started_at',startedAt).eq('session_type','study').eq('notes',notes).limit(1).maybeSingle();
+   const existing=await supabase.from('study_sessions').select('*').eq('user_id',userId).eq('ended_at',endedAt).eq('session_type','study').eq('notes',notes).limit(1).maybeSingle();
    if(existing.error)throw existing.error;
    let data=existing.data;
    if(!data){
