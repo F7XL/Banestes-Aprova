@@ -4,7 +4,7 @@ import Pomodoro from './components/Pomodoro.jsx';
 import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,removeSyncedTopicAttemptRows} from './lib/study-utils.js';
 import {buildMockExam,calculateSubjectBreakdown,formatExamTime,remainingExamSeconds,buildQuestionAttemptRows,EXAM_DURATION_SECONDS} from './lib/mock-exam.js';
 import {createMockExamSyncRecord,readMockExamOutbox,mockExamOutboxKey,syncMockExamRecord} from './lib/mock-exam-sync.js';
-import { appendUserQueueItems, upsertUserQueueItem, removeUserQueueItems, mutateUserQueue } from './lib/user-queue.js';
+import { appendUserQueueItems, upsertUserQueueItem, removeUserQueueItems, mutateUserQueue, runUserQueueTask } from './lib/user-queue.js';
 import { usePerformance } from './hooks/usePerformance.js';
 import { buildStudyCycle, advanceStudyCycle, recordTopicReview } from './lib/study-cycle.js';
 import { calculateAdaptiveStudyPlan, calculateAdaptiveDailyCapacity, calculateAdaptiveTargetHours } from './lib/adaptive-study-plan.js';
@@ -630,7 +630,9 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
  const userDataReady=Boolean(userId&&loadedUserId===userId);
  activeUserIdRef.current=userId;
  async function syncPendingMockExams(userId=session?.user?.id){
-  if(!userId||!supabase||activeUserIdRef.current!==userId||syncingMockExamUsers.current.has(userId))return;
+  if(!userId||!supabase||activeUserIdRef.current!==userId)return;
+  return runUserQueueTask(userId,'mock-exam-sync',async()=>{
+  if(activeUserIdRef.current!==userId||syncingMockExamUsers.current.has(userId))return;
   syncingMockExamUsers.current.add(userId);
   let queue=readMockExamOutbox(localStorage,userId);
   if(activeUserIdRef.current===userId)setPendingMockSync(queue.length>0);
@@ -669,9 +671,12 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
    }
    if(activeUserIdRef.current===userId)setPendingMockSync(readMockExamOutbox(localStorage,userId).length>0);
   }finally{syncingMockExamUsers.current.delete(userId);}
+  });
  }
  async function syncPendingTopicAttempts(userId=session?.user?.id){
-  if(!userId||!supabase||!navigator.onLine||activeUserIdRef.current!==userId||syncingTopicAttemptUsers.current.has(userId))return;
+  if(!userId||!supabase||!navigator.onLine||activeUserIdRef.current!==userId)return;
+  return runUserQueueTask(userId,'topic-attempt-sync',async()=>{
+  if(activeUserIdRef.current!==userId||syncingTopicAttemptUsers.current.has(userId))return;
   syncingTopicAttemptUsers.current.add(userId);
   const key='banestes-local-question-attempts-'+userId;
   try{
@@ -699,6 +704,7 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
   }catch(error){
    if(activeUserIdRef.current===userId)setError('Há tentativas de exercícios preservadas neste dispositivo. A sincronização será tentada novamente quando a conexão estiver disponível: '+(error?.message||'erro inesperado'));
   }finally{syncingTopicAttemptUsers.current.delete(userId);}
+  });
  }
  useEffect(()=>{
   if(!session||!supabase)return;
