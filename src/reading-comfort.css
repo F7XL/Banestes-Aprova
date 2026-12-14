@@ -1,0 +1,126 @@
+/* Ergonomia de leitura — leitura prolongada (sem alterar comportamento). */
+:root{
+  --bg:#151f25;
+  --header:#111c22;
+  --card:#1d2b32;
+  --accent:#263941;
+  --border:#3a4b53;
+  --text:#e0e7e9;
+  --muted:#aab8bd;
+  --surface:#1b2930;
+  --surface-2:#24353d;
+  --link:#91c0b0;
+  --reading-measure:72ch;
+}
+
+/* Ritmo tipográfico: conteúdo corrido em medida confortável; estruturas amplas seguem fluidas. */
+.lesson-intro,
+.lesson-section p,
+.lesson-example p,
+.topic-body p,
+.topic-description,
+.library-material-body > p,
+.library-material-body .eve-alert,
+.eve-section > p,
+.eve-section > ul,
+.eve-footnote,
+.briefing-markdown,
+.briefing-facts,
+.glossary-note,
+.library-note,
+.resource-detail,
+.quiz-explanation{
+  max-width:var(--reading-measure);
+  margin-inline:auto;
+  line-height:1.6;
+  letter-spacing:.005em;
+}
+.lesson-intro{font-size:14px;line-height:1.65;margin:0 0 22px}
+.lesson-sections{gap:14px}
+.lesson-section{padding:17px 19px}
+.lesson-section p,.lesson-example p,.topic-body p{font-size:13px;line-height:1.65}
+.lesson-example{padding:17px 19px;margin:17px auto}
+.lesson-quiz{margin-top:22px;padding:19px}
+.quiz-question{padding:16px 0}
+.quiz-options{gap:9px;margin-top:11px}
+.quiz-option{padding:10px 12px;line-height:1.55}
+.quiz-explanation{padding:11px 13px;line-height:1.65}
+
+.library-material-accordions{gap:11px}
+.library-material-body{padding:20px 22px;gap:16px;line-height:1.65}
+.library-material-body > p,
+.library-material-body .eve-alert{width:100%}
+.library-material-body > p{font-size:13px}
+.library-material-heading b{font-size:14px}
+.library-material-heading small{font-size:12px}
+.glossary-list{max-height: min(72vh, 780px);padding:2px 5px 2px 0}
+.glossary-search{min-height:48px;margin:16px 0 10px;background:var(--surface-2);transition:border-color .16s ease,background .16s ease}
+.glossary-search:focus-within{border-color:var(--link);background:var(--surface)}
+.glossary-search input{font-size:13px;min-height:44px}
+.glossary-search button{border-radius:7px;color:var(--muted);font-size:11px;padding:8px 10px}
+.glossary-search button:hover{background:var(--accent);color:var(--text)}
+.glossary-count{font-size:11px;margin:9px 2px 14px;color:#b4c0c4;font-variant-numeric:tabular-nums}
+.glossary-note{font-size:12px;line-height:1.65;margin-top:16px}
+
+.briefing-markdown{gap:13px;line-height:1.68}
+.briefing-markdown p,.briefing-list-item{font-size:13px;line-height:1.68}
+.briefing-markdown h2{font-size:20px;margin-top:15px}
+.briefing-markdown h3{font-size:17px;margin-top:13px}
+.briefing-markdown h4{font-size:15px;margin-top:11px}
+.briefing-list-item{padding-left:14px}
+.briefing-facts{gap:12px;padding-left:24px;font-size:13px;line-height:1.68}
+.briefing-facts li{padding-left:3px}
+.briefing-facts time{font-size:11px}
+
+.eve-body{gap:22px}
+.eve-alert{padding:17px 19px}
+.eve-alert p{font-size:13px;line-height:1.65}
+.eve-section{gap:12px}
+.eve-section h3{font-size:16px}
+.eve-section ul{font-size:13px;line-height:1.68;gap:11px;padding-left:22px}
+.eve-time-table{max-width:none;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.eve-time-table>div{padding:14px}
+.eve-footnote{font-size:12px;line-height:1.65}
+
+.topic-body{padding:16px 18px;margin-bottom:16px}
+.topic-body p{font-size:13px;line-height:1.65}
+.topic-list{padding-top:7px;padding-bottom:12px}
+.topic{padding-block:2px}
+.topic-toggle{padding:14px 0}
+.topic-name{font-size:13px;line-height:1.55}
+.plan-topic-filters{gap:12px;margin:18px 0 12px}
+.plan-topic-search,.plan-topic-status{min-height:46px;background:var(--surface-2)}
+.plan-topic-search input,.plan-topic-status select{font-size:13px;min-height:44px}
+.plan-topic-search button{color:var(--link);padding:7px}
+.plan-topic-search button:hover{color:var(--text)}
+.plan-topic-results{margin-bottom:15px;font-size:11px}
+.hint,.library-note{line-height:1.65;font-size:12px}
+
+/* Discrição dos auxiliares, sem reduzir área de toque nem remover estados de foco. */
+.pomodoro-launcher{
+  min-height:42px;padding:0 14px;gap:8px;
+  background:#1b3039;border-color:#3a535e;
+  box-shadow:0 5px 18px #0005;font-size:11px;
+  opacity:.92;transition:opacity .16s ease,background .16s ease,box-shadow .16s ease;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{opacity:1;background:#24404a;box-shadow:0 7px 22px #0006}
+.pomodoro-float{background:#172a33;border-color:#3a535e;box-shadow:0 14px 42px #0007}
+.pomodoro-float-foot,.pomodoro-sync-state{color:#a2b3b9}
+.pomodoro-float-details label{color:#c0cdd1}
+.glossary-search button,.plan-topic-search button,.text-btn,.secondary,.mark-btn{transition:background .16s ease,color .16s ease,border-color .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:2px solid var(--link);outline-offset:3px;
+}
+
+/* Tabelas, calendários e painéis comparativos preservam a largura disponível. */
+.eve-time-table,.study-calendar-content,.study-calendar-meta,.study-calendar-actions,
+.resource-grid,.stats,.subject-grid,.library-shortcut-grid{max-width:none}
+@media(max-width:700px){
+  .lesson-section{padding:15px}
+  .library-material-body{padding:16px}
+  .eve-section ul{padding-left:19px}
+  .pomodoro-launcher{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pomodoro-launcher,.glossary-search,.glossary-search button{transition:none}
+}
