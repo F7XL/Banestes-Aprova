@@ -57,3 +57,18 @@ test('handles an empty history without inventing a score', () => {
   assert.equal(result.subjects.length, 0);
   assert.equal(result.mockTrend.length, 0);
 });
+
+
+test('excludes unanswered mock-exam items from accuracy and topic errors', () => {
+  const result = buildPerformanceDashboard({
+    subjects, topics, questions,
+    attempts: [
+      { question_id: 'q2', selected_option: null, is_correct: false, attempted_at: '2026-12-14T10:00:00.000Z' },
+      { question_id: 'q2', selected_option: '', is_correct: false, attempted_at: '2026-12-14T10:01:00.000Z' },
+    ],
+    now,
+  });
+  assert.deepEqual(result.overall, { total: 0, correct: 0, accuracy: null });
+  assert.equal(result.topicErrors.length, 0);
+  assert.equal(result.hasAttemptData, false);
+});
