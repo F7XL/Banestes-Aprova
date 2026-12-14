@@ -1,5 +1,10 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+function hasSelectedOption(attempt) {
+  if (!Object.prototype.hasOwnProperty.call(attempt, 'selected_option')) return true;
+  return attempt.selected_option != null && String(attempt.selected_option).trim() !== '';
+}
+
 export function summarizeTopicPerformance({ topics, subjects, questions, attempts, completed = {}, now = Date.now(), limit = 8 }) {
   const questionTopics = new Map(questions.map((question) => [question.id, question.topic_id]));
   const subjectById = new Map(subjects.map((subject) => [subject.id, subject]));
@@ -7,6 +12,7 @@ export function summarizeTopicPerformance({ topics, subjects, questions, attempt
   const cutoff = now - 90 * DAY_MS;
 
   for (const attempt of attempts) {
+    if (!hasSelectedOption(attempt)) continue;
     const topicId = questionTopics.get(attempt.question_id);
     if (!topicId) continue;
     const timestamp = Date.parse(attempt.attempted_at);
