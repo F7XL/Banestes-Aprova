@@ -23,6 +23,44 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  const [goal,setGoal]=useState(()=>[30,60,90,120,150,180,240,300,360].includes(Number(initialGoalMinutes))?Number(initialGoalMinutes):120);
  const [goalSaving,setGoalSaving]=useState(false),[syncError,setSyncError]=useState('');
  const completionLock=useRef(false);
+ const [position,setPosition]=useState(null);
+ const dragRef=useRef(null);
+ const positionKey=stateKey+'-widget-position';
+
+ useEffect(()=>{
+  try{
+   const saved=JSON.parse(localStorage.getItem(positionKey)||'null');
+   if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
+    const root=document.querySelector('.pomodoro-float-root');
+    const width=root?.offsetWidth||340,height=root?.offsetHeight||480;
+    setPosition({x:Math.max(8,Math.min(saved.x,window.innerWidth-width-8)),y:Math.max(8,Math.min(saved.y,window.innerHeight-height-8))});
+   }
+  }catch{}
+ },[positionKey]);
+ useEffect(()=>{
+  if(!position)return;
+  try{localStorage.setItem(positionKey,JSON.stringify(position));}catch{}
+ },[position,positionKey]);
+ useEffect(()=>{
+  const move=event=>{
+   const drag=dragRef.current;
+   if(!drag||event.pointerId!==drag.pointerId)return;
+   const root=document.querySelector('.pomodoro-float-root');
+   const width=root?.offsetWidth||340,height=root?.offsetHeight||480;
+   setPosition({x:Math.max(8,Math.min(event.clientX-drag.offsetX,window.innerWidth-width-8)),y:Math.max(8,Math.min(event.clientY-drag.offsetY,window.innerHeight-height-8))});
+  };
+  const end=event=>{if(dragRef.current&&event.pointerId===dragRef.current.pointerId)dragRef.current=null;};
+  window.addEventListener('pointermove',move);
+  window.addEventListener('pointerup',end);
+  window.addEventListener('pointercancel',end);
+  return()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);};
+ },[]);
+ function beginDrag(event){
+  if(event.target.closest('button'))return;
+  const rect=event.currentTarget.closest('.pomodoro-float-root').getBoundingClientRect();
+  dragRef.current={pointerId:event.pointerId,offsetX:event.clientX-rect.left,offsetY:event.clientY-rect.top};
+  event.currentTarget.setPointerCapture?.(event.pointerId);
+ }
  const subject=subjects.find(item=>item.id===subjectId);
  const remainingMs=getPomodoroRemainingMs(timer,now);
  const todayMinutes=getDailyFocusMinutes(cloudSessions,history,now);
@@ -116,10 +154,10 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  }
 
  const goalProgress=Math.min(100,Math.round(todayMinutes/goal*100));
- return <div className="pomodoro-float-root">
+ return <div className="pomodoro-float-root" style={position?{left:position.x,top:position.y,right:"auto",bottom:"auto"}:undefined}>
   {!open?<button className="pomodoro-launcher" onClick={()=>setOpen(true)} aria-label="Abrir Pomodoro"><Timer size={21}/><span>{timer.running?formatPomodoroTime(remainingMs):'Pomodoro'}</span><i className={timer.running?'is-running':''}/></button>:
   <section className="pomodoro-float" aria-label="Widget Pomodoro">
-   <header className="pomodoro-float-head"><div><span className="pomodoro-kicker">BANESTES APROVA</span><b><Timer size={15}/> Pomodoro</b></div><button onClick={()=>setOpen(false)} aria-label="Minimizar Pomodoro"><X size={18}/></button></header>
+   <header className="pomodoro-float-head" onPointerDown={beginDrag} title="Arraste para mover o widget" aria-label="Mover widget Pomodoro"><div><span className="pomodoro-kicker">BANESTES APROVA</span><b><Timer size={15}/> Pomodoro</b></div><button onClick={()=>setOpen(false)} aria-label="Minimizar Pomodoro"><X size={18}/></button></header>
    <div className="pomodoro-float-tabs">{Object.entries(LABELS).map(([key,label])=><button key={key} className={timer.phase===key?'selected':''} onClick={()=>changePhase(key)}>{label}</button>)}</div>
    <div className="pomodoro-float-clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" className="pomodoro-float-track"/><circle cx="50" cy="50" r="42" className="pomodoro-float-progress" strokeDasharray={circumference} strokeDashoffset={circumference*(1-progress)}/></svg><div><strong>{formatPomodoroTime(remainingMs)}</strong><small>{LABELS[timer.phase]}</small></div></div>
    <div className="pomodoro-float-controls">{timer.running?<button className="primary" onClick={pause}><Pause size={16}/> Pausar</button>:<button className="primary" onClick={start}><Play size={16}/> {remainingMs===POMODORO_DURATIONS[timer.phase]?'Iniciar':'Continuar'}</button>}<button className="secondary" onClick={reset} title="Reiniciar"><RotateCcw size={16}/></button><button className="secondary" onClick={skip} title="Pular etapa"><SkipForward size={16}/></button></div>
