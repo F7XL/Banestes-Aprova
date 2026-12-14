@@ -32,9 +32,16 @@ export function formatPomodoroTime(milliseconds) {
   return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
 }
 
+export function isPomodoroSession(row) {
+  if (!row) return false;
+  if (row.session_type === 'pomodoro_focus') return true;
+  if (row.session_type !== 'study') return false;
+  try { return JSON.parse(row.notes || '{}').source === 'pomodoro'; } catch { return false; }
+}
+
 export function getDailyFocusMinutes(sessions = [], localSessions = [], now = Date.now()) {
   const dateKey = new Date(now).toLocaleDateString('en-CA');
-  const cloud = sessions.filter((row) => row.session_type === 'pomodoro_focus' && row.started_at && new Date(row.started_at).toLocaleDateString('en-CA') === dateKey)
+  const cloud = sessions.filter((row) => isPomodoroSession(row) && row.started_at && new Date(row.started_at).toLocaleDateString('en-CA') === dateKey)
     .reduce((sum, row) => sum + Math.max(0, Number(row.duration_seconds) || 0), 0) / 60;
   const unsynced = localSessions.filter((row) => !row.synced && row.date && new Date(row.date).toLocaleDateString('en-CA') === dateKey)
     .reduce((sum, row) => sum + Math.max(0, Number(row.minutes) || 0), 0);
