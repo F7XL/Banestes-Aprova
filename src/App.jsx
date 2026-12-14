@@ -541,7 +541,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
  const studyCycle=useMemo(()=>buildStudyCycle({topics,subjects,questions:topicQuestions,attempts:performanceAttempts,completed:done,progress:topicProgressRows,reviewState:cycleState,cursor:cycleState.cursor}),[topics,subjects,topicQuestions,performanceAttempts,done,topicProgressRows,cycleState]);
  const mark=(id)=>{const next={...done,[id]:!done[id]};setDone(next);writeStoredJson(localStorage,'banestes-progress-'+session.user.id,next);supabase.from('topic_progress').upsert({user_id:session.user.id,topic_id:id,status:next[id]?'completed':'not_started',last_studied_at:next[id]?new Date().toISOString():null},{onConflict:'user_id,topic_id'}).then(({error})=>{if(error)setError('O progresso foi salvo neste dispositivo, mas a sincronização falhou: '+error.message);}).catch(e=>setError('O progresso foi salvo neste dispositivo, mas a sincronização falhou: '+(e?.message||'erro inesperado')));};
  const saveCycleState=(next)=>{setCycleState(next);writeStoredJson(localStorage,'banestes-study-cycle-'+session.user.id,next);};
- const advanceCycle=()=>saveCycleState(advanceStudyCycle(cycleState,studyCycle.totalCycleItems));
+ const advanceCycle=()=>saveCycleState(advanceStudyCycle({...cycleState,cursor:studyCycle.nextIndex??cycleState.cursor},studyCycle.totalCycleItems));
  const completeReview=(topicId)=>saveCycleState(recordTopicReview(cycleState,topicId,new Date().toISOString()));
  const openStudyTopic=(topicId,subjectId)=>{setSelected(subjectId);setPage('subjects');setExpanded(p=>({...p,[subjectId]:true,['topic-'+topicId]:true}));};
  const total=topics.length,completed=topics.filter(t=>done[t.id]).length;
