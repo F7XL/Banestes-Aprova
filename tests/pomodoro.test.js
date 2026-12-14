@@ -33,6 +33,28 @@ test('counts synced and unsynced focus sessions for the current day only', () =>
 });
 
 
+test('counts focus sessions by local calendar day across UTC midnight', () => {
+  const previousTz = process.env.TZ;
+  process.env.TZ = 'Asia/Tokyo';
+  try {
+    const now = Date.parse('2026-12-14T00:30:00+09:00');
+    const sessions = [{
+      session_type: 'pomodoro_focus',
+      started_at: '2026-12-13T15:05:00.000Z',
+      duration_seconds: 1500,
+    }];
+    const local = [{
+      date: '2026-12-13T15:10:00.000Z',
+      minutes: 25,
+      synced: false,
+    }];
+    assert.equal(getDailyFocusMinutes(sessions, local, now), 50);
+  } finally {
+    if (previousTz === undefined) delete process.env.TZ;
+    else process.env.TZ = previousTz;
+  }
+});
+
 test('recognizes Pomodoro cloud sessions using the existing study session type', async () => {
   const { isPomodoroSession } = await import('../src/lib/pomodoro.js');
   assert.equal(isPomodoroSession({ session_type: 'study', notes: JSON.stringify({ source: 'pomodoro' }) }), true);
