@@ -171,3 +171,10 @@ a{color:var(--link)}
 .pomodoro-float-root.is-minimized{position:fixed!important;right:22px!important;bottom:22px!important;left:auto!important;top:auto!important;z-index:1100}
 .pomodoro-float-root.is-minimized .pomodoro-launcher{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 .pomodoro-float-root.is-expanded{z-index:1100}
+
+/* Campos da carga horária adaptativa: contraste consistente no tema escuro */
+.resource-card .resource-grid label.stat{display:block;color:var(--text);font-weight:700;line-height:1.5}
+.resource-card .resource-grid input,.resource-card .resource-grid select{display:block;width:100%;min-width:0;margin-top:10px;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--header);color:var(--text);font:600 16px 'DM Sans',sans-serif;outline:none;color-scheme:dark}
+.resource-card .resource-grid input:focus,.resource-card .resource-grid select:focus{border-color:var(--link);box-shadow:0 0 0 3px #5fc7a833}
+.resource-card .resource-grid label.stat small{display:block;margin-top:7px;color:var(--muted);font-size:11px;font-weight:400}
+@media(max-width:700px){.resource-card .resource-grid{grid-template-columns:1fr!important}.resource-card .resource-grid label.stat{min-width:0}.resource-card .resource-grid input,.resource-card .resource-grid select{font-size:16px}}
