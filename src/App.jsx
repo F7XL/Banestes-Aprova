@@ -705,7 +705,25 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
   const rows=quiz.flatMap((question,index)=>uuid.test(String(question.id||''))?[{user_id:session.user.id,question_id:question.id,selected_option:Number.isInteger(answers[index])?'ABCDE'[answers[index]]:null,is_correct:answers[index]===question.correct,attempted_at:date}]:[]);
   const localRows=quiz.flatMap((question,index)=>uuid.test(String(question.id||''))?[]:[{id:crypto.randomUUID(),user_id:session.user.id,topic_id:topic.id,question_id:String(question.id??index),selected_option:Number.isInteger(answers[index])?'ABCDE'[answers[index]]:null,is_correct:answers[index]===question.correct,attempted_at:date,source:'local-practice'}]);
   if(localRows.length){const key='banestes-local-question-attempts-'+session.user.id;const previous=readStoredJson(localStorage,key,[]);writeStoredJson(localStorage,key,[...localRows,...previous].slice(0,1000));setPerformanceAttempts(previous=>[...localRows,...previous].slice(0,1000));}
-  if(rows.length){const {error:attemptError}=await supabase.from('question_attempts').insert(rows);if(attemptError)setError('Resultado corrigido neste dispositivo, mas não foi possível sincronizar as tentativas: '+attemptError.message);else setPerformanceAttempts(previous=>[...rows,...previous].slice(0,1000));}
+  if(rows.length){
+  try{
+   if(!supabase)throw new Error('Conexão com o banco indisponível.');
+   const {error:attemptError}=await supabase.from('question_attempts').insert(rows);
+   if(attemptError)throw attemptError;
+   setPerformanceAttempts(previous=>[...rows,...previous].slice(0,1000));
+  }catch(attemptError){
+   const offlineRows=rows.map(row=>({...row,topic_id:topic.id,source:'local-practice-offline'}));
+   const key='banestes-local-question-attempts-'+session.user.id;
+   const previous=readStoredJson(localStorage,key,[]);
+   const known=new Set(previous.map(row=>row.question_id+'|'+row.attempted_at));
+   const pending=offlineRows.filter(row=>!known.has(row.question_id+'|'+row.attempted_at));
+   const saved=writeStoredJson(localStorage,key,[...pending,...previous].slice(0,1000));
+   if(saved){
+    setPerformanceAttempts(current=>[...pending,...current].slice(0,1000));
+    setError('Resultado corrigido. A conexão falhou e as tentativas foram preservadas somente neste dispositivo; elas ainda não foram sincronizadas com sua conta. '+(attemptError?.message||''));
+   }else setError('Resultado corrigido, mas não foi possível preservar as tentativas no navegador. Não feche esta página até recuperar a conexão.');
+  }
+ }
  }
  async function finishMockExam(){
   if(finishMockExamLock.current||mockFinished||mockQuestions.length!==70)return;
