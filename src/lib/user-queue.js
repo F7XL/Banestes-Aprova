@@ -12,6 +12,11 @@ function withQueueLock(userId, key, operation) {
   queueTails.set(lockName, tail);
   return current;
 }
+export function runUserQueueTask(userId, taskName, operation) {
+  if (!userId || !taskName || typeof operation !== 'function') return Promise.resolve(undefined);
+  return withQueueLock(userId, `task:${taskName}`, operation);
+}
+
 export function mutateUserQueue(storage, key, userId, mutate, { ownerField = 'userId', maxItems = 1000 } = {}) {
   if (!storage || !key || !userId || typeof mutate !== 'function') return Promise.resolve({ ok: false, records: [] });
   return withQueueLock(userId, key, () => {
