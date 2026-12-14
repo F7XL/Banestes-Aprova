@@ -1,5 +1,7 @@
 export const EXAM_DURATION_SECONDS = 4 * 60 * 60;
 
+const DATABASE_QUESTION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
 export const EXAM_BLUEPRINT = [
   { name: 'Língua Portuguesa', count: 10, block: 'general', weight: 1 },
   { name: 'Matemática/Raciocínio Lógico e Quantitativo', count: 10, block: 'general', weight: 1 },
@@ -57,7 +59,8 @@ export function buildMockExam({ subjects, topics, topicQuestions, getQuiz, rando
     const subjectTopics = topics.filter((topic) => topic.subject_id === subject.id && topic.is_published !== false);
     const buckets = subjectTopics.map((topic) => {
       const stored = topicQuestions.filter((question) => question.topic_id === topic.id);
-      const source = (stored.length ? stored.map((question) => ({
+      const isDatabaseSource = stored.length > 0;
+      const source = (isDatabaseSource ? stored.map((question) => ({
         id: question.id,
         text: question.prompt,
         options: question.options,
@@ -77,6 +80,7 @@ export function buildMockExam({ subjects, topics, topicQuestions, getQuiz, rando
         subjectName: spec.name,
         examBlock: spec.block,
         weight: spec.weight,
+        questionSource: isDatabaseSource ? 'database' : 'local-fallback',
       })), random);
     }).filter((bucket) => bucket.length);
     const selected = [];
@@ -98,14 +102,25 @@ export function buildMockExam({ subjects, topics, topicQuestions, getQuiz, rando
     pool.push(...selected);
   }
   const questions = shuffle(pool, random);
+  const hasNonDatabaseQuestion = questions.some((question) =>
+    question.questionSource !== 'database' || !DATABASE_QUESTION_ID.test(String(question.id || ''))
+  );
+  if (hasNonDatabaseQuestion) {
+    return {
+      questions: [],
+      error: 'O simulado oficial exige questões cadastradas no banco. Há questões locais de fallback ou IDs inválidos nesta seleção. Atualize o banco de questões antes de iniciar a prova.',
+    };
+  }
   const validation = validateExamComposition(questions);
   return validation.valid ? { questions, error: null } : { questions: [], error: validation.reason };
 }
 
 export function calculateSubjectBreakdown(questions, answers) {
   return EXAM_BLUEPRINT.map((spec) => {
-    const group = questions.filter((question) => question.subjectName === spec.name);
-    const correct = group.filter((question) => answers[questions.indexOf(question)] === question.correct).length;
+    const group = questions.flatMap((question, index) =>
+      question.subjectName === spec.name ? [{ question, index }] : []
+    );
+    const correct = group.filter(({ question, index }) => answers[index] === question.correct).length;
     const earnedWeight = correct * spec.weight;
     const maxWeight = group.length * spec.weight;
     return {
