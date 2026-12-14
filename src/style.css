@@ -10,16 +10,16 @@
 /* BANESTES APROVA — ETAPA 1: tema escuro global */
 :root{
   color-scheme:dark;
-  --bg:#0b161d;
-  --header:#061015;
-  --card:#14252f;
-  --accent:#183747;
-  --border:#2b4553;
-  --text:#e8f1f3;
-  --muted:#a9bfc8;
-  --primary:#f2b441;
-  --primary-text:#142d3a;
-  --link:#5fc7a8;
+  --bg:#111b21;
+  --header:#0d171d;
+  --card:#1a2931;
+  --accent:#22343c;
+  --border:#354750;
+  --text:#d8e1e4;
+  --muted:#9aabb1;
+  --primary:#8eaa9f;
+  --primary-text:#142820;
+  --link:#82b5a5;
   --quiz-correct-bg:#12372a;
   --quiz-correct-border:#5fc7a8;
   --quiz-wrong-bg:#3d1f1c;
@@ -178,3 +178,16 @@ a{color:var(--link)}
 .resource-card .resource-grid input:focus,.resource-card .resource-grid select:focus{border-color:var(--link);box-shadow:0 0 0 3px #5fc7a833}
 .resource-card .resource-grid label.stat small{display:block;margin-top:7px;color:var(--muted);font-size:11px;font-weight:400}
 @media(max-width:700px){.resource-card .resource-grid{grid-template-columns:1fr!important}.resource-card .resource-grid label.stat{min-width:0}.resource-card .resource-grid input,.resource-card .resource-grid select{font-size:16px}}
+
+
+/* Plano intensivo: campos integrados ao tema, sem cartões brancos de alto contraste. */
+.resource-card .resource-grid label.stat{background:var(--accent);border:1px solid var(--border);color:var(--text);box-shadow:none}
+.resource-card .resource-grid input,.resource-card .resource-grid select{background:#17252c;color:var(--text);border-color:#3b5059;box-shadow:none;color-scheme:dark}
+.resource-card .resource-grid input[readonly]{background:#1c2c33;color:#afc0c5;opacity:1}
+.resource-card .resource-grid input:focus,.resource-card .resource-grid select:focus{border-color:#789b90;box-shadow:0 0 0 2px #789b9022}
+.resource-card .resource-grid label.stat small{color:#9aabb1}
+.resource-card .secondary{background:#263942;border-color:#40535c;color:#a8c5ba}
+.resource-card .secondary:hover{background:#30454e;color:#d8e1e4}
+.resource-card .primary{background:#8eaa9f;border-color:#8eaa9f;color:#142820}
+.resource-card .primary:hover{background:#a0b9af}
+@media(max-width:700px){.resource-card .resource-grid label.stat{padding:14px 15px}.resource-card .resource-grid input,.resource-card .resource-grid select{background:#17252c}}
