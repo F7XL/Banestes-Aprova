@@ -3,6 +3,7 @@ import { lessonBank } from './data/lesson-bank.js';
 import { glossaryTerms } from './data/glossary-terms.js';
 import { profiles } from './data/subject-profiles.js';
 import EveDayMaterial from './components/EveDayMaterial.jsx';
+import GlossaryMaterial from './components/GlossaryMaterial.jsx';
 import { formatBriefingDate, renderBriefingInline, renderBriefingContent } from './components/briefing-renderers.jsx';
 import { useAuth } from './hooks/useAuth.js';
 import Pomodoro from './components/Pomodoro.jsx';
@@ -468,11 +469,6 @@ const intensivePlan=[{"date":"2026-12-13","phase":"Semana 1 · Bancários","focu
 
 const extra=[{title:'Simulado completo',sub:'70 questões · Capítulo 10',icon:'clipboard',desc:'Simulado geral para revisar os conteúdos das nove disciplinas. Use o modo de prova, controle o tempo e revise os itens errados.'},{title:'Glossário Bancário e Securitário',sub:'Capítulo 11',icon:'book',desc:'Consulta rápida de conceitos, siglas e termos usados no sistema financeiro e securitário.'},{title:'Plano de Estudo — 8 semanas',sub:'Capítulo 12',icon:'calendar',desc:'Organização semanal de matérias, revisões e simulados. Ajuste a distribuição conforme seu desempenho.'},{title:'Controle de Desempenho',sub:'Capítulo 13',icon:'chart',desc:'Acompanhe tópicos estudados, revisões e resultados dos simulados.'},{title:'Checklist Final do Edital',sub:'Capítulo 14',icon:'check',desc:'Lista de conferência para verificar a cobertura do conteúdo programático antes da prova.'},{title:'Véspera da Prova',sub:'Capítulo 15',icon:'cap',desc:'Roteiro de revisão final, documentos, logística e preparação para o dia da prova.'}];
 
-function GlossaryMaterial(){
- const [termQuery,setTermQuery]=useState('');
- const filtered=glossaryTerms.filter(([term,definition])=>(term+' '+definition).toLocaleLowerCase('pt-BR').includes(termQuery.trim().toLocaleLowerCase('pt-BR')));
- return <section className="library-glossary"><div className="section-head"><div><p className="eyebrow">CAPÍTULO 11 · CONSULTA RÁPIDA</p><h2>Glossário Bancário e Securitário</h2><p className="muted">Termos e significados organizados a partir da apostila. Use a busca para localizar um conceito.</p></div></div><div className="glossary-search"><Search size={17}/><input aria-label="Buscar termo no glossário" value={termQuery} onChange={event=>setTermQuery(event.target.value)} placeholder="Buscar termo, sigla ou significado..."/>{termQuery&&<button type="button" onClick={()=>setTermQuery('')}>Limpar</button>}</div><p className="glossary-count">{filtered.length} de {glossaryTerms.length} termos</p><div className="library-material-accordions glossary-list">{filtered.map(([term,definition])=><details name="app-exclusive-accordion" className="library-material" key={term}><summary><span className="library-material-heading"><b>{term}</b><small>Ver significado</small></span><ChevronDown className="library-material-chevron"/></summary><div className="library-material-body"><p>{definition}</p></div></details>)}{filtered.length===0&&<p className="muted">Nenhum termo encontrado. Tente outra palavra ou sigla.</p>}</div><p className="glossary-note">Nota de fidelidade à fonte: definições e ressalvas numéricas acima reproduzem a síntese da apostila. Itens sujeitos a atualização normativa — como limites do FGC, meta de inflação, prazo de ouvidoria e enquadramento de PEP — devem ser conferidos na legislação e nas fontes oficiais vigentes antes da prova.</p></section>;
-}
 export default function App(){
  const [loadedUserId,setLoadedUserId]=useState(null);
  const [todayDate,setTodayDate]=useState(()=>new Date());
