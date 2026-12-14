@@ -91,4 +91,9 @@ test('persists attempts only for database UUID question IDs and records unanswer
     is_correct: true,
     attempted_at: '2026-12-14T10:00:00.000Z',
   });
+  const unanswered = buildQuestionAttemptRows([
+    { id: '00000000-0000-4000-8000-000000000002', correct: 1 },
+  ], {}, 'user-id', '2026-12-14T10:00:00.000Z');
+  assert.equal(unanswered[0].selected_option, null);
+  assert.equal(unanswered[0].is_correct, false);
 });
