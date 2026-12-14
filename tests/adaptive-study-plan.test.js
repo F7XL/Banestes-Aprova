@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateAdaptiveStudyPlan } from '../src/lib/adaptive-study-plan.js';
+import { calculateAdaptiveStudyPlan, calculateAdaptiveDailyCapacity } from '../src/lib/adaptive-study-plan.js';
 
 const today = new Date(2026, 11, 14, 12, 0, 0);
 
@@ -42,4 +42,24 @@ test('flags an impossible target instead of exceeding the daily availability cap
   assert.equal(result.feasible, false);
   assert.equal(result.dailyTargetMinutes, 120);
   assert.ok(result.deficitHours > 0);
+});
+
+
+test('automatically raises daily capacity when recent completed study days exceed two hours', () => {
+  const capacity = calculateAdaptiveDailyCapacity({
+    today: new Date(2026, 11, 15, 12),
+    sessions: [
+      { session_type: 'study', started_at: '2026-12-14T08:00:00', duration_seconds: 9000 },
+      { session_type: 'simulated_exam', started_at: '2026-12-14T12:00:00', duration_seconds: 14400 },
+    ],
+  });
+  assert.equal(capacity, 150);
+});
+
+test('keeps the two-hour automatic baseline when recent study time is below two hours', () => {
+  const capacity = calculateAdaptiveDailyCapacity({
+    today: new Date(2026, 11, 15, 12),
+    sessions: [{ session_type: 'study', started_at: '2026-12-14T08:00:00', duration_seconds: 3600 }],
+  });
+  assert.equal(capacity, 120);
 });
