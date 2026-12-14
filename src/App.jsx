@@ -1,6 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import { lessonBank } from './data/lesson-bank.js';
 import { glossaryTerms } from './data/glossary-terms.js';
+import { eveDaySections } from './data/eve-day-sections.js';
 import { useAuth } from './hooks/useAuth.js';
 import Pomodoro from './components/Pomodoro.jsx';
 import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,removeSyncedTopicAttemptRows,toggleProgressState} from './lib/study-utils.js';
@@ -485,50 +486,7 @@ function renderBriefingContent(value){
 const extra=[{title:'Simulado completo',sub:'70 questões · Capítulo 10',icon:'clipboard',desc:'Simulado geral para revisar os conteúdos das nove disciplinas. Use o modo de prova, controle o tempo e revise os itens errados.'},{title:'Glossário Bancário e Securitário',sub:'Capítulo 11',icon:'book',desc:'Consulta rápida de conceitos, siglas e termos usados no sistema financeiro e securitário.'},{title:'Plano de Estudo — 8 semanas',sub:'Capítulo 12',icon:'calendar',desc:'Organização semanal de matérias, revisões e simulados. Ajuste a distribuição conforme seu desempenho.'},{title:'Controle de Desempenho',sub:'Capítulo 13',icon:'chart',desc:'Acompanhe tópicos estudados, revisões e resultados dos simulados.'},{title:'Checklist Final do Edital',sub:'Capítulo 14',icon:'check',desc:'Lista de conferência para verificar a cobertura do conteúdo programático antes da prova.'},{title:'Véspera da Prova',sub:'Capítulo 15',icon:'cap',desc:'Roteiro de revisão final, documentos, logística e preparação para o dia da prova.'}];
 
 function EveDayMaterial(){
- const sections=[
-  {title:'Na véspera: revisão e preparação',items:[
-   'Revise somente o cartão de revisão, as revisões expressas e o caderno de erros. Não tente aprender conteúdo novo.',
-   'Releia os dados de conjuntura que você anotou, como Selic, IPCA e a ata mais recente do Copom. Confira os valores em fontes oficiais.',
-   'Separe documento oficial com foto e caneta esferográfica de tinta preta em material transparente.',
-   'Confira no Edital de Convocação o endereço, o horário, as regras de acesso e os itens permitidos.',
-   'Organize o deslocamento e defina um horário de saída com antecedência.',
-   'Durma bem, hidrate-se e faça refeições leves. Evite virar a noite estudando.'
-  ]},
-  {title:'No dia da prova: antes de começar',items:[
-   'Chegue com antecedência e siga as orientações dos fiscais.',
-   'Guarde aparelhos eletrônicos e pertences conforme as regras do edital.',
-   'Leia as instruções da prova e da folha de respostas antes de marcar qualquer alternativa.',
-   'Mantenha água e alimentação somente conforme as regras do local de prova.'
-  ]},
-  {title:'Estratégia de tempo — 4 horas',items:[
-   'Conhecimentos Específicos (40 questões): 1h50.',
-   'Conhecimentos Gerais (30 questões): 1h20.',
-   'Questões deixadas para depois, especialmente cálculos longos: 25 minutos.',
-   'Transcrição e conferência da folha de respostas: 15 minutos.',
-   'Margem de segurança: 10 minutos.'
-  ]},
-  {title:'Como resolver cada questão',items:[
-   'Leia o comando com atenção e identifique exatamente o que está sendo pedido.',
-   'Procure a palavra-chave ou o conceito que funciona como gatilho para a resposta.',
-   'Compare as alternativas: observe especialmente diferenças de uma palavra, exceções e condições.',
-   'Elimine alternativas absolutas ou incompatíveis com o conceito, mas não descarte apenas pela forma da frase.',
-   'Em cálculos, anote os dados, confira unidades e use os valores fornecidos no enunciado.',
-   'Se uma questão consumir tempo demais, marque-a para retornar e avance.',
-   'Transcreva o gabarito com calma: a folha de respostas é o documento válido para a correção.'
-  ]},
-  {title:'Cartão de revisão — leitura rápida',items:[
-   'Prova: 30 questões gerais (peso 1) e 40 específicas (peso 2); 4 horas; cinco alternativas. Confira no edital os critérios de habilitação e desempate.',
-   'SFN: CMN, CNSP e CNPC são órgãos normativos. Banco Central, CVM, Susep e Previc exercem supervisão dentro de suas competências.',
-   'Política monetária: o CMN define diretrizes e metas; o Copom decide a meta da Selic. Alta de juros tende a conter crédito e demanda, com defasagem.',
-   'Produtos: diferencie CDB, LCI, LCA, poupança, títulos de capitalização, fundos e produtos cobertos ou não pelo FGC. Confira limites e regras vigentes.',
-   'PLD/FT: conheça colocação, ocultação e integração; identificação e monitoramento de clientes; comunicação de operações suspeitas e vedação ao tipping off.',
-   'Seguros: prêmio é pago pelo segurado; indenização é paga pela seguradora quando devida; diferencie sinistro, franquia, cosseguro e resseguro.',
-   'Matemática financeira: juros simples e compostos; taxa nominal e efetiva; taxa real; SAC (amortização constante) e Price (prestação constante).',
-   'Estatística: média, mediana, moda, variância, desvio-padrão, coeficiente de variação e regras de probabilidade.',
-   'LGPD: princípios, bases legais, direitos do titular, dados sensíveis e responsabilidades dos agentes de tratamento.',
-   'Ética e vendas: adequação ao perfil, transparência, escuta ativa, venda responsável, prevenção de venda casada, negociação e atendimento.'
-  ]}
- ];
+ const sections=eveDaySections;;
  return <section className="library-eve"><div className="section-head"><div><p className="eyebrow">CAPÍTULO 15 · RETA FINAL</p><h2>Roteiro da Véspera da Prova</h2><p className="muted">Revisão objetiva, organização dos documentos e estratégia para administrar as 4 horas de prova.</p></div></div><details name="app-exclusive-accordion" className="library-material eve-main"><summary><span className="library-material-heading"><b>Preparação final e estratégia de prova</b><small>Véspera · dia da prova · gestão do tempo · cartão de revisão</small></span><ChevronDown className="library-material-chevron"/></summary><div className="library-material-body eve-body"><div className="eve-alert"><b>Regra principal</b><p>Na véspera, consolide o que já estudou. Não abra uma nova frente de conteúdo nem tente compensar todo o atraso em uma noite.</p></div>{sections.map((section,index)=><section className="eve-section" key={section.title}><h3>{index+1}. {section.title}</h3><ul>{section.items.map(item=><li key={item}>{item}</li>)}</ul></section>)}<section className="eve-section"><h3>Distribuição sugerida das 4 horas</h3><div className="eve-time-table"><div><b>Específicos</b><strong>1h50</strong><small>40 questões</small></div><div><b>Gerais</b><strong>1h20</strong><small>30 questões</small></div><div><b>Retorno às questões</b><strong>25 min</strong><small>Cálculos e dúvidas</small></div><div><b>Folha de respostas</b><strong>15 min</strong><small>Transcrição e conferência</small></div><div><b>Margem</b><strong>10 min</strong><small>Reserva de tempo</small></div></div><p className="muted eve-footnote">A distribuição é uma referência da apostila. Ajuste a ordem conforme seu ritmo, sem comprometer o tempo de preenchimento e conferência da folha.</p></section><section className="eve-section"><h3>Compromisso de reta final</h3><p>Meça sua preparação pelo que consegue explicar, pelas questões que resolve e pelos erros que deixou de repetir — não apenas pelo número de páginas lidas.</p><p className="muted eve-footnote">A apostila contém números e referências normativas que podem mudar. Confira a legislação vigente, dados econômicos recentes e eventuais retificações nos canais oficiais e no edital de convocação.</p></section></div></details></section>;
 }
 function GlossaryMaterial(){
