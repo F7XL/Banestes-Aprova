@@ -68,11 +68,11 @@ test('rejects local fallback questions from the official exam', () => {
     subjects,
     topics,
     topicQuestions: withoutPortuguese,
-    getQuiz: () => [{
-      text: 'Questão local de fallback',
+    getQuiz: () => Array.from({ length: 4 }, (_, index) => ({
+      text: `Questão local de fallback ${index + 1}`,
       options: ['A', 'B', 'C', 'D', 'E'],
       correct: 0,
-    }],
+    })),
     random: () => 0.37,
   });
   assert.equal(result.questions.length, 0);
