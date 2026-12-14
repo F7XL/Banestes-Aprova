@@ -23,6 +23,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  const [goal,setGoal]=useState(()=>[30,60,90,120,150,180,240,300,360].includes(Number(initialGoalMinutes))?Number(initialGoalMinutes):120);
  const [goalSaving,setGoalSaving]=useState(false),[syncError,setSyncError]=useState('');
  const completionLock=useRef(false);
+ const syncingFocusIds=useRef(new Set());
  const [position,setPosition]=useState(null);
  const dragRef=useRef(null);
  const positionKey=stateKey+'-widget-position';
@@ -88,6 +89,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  },[history,cloudSessions,subjects]);
 
  useEffect(()=>{setCloudSessions(sessions);},[sessions]);
+ useEffect(()=>{void retryPendingFocusSessions();const retry=()=>void retryPendingFocusSessions();window.addEventListener('online',retry);return()=>window.removeEventListener('online',retry);},[history,supabase,userId]);
  useEffect(()=>{let active=true;if(!supabase||!userId)return;supabase.from('study_sessions').select('*').eq('user_id',userId).in('session_type',POMODORO_SESSION_TYPES).order('started_at',{ascending:false}).limit(100).then(({data,error})=>{if(active&&!error&&Array.isArray(data))setCloudSessions(data.filter(isPomodoroSession));});return()=>{active=false;};},[supabase,userId]);
  useEffect(()=>{try{localStorage.setItem(stateKey,JSON.stringify(timer));}catch{}},[stateKey,timer]);
  useEffect(()=>{try{localStorage.setItem(historyKey,JSON.stringify(history.slice(0,HISTORY_LIMIT)));}catch{}},[historyKey,history]);
@@ -99,7 +101,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
   if(timer.phase==='focus'){
    const startedAt=timer.focusStartedAt||new Date(now-POMODORO_DURATIONS.focus).toISOString();
    const localId='local-'+Date.now();
-   const entry={id:localId,date:completedAt,subject:subject?.name||'Estudo geral',minutes:25,synced:false};
+   const entry={id:localId,date:completedAt,startedAt,endedAt:completedAt,subject:subject?.name||'Estudo geral',subjectId:subject?.id||null,minutes:25,synced:false};
    setHistory(previous=>[entry,...previous].slice(0,HISTORY_LIMIT));
    setNotice('Bloco de foco concluído. Faça uma pausa.');
    void persistFocusSession({id:localId,startedAt,endedAt:completedAt,subjectId:subject?.id||null,subjectName:subject?.name||'Estudo geral'});
@@ -110,21 +112,39 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  },[timer.running,remainingMs,timer.phase,timer.cycles,timer.focusStartedAt,now,subject?.id,subject?.name]);
 
  async function persistFocusSession({id,startedAt,endedAt,subjectId:chosenSubjectId,subjectName}){
-  if(!supabase){setNotice('Bloco salvo neste dispositivo. Entre na conta para sincronizar.');return;}
+  if(!supabase||!userId)return false;
+  if(syncingFocusIds.current.has(id))return false;
+  syncingFocusIds.current.add(id);
   try{
-   const {data,error}=await supabase.from('study_sessions').insert({
-    user_id:userId,subject_id:chosenSubjectId,started_at:startedAt,ended_at:endedAt,
-    duration_seconds:1500,session_type:'study',
-    notes:JSON.stringify({source:'pomodoro',subjectName,focusMinutes:25})
-   }).select('*').single();
-   if(error)throw error;
+   const notes=JSON.stringify({source:'pomodoro',subjectName,focusMinutes:25});
+   const existing=await supabase.from('study_sessions').select('*').eq('user_id',userId).eq('started_at',startedAt).eq('session_type','study').eq('notes',notes).limit(1).maybeSingle();
+   if(existing.error)throw existing.error;
+   let data=existing.data;
+   if(!data){
+    const inserted=await supabase.from('study_sessions').insert({
+     user_id:userId,subject_id:chosenSubjectId,started_at:startedAt,ended_at:endedAt,
+     duration_seconds:1500,session_type:'study',notes
+    }).select('*').single();
+    if(inserted.error)throw inserted.error;
+    data=inserted.data;
+   }
    setHistory(previous=>previous.map(row=>row.id===id?{...row,synced:true}:row));
    setCloudSessions(previous=>[data,...previous.filter(row=>row.id!==data.id)].slice(0,100));
    setSyncError('');
    onSessionSaved?.(data);
+   return true;
   }catch(error){
    setSyncError(error?.message||'Falha ao sincronizar o bloco.');
-   setNotice('Bloco concluído, mas a sincronização falhou. Ele continua salvo neste dispositivo.');
+   setNotice('Bloco concluído, mas a sincronização falhou. Ele continua salvo neste dispositivo e será reenviado quando a conexão voltar.');
+   return false;
+  }finally{syncingFocusIds.current.delete(id);}
+ }
+ async function retryPendingFocusSessions(){
+  if(!supabase||!userId||!navigator.onLine)return;
+  for(const row of history.filter(item=>!item.synced)){
+   const endedAt=row.endedAt||row.date;
+   const startedAt=row.startedAt||new Date(Date.parse(endedAt)-25*60*1000).toISOString();
+   await persistFocusSession({id:row.id,startedAt,endedAt,subjectId:row.subjectId||null,subjectName:row.subject||'Estudo geral'});
   }
  }
 
