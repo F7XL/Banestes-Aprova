@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Play,Pause,RotateCcw,SkipForward,Timer,X,ChevronDown,ChevronUp,BookOpen,CheckCircle2,Settings2,Target,Cloud,CloudOff} from 'lucide-react';
-import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodoroRemainingMs,formatPomodoroTime,getDailyFocusMinutes,isPomodoroSession,POMODORO_SESSION_TYPES} from '../lib/pomodoro.js';
+import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodoroRemainingMs,formatPomodoroTime,getDailyFocusMinutes,isPomodoroSession,POMODORO_SESSION_TYPES,clampPomodoroPosition} from '../lib/pomodoro.js';
 
 const LABELS={focus:'Foco',short:'Pausa curta',long:'Pausa longa'};
 const STORAGE='banestes-pomodoro-v2-';
@@ -33,10 +33,19 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
    if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
     const root=document.querySelector('.pomodoro-float-root');
     const width=root?.offsetWidth||340,height=root?.offsetHeight||480;
-    setPosition({x:Math.max(8,Math.min(saved.x,window.innerWidth-width-8)),y:Math.max(8,Math.min(saved.y,window.innerHeight-height-8))});
+    setPosition(clampPomodoroPosition(saved,{width:window.innerWidth,height:window.innerHeight},{width,height}));
    }
   }catch{}
  },[positionKey]);
+ useEffect(()=>{
+  const resize=()=>{
+   const root=document.querySelector('.pomodoro-float-root');
+   if(!root)return;
+   setPosition(current=>current?clampPomodoroPosition(current,{width:window.innerWidth,height:window.innerHeight},{width:root.offsetWidth,height:root.offsetHeight}):current);
+  };
+  window.addEventListener('resize',resize);
+  return()=>window.removeEventListener('resize',resize);
+ },[]);
  useEffect(()=>{
   if(!position)return;
   try{localStorage.setItem(positionKey,JSON.stringify(position));}catch{}
@@ -47,7 +56,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
    if(!drag||event.pointerId!==drag.pointerId)return;
    const root=document.querySelector('.pomodoro-float-root');
    const width=root?.offsetWidth||340,height=root?.offsetHeight||480;
-   setPosition({x:Math.max(8,Math.min(event.clientX-drag.offsetX,window.innerWidth-width-8)),y:Math.max(8,Math.min(event.clientY-drag.offsetY,window.innerHeight-height-8))});
+   setPosition(clampPomodoroPosition({x:event.clientX-drag.offsetX,y:event.clientY-drag.offsetY},{width:window.innerWidth,height:window.innerHeight},{width,height}));
   };
   const end=event=>{if(dragRef.current&&event.pointerId===dragRef.current.pointerId)dragRef.current=null;};
   window.addEventListener('pointermove',move);
