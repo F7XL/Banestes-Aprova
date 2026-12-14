@@ -73,3 +73,25 @@ export function calculateAdaptiveDailyCapacity({ sessions = [], today = new Date
   const roundedCapacity = Math.ceil(averageMinutes / 15) * 15;
   return Math.max(30, Number(defaultMinutes) || 120, Math.min(600, roundedCapacity));
 }
+
+export function calculateAdaptiveTargetHours({ sessions = [], today = new Date(), maxDailyMinutes = 120, deadline = '2027-01-23', startDate = '2026-12-13' } = {}) {
+  const todayStart = localDayStart(today);
+  const deadlineStart = localDayStart(deadline + 'T12:00:00');
+  const start = localDayStart(startDate + 'T12:00:00');
+  const daysRemaining = Math.max(0, Math.floor((deadlineStart - todayStart) / DAY_MS) + 1);
+  let studiedSeconds = 0;
+  let todaySeconds = 0;
+  for (const session of sessions) {
+    if (session.session_type !== 'study') continue;
+    const startedAt = new Date(session.started_at || '');
+    if (!Number.isFinite(startedAt.getTime()) || startedAt < start || startedAt >= todayStart.getTime() + DAY_MS) continue;
+    const seconds = Math.max(0, Number(session.duration_seconds) || 0);
+    studiedSeconds += seconds;
+    if (dateKey(localDayStart(startedAt)) === dateKey(todayStart)) todaySeconds += seconds;
+  }
+  const studiedHours = studiedSeconds / 3600;
+  const remainingTodayMinutes = Math.max(0, maxDailyMinutes - todaySeconds / 60);
+  const futureDays = Math.max(0, daysRemaining - 1);
+  const futureHours = (remainingTodayMinutes + futureDays * maxDailyMinutes) / 60;
+  return Math.round((studiedHours + futureHours) * 100) / 100;
+}
