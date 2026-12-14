@@ -54,3 +54,22 @@ export function calculateAdaptiveStudyPlan({
     startDate: dateKey(start),
   };
 }
+
+export function calculateAdaptiveDailyCapacity({ sessions = [], today = new Date(), defaultMinutes = 120, windowDays = 7 } = {}) {
+  const todayStart = localDayStart(today);
+  const firstDay = new Date(todayStart);
+  firstDay.setDate(firstDay.getDate() - Math.max(1, Number(windowDays) || 7) + 1);
+  const totalsByDay = new Map();
+  for (const session of sessions) {
+    if (session.session_type !== 'study') continue;
+    const startedAt = new Date(session.started_at || '');
+    if (!Number.isFinite(startedAt.getTime()) || startedAt < firstDay || startedAt >= todayStart) continue;
+    const key = dateKey(localDayStart(startedAt));
+    totalsByDay.set(key, (totalsByDay.get(key) || 0) + Math.max(0, Number(session.duration_seconds) || 0));
+  }
+  const activeDays = [...totalsByDay.values()].filter(seconds => seconds > 0);
+  if (!activeDays.length) return Math.max(30, Number(defaultMinutes) || 120);
+  const averageMinutes = activeDays.reduce((sum, seconds) => sum + seconds / 60, 0) / activeDays.length;
+  const roundedCapacity = Math.ceil(averageMinutes / 15) * 15;
+  return Math.max(30, Number(defaultMinutes) || 120, Math.min(600, roundedCapacity));
+}
