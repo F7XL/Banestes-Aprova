@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateAdaptiveStudyPlan, calculateAdaptiveDailyCapacity } from '../src/lib/adaptive-study-plan.js';
+import { calculateAdaptiveStudyPlan, calculateAdaptiveDailyCapacity, calculateAdaptiveTargetHours } from '../src/lib/adaptive-study-plan.js';
 
 const today = new Date(2026, 11, 14, 12, 0, 0);
 
@@ -62,4 +62,18 @@ test('keeps the two-hour automatic baseline when recent study time is below two 
     sessions: [{ session_type: 'study', started_at: '2026-12-14T08:00:00', duration_seconds: 3600 }],
   });
   assert.equal(capacity, 120);
+});
+
+
+test('converts a manual daily target into a total target while preserving completed study time', () => {
+  const total = calculateAdaptiveTargetHours({
+    today: new Date(2026, 11, 15, 12),
+    maxDailyMinutes: 60,
+    sessions: [
+      { session_type: 'study', started_at: '2026-12-15T08:00:00', duration_seconds: 3600 },
+      { session_type: 'study', started_at: '2026-12-14T08:00:00', duration_seconds: 1800 },
+      { session_type: 'simulated_exam', started_at: '2026-12-15T09:00:00', duration_seconds: 7200 },
+    ],
+  });
+  assert.equal(total, 40.5);
 });
