@@ -1,7 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import { lessonBank } from './data/lesson-bank.js';
 import { glossaryTerms } from './data/glossary-terms.js';
-import { eveDaySections } from './data/eve-day-sections.js';
 import { profiles } from './data/subject-profiles.js';
 import EveDayMaterial from './components/EveDayMaterial.jsx';
 import { useAuth } from './hooks/useAuth.js';
