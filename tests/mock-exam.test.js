@@ -57,6 +57,28 @@ test('rejects missing subjects, incorrect weights and insufficient question pool
   assert.match(buildMockExam({ subjects, topics, topicQuestions: limited, getQuiz: () => [] }).error, /Questões insuficientes/);
 });
 
+test('rejects local fallback questions from the official exam', () => {
+  const withoutPortuguese = questions.filter((question) =>
+    question.topic_id !== 'topic-0-0' &&
+    question.topic_id !== 'topic-0-1' &&
+    question.topic_id !== 'topic-0-2' &&
+    question.topic_id !== 'topic-0-3'
+  );
+  const result = buildMockExam({
+    subjects,
+    topics,
+    topicQuestions: withoutPortuguese,
+    getQuiz: () => [{
+      text: 'Questão local de fallback',
+      options: ['A', 'B', 'C', 'D', 'E'],
+      correct: 0,
+    }],
+    random: () => 0.37,
+  });
+  assert.equal(result.questions.length, 0);
+  assert.match(result.error, /simulado oficial exige questões cadastradas no banco/);
+});
+
 test('calculates subject accuracy and weighted contribution', () => {
   const exam = EXAM_BLUEPRINT.flatMap((spec) => Array.from({ length: spec.count }, (_, i) => ({
     subjectName: spec.name, correct: 0, weight: spec.weight,
