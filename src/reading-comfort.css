@@ -269,3 +269,48 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   background:#294653;
   border-color:#54717b;
 }
+
+
+/* Refinamento do banner principal e dos acentos âmbar após validação de contraste. */
+:root{
+  --accent:#a98a5b;
+  --link:#e2c99e;
+}
+
+/* Hero "Seu plano de preparação": âmbar queimado dessaturado, não um bloco amarelo. */
+.hero{
+  background:#39382f;
+  border-color:#5b5546;
+  color:#f3eee4;
+}
+.hero h1{
+  color:#f5f0e7;
+}
+.hero p:not(.eyebrow){
+  color:#e0ddd4;
+}
+.hero .eyebrow{
+  color:#d5b987;
+}
+.hero-icon{
+  background:#514a3b;
+  color:#e2c99e;
+  border:1px solid #716247;
+}
+
+/* Controles que usam âmbar: texto escuro em fundos claros e tons moderados. */
+button.accent,.btn-accent,.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:#b99a68;
+  border-color:#b99a68;
+  color:#172a34;
+}
+button.accent:hover,.btn-accent:hover{
+  background:#c5aa7e;
+  border-color:#c5aa7e;
+  color:#142633;
+}
+.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:#4b4437;
+  border-color:#6b5c43;
+  color:#f0dfbf;
+}
