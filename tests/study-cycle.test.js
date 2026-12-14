@@ -29,7 +29,7 @@ test('schedules overdue reviews using direct topic ids for local practice questi
   const attempts = [
     { topic_id: 'g1', question_id: 'local-q1', is_correct: false, selected_option: 'B', attempted_at: '2026-12-12T10:00:00.000Z' },
     { topic_id: 'g1', question_id: 'local-q2', is_correct: false, selected_option: 'A', attempted_at: '2026-12-13T10:00:00.000Z' },
-    { topic_id: 's1', question_id: 'q2', is_correct: true, selected_option: 'C', attempted_at: '2026-12-01T10:00:00.000Z' },
+    { topic_id: 's1', question_id: 'q2', is_correct: true, selected_option: 'C', attempted_at: '2026-11-30T11:00:00.000Z' },
   ];
   const result = buildStudyCycle({ topics, subjects, questions, attempts, now });
   assert.equal(result.dueReviews[0].topicId, 'g1');
