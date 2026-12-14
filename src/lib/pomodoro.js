@@ -62,3 +62,20 @@ export function clampPomodoroPosition(position, viewport, widget, margin = 8) {
     y: Math.min(maxY, Math.max(margin, Number(position.y) || margin)),
   };
 }
+
+export function getPendingPomodoroSessions(history = []) {
+  return (Array.isArray(history) ? history : []).filter((row) => row && row.synced !== true && row.id && (row.endedAt || row.date));
+}
+
+export function getPomodoroSessionTimes(row) {
+  if (!row) return null;
+  const endedAt = row.endedAt || row.date;
+  const endTime = Date.parse(endedAt);
+  if (!Number.isFinite(endTime)) return null;
+  const candidateStart = row.startedAt;
+  const startTime = Date.parse(candidateStart);
+  const startedAt = Number.isFinite(startTime) && startTime <= endTime
+    ? new Date(startTime).toISOString()
+    : new Date(endTime - POMODORO_DURATIONS.focus).toISOString();
+  return { startedAt, endedAt: new Date(endTime).toISOString() };
+}
