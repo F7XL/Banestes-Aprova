@@ -623,6 +623,7 @@ export default function App(){
  const [page,setPage]=useState('home'),[planTopicFilter,setPlanTopicFilter]=useState('all'),[mockQuestions,setMockQuestions]=useState([]),[mockAnswers,setMockAnswers]=useState({}),[mockFinished,setMockFinished]=useState(false),[pendingMockSync,setPendingMockSync]=useState(false),[mockStartedAt,setMockStartedAt]=useState(null),[mockOwnerId,setMockOwnerId]=useState(null),[mockHistory,setMockHistory]=useState([]),[mockErrors,setMockErrors]=useState([]),[mockRemainingSeconds,setMockRemainingSeconds]=useState(EXAM_DURATION_SECONDS),[performanceAttempts,setPerformanceAttempts]=useState([]),[studySessions,setStudySessions]=useState([]),[briefings,setBriefings]=useState([]),[topicQuestions,setTopicQuestions]=useState([]),[subjects,setSubjects]=useState([]),[topics,setTopics]=useState([]),[materials,setMaterials]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[selected,setSelected]=useState(null),[expanded,setExpanded]=useState({}),[query,setQuery]=useState(''),[done,setDone]=useState({}),[mobile,setMobile]=useState(false),[materialUrl,setMaterialUrl]=useState(''),[quizAnswers,setQuizAnswers]=useState({}),[quizResults,setQuizResults]=useState({}),[topicProgressRows,setTopicProgressRows]=useState([]),[cycleState,setCycleState]=useState({cursor:0,reviewedAtByTopic:{}}),[adaptiveTargetHours,setAdaptiveTargetHours]=useState(63),[adaptiveMaxDailyMinutes,setAdaptiveMaxDailyMinutes]=useState(120),[adaptiveCapacityMode,setAdaptiveCapacityMode]=useState('auto'),[adaptiveTargetMode,setAdaptiveTargetMode]=useState('auto');
  const {session,email,setEmail,password,setPassword,authBusy,authError,signIn,signOut}=useAuth(supabase,setError);
 const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),activeUserIdRef=useRef(session?.user?.id||null);
+ const syncingTopicAttemptUsers=useRef(new Set());
  activeUserIdRef.current=session?.user?.id||null;
  async function syncPendingMockExams(userId=session?.user?.id){
   if(!userId||!supabase||activeUserIdRef.current!==userId||syncingMockExamUsers.current.has(userId))return;
@@ -666,6 +667,44 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
    if(activeUserIdRef.current===userId)setPendingMockSync(queue.length>0);
   }finally{syncingMockExamUsers.current.delete(userId);}
  }
+ async function syncPendingTopicAttempts(userId=session?.user?.id){
+  if(!userId||!supabase||!navigator.onLine||activeUserIdRef.current!==userId||syncingTopicAttemptUsers.current.has(userId))return;
+  syncingTopicAttemptUsers.current.add(userId);
+  const key='banestes-local-question-attempts-'+userId;
+  try{
+   const queue=readStoredJson(localStorage,key,[]);
+   const pending=queue.filter(row=>row?.source==='local-practice-offline'&&row.user_id===userId&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(row.question_id||'')));
+   if(!pending.length)return;
+   const groups=new Map();
+   for(const row of pending){const group=groups.get(row.attempted_at)||[];group.push(row);groups.set(row.attempted_at,group);}
+   const syncedKeys=new Set();
+   for(const [attemptedAt,rows] of groups){
+    const ids=[...new Set(rows.map(row=>row.question_id))];
+    const existing=await supabase.from('question_attempts').select('question_id,attempted_at').eq('user_id',userId).eq('attempted_at',attemptedAt).in('question_id',ids);
+    if(existing.error)throw existing.error;
+    const existingKeys=new Set((existing.data||[]).map(row=>row.question_id+'|'+row.attempted_at));
+    const missing=rows.filter(row=>!existingKeys.has(row.question_id+'|'+attemptedAt));
+    if(missing.length){
+     const payload=missing.map(row=>({user_id:userId,topic_id:row.topic_id,question_id:row.question_id,selected_option:row.selected_option,is_correct:row.is_correct,attempted_at:row.attempted_at}));
+     const inserted=await supabase.from('question_attempts').insert(payload);
+     if(inserted.error)throw inserted.error;
+    }
+    rows.forEach(row=>syncedKeys.add(row.question_id+'|'+row.attempted_at));
+   }
+   const remaining=queue.filter(row=>!syncedKeys.has(row.question_id+'|'+row.attempted_at)||row.source!=='local-practice-offline');
+   if(!writeStoredJson(localStorage,key,remaining))throw new Error('Não foi possível atualizar a fila local após a sincronização.');
+  }catch(error){
+   if(activeUserIdRef.current===userId)setError('Há tentativas de exercícios preservadas neste dispositivo. A sincronização será tentada novamente quando a conexão estiver disponível: '+(error?.message||'erro inesperado'));
+  }finally{syncingTopicAttemptUsers.current.delete(userId);}
+ }
+ useEffect(()=>{
+  if(!session||!supabase)return;
+  const userId=session.user.id;
+  const retry=()=>void syncPendingTopicAttempts(userId);
+  retry();
+  window.addEventListener('online',retry);
+  return()=>window.removeEventListener('online',retry);
+ },[session?.user?.id]);
   useEffect(()=>{if(!session||!supabase)return;let active=true;setPendingMockSync(false);(async()=>{setLoading(true);setError('');const [s,t,m,b,q,p,sessionRows,attemptRows]=await Promise.all([supabase.from('subjects').select('*').eq('is_published',true).order('sort_order'),supabase.from('topics').select('*').eq('is_published',true).order('sort_order'),supabase.from('source_materials').select('id,title,source_type,publisher,edition,file_name,page_count,access_scope,storage_path,notes').order('created_at',{ascending:false}),supabase.from('market_briefings').select('id,slug,title,section,content_md,key_facts,exam_focus,source_name,source_url,source_published_at,verified_at').eq('is_current',true).order('sort_order'),supabase.from('questions').select('id,topic_id,prompt,options,correct_option,explanation,source_reference,difficulty').eq('is_published',true),supabase.from('topic_progress').select('topic_id,status,last_studied_at').eq('user_id',session.user.id),supabase.from('study_sessions').select('id,started_at,ended_at,duration_seconds,session_type,subject_id,notes').eq('user_id',session.user.id).order('started_at',{ascending:false}).limit(200),supabase.from('question_attempts').select('question_id,selected_option,is_correct,attempted_at,time_spent_seconds').eq('user_id',session.user.id).order('attempted_at',{ascending:false}).limit(1000)]);if(!active)return;if(s.error||t.error){setError(s.error?.message||t.error?.message);setLoading(false);return;}const queryErrors=[m,b,q,p,sessionRows,attemptRows].filter(x=>x.error).map(x=>x.error.message);if(queryErrors.length)setError('Algumas informações não puderam ser carregadas: '+queryErrors.join(' · '));setSubjects(s.data||[]);setTopics(t.data||[]);setMaterials(m.data||[]);setBriefings(b.data||[]);setTopicQuestions(q.data||[]);const localAttempts=readStoredJson(localStorage,'banestes-local-question-attempts-'+session.user.id,[]);setPerformanceAttempts([...localAttempts,...(attemptRows.data||[])].sort((a,b)=>Date.parse(b.attempted_at)-Date.parse(a.attempted_at)).slice(0,1000));setTopicProgressRows(p.data||[]);setCycleState(readStoredJson(localStorage,'banestes-study-cycle-'+session.user.id,{cursor:0,reviewedAtByTopic:{}}));setStudySessions(sessionRows.data||[]);const examRows={data:(sessionRows.data||[]).filter(row=>row.session_type==='simulated_exam'),error:sessionRows.error};const key='banestes-progress-'+session.user.id;const localDone=readStoredJson(localStorage,key,{});const remoteRows=p.data||[];const remoteDone=Object.fromEntries(remoteRows.map(row=>[row.topic_id,row.status==='completed']));const remoteIds=new Set(remoteRows.map(row=>row.topic_id));setDone({...localDone,...remoteDone});const validTopicIds=new Set((t.data||[]).map(topic=>topic.id));const migrationRows=Object.entries(localDone).filter(([id])=>validTopicIds.has(id)&&!remoteIds.has(id)).map(([topic_id,isDone])=>({user_id:session.user.id,topic_id,status:isDone?'completed':'not_started',last_studied_at:isDone?new Date().toISOString():null}));if(migrationRows.length){const {error:migrationError}=await supabase.from('topic_progress').upsert(migrationRows,{onConflict:'user_id,topic_id'});if(migrationError)setError('O progresso local foi mantido, mas não foi possível sincronizá-lo: '+migrationError.message);}const localHistory=readStoredJson(localStorage,'banestes-mock-history-'+session.user.id,[]);
 const remoteHistory=(examRows.data||[]).map(row=>{let details={};try{details=JSON.parse(row.notes||'{}');}catch{}return {...details,id:row.id,date:row.started_at,durationSeconds:row.duration_seconds};});
 const mergedHistory=[...remoteHistory,...localHistory.filter(item=>!remoteHistory.some(remote=>remote.id===item.id||remote.clientExamId===item.id))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,20);
