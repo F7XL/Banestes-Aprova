@@ -41,4 +41,4 @@ export const eveDaySections = [
    'LGPD: princípios, bases legais, direitos do titular, dados sensíveis e responsabilidades dos agentes de tratamento.',
    'Ética e vendas: adequação ao perfil, transparência, escuta ativa, venda responsável, prevenção de venda casada, negociação e atendimento.'
   ]}
- ;
+];
