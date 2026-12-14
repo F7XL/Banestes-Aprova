@@ -63,7 +63,20 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
 
   const mockTrend = mockHistory.filter((item) => Number.isFinite(Number(item.weighted)) && Number(item.maxWeight) > 0 && Number.isFinite(Date.parse(item.date)))
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).slice(-8)
-    .map((item) => ({ date: item.date, weighted: Number(item.weighted), maxWeight: Number(item.maxWeight), accuracy: Math.round(Number(item.weighted) / Number(item.maxWeight) * 100) }));
+    .map((item) => {
+      // weighted is the normalized score on a 0–10 scale; earnedWeight is the raw weighted points.
+      // Older history records also stored earnedWeight, but this fallback preserves records without it.
+      const earnedWeight = Number.isFinite(Number(item.earnedWeight))
+        ? Number(item.earnedWeight)
+        : Number(item.weighted) * Number(item.maxWeight) / 10;
+      return {
+        date: item.date,
+        earnedWeight,
+        maxWeight: Number(item.maxWeight),
+        score: Number(item.weighted),
+        accuracy: Math.round(earnedWeight / Number(item.maxWeight) * 100),
+      };
+    });
 
   const recentSessions = sessions.filter((item) => {
     const time = Date.parse(item.started_at);
