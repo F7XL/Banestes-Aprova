@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import { useAuth } from './hooks/useAuth.js';
 import Pomodoro from './components/Pomodoro.jsx';
-import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft} from './lib/study-utils.js';
+import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,removeSyncedTopicAttemptRows} from './lib/study-utils.js';
 import {buildMockExam,calculateSubjectBreakdown,formatExamTime,remainingExamSeconds,buildQuestionAttemptRows,EXAM_DURATION_SECONDS} from './lib/mock-exam.js';
 import {createMockExamSyncRecord,readMockExamOutbox,writeMockExamOutbox,syncMockExamRecord} from './lib/mock-exam-sync.js';
 import { usePerformance } from './hooks/usePerformance.js';
@@ -673,25 +673,25 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
   const key='banestes-local-question-attempts-'+userId;
   try{
    const queue=readStoredJson(localStorage,key,[]);
-   const pending=queue.filter(row=>row?.source==='local-practice-offline'&&row.user_id===userId&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(row.question_id||'')));
+   const pending=getPendingTopicAttemptRows(queue,userId);
    if(!pending.length)return;
-   const groups=new Map();
-   for(const row of pending){const group=groups.get(row.attempted_at)||[];group.push(row);groups.set(row.attempted_at,group);}
    const syncedKeys=new Set();
-   for(const [attemptedAt,rows] of groups){
+   for(const [attemptedAt,rows] of groupTopicAttemptRowsByTimestamp(pending)){
+    if(activeUserIdRef.current!==userId)throw new Error('A sessão mudou durante a sincronização.');
     const ids=[...new Set(rows.map(row=>row.question_id))];
     const existing=await supabase.from('question_attempts').select('question_id,attempted_at').eq('user_id',userId).eq('attempted_at',attemptedAt).in('question_id',ids);
     if(existing.error)throw existing.error;
-    const existingKeys=new Set((existing.data||[]).map(row=>row.question_id+'|'+row.attempted_at));
-    const missing=rows.filter(row=>!existingKeys.has(row.question_id+'|'+attemptedAt));
+    if(activeUserIdRef.current!==userId)throw new Error('A sessão mudou durante a sincronização.');
+    const existingKeys=new Set((existing.data||[]).map(getTopicAttemptKey));
+    const missing=rows.filter(row=>!existingKeys.has(getTopicAttemptKey(row)));
     if(missing.length){
      const payload=missing.map(row=>({user_id:userId,topic_id:row.topic_id,question_id:row.question_id,selected_option:row.selected_option,is_correct:row.is_correct,attempted_at:row.attempted_at}));
      const inserted=await supabase.from('question_attempts').insert(payload);
      if(inserted.error)throw inserted.error;
     }
-    rows.forEach(row=>syncedKeys.add(row.question_id+'|'+row.attempted_at));
+    rows.forEach(row=>syncedKeys.add(getTopicAttemptKey(row)));
    }
-   const remaining=queue.filter(row=>!syncedKeys.has(row.question_id+'|'+row.attempted_at)||row.source!=='local-practice-offline');
+   const remaining=removeSyncedTopicAttemptRows(queue,syncedKeys);
    if(!writeStoredJson(localStorage,key,remaining))throw new Error('Não foi possível atualizar a fila local após a sincronização.');
   }catch(error){
    if(activeUserIdRef.current===userId)setError('Há tentativas de exercícios preservadas neste dispositivo. A sincronização será tentada novamente quando a conexão estiver disponível: '+(error?.message||'erro inesperado'));
