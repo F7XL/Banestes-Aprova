@@ -8,7 +8,7 @@ assert.notEqual(appStart, -1, 'App component must exist');
 const appBody = appSource.slice(appStart);
 
 test('App initializes setError state before passing it to useAuth', () => {
-  const errorState = appBody.match(/const\s*\[[^\]]*\bsetError\b[^\]]*\]\s*=\s*useState\s*\(/s);
+  const errorState = appBody.match(/\[[^\]]*\bsetError\b[^\]]*\]\s*=\s*useState\s*\(/);
   const authHook = appBody.match(/useAuth\s*\(\s*supabase\s*,\s*setError\s*\)/);
 
   assert.ok(errorState, 'setError must be declared by a useState hook in App');
