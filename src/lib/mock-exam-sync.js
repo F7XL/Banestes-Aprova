@@ -15,7 +15,7 @@ export function readMockExamOutbox(storage, userId) {
 }
 
 export function writeMockExamOutbox(storage, userId, records) {
-  if (!userId || !Array.isArray(records)) return false;
+  if (!userId || !storage || typeof storage.setItem !== 'function' || !Array.isArray(records)) return false;
   try {
     storage?.setItem(mockExamOutboxKey(userId), JSON.stringify(records));
     return true;
@@ -60,7 +60,7 @@ export function createMockExamSyncRecord({ result, userId, startedAt, endedAt, d
 }
 
 export async function syncMockExamRecord({ supabase, record, onSessionPersisted = () => {} }) {
-  if (!supabase || !record?.userId || !record?.id) {
+  if (!supabase || !record?.userId || !record?.id || !Array.isArray(record.attempts) || record.attempts.some((row) => row.user_id !== record.userId || !UUID_PATTERN.test(String(row.question_id || '')))) {
     throw new TypeError('Cliente ou registro do simulado inválido.');
   }
 
