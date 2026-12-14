@@ -93,3 +93,10 @@ export function removeSyncedTopicAttemptRows(rows, syncedKeys) {
     row?.source !== 'local-practice-offline' || !syncedKeys.has(getTopicAttemptKey(row)),
   );
 }
+
+
+/** Applies a topic toggle to the latest supplied state snapshot. */
+export function toggleProgressState(current = {}, topicId) {
+  if (!topicId) return current;
+  return { ...current, [topicId]: !Boolean(current[topicId]) };
+}
