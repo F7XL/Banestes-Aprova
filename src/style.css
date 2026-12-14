@@ -203,3 +203,17 @@ a{color:var(--link)}
 .briefing-spacer{height:3px}
 .briefing-facts{display:grid;gap:8px;margin:12px 0;padding-left:22px;color:var(--text);line-height:1.65}
 .briefing-facts time{color:var(--muted);font-size:12px;font-weight:700}
+
+
+/* Biblioteca: atalhos claros para áreas existentes e foco nos arquivos. */
+.library-shortcuts{margin:24px 0 30px}
+.library-shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.library-shortcut{display:flex;align-items:center;gap:14px;min-width:0;padding:18px;text-align:left;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.library-shortcut:hover{border-color:var(--accent);background:var(--surface-2,var(--surface))}
+.library-shortcut>span:nth-child(2){display:grid;gap:5px;flex:1;min-width:0}
+.library-shortcut b{font-size:14px}
+.library-shortcut small{color:var(--muted);line-height:1.5;font-size:12px}
+.library-shortcut>.resource-icon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:var(--surface-2,var(--surface));color:var(--accent)}
+.library-shortcut>svg:last-child{flex:0 0 auto;color:var(--muted)}
+.library-note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:900px){.library-shortcut-grid{grid-template-columns:1fr}}
