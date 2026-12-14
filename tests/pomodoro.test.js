@@ -31,3 +31,61 @@ test('counts synced and unsynced focus sessions for the current day only', () =>
   const local = [{ date: '2026-12-14T12:00:00.000Z', minutes: 25, synced: false }, { date: '2026-12-14T12:30:00.000Z', minutes: 25, synced: true }];
   assert.equal(getDailyFocusMinutes(sessions, local, now), 50);
 });
+
+
+test('counts focus sessions by local calendar day across UTC midnight', () => {
+  const previousTz = process.env.TZ;
+  process.env.TZ = 'Asia/Tokyo';
+  try {
+    const now = Date.parse('2026-12-14T00:30:00+09:00');
+    const sessions = [{
+      session_type: 'pomodoro_focus',
+      started_at: '2026-12-13T15:05:00.000Z',
+      duration_seconds: 1500,
+    }];
+    const local = [{
+      date: '2026-12-13T15:10:00.000Z',
+      minutes: 25,
+      synced: false,
+    }];
+    assert.equal(getDailyFocusMinutes(sessions, local, now), 50);
+  } finally {
+    if (previousTz === undefined) delete process.env.TZ;
+    else process.env.TZ = previousTz;
+  }
+});
+
+test('recognizes Pomodoro cloud sessions using the existing study session type', async () => {
+  const { isPomodoroSession } = await import('../src/lib/pomodoro.js');
+  assert.equal(isPomodoroSession({ session_type: 'study', notes: JSON.stringify({ source: 'pomodoro' }) }), true);
+  assert.equal(isPomodoroSession({ session_type: 'study', notes: JSON.stringify({ source: 'manual' }) }), false);
+  assert.equal(isPomodoroSession({ session_type: 'pomodoro_focus', notes: '{}' }), true);
+  assert.equal(isPomodoroSession({ session_type: 'simulated_exam', notes: JSON.stringify({ source: 'pomodoro' }) }), false);
+});
+
+test('counts Pomodoro focus stored as study sessions by source metadata', () => {
+  const now = new Date('2026-12-14T15:00:00.000Z').getTime();
+  const sessions = [
+    { session_type: 'study', started_at: '2026-12-14T10:00:00.000Z', duration_seconds: 1500, notes: JSON.stringify({ source: 'pomodoro' }) },
+    { session_type: 'study', started_at: '2026-12-14T11:00:00.000Z', duration_seconds: 3600, notes: JSON.stringify({ source: 'manual' }) },
+    { session_type: 'simulated_exam', started_at: '2026-12-14T12:00:00.000Z', duration_seconds: 5000, notes: JSON.stringify({ source: 'pomodoro' }) }
+  ];
+  assert.equal(getDailyFocusMinutes(sessions, [], now), 25);
+});
+
+test('queries both legacy and current Pomodoro session types', async () => {
+  const { POMODORO_SESSION_TYPES } = await import('../src/lib/pomodoro.js');
+  assert.deepEqual(POMODORO_SESSION_TYPES, ['study', 'pomodoro_focus']);
+});
+
+test('clamps the draggable widget inside the visible viewport', async () => {
+  const { clampPomodoroPosition } = await import('../src/lib/pomodoro.js');
+  assert.deepEqual(
+    clampPomodoroPosition({ x: 900, y: -20 }, { width: 1200, height: 800 }, { width: 340, height: 480 }),
+    { x: 852, y: 8 },
+  );
+  assert.deepEqual(
+    clampPomodoroPosition({ x: 0, y: 0 }, { width: 320, height: 900 }, { width: 300, height: 500 }),
+    { x: 8, y: 8 },
+  );
+});

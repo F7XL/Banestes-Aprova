@@ -158,3 +158,16 @@ a{color:var(--link)}
 
 /* Pomodoro: meta diária e estado de sincronização */
 .pomodoro-goal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.pomodoro-goal-head label{margin:0!important}.pomodoro-goal-head>span{color:#f2c66d;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}.pomodoro-goal-track{height:7px;margin-top:8px;border-radius:999px;background:#2b424d;overflow:hidden}.pomodoro-goal-track i{display:block;height:100%;border-radius:999px;background:#5fc7a8;transition:width .2s ease}.pomodoro-sync-state{display:flex;align-items:flex-start;gap:6px;margin:8px 0;color:#8fa9b2;font-size:9px;line-height:1.4}.pomodoro-sync-state svg{flex:none;color:#5fc7a8;margin-top:1px}.pomodoro-sync-state:has(svg:first-child){overflow-wrap:anywhere}
+
+/* Widget Pomodoro: alça de arraste e limites em telas menores */
+.pomodoro-float-head{cursor:grab;touch-action:none;user-select:none}
+.pomodoro-float-head:active{cursor:grabbing}
+.pomodoro-float-head>button{cursor:pointer;touch-action:manipulation}
+.pomodoro-float{max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain}
+.pomodoro-float::-webkit-scrollbar{width:5px}
+.pomodoro-float::-webkit-scrollbar-thumb{background:#3a5662;border-radius:8px}
+
+/* O atalho de reabertura permanece ancorado à janela quando o painel é minimizado. */
+.pomodoro-float-root.is-minimized{position:fixed!important;right:22px!important;bottom:22px!important;left:auto!important;top:auto!important;z-index:1100}
+.pomodoro-float-root.is-minimized .pomodoro-launcher{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.pomodoro-float-root.is-expanded{z-index:1100}
