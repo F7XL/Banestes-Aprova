@@ -16,7 +16,7 @@ export function summarizeTopicPerformance({ topics, subjects, questions, attempt
     const topicId = questionTopics.get(attempt.question_id);
     if (!topicId) continue;
     const timestamp = Date.parse(attempt.attempted_at);
-    if (Number.isFinite(timestamp) && timestamp < cutoff) continue;
+    if (!Number.isFinite(timestamp) || timestamp < cutoff || timestamp > now) continue;
     const current = byTopic.get(topicId) || { total: 0, correct: 0, lastAttemptAt: null };
     current.total += 1;
     if (attempt.is_correct === true) current.correct += 1;
