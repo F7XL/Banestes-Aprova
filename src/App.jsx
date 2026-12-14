@@ -526,14 +526,19 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
     user_id:session.user.id,subject_id:null,started_at:mockStartedAt||date,ended_at:date,
     duration_seconds:durationSeconds,session_type:'simulated_exam',
     notes:JSON.stringify({correct:result.correct,total:result.total,weighted:result.weighted,earnedWeight:result.earnedWeight,maxWeight:result.maxWeight,subjectBreakdown:result.subjectBreakdown})
-   }).select('id').single();
+   }).select('*').single();
    if(sessionError)throw sessionError;
    const persisted={...result,id:sessionRow.id};
    const updated=[persisted,...mockHistory].slice(0,20);
    setMockHistory(updated);
    writeStoredJson(localStorage,'banestes-mock-history-'+session.user.id,updated);
+   setStudySessions(previous=>[sessionRow,...previous.filter(row=>row.id!==sessionRow.id)].slice(0,200));
    const attempts=buildQuestionAttemptRows(mockQuestions,mockAnswers,session.user.id,date);
-   if(attempts.length){const {error:attemptError}=await supabase.from('question_attempts').insert(attempts);if(attemptError)throw attemptError;}
+   if(attempts.length){
+    const {error:attemptError}=await supabase.from('question_attempts').insert(attempts);
+    if(attemptError)throw attemptError;
+    setPerformanceAttempts(previous=>[...attempts,...previous].slice(0,1000));
+   }
   }catch(e){setError('Resultado salvo neste dispositivo, mas a sincronização com sua conta falhou: '+(e?.message||'erro inesperado'));}
  }
  async function signIn(e){e.preventDefault();setAuthBusy(true);setAuthError('');try{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setAuthError(error.message);}catch(e){setAuthError(e?.message||'Não foi possível entrar. Tente novamente.');}finally{setAuthBusy(false);}}
