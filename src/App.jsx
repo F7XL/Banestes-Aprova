@@ -634,7 +634,6 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
  const completeReview=(topicId)=>saveCycleState(recordTopicReview(cycleState,topicId,new Date().toISOString()));
  const openStudyTopic=(topicId,subjectId)=>{setSelected(subjectId);setPage('subjects');setExpanded({[subjectId]:true,['topic-'+topicId]:true});};
  const total=topics.length,completed=topics.filter(t=>done[t.id]).length;
- const filteredPlanCount=filteredPlanGroups.reduce((sum,subject)=>sum+subject.items.length,0);
  const todayDate=new Date();
  const todayKey=[todayDate.getFullYear(),String(todayDate.getMonth()+1).padStart(2,'0'),String(todayDate.getDate()).padStart(2,'0')].join('-');
  const isToday=(value)=>{if(!value)return false;const date=new Date(value);return Number.isFinite(date.getTime())&&[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')===todayKey;};
