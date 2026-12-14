@@ -278,3 +278,21 @@ a{color:var(--link)}
 .study-calendar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .study-calendar-day>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(max-width:600px){.study-calendar-day>summary{min-height:60px;padding:12px 14px}.study-calendar-content{padding:13px 14px}.study-calendar-actions{display:grid;grid-template-columns:1fr}.study-calendar-actions button{text-align:left;white-space:normal;height:auto;min-height:40px}}
+
+/* Roteiro da véspera: consulta compacta e hierarquia de leitura. */
+.library-eve{margin:26px 0 32px}
+.eve-main{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.eve-main>summary{min-height:68px}
+.eve-body{display:grid;gap:18px}
+.eve-alert{padding:14px 16px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface-2,var(--surface))}
+.eve-alert p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.eve-section{display:grid;gap:9px}
+.eve-section h3{margin:0;color:var(--text);font-size:15px}
+.eve-section ul{display:grid;gap:8px;margin:0;padding-left:20px;color:var(--text);font-size:13px;line-height:1.65}
+.eve-section li::marker{color:var(--accent)}
+.eve-time-table{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.eve-time-table>div{display:grid;gap:5px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2,var(--surface))}
+.eve-time-table b{font-size:11px;color:var(--muted)}
+.eve-time-table strong{font-size:19px;color:var(--text);font-variant-numeric:tabular-nums}
+.eve-time-table small,.eve-footnote{font-size:11px;color:var(--muted);line-height:1.55}
+.eve-footnote{margin:0}
