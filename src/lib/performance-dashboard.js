@@ -1,5 +1,10 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+function hasSelectedOption(attempt) {
+  if (!Object.prototype.hasOwnProperty.call(attempt, 'selected_option')) return true;
+  return attempt.selected_option != null && String(attempt.selected_option).trim() !== '';
+}
+
 function startOfWeek(timestamp) {
   const date = new Date(timestamp);
   date.setHours(0, 0, 0, 0);
@@ -13,6 +18,7 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
   const subjectById = new Map(subjects.map((subject) => [subject.id, subject]));
   const cutoff = now - 42 * DAY_MS;
   const recentAttempts = attempts.filter((attempt) => {
+    if (!hasSelectedOption(attempt)) return false;
     const time = Date.parse(attempt.attempted_at);
     return Number.isFinite(time) && time >= cutoff && time <= now;
   });
