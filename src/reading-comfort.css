@@ -208,3 +208,64 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{
   background:#253b43;
 }
+
+
+/* Paleta Azul Bancário & Âmbar Quente — conforto visual para sessões prolongadas. */
+:root{
+  color-scheme:dark;
+  --bg:#142633;
+  --header:#102330;
+  --card:#1b3442;
+  --surface:#1a303d;
+  --surface-2:#213b49;
+  --accent:#d5a85d;
+  --border:#35515e;
+  --text:#e3edf0;
+  --muted:#a9bdc6;
+  --link:#e0b66d;
+  --reading-measure:64ch;
+}
+
+/* Mantém a hierarquia de leitura: marinho contido, texto suave e âmbar só como sinalização. */
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+header,.header,.topbar,.app-header{
+  background:var(--header);
+  border-color:var(--border);
+}
+.card,.panel,.surface,.lesson-section,.lesson-example,.lesson-quiz,
+.library-material-body,.eve-alert,.topic-body,.pomodoro-float{
+  background-color:var(--card);
+  border-color:var(--border);
+}
+.lesson-section,.lesson-example,.lesson-quiz,.library-material-body,
+.eve-alert,.topic-body,.glossary-list{
+  color:var(--text);
+}
+p,.lesson-intro,.lesson-section p,.lesson-example p,.topic-body p,
+.library-material-body > p,.briefing-markdown,.briefing-facts,
+.eve-section > p,.eve-section > ul,.eve-footnote,.quiz-explanation{
+  color:var(--text);
+}
+small,.muted,.hint,.library-note,.glossary-count,
+.pomodoro-float-foot,.pomodoro-sync-state{
+  color:var(--muted);
+}
+a,.link,.text-link{color:var(--link)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline-color:var(--link);
+}
+.glossary-search,.plan-topic-search,.plan-topic-status{
+  background:var(--surface-2);
+  border-color:var(--border);
+}
+.pomodoro-launcher{
+  background:#203946;
+  border-color:#405d69;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{
+  background:#294653;
+  border-color:#54717b;
+}
