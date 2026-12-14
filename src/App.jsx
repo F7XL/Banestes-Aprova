@@ -6,7 +6,7 @@ import {buildMockExam,calculateSubjectBreakdown,formatExamTime,remainingExamSeco
 import {createMockExamSyncRecord,readMockExamOutbox,writeMockExamOutbox,syncMockExamRecord} from './lib/mock-exam-sync.js';
 import { usePerformance } from './hooks/usePerformance.js';
 import { buildStudyCycle, advanceStudyCycle, recordTopicReview } from './lib/study-cycle.js';
-import { calculateAdaptiveStudyPlan, calculateAdaptiveDailyCapacity } from './lib/adaptive-study-plan.js';
+import { calculateAdaptiveStudyPlan, calculateAdaptiveDailyCapacity, calculateAdaptiveTargetHours } from './lib/adaptive-study-plan.js';
 import {createClient} from '@supabase/supabase-js';
 import {BookOpen,LayoutDashboard,Library,ClipboardList,Search,LogOut,ChevronDown,ChevronRight,CheckCircle2,Circle,FileText,Clock3,GraduationCap,Menu,X,ExternalLink,RefreshCw,Timer} from 'lucide-react';
 const URL=import.meta.env.VITE_SUPABASE_URL; const KEY=import.meta.env.VITE_SUPABASE_ANON_KEY;
