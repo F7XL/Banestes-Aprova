@@ -41,10 +41,11 @@ test('ranks repeated errors by topic and builds six weekly buckets', () => {
 test('converts mock results and recorded sessions into dashboard metrics', () => {
   const result = buildPerformanceDashboard({
     subjects, topics, questions, attempts: [],
-    mockHistory: [{ date: '2026-12-13T10:00:00.000Z', weighted: 77, maxWeight: 110 }],
+    mockHistory: [{ date: '2026-12-13T10:00:00.000Z', weighted: 7, earnedWeight: 77, maxWeight: 110 }],
     sessions: [{ started_at: '2026-12-13T09:00:00.000Z', duration_seconds: 3600, session_type: 'study' }],
     now,
   });
+  assert.equal(result.mockTrend[0].earnedWeight, 77);
   assert.equal(result.mockTrend[0].accuracy, 70);
   assert.equal(result.study.minutes, 60);
   assert.equal(result.study.sessionTypes.study, 1);
