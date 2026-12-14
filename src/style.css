@@ -191,3 +191,15 @@ a{color:var(--link)}
 .resource-card .primary{background:#8eaa9f;border-color:#8eaa9f;color:#142820}
 .resource-card .primary:hover{background:#a0b9af}
 @media(max-width:700px){.resource-card .resource-grid label.stat{padding:14px 15px}.resource-card .resource-grid input,.resource-card .resource-grid select{background:#17252c}}
+
+
+/* Atualidades: conteúdo editorial legível, sem exibir marcação Markdown ou JSON. */
+.briefing-markdown{display:grid;gap:9px;color:var(--text);line-height:1.72;overflow-wrap:anywhere}
+.briefing-markdown p{margin:0;color:var(--text)}
+.briefing-markdown h2,.briefing-markdown h3,.briefing-markdown h4{margin:10px 0 0;color:var(--text);line-height:1.35}
+.briefing-markdown h2{font-size:19px}.briefing-markdown h3{font-size:16px}.briefing-markdown h4{font-size:14px}
+.briefing-markdown strong,.briefing-facts strong{color:var(--text);font-weight:700}
+.briefing-list-item{padding-left:12px;color:var(--text);line-height:1.65}
+.briefing-spacer{height:3px}
+.briefing-facts{display:grid;gap:8px;margin:12px 0;padding-left:22px;color:var(--text);line-height:1.65}
+.briefing-facts time{color:var(--muted);font-size:12px;font-weight:700}
