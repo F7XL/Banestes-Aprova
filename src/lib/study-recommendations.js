@@ -13,7 +13,7 @@ export function summarizeTopicPerformance({ topics, subjects, questions, attempt
 
   for (const attempt of attempts) {
     if (!hasSelectedOption(attempt)) continue;
-    const topicId = questionTopics.get(attempt.question_id);
+    const topicId = attempt.topic_id || questionTopics.get(attempt.question_id);
     if (!topicId) continue;
     const timestamp = Date.parse(attempt.attempted_at);
     if (!Number.isFinite(timestamp) || timestamp < cutoff || timestamp > now) continue;
