@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 
 /** Keeps Supabase session and password-login state outside the application shell. */
+export function canApplyInitialSession(active, authEventReceived) {
+  return active && !authEventReceived;
+}
 export function useAuth(supabase, onInitError) {
   const [session, setSession] = useState(null);
   const [email, setEmail] = useState('');
@@ -15,23 +18,26 @@ export function useAuth(supabase, onInitError) {
     }
 
     let active = true;
+    let authEventReceived = false;
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      authEventReceived = true;
+      if (active) setSession(nextSession);
+    });
 
     supabase.auth.getSession()
       .then(({ data, error }) => {
-        if (!active) return;
+        if (!canApplyInitialSession(active, authEventReceived)) return;
         if (error) onInitError('Não foi possível recuperar a sessão: ' + error.message);
         setSession(data?.session || null);
       })
       .catch((error) => {
-        if (active) {
+        if (canApplyInitialSession(active, authEventReceived)) {
           onInitError('Falha ao recuperar a sessão: ' + (error?.message || 'erro inesperado'));
         }
       });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => setSession(nextSession));
-
     return () => {
       active = false;
       subscription.unsubscribe();
