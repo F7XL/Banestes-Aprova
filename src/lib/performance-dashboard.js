@@ -35,7 +35,7 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
   const weekly = new Map();
   for (const attempt of recentAttempts) {
     const question = questionById.get(attempt.question_id);
-    const topic = question && topicById.get(question.topic_id);
+    const topic = topicById.get(attempt.topic_id || question?.topic_id);
     const subject = topic && subjectById.get(topic.subject_id);
     if (!subject) continue;
     const subjectRow = bySubject.get(subject.id) || { subjectId: subject.id, name: subject.name, block: subject.exam_block, weight: Number(subject.weight) === 2 ? 2 : 1, total: 0, correct: 0 };
