@@ -1,0 +1,9 @@
+import { useState } from 'react';
+import { Search, ChevronDown } from 'lucide-react';
+import { glossaryTerms } from '../data/glossary-terms.js';
+
+export default function GlossaryMaterial(){
+ const [termQuery,setTermQuery]=useState('');
+ const filtered=glossaryTerms.filter(([term,definition])=>(term+' '+definition).toLocaleLowerCase('pt-BR').includes(termQuery.trim().toLocaleLowerCase('pt-BR')));
+ return <section className="library-glossary"><div className="section-head"><div><p className="eyebrow">CAPÍTULO 11 · CONSULTA RÁPIDA</p><h2>Glossário Bancário e Securitário</h2><p className="muted">Termos e significados organizados a partir da apostila. Use a busca para localizar um conceito.</p></div></div><div className="glossary-search"><Search size={17}/><input aria-label="Buscar termo no glossário" value={termQuery} onChange={event=>setTermQuery(event.target.value)} placeholder="Buscar termo, sigla ou significado..."/>{termQuery&&<button type="button" onClick={()=>setTermQuery('')}>Limpar</button>}</div><p className="glossary-count">{filtered.length} de {glossaryTerms.length} termos</p><div className="library-material-accordions glossary-list">{filtered.map(([term,definition])=><details name="app-exclusive-accordion" className="library-material" key={term}><summary><span className="library-material-heading"><b>{term}</b><small>Ver significado</small></span><ChevronDown className="library-material-chevron"/></summary><div className="library-material-body"><p>{definition}</p></div></details>)}{filtered.length===0&&<p className="muted">Nenhum termo encontrado. Tente outra palavra ou sigla.</p>}</div><p className="glossary-note">Nota de fidelidade à fonte: definições e ressalvas numéricas acima reproduzem a síntese da apostila. Itens sujeitos a atualização normativa — como limites do FGC, meta de inflação, prazo de ouvidoria e enquadramento de PEP — devem ser conferidos na legislação e nas fontes oficiais vigentes antes da prova.</p></section>;
+}
