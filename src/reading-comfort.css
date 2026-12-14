@@ -314,3 +314,52 @@ button.accent:hover,.btn-accent:hover{
   border-color:#6b5c43;
   color:#f0dfbf;
 }
+
+
+/* Padronização final: uma única referência âmbar, com variações por opacidade. */
+:root{
+  --amber:#c2a477;
+  --amber-rgb:194,164,119;
+  --accent:var(--amber);
+  --link:#d8c19d;
+}
+
+/* Banner e ícone usam a mesma referência; apenas a superfície recebe transparência. */
+.hero{
+  background:rgba(var(--amber-rgb),.13);
+  border-color:rgba(var(--amber-rgb),.38);
+  color:var(--text);
+}
+.hero h1{color:#f2eee7}
+.hero p:not(.eyebrow){color:#d8e0e2}
+.hero .eyebrow{color:var(--amber)}
+.hero-icon{
+  background:rgba(var(--amber-rgb),.16);
+  color:var(--amber);
+  border:1px solid rgba(var(--amber-rgb),.42);
+}
+
+/* Botões sólidos: mesma cor-base, texto marinho para contraste forte. */
+button.accent,.btn-accent{
+  background:var(--amber);
+  border-color:var(--amber);
+  color:#172a34;
+}
+button.accent:hover,.btn-accent:hover{
+  background:#cfb58d;
+  border-color:#cfb58d;
+  color:#142633;
+}
+
+/* Badges permanecem escuros; o âmbar aparece como tinta, contorno e leve superfície. */
+.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:rgba(var(--amber-rgb),.14);
+  border-color:rgba(var(--amber-rgb),.48);
+  color:#ead8b9;
+}
+
+/* Foco e links derivam da mesma família cromática, sem novos tons quentes. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline-color:var(--amber);
+}
+a,.link,.text-link{color:#d8c19d}
