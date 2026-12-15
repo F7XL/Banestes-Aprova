@@ -94,7 +94,11 @@ export function useAuth(supabase, onInitError) {
       setAuthError('Informe seu nome completo.');
       return { error: new Error('Nome inválido.') };
     }
-    if (signupPassword !== signupConfirmPassword) {\n      setAuthError('As senhas não coincidem.');\n      return { error: new Error('As senhas não coincidem.') };\n    }\n    if (String(signupPassword || '').length < 8) {
+    if (signupPassword !== signupConfirmPassword) {
+      setAuthError('As senhas não coincidem.');
+      return { error: new Error('As senhas não coincidem.') };
+    }
+    if (String(signupPassword || '').length < 8) {
       setAuthError('A senha precisa ter pelo menos 8 caracteres.');
       return { error: new Error('Senha muito curta.') };
     }
