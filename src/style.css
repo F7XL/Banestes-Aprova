@@ -296,3 +296,158 @@ a{color:var(--link)}
 .eve-time-table strong{font-size:19px;color:var(--text);font-variant-numeric:tabular-nums}
 .eve-time-table small,.eve-footnote{font-size:11px;color:var(--muted);line-height:1.55}
 .eve-footnote{margin:0}
+
+
+/* Tabela de desempenho do simulado: manter as quatro colunas dentro do card. */
+.mock-performance-table-wrap{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:hidden;
+}
+.mock-performance-table{
+  width:100%;
+  min-width:0!important;
+  table-layout:fixed;
+  border-collapse:collapse;
+}
+.mock-performance-table th,
+.mock-performance-table td{
+  min-width:0;
+  padding:10px 8px;
+  text-align:left;
+  vertical-align:middle;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.mock-performance-table th{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.3;
+}
+.mock-performance-table td{
+  color:var(--text);
+  font-size:12px;
+  line-height:1.4;
+}
+.mock-performance-table th:nth-child(1),
+.mock-performance-table td:nth-child(1){width:37%}
+.mock-performance-table th:nth-child(2),
+.mock-performance-table td:nth-child(2){width:16%;text-align:center}
+.mock-performance-table th:nth-child(3),
+.mock-performance-table td:nth-child(3){width:29%;text-align:center}
+.mock-performance-table th:nth-child(4),
+.mock-performance-table td:nth-child(4){width:18%;text-align:center}
+
+/* Em telas estreitas, o Pomodoro aberto vira um painel compacto dentro da viewport.
+   Na rota de simulado, o atalho minimizado é ocultado para não cobrir os dados. */
+@media(max-width:600px){
+  .app[data-page="mock"] .pomodoro-float-root.is-minimized{display:none}
+  .pomodoro-float-root.is-expanded{
+    position:fixed!important;
+    top:max(8px,env(safe-area-inset-top))!important;
+    right:8px!important;
+    bottom:auto!important;
+    left:8px!important;
+    z-index:1100;
+    width:auto;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+  }
+  .pomodoro-float{
+    width:min(360px,100%);
+    max-width:100%;
+    max-height:calc(100dvh - 16px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:11px 13px;
+    border-radius:14px;
+  }
+  .pomodoro-float-head b{font-size:13px}
+  .pomodoro-float-head>button{width:30px;height:30px}
+  .pomodoro-float-tabs{gap:4px;margin-top:8px}
+  .pomodoro-float-tabs button{min-height:32px;padding:6px 2px;font-size:9px}
+  .pomodoro-float-clock{width:100px;height:100px;margin:8px auto}
+  .pomodoro-float-clock strong{font-size:25px}
+  .pomodoro-float-controls{gap:6px}
+  .pomodoro-float-controls button{min-height:34px}
+  .pomodoro-float-controls .primary{padding:0 13px}
+  .pomodoro-float-controls .secondary{width:34px}
+  .pomodoro-float-notice{margin:7px 0 0;font-size:9px}
+  .pomodoro-details-toggle{margin-top:8px;padding:7px 0 2px;font-size:9px}
+  .pomodoro-float-foot{margin-top:8px;font-size:8px}
+  .mock-performance-table-wrap{padding:0;overflow:hidden}
+  .mock-performance-table th,
+  .mock-performance-table td{padding:8px 5px}
+  .mock-performance-table th{font-size:9px;letter-spacing:-.1px}
+  .mock-performance-table td{font-size:10px}
+}
+@media(max-width:380px){
+  .mock-performance-table th,
+  .mock-performance-table td{padding-inline:4px}
+  .mock-performance-table th{font-size:8.5px}
+  .mock-performance-table td{font-size:9.5px}
+  .mock-performance-table th:nth-child(1),
+  .mock-performance-table td:nth-child(1){width:35%}
+  .mock-performance-table th:nth-child(2),
+  .mock-performance-table td:nth-child(2){width:17%}
+  .mock-performance-table th:nth-child(3),
+  .mock-performance-table td:nth-child(3){width:30%}
+  .mock-performance-table th:nth-child(4),
+  .mock-performance-table td:nth-child(4){width:18%}
+}
+
+
+/* Pomodoro mobile: painel flutuante compacto, sem anel e com área segura para o atalho. */
+@media(max-width:600px){
+  .app{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
+  .pomodoro-float-root{
+    position:fixed!important;
+    right:12px!important;
+    bottom:calc(12px + env(safe-area-inset-bottom, 0px))!important;
+    left:auto!important;
+    top:auto!important;
+    z-index:1100;
+  }
+  .pomodoro-float-root.is-expanded{
+    top:max(8px,env(safe-area-inset-top, 0px))!important;
+    right:8px!important;
+    bottom:auto!important;
+    left:8px!important;
+    width:auto;
+  }
+  .pomodoro-float{
+    width:min(350px,100%);
+    padding:10px 12px;
+    border-radius:14px;
+  }
+  .pomodoro-float-head>div{gap:2px}
+  .pomodoro-float-head b{font-size:12px}
+  .pomodoro-float-tabs{margin-top:7px;gap:4px}
+  .pomodoro-float-tabs button{min-height:34px;padding:6px 2px;font-size:10px}
+  .pomodoro-float-clock{
+    width:auto;
+    height:auto;
+    min-height:0;
+    margin:9px auto 10px;
+  }
+  .pomodoro-float-clock svg{display:none}
+  .pomodoro-float-clock>div{position:static;display:flex;flex-direction:row;justify-content:center;align-items:baseline;gap:8px}
+  .pomodoro-float-clock strong{font-size:34px;line-height:1.15;letter-spacing:-1.5px}
+  .pomodoro-float-clock small{font-size:10px;margin:0}
+  .pomodoro-float-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+  .pomodoro-float-controls button{min-height:40px}
+  .pomodoro-float-controls .primary{width:100%;padding:0 12px}
+  .pomodoro-float-controls .secondary{width:auto;min-width:40px;padding:0 10px}
+  .pomodoro-reset-button span{font-size:11px}
+  .pomodoro-details-toggle{margin-top:8px;padding:8px 0 2px;font-size:10px}
+  .pomodoro-float-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-top:8px;font-size:9px;line-height:1.35}
+  .pomodoro-float-details{padding-top:8px}
+}
+@media(max-width:380px){
+  .pomodoro-float{padding:9px 10px}
+  .pomodoro-float-clock strong{font-size:31px}
+  .pomodoro-float-tabs button{font-size:9px}
+}
