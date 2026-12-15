@@ -128,3 +128,292 @@
   .landing-faq-list summary { font-size: 13px; }
   .landing-cta-panel p { font-size: 13px; }
 }
+
+
+/* Conversão: hierarquia, clareza de disponibilidade e leitura */
+.landing-hero h1 { max-width: 680px; }
+.landing-hero-copy { max-width: 650px; }
+.landing-lead { max-width: 590px; }
+.landing-hero-actions { gap: 14px; }
+.landing-secondary-button {
+  border: 1px solid #62798a;
+  background: transparent;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #d9e3e9;
+}
+.landing-secondary-button:hover { border-color: #9fc2d7; background: #263b4c; }
+.landing-visual-caption {
+  margin: 13px 4px 0;
+  color: #9eacb6;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: right;
+}
+.landing-first-course {
+  padding-top: 82px;
+  padding-bottom: 82px;
+  grid-template-columns: minmax(0, 1fr) 370px;
+}
+.landing-first-course .landing-exams-copy { max-width: 650px; }
+.landing-first-course .landing-exams-copy h2 { max-width: 620px; }
+.landing-first-course .landing-exam-card { align-self: stretch; }
+.landing-course-facts { display: grid; gap: 11px; margin-top: 25px; }
+.landing-course-facts span { display: flex; align-items: center; gap: 10px; color: #d5e0e7; font-size: 14px; }
+.landing-course-facts svg { color: #9fc8b5; flex: none; }
+.landing-first-course .landing-exam-card h3 { margin-bottom: 3px; }
+.landing-first-course .landing-exam-card > p { margin-bottom: 17px; color: #c4d0d8; font-size: 14px; }
+.landing-course-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b8d6e7 !important;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.landing-course-link:hover { color: #fff !important; }
+.landing-access-note {
+  display: block;
+  border-top: 1px solid #4a6072;
+  margin-top: 20px;
+  padding-top: 14px;
+  color: #b5c3cd;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.landing-method-points > div { gap: 15px; }
+.landing-step-number {
+  width: 31px;
+  height: 31px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid #557286;
+  border-radius: 9px;
+  color: #b7d5e5;
+  font: 800 11px Manrope, sans-serif;
+}
+.landing-availability-note {
+  margin: 20px 0 0;
+  color: #b4c1ca;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.landing-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-end;
+  color: #9eacb6;
+  font-size: 11px;
+  text-align: right;
+}
+.landing-login-foot { line-height: 1.6; text-align: center; }
+.landing-page a:focus-visible,
+.landing-page button:focus-visible,
+.landing-page summary:focus-visible {
+  outline: 3px solid #a8cfe3;
+  outline-offset: 3px;
+}
+@media (max-width: 950px) {
+  .landing-first-course { grid-template-columns: minmax(0, 1fr) 320px; gap: 35px; }
+}
+@media (max-width: 700px) {
+  .landing-hero-inner { gap: 42px; }
+  .landing-hero h1 { max-width: 100%; }
+  .landing-hero-actions { align-items: stretch; flex-direction: column; }
+  .landing-hero-actions > * { width: 100%; }
+  .landing-secondary-button { justify-content: center; }
+  .landing-visual-caption { text-align: left; }
+  .landing-first-course { grid-template-columns: 1fr; padding-top: 70px; padding-bottom: 70px; }
+  .landing-first-course .landing-exam-card { max-width: none; }
+  .landing-course-facts span { font-size: 13px; }
+  .landing-footer-meta { align-items: flex-start; text-align: left; width: 100%; }
+}
+
+
+/* TRILORA identity refresh — journey motif, deep petrol and warm amber. */
+.landing-page{
+  --lp-bg:#101f26;
+  --lp-header:#0d1a20;
+  --lp-card:#1b3038;
+  --lp-card-2:#172a32;
+  --lp-blue:#d7a957;
+  --lp-text:#edf2ef;
+  --lp-muted:#b5c2bd;
+  --lp-line:#344b50;
+  --lp-amber:#d7a957;
+  --lp-amber-soft:#f0cc83;
+  --lp-petrol:#17343a;
+  background:var(--lp-bg);
+  color:var(--lp-text);
+}
+.landing-header{background:rgba(13,26,32,.96);border-bottom-color:#344b50}
+.trilora-brand{color:#f0f3ee}
+.trilora-brand img{filter:drop-shadow(0 4px 12px #d7a95722)}
+.landing-nav>a,.landing-login-link{color:#c0cbc5}
+.landing-header-cta,.landing-primary{
+  border-color:#e2b968;background:#d7a957;color:#18251f;
+  border-radius:9px;box-shadow:0 7px 22px #d7a95720;
+}
+.landing-header-cta:hover,.landing-primary:hover{background:#edc77b;border-color:#edc77b;color:#18251f}
+.landing-hero{
+  background:
+    radial-gradient(ellipse at 82% 36%,#d7a95712,transparent 34%),
+    linear-gradient(116deg,#101f26 0%,#17343a 58%,#1b3a3d 100%);
+}
+.landing-hero h1,.landing-section-heading h2,.landing-method-copy h2,.landing-faq-heading h2,.landing-exams-copy h2,.landing-cta-panel h2{color:#f0f3ee}
+.landing-hero h1 em,.landing-section-heading h2 em,.landing-method-copy h2 em,.landing-faq-heading h2 em,.landing-exams-copy h2 em,.landing-cta-panel h2 em{color:var(--lp-amber-soft)}
+.landing-overline,.landing-kicker{color:#e4bd72}
+.landing-overline span{background:var(--lp-amber)}
+.landing-trust-note svg,.landing-secondary svg{color:var(--lp-amber-soft)}
+.landing-visual{max-width:570px}
+.trilora-product-preview{
+  border:1px solid #61706a;border-radius:15px;background:#f2f4ef;
+  box-shadow:0 32px 90px #07131199;overflow:hidden;
+}
+.visual-window-top{background:#e6e9e2;color:#65736d}
+.preview-app-shell{display:grid;grid-template-columns:145px minmax(0,1fr);min-height:365px;background:#f5f6f1;color:#203238}
+.preview-sidebar{display:flex;flex-direction:column;gap:10px;padding:17px 11px;background:#18343a;color:#dce5de}
+.preview-brand{display:flex;align-items:center;gap:7px;margin-bottom:19px;font:800 14px Manrope,sans-serif}
+.preview-brand img{width:23px;height:23px}
+.preview-sidebar>small{font-size:7px;letter-spacing:1px;font-weight:800;color:#aabdb3;margin:0 0 2px 4px}
+.preview-sidebar>span{display:flex;align-items:center;gap:7px;padding:9px 8px;border-radius:7px;font-size:9px;color:#c2d0c8}
+.preview-sidebar>span.active{background:#294b4a;color:#f2d18e;box-shadow:inset 2px 0 #d7a957}
+.preview-sidebar-course{display:grid;gap:4px;margin-top:auto;padding:10px 8px;border-top:1px solid #3a5757}
+.preview-sidebar-course b{font-size:9px;color:#f0d39a}
+.preview-sidebar-course small{font-size:8px;color:#b9c9c0}
+.preview-main{min-width:0;padding:19px 20px 16px}
+.preview-main-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid #dfe5dc}
+.preview-main-head>div{display:grid;gap:4px}
+.preview-main-head small{font-size:7px;letter-spacing:.8px;font-weight:800;color:#788780}
+.preview-main-head b{font:800 17px Manrope;color:#1e3335}
+.preview-main-head>span{font-size:7px;letter-spacing:.6px;font-weight:800;color:#75551e;background:#f4e6c7;border-radius:99px;padding:6px 8px;white-space:nowrap}
+.preview-welcome{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:17px 0 14px}
+.preview-welcome>div:first-child{display:grid;gap:4px}
+.preview-welcome small{font-size:7px;letter-spacing:.8px;font-weight:800;color:#8a7652}
+.preview-welcome b{font:800 18px Manrope;color:#203638}
+.preview-welcome p{margin:0;font-size:8px;color:#7d8982;line-height:1.5}
+.preview-target{width:36px;height:36px;flex:none;border-radius:10px;background:#f3e8d0;color:#8b692e;display:grid;place-items:center}
+.preview-route-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0 8px}
+.preview-route-title b{font:800 10px Manrope;color:#304543}
+.preview-route-title small{font-size:6px;letter-spacing:.7px;font-weight:800;color:#8a968e}
+.preview-subject{display:flex;align-items:center;gap:9px;padding:9px;margin-bottom:6px;border:1px solid #e0e5dc;border-radius:8px;background:#fff}
+.preview-subject>span:nth-child(2){display:grid;gap:3px;flex:1;min-width:0}
+.preview-subject b{font:700 9px Manrope;color:#2b403e}
+.preview-subject small{font-size:7px;color:#859189}
+.preview-subject>svg{color:#9aa49d;flex:none}
+.preview-subject-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:#e6efea;color:#3e7061;flex:none}
+.preview-subject-icon.amber{background:#f7edd9;color:#946c2e}
+.preview-next-step{display:grid;gap:5px;margin-top:11px;padding:10px;border-radius:8px;background:#e9eee7}
+.preview-next-step>span{font-size:6px;letter-spacing:.9px;font-weight:800;color:#897348}
+.preview-next-step>b{font:700 9px Manrope;color:#334641}
+.preview-next-step>i{height:4px;border-radius:9px;background:#d4ddd4;overflow:hidden}
+.preview-next-step>i>span{display:block;width:42%;height:100%;background:#d7a957;border-radius:9px}
+.landing-visual-caption{max-width:480px;margin:12px auto 0;text-align:center;color:#aebdb4;font-size:10px;line-height:1.6}
+.visual-float{background:#203b3d;border-color:#526c60}
+.visual-float>div{background:#345751;color:#f0cf8d}
+.landing-intro-section,.landing-exams-section{position:relative}
+.landing-feature-card{position:relative;background:linear-gradient(145deg,#1d353b,#172b32);border-color:#38514f;border-radius:13px;overflow:hidden}
+.landing-feature-card:after{content:"";position:absolute;left:21px;right:21px;bottom:0;height:2px;background:linear-gradient(90deg,var(--lp-amber),transparent 78%);opacity:.72}
+.landing-feature-icon{color:var(--lp-amber-soft)}
+.landing-feature-icon span{color:#b59a65}
+.landing-feature-route .landing-feature-card{min-height:214px}
+.landing-feature-route .landing-feature-card:nth-child(2):before,
+.landing-feature-route .landing-feature-card:nth-child(3):before,
+.landing-feature-route .landing-feature-card:nth-child(4):before{
+  content:"";position:absolute;left:-15px;top:39px;width:15px;border-top:1px dashed #b58d4d;opacity:.65
+}
+.landing-method-section{background:#12272d}
+.landing-method-inner{position:relative}
+.landing-method-points{position:relative}
+.landing-journey-track:before{content:"";position:absolute;left:16px;top:17px;bottom:20px;width:1px;background:linear-gradient(#d7a957,#55746a 70%,transparent)}
+.landing-journey-track>div{position:relative;gap:15px}
+.landing-method-points .landing-step-number{width:34px;height:34px;flex:none;display:grid;place-items:center;padding:0;border:1px solid #8e7448;border-radius:50%;background:#203a3b;color:#f0cd88;font-size:10px}
+.landing-method-points b{color:#edf2ed}
+.landing-method-points small{color:#b7c4bc}
+.landing-edital-card{background:linear-gradient(145deg,#1d3b3d,#182f35);border-color:#52675a}
+.landing-edital-top,.landing-edital-title small{color:#e3bd74}
+.landing-edital-row{border-color:#3a5552}
+.landing-edital-row>span{background:#314d48;color:#f0ce8b;border:1px solid #64745a}
+.landing-edital-row>svg{color:#d7a957}
+.landing-exams-section{background:transparent}
+.landing-exam-card{background:linear-gradient(145deg,#244244,#1b3438);border-color:#66745d}
+.landing-exam-tag{color:#f0d08f}
+.landing-exam-symbol{background:#d7a957;color:#1d2a22}
+.landing-course-link{display:flex;align-items:center;gap:8px;color:#f0cd88;font-size:12px;font-weight:800}
+.landing-access-note{display:block;margin-top:15px;color:#b8c5bd;font-size:10px;line-height:1.6}
+.landing-audience-section,.landing-faq-section{background:#162d33;border-color:#354d4d}
+.landing-audience-grid article{background:#1c363b;border-color:#405956;border-radius:12px}
+.landing-audience-grid article>div{background:#2c4b48;color:#f0cd88}
+.landing-audience-grid h3{color:#edf2ed}
+.landing-audience-grid p{color:#b7c4bc}
+.landing-availability-note{color:#d1c19c}
+.landing-faq-list{border-color:#405a55}
+.landing-faq-list details{border-color:#405a55}
+.landing-faq-list summary{color:#edf2ed}
+.landing-faq-list summary svg{color:#e2bd78}
+.landing-faq-list details p{color:#bdc8c1}
+.landing-cta-panel{background:linear-gradient(115deg,#244244,#173238);border-color:#66745d}
+.landing-footer{background:#0d1a20;border-color:#344b50}
+.landing-login-modal{background:#1c3439;border-color:#52685d}
+.landing-login-modal input{background:#14292e;border-color:#52685d}
+.landing-login-modal input:focus{border-color:#e0bb70;box-shadow:0 0 0 3px #d7a95722}
+.landing-login-foot svg{color:#e0bb70}
+.landing-page a:focus-visible,.landing-page button:focus-visible,.landing-page summary:focus-visible{outline:2px solid #e7c47e;outline-offset:3px}
+@media(max-width:700px){
+  .preview-app-shell{grid-template-columns:1fr}
+  .preview-sidebar{display:none}
+  .preview-main{padding:16px 14px}
+  .preview-main-head b{font-size:15px}
+  .preview-welcome b{font-size:16px}
+  .preview-main-head>span{font-size:6px}
+  .landing-visual{max-width:480px}
+}
+@media(max-width:390px){
+  .preview-main-head>span{display:none}
+  .preview-subject{padding:8px}
+  .preview-subject b{font-size:8px}
+}
+
+
+/* TRILORA motion system — ambient, restrained and consistent with the journey identity. */
+@keyframes trilora-landing-enter{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes trilora-glow{
+  0%,100%{opacity:.45;transform:scale(.96)}
+  50%{opacity:.8;transform:scale(1.04)}
+}
+.landing-page .landing-hero-copy{animation:trilora-landing-enter .7s cubic-bezier(.2,.7,.25,1) both}
+.landing-page .landing-visual{animation:trilora-landing-enter .85s .12s cubic-bezier(.2,.7,.25,1) both}
+.landing-page .landing-hero:after{
+  content:"";position:absolute;pointer-events:none;width:420px;height:420px;right:4%;top:4%;
+  border-radius:50%;background:radial-gradient(circle,#d7a95713 0%,transparent 68%);
+  animation:trilora-glow 8s ease-in-out infinite;
+}
+.landing-page .landing-feature-card,.landing-page .landing-exam-card,
+.landing-page .landing-audience-grid article,.landing-page .landing-edital-card,
+.landing-page .landing-cta-panel{
+  transition:transform .25s cubic-bezier(.2,.7,.25,1),border-color .25s ease,box-shadow .25s ease;
+}
+.landing-page .landing-feature-card:hover,.landing-page .landing-exam-card:hover,
+.landing-page .landing-audience-grid article:hover,.landing-page .landing-edital-card:hover{
+  transform:translateY(-4px);border-color:#9b865b;box-shadow:0 18px 38px #07131145;
+}
+.landing-page .landing-primary,.landing-page .landing-secondary-button,
+.landing-page .landing-header-cta,.landing-page .landing-nav>a,.landing-page .landing-login-link{
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.landing-page .landing-primary:hover,.landing-page .landing-header-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px #d7a95730}
+.landing-page .landing-secondary-button:hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){
+  .landing-page *, .landing-page *:before,.landing-page *:after{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important
+  }
+  .landing-page .landing-feature-card:hover,.landing-page .landing-exam-card:hover,
+  .landing-page .landing-audience-grid article:hover,.landing-page .landing-edital-card:hover,
+  .landing-page .landing-primary:hover,.landing-page .landing-header-cta:hover{transform:none!important}
+}
