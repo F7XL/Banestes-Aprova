@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, BrainCircuit, CalendarDays, ChartNoAxesCombined, Check, ChevronRight, ClipboardCheck, GraduationCap, LockKeyhole, Menu, PlayCircle, ShieldCheck, Target, X } from 'lucide-react';
-import './landing-page.css';
+import '../landing-page.css';
 
 const features = [
   { icon: CalendarDays, title: 'Planejamento de estudos', text: 'Organize sua rotina e saiba quais assuntos priorizar em cada etapa da preparação.' },
