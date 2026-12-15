@@ -143,17 +143,17 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
       <section className="landing-audience-section" id="para-quem">
         <div className="landing-audience-inner">
           <div className="landing-section-heading">
-            <span className="landing-kicker">UMA PLATAFORMA EM EXPANSÃO</span>
-            <h2>Preparação para diferentes <em>objetivos.</em></h2>
-            <p>A TRILORA está sendo estruturada para receber novos percursos. Neste momento, o primeiro percurso apresentado é o Banestes 2026.</p>
+            <span className="landing-kicker">PLANOS FUTUROS DA PLATAFORMA</span>
+            <h2>Novos concursos poderão chegar <em>mais adiante.</em></h2>
+            <p>Estas são áreas que poderão fazer parte da TRILORA no futuro. Ainda não há percursos disponíveis para elas; atualmente, a preparação apresentada é a do Banestes 2026.</p>
           </div>
           <div className="landing-audience-grid">
-            <article><div><GraduationCap size={21}/></div><h3>Concursos bancários</h3><p>Uma das áreas contempladas na expansão planejada da plataforma.</p></article>
-            <article><div><ShieldCheck size={21}/></div><h3>Carreiras policiais</h3><p>Possibilidade de novos percursos para editais da área de segurança pública.</p></article>
-            <article><div><FileText size={21}/></div><h3>Área administrativa</h3><p>Possibilidade de preparação para cargos em órgãos e instituições.</p></article>
-            <article><div><ChartNoAxesCombined size={21}/></div><h3>Outras oportunidades</h3><p>Novos percursos poderão ser apresentados conforme a expansão.</p></article>
+            <article><div><GraduationCap size={21}/></div><h3>Concursos bancários</h3><p>Área considerada para possíveis percursos futuros. Ainda não disponível.</p></article>
+            <article><div><ShieldCheck size={21}/></div><h3>Carreiras policiais</h3><p>Possibilidade de inclusão futura. Nenhum percurso desta área está disponível no momento.</p></article>
+            <article><div><FileText size={21}/></div><h3>Área administrativa</h3><p>Possibilidade de inclusão futura. Nenhum percurso desta área está disponível no momento.</p></article>
+            <article><div><ChartNoAxesCombined size={21}/></div><h3>Outras oportunidades</h3><p>Outras áreas poderão ser avaliadas futuramente, sem previsão de lançamento.</p></article>
           </div>
-          <p className="landing-availability-note">As áreas acima indicam objetivos de expansão; não representam cursos atualmente disponíveis.</p>
+          <p className="landing-availability-note">Importante: as áreas acima são apenas possibilidades futuras. Não estão abertas para estudo e não há data anunciada para disponibilização.</p>
         </div>
       </section>
 
