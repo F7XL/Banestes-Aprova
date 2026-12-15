@@ -81,7 +81,7 @@ export function useAuth(supabase, onInitError) {
     }
   }
 
-  async function signUp(event, { displayName, username, signupEmail, signupPassword }) {
+  async function signUp(event, { displayName, username, signupEmail, signupPassword, signupConfirmPassword }) {
     event.preventDefault();
     if (!supabase || signingIn.current) return { error: new Error('Autenticação indisponível.') };
 
@@ -94,7 +94,7 @@ export function useAuth(supabase, onInitError) {
       setAuthError('Informe seu nome completo.');
       return { error: new Error('Nome inválido.') };
     }
-    if (String(signupPassword || '').length < 8) {
+    if (signupPassword !== signupConfirmPassword) {\n      setAuthError('As senhas não coincidem.');\n      return { error: new Error('As senhas não coincidem.') };\n    }\n    if (String(signupPassword || '').length < 8) {
       setAuthError('A senha precisa ter pelo menos 8 caracteres.');
       return { error: new Error('Senha muito curta.') };
     }
