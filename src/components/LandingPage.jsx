@@ -27,7 +27,7 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
   const [signupName, setSignupName] = useState('');
   const [signupUsername, setSignupUsername] = useState('');
   const [signupEmail, setSignupEmail] = useState('');
-  const [signupPassword, setSignupPassword] = useState('');
+  const [signupPassword, setSignupPassword] = useState('');\n  const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -219,11 +219,12 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
           <label>Senha<input type="password" value={password} onChange={event => setPassword(event.target.value)} required autoComplete="current-password"/></label>
           {(authError || error) && <div className="landing-login-error" role="alert">{authError || error}</div>}
           <button className="landing-primary login-submit" type="submit" disabled={authBusy || !canSignIn}>{authBusy ? 'Entrando…' : 'Entrar na plataforma'} <ArrowRight size={17}/></button>
-        </form> : <form onSubmit={event => signUp(event, {displayName:signupName,username:signupUsername,signupEmail,signupPassword})}>
+        </form> : <form onSubmit={event => signUp(event, {displayName:signupName,username:signupUsername,signupEmail,signupPassword,signupConfirmPassword})}>
           <label>Nome completo<input type="text" value={signupName} onChange={event => setSignupName(event.target.value)} required minLength={2} autoComplete="name" placeholder="Como podemos chamar você?"/></label>
           <label>Nome de usuário<input type="text" value={signupUsername} onChange={event => setSignupUsername(event.target.value)} required minLength={3} maxLength={20} pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,19}" autoComplete="username" placeholder="Ex.: joaosilva26"/><small>3 a 20 caracteres. Letras sem acento, números, ponto, hífen ou sublinhado.</small></label>
           <label>E-mail<input type="email" value={signupEmail} onChange={event => setSignupEmail(event.target.value)} required autoComplete="email" placeholder="voce@gmail.com"/></label>
           <label>Senha<input type="password" value={signupPassword} onChange={event => setSignupPassword(event.target.value)} required minLength={8} autoComplete="new-password" placeholder="Mínimo de 8 caracteres"/></label>
+          <label>Confirmar senha<input type="password" value={signupConfirmPassword} onChange={event => setSignupConfirmPassword(event.target.value)} required minLength={8} autoComplete="new-password" placeholder="Digite a senha novamente"/></label>
           {(authError || error) && <div className="landing-login-error" role="alert">{authError || error}</div>}
           {authNotice && <div className="landing-login-success" role="status">{authNotice}</div>}
           <button className="landing-primary login-submit" type="submit" disabled={authBusy || !canSignIn}>{authBusy ? 'Criando conta…' : 'Criar minha conta'} <ArrowRight size={17}/></button>
