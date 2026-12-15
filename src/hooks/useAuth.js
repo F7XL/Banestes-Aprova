@@ -17,6 +17,9 @@ export function useAuth(supabase, onInitError) {
   const [usernameBusy, setUsernameBusy] = useState(false);
   const [usernameError, setUsernameError] = useState('');
   const [usernameNotice, setUsernameNotice] = useState('');
+  const [passwordBusy, setPasswordBusy] = useState(false);
+  const [passwordError, setPasswordError] = useState('');
+  const [passwordNotice, setPasswordNotice] = useState('');
   const signingIn = useRef(false);
 
   useEffect(() => {
@@ -186,6 +189,22 @@ export function useAuth(supabase, onInitError) {
     }
   }
 
+  async function changePassword(currentPassword, newPassword, confirmPassword) {
+    if (!supabase || !session?.user?.email) return { error: new Error('Sessão inválida. Entre novamente.') };
+    if (!currentPassword) { setPasswordError('Informe sua senha atual.'); setPasswordNotice(''); return { error: new Error('Senha atual obrigatória.') }; }
+    if (String(newPassword || '').length < 8) { setPasswordError('A nova senha precisa ter pelo menos 8 caracteres.'); setPasswordNotice(''); return { error: new Error('Nova senha muito curta.') }; }
+    if (newPassword !== confirmPassword) { setPasswordError('A nova senha e a confirmação não coincidem.'); setPasswordNotice(''); return { error: new Error('As senhas não coincidem.') }; }
+    if (currentPassword === newPassword) { setPasswordError('A nova senha precisa ser diferente da senha atual.'); setPasswordNotice(''); return { error: new Error('A senha nova deve ser diferente.') }; }
+    setPasswordBusy(true); setPasswordError(''); setPasswordNotice('');
+    try {
+      const { error: verifyError } = await supabase.auth.signInWithPassword({ email: session.user.email, password: currentPassword });
+      if (verifyError) { setPasswordError('Senha atual incorreta. Confira e tente novamente.'); return { error: verifyError }; }
+      const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+      if (updateError) { setPasswordError(updateError.message?.toLowerCase().includes('weak') ? 'A nova senha não atende aos requisitos de segurança.' : 'Não foi possível alterar a senha. Tente novamente.'); return { error: updateError }; }
+      setPasswordNotice('Senha alterada com sucesso.'); return { data: true };
+    } catch (error) { setPasswordError('Ocorreu um erro ao alterar a senha. Tente novamente.'); return { error }; }
+    finally { setPasswordBusy(false); }
+  }
   async function signOut() {
     if (!supabase) return { error: new Error('Serviço de autenticação indisponível.') };
     setAuthError('');
@@ -202,5 +221,6 @@ export function useAuth(supabase, onInitError) {
   return {
     session, email, setEmail, password, setPassword, authBusy, authError, authNotice,
     signIn, signUp, signOut, setUsername, usernameBusy, usernameError, usernameNotice,
+    changePassword, passwordBusy, passwordError, passwordNotice,
   };
 }
