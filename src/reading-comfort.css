@@ -363,3 +363,87 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   outline-color:var(--amber);
 }
 a,.link,.text-link{color:#d8c19d}
+
+/* Paleta alternativa: azul-ardósia e sálvia fria, sem acentos âmbar.
+   Cores dessaturadas e superfícies próximas reduzem contraste ambiental,
+   preservando contraste textual e estados interativos perceptíveis. */
+:root{
+  color-scheme:dark;
+  --bg:#18272d;
+  --header:#152329;
+  --card:#21343b;
+  --surface:#1e3037;
+  --surface-2:#263b42;
+  --accent:#789f96;
+  --border:#3a5056;
+  --text:#e0e9e7;
+  --muted:#aebfbd;
+  --link:#a4c9bf;
+  --sage-rgb:120,159,150;
+  --reading-measure:64ch;
+}
+
+/* Superfícies frias, sem preto absoluto nem áreas cromáticas saturadas. */
+body{background:var(--bg);color:var(--text)}
+header,.header,.topbar,.app-header{
+  background:var(--header);
+  border-color:var(--border);
+}
+.card,.panel,.surface,.lesson-section,.lesson-example,.lesson-quiz,
+.library-material-body,.eve-alert,.topic-body,.pomodoro-float{
+  background-color:var(--card);
+  border-color:var(--border);
+}
+
+/* Banner principal e ícone compartilham o mesmo verde-sálvia discreto. */
+.hero{
+  background:rgba(var(--sage-rgb),.13);
+  border:1px solid rgba(var(--sage-rgb),.34);
+  color:var(--text);
+}
+.hero h1{color:#e8f0ed}
+.hero p:not(.eyebrow){color:#c7d6d2}
+.hero .eyebrow{color:#a8c9bf}
+.hero-icon{
+  background:rgba(var(--sage-rgb),.16);
+  border:1px solid rgba(var(--sage-rgb),.38);
+  color:#b5d2ca;
+}
+
+/* Acentos interativos: superfície sálvia média e texto escuro para legibilidade. */
+button.accent,.btn-accent{
+  background:#8eafa5;
+  border-color:#8eafa5;
+  color:#172a30;
+}
+button.accent:hover,.btn-accent:hover{
+  background:#a1beb5;
+  border-color:#a1beb5;
+  color:#14252b;
+}
+.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:rgba(var(--sage-rgb),.14);
+  border-color:rgba(var(--sage-rgb),.42);
+  color:#c6ddd6;
+}
+
+/* Links, foco e controles usam a mesma família fria; foco continua evidente. */
+a,.link,.text-link{color:var(--link)}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,summary:focus-visible{
+  outline:2px solid #a4c9bf;
+  outline-offset:3px;
+}
+.glossary-search,.plan-topic-search,.plan-topic-status{
+  background:var(--surface-2);
+  border-color:var(--border);
+}
+.pomodoro-launcher{
+  background:#263d43;
+  border-color:#45615f;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{
+  background:#304a4e;
+  border-color:#5b7771;
+}
+
