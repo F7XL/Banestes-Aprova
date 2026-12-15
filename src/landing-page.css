@@ -417,3 +417,19 @@
   .landing-page .landing-audience-grid article:hover,.landing-page .landing-edital-card:hover,
   .landing-page .landing-primary:hover,.landing-page .landing-header-cta:hover{transform:none!important}
 }
+
+
+/* Cadastro e autenticação por nome de usuário */
+.landing-auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:0 0 18px;border:1px solid #ffffff18;border-radius:12px;background:#0b1718}
+.landing-auth-switch button{border:0;border-radius:9px;padding:10px 12px;background:transparent;color:#aebcba;font:inherit;font-weight:650;cursor:pointer}
+.landing-auth-switch button.active{background:#d7ad63;color:#142b32;box-shadow:0 3px 12px #0002}
+.landing-login-modal form label small{display:block;margin-top:6px;color:#9eaeaa;font-size:12px;line-height:1.45}
+.landing-login-success{padding:11px 13px;border:1px solid #65a88966;border-radius:10px;background:#173b2e;color:#c5f0d8;font-size:13px;line-height:1.5}
+.landing-login-modal{max-height:min(90vh,820px);overflow-y:auto}
+@media(max-width:600px){.landing-login-modal{max-height:calc(100dvh - 24px);padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){.landing-auth-switch button{transition:none}}
+
+/* Alternância contextual entre login e cadastro, sem duplicar opções. */
+.landing-auth-alternate{margin-top:18px;text-align:center;color:#aebcba;font-size:13px;line-height:1.5}
+.landing-auth-alternate button{border:0;background:none;padding:2px 4px;color:#e0bb70;font-weight:800}
+.landing-auth-alternate button:hover{text-decoration:underline}

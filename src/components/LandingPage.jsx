@@ -21,8 +21,14 @@ function Brand({ compact = false }) {
   </a>;
 }
 
-export default function LandingPage({ email, setEmail, password, setPassword, authBusy, authError, error, signIn, canSignIn }) {
+export default function LandingPage({ email, setEmail, password, setPassword, authBusy, authError, authNotice, error, signIn, signUp, canSignIn }) {
   const [loginOpen, setLoginOpen] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
+  const [signupName, setSignupName] = useState('');
+  const [signupUsername, setSignupUsername] = useState('');
+  const [signupEmail, setSignupEmail] = useState('');
+  const [signupPassword, setSignupPassword] = useState('');
+  const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -32,7 +38,8 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [loginOpen]);
 
-  const openLogin = () => { setMobileOpen(false); setLoginOpen(true); };
+  const openLogin = () => { setMobileOpen(false); setAuthMode('login'); setLoginOpen(true); };
+  const openSignup = () => { setMobileOpen(false); setAuthMode('signup'); setLoginOpen(true); };
 
   return <div className="landing-page" id="inicio">
     <header className="landing-header">
@@ -44,7 +51,6 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
           <a href="#como-funciona" onClick={() => setMobileOpen(false)}>Como funciona</a>
           <a href="#recursos" onClick={() => setMobileOpen(false)}>Recursos</a>
           <a href="#para-quem" onClick={() => setMobileOpen(false)}>Para quem</a>
-          <button className="landing-login-link" onClick={openLogin}>Já tenho conta</button>
           <button className="landing-header-cta" onClick={openLogin}>Entrar <ArrowRight size={16}/></button>
         </nav>
       </div>
@@ -175,7 +181,7 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
             <details><summary>O que é a TRILORA?<HelpCircle size={17}/></summary><p>É uma plataforma digital de preparação para concursos, que reúne recursos de planejamento, conteúdo, questões e simulados em percursos de estudo.</p></details>
             <details><summary>Qual percurso está disponível atualmente?<HelpCircle size={17}/></summary><p>O primeiro percurso apresentado é o de Técnico Bancário do Banestes 2026. Outros percursos poderão ser adicionados futuramente.</p></details>
             <details><summary>Os concursos bancários, policiais e administrativos já estão disponíveis?<HelpCircle size={17}/></summary><p>Não. Essas áreas representam possibilidades de expansão. O percurso apresentado atualmente nesta página é o Banestes 2026.</p></details>
-            <details><summary>Como acesso a área de estudos?<HelpCircle size={17}/></summary><p>O acesso é feito pelo botão “Entrar”, utilizando as credenciais de uma conta já cadastrada. No momento, esta página não oferece cadastro público.</p></details>
+            <details><summary>Como crio uma conta e acesso a área de estudos?<HelpCircle size={17}/></summary><p>Você pode criar uma conta com nome completo, nome de usuário, e-mail e senha. Depois, poderá entrar usando seu nome de usuário ou e-mail.</p></details>
             <details><summary>A TRILORA garante aprovação?<HelpCircle size={17}/></summary><p>Não. A plataforma oferece ferramentas de apoio à preparação. O resultado depende de diversos fatores, incluindo estudo, desempenho individual e condições do concurso.</p></details>
           </div>
         </div>
@@ -184,7 +190,7 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
       <section className="landing-cta-section">
         <div className="landing-cta-panel">
           <div><span className="landing-kicker">CONTINUE SUA JORNADA</span><h2>Organize seus estudos. <em>Avance etapa por etapa.</em></h2><p>Já possui acesso? Entre para continuar sua preparação.</p></div>
-          <button className="landing-primary" onClick={openLogin}>Entrar na TRILORA <ArrowRight size={17}/></button>
+          <div className="landing-hero-actions"><button className="landing-secondary landing-secondary-button" onClick={openLogin}>Entrar na TRILORA</button><button className="landing-primary" onClick={openSignup}>Criar minha conta <ArrowRight size={17}/></button></div>
         </div>
       </section>
     </main>
@@ -201,16 +207,28 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
       <section className="landing-login-modal" role="dialog" aria-modal="true" aria-labelledby="trilora-login-title">
         <button className="landing-modal-close" aria-label="Fechar" onClick={() => setLoginOpen(false)}><X size={19}/></button>
         <Brand compact/>
-        <span className="landing-kicker">ACESSO À PLATAFORMA</span>
-        <h2 id="trilora-login-title">Entre na sua conta.</h2>
-        <p>Utilize as credenciais da conta já cadastrada na TRILORA.</p>
-        <form onSubmit={signIn}>
-          <label>E-mail<input type="email" value={email} onChange={event => setEmail(event.target.value)} required autoComplete="username"/></label>
+        <span className="landing-kicker">{authMode === 'login' ? 'ACESSO À PLATAFORMA' : 'NOVO CADASTRO'}</span>
+        <h2 id="trilora-login-title">{authMode === 'login' ? 'Entre na sua conta.' : 'Crie sua conta TRILORA.'}</h2>
+        <p>{authMode === 'login' ? 'Entre com seu nome de usuário ou endereço de e-mail.' : 'Escolha um nome de usuário exclusivo para acessar a plataforma sem precisar digitar seu e-mail.'}</p>
+        {authMode === 'login' ? <form onSubmit={signIn}>
+          <label>Nome de usuário ou e-mail<input type="text" value={email} onChange={event => setEmail(event.target.value)} required autoComplete="username" placeholder="Seu usuário ou Gmail"/></label>
           <label>Senha<input type="password" value={password} onChange={event => setPassword(event.target.value)} required autoComplete="current-password"/></label>
           {(authError || error) && <div className="landing-login-error" role="alert">{authError || error}</div>}
           <button className="landing-primary login-submit" type="submit" disabled={authBusy || !canSignIn}>{authBusy ? 'Entrando…' : 'Entrar na plataforma'} <ArrowRight size={17}/></button>
-        </form>
-        <div className="landing-login-foot"><LockKeyhole size={14}/> Acesso com conta cadastrada. Cadastro público indisponível.</div>
+        </form> : <form onSubmit={event => signUp(event, {displayName:signupName,username:signupUsername,signupEmail,signupPassword,signupConfirmPassword})}>
+          <label>Nome completo<input type="text" value={signupName} onChange={event => setSignupName(event.target.value)} required minLength={2} autoComplete="name" placeholder="Como podemos chamar você?"/></label>
+          <label>Nome de usuário<input type="text" value={signupUsername} onChange={event => setSignupUsername(event.target.value)} required minLength={3} maxLength={20} pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,19}" autoComplete="username" placeholder="Ex.: joaosilva26"/><small>3 a 20 caracteres. Letras sem acento, números, ponto, hífen ou sublinhado.</small></label>
+          <label>E-mail<input type="email" value={signupEmail} onChange={event => setSignupEmail(event.target.value)} required autoComplete="email" placeholder="voce@gmail.com"/></label>
+          <label>Senha<input type="password" value={signupPassword} onChange={event => setSignupPassword(event.target.value)} required minLength={8} autoComplete="new-password" placeholder="Mínimo de 8 caracteres"/></label>
+          <label>Confirmar senha<input type="password" value={signupConfirmPassword} onChange={event => setSignupConfirmPassword(event.target.value)} required minLength={8} autoComplete="new-password" placeholder="Digite a senha novamente"/></label>
+          {(authError || error) && <div className="landing-login-error" role="alert">{authError || error}</div>}
+          {authNotice && <div className="landing-login-success" role="status">{authNotice}</div>}
+          <button className="landing-primary login-submit" type="submit" disabled={authBusy || !canSignIn}>{authBusy ? 'Criando conta…' : 'Criar minha conta'} <ArrowRight size={17}/></button>
+        </form>}
+        <div className="landing-auth-alternate">
+          {authMode === 'login' ? <>Não tem uma conta? <button type="button" onClick={() => setAuthMode('signup')}>Criar conta</button></> : <>Já tem uma conta? <button type="button" onClick={() => setAuthMode('login')}>Entrar</button></>}
+        </div>
+        <div className="landing-login-foot"><LockKeyhole size={14}/> Seus dados de acesso são protegidos. O nome de usuário deve ser exclusivo.</div>
       </section>
     </div>}
   </div>;
