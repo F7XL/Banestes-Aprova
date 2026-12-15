@@ -376,3 +376,44 @@
   .preview-subject{padding:8px}
   .preview-subject b{font-size:8px}
 }
+
+
+/* TRILORA motion system — ambient, restrained and consistent with the journey identity. */
+@keyframes trilora-landing-enter{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes trilora-glow{
+  0%,100%{opacity:.45;transform:scale(.96)}
+  50%{opacity:.8;transform:scale(1.04)}
+}
+.landing-page .landing-hero-copy{animation:trilora-landing-enter .7s cubic-bezier(.2,.7,.25,1) both}
+.landing-page .landing-visual{animation:trilora-landing-enter .85s .12s cubic-bezier(.2,.7,.25,1) both}
+.landing-page .landing-hero:after{
+  content:"";position:absolute;pointer-events:none;width:420px;height:420px;right:4%;top:4%;
+  border-radius:50%;background:radial-gradient(circle,#d7a95713 0%,transparent 68%);
+  animation:trilora-glow 8s ease-in-out infinite;
+}
+.landing-page .landing-feature-card,.landing-page .landing-exam-card,
+.landing-page .landing-audience-grid article,.landing-page .landing-edital-card,
+.landing-page .landing-cta-panel{
+  transition:transform .25s cubic-bezier(.2,.7,.25,1),border-color .25s ease,box-shadow .25s ease;
+}
+.landing-page .landing-feature-card:hover,.landing-page .landing-exam-card:hover,
+.landing-page .landing-audience-grid article:hover,.landing-page .landing-edital-card:hover{
+  transform:translateY(-4px);border-color:#9b865b;box-shadow:0 18px 38px #07131145;
+}
+.landing-page .landing-primary,.landing-page .landing-secondary-button,
+.landing-page .landing-header-cta,.landing-page .landing-nav>a,.landing-page .landing-login-link{
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.landing-page .landing-primary:hover,.landing-page .landing-header-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px #d7a95730}
+.landing-page .landing-secondary-button:hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){
+  .landing-page *, .landing-page *:before,.landing-page *:after{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important
+  }
+  .landing-page .landing-feature-card:hover,.landing-page .landing-exam-card:hover,
+  .landing-page .landing-audience-grid article:hover,.landing-page .landing-edital-card:hover,
+  .landing-page .landing-primary:hover,.landing-page .landing-header-cta:hover{transform:none!important}
+}
