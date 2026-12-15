@@ -128,3 +128,106 @@
   .landing-faq-list summary { font-size: 13px; }
   .landing-cta-panel p { font-size: 13px; }
 }
+
+
+/* Conversão: hierarquia, clareza de disponibilidade e leitura */
+.landing-hero h1 { max-width: 680px; }
+.landing-hero-copy { max-width: 650px; }
+.landing-lead { max-width: 590px; }
+.landing-hero-actions { gap: 14px; }
+.landing-secondary-button {
+  border: 1px solid #62798a;
+  background: transparent;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #d9e3e9;
+}
+.landing-secondary-button:hover { border-color: #9fc2d7; background: #263b4c; }
+.landing-visual-caption {
+  margin: 13px 4px 0;
+  color: #9eacb6;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: right;
+}
+.landing-first-course {
+  padding-top: 82px;
+  padding-bottom: 82px;
+  grid-template-columns: minmax(0, 1fr) 370px;
+}
+.landing-first-course .landing-exams-copy { max-width: 650px; }
+.landing-first-course .landing-exams-copy h2 { max-width: 620px; }
+.landing-first-course .landing-exam-card { align-self: stretch; }
+.landing-course-facts { display: grid; gap: 11px; margin-top: 25px; }
+.landing-course-facts span { display: flex; align-items: center; gap: 10px; color: #d5e0e7; font-size: 14px; }
+.landing-course-facts svg { color: #9fc8b5; flex: none; }
+.landing-first-course .landing-exam-card h3 { margin-bottom: 3px; }
+.landing-first-course .landing-exam-card > p { margin-bottom: 17px; color: #c4d0d8; font-size: 14px; }
+.landing-course-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b8d6e7 !important;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.landing-course-link:hover { color: #fff !important; }
+.landing-access-note {
+  display: block;
+  border-top: 1px solid #4a6072;
+  margin-top: 20px;
+  padding-top: 14px;
+  color: #b5c3cd;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.landing-method-points > div { gap: 15px; }
+.landing-step-number {
+  width: 31px;
+  height: 31px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid #557286;
+  border-radius: 9px;
+  color: #b7d5e5;
+  font: 800 11px Manrope, sans-serif;
+}
+.landing-availability-note {
+  margin: 20px 0 0;
+  color: #b4c1ca;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.landing-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-end;
+  color: #9eacb6;
+  font-size: 11px;
+  text-align: right;
+}
+.landing-login-foot { line-height: 1.6; text-align: center; }
+.landing-page a:focus-visible,
+.landing-page button:focus-visible,
+.landing-page summary:focus-visible {
+  outline: 3px solid #a8cfe3;
+  outline-offset: 3px;
+}
+@media (max-width: 950px) {
+  .landing-first-course { grid-template-columns: minmax(0, 1fr) 320px; gap: 35px; }
+}
+@media (max-width: 700px) {
+  .landing-hero-inner { gap: 42px; }
+  .landing-hero h1 { max-width: 100%; }
+  .landing-hero-actions { align-items: stretch; flex-direction: column; }
+  .landing-hero-actions > * { width: 100%; }
+  .landing-secondary-button { justify-content: center; }
+  .landing-visual-caption { text-align: left; }
+  .landing-first-course { grid-template-columns: 1fr; padding-top: 70px; padding-bottom: 70px; }
+  .landing-first-course .landing-exam-card { max-width: none; }
+  .landing-course-facts span { font-size: 13px; }
+  .landing-footer-meta { align-items: flex-start; text-align: left; width: 100%; }
+}
