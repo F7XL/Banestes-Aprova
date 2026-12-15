@@ -1,5 +1,5 @@
-import React from 'react';
-import { Check, Palette, Type, Rows3, Accessibility, RotateCcw } from 'lucide-react';
+import React, { useState } from 'react';
+import { Check, Palette, Type, Rows3, Accessibility, RotateCcw, UserRound } from 'lucide-react';
 
 const themes = [
   { id:'petroleo', name:'Petróleo & âmbar', description:'Identidade principal da TRILORA', colors:['#142b32','#1d3b40','#d7ad63'] },
@@ -8,7 +8,8 @@ const themes = [
   { id:'claro', name:'Claro', description:'Superfícies claras e contraste escuro', colors:['#edf2ef','#ffffff','#a77b36'] },
 ];
 
-export default function SettingsPanel({ settings, onChange }) {
+export default function SettingsPanel({ settings, onChange, user, onSetUsername, usernameBusy, usernameError, usernameNotice }) {
+  const [usernameInput, setUsernameInput] = useState('');
   const update = (patch) => onChange(current => ({ ...current, ...patch }));
   const reset = () => onChange({ theme:'petroleo', fontSize:'normal', density:'comfortable', reduceMotion:false });
   return <div className="settings-page">
@@ -17,6 +18,20 @@ export default function SettingsPanel({ settings, onChange }) {
       <h1>Configurações</h1>
       <p>Personalize a aparência e o conforto da sua área de estudos. As escolhas são salvas automaticamente neste navegador.</p>
     </div>
+    <section className="settings-section settings-account-section">
+      <div className="settings-section-heading"><span><UserRound size={19}/></span><div><h2>Conta e nome de usuário</h2><p>Gerencie a forma como você acessa a TRILORA.</p></div></div>
+      <div className="settings-account-details">
+        <div><small>E-mail da conta</small><b>{user?.email || 'Não disponível'}</b></div>
+        <div><small>Nome de usuário</small><b>{user?.user_metadata?.username ? '@' + user.user_metadata.username : 'Ainda não definido'}</b></div>
+      </div>
+      {user?.user_metadata?.username ? <p className="settings-account-success">Seu nome de usuário já está ativo. Você pode utilizá-lo ou continuar entrando com seu e-mail.</p> : <form className="settings-username-form" onSubmit={async (event) => { event.preventDefault(); const result = await onSetUsername(usernameInput); if (!result?.error) setUsernameInput(''); }}>
+        <label htmlFor="settings-username">Escolha seu nome de usuário</label>
+        <div className="settings-username-input"><span>@</span><input id="settings-username" name="username" autoComplete="username" minLength={3} maxLength={20} pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{2,19}" value={usernameInput} onChange={event=>setUsernameInput(event.target.value.toLowerCase())} placeholder="seu.usuario" required disabled={usernameBusy}/><button className="primary" type="submit" disabled={usernameBusy || usernameInput.trim().length<3}>{usernameBusy?'Salvando…':'Salvar nome de usuário'}</button></div>
+        <small>De 3 a 20 caracteres. Use letras sem acento, números, ponto, hífen ou sublinhado. O nome será exclusivo e não poderá ser alterado por este fluxo.</small>
+      </form>}
+      {usernameError && <p className="settings-account-error" role="alert">{usernameError}</p>}
+      {usernameNotice && <p className="settings-account-success" role="status">{usernameNotice}</p>}
+    </section>
     <section className="settings-section">
       <div className="settings-section-heading"><span><Palette size={19}/></span><div><h2>Paleta de cores</h2><p>Escolha o ambiente visual que deixa sua leitura mais confortável.</p></div></div>
       <div className="settings-theme-grid">
