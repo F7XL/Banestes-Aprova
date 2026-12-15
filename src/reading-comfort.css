@@ -447,3 +447,88 @@ select:focus-visible,summary:focus-visible{
   border-color:#5b7771;
 }
 
+
+
+/* Paleta escolhida: azul-marinho e cinza-gelo. */
+:root{
+  color-scheme:dark;
+  --bg:#18232E;
+  --header:#141F2A;
+  --card:#243342;
+  --surface:#202F3D;
+  --surface-2:#2B3B49;
+  --accent:#6F9DB8;
+  --border:#405260;
+  --text:#E5EBF0;
+  --muted:#B3C0CA;
+  --link:#9FC4DC;
+  --reading-measure:64ch;
+}
+
+body{background:var(--bg);color:var(--text)}
+header,.header,.topbar,.app-header{
+  background:var(--header);
+  border-color:var(--border);
+}
+.card,.panel,.surface,.lesson-section,.lesson-example,.lesson-quiz,
+.library-material-body,.eve-alert,.topic-body,.pomodoro-float{
+  background-color:var(--card);
+  border-color:var(--border);
+}
+.lesson-section,.lesson-example,.lesson-quiz,.library-material-body,
+.eve-alert,.topic-body,.glossary-list{color:var(--text)}
+p,.lesson-intro,.lesson-section p,.lesson-example p,.topic-body p,
+.library-material-body > p,.briefing-markdown,.briefing-facts,
+.eve-section > p,.eve-section > ul,.eve-footnote,.quiz-explanation{
+  color:var(--text);
+}
+small,.muted,.hint,.library-note,.glossary-count,
+.pomodoro-float-foot,.pomodoro-sync-state{color:var(--muted)}
+a,.link,.text-link{color:var(--link)}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,summary:focus-visible{
+  outline:2px solid var(--link);
+  outline-offset:3px;
+}
+
+/* Hero e sinalização usam azul claro moderado, sem superfícies saturadas. */
+.hero{
+  background:rgba(111,157,184,.13);
+  border:1px solid rgba(111,157,184,.36);
+  color:var(--text);
+}
+.hero h1{color:#EDF3F7}
+.hero p:not(.eyebrow){color:#CAD6DF}
+.hero .eyebrow{color:#A9C9DD}
+.hero-icon{
+  background:rgba(111,157,184,.16);
+  border:1px solid rgba(111,157,184,.4);
+  color:#B7D2E2;
+}
+button.accent,.btn-accent{
+  background:#83ABC4;
+  border-color:#83ABC4;
+  color:#172633;
+}
+button.accent:hover,.btn-accent:hover{
+  background:#9ABBD0;
+  border-color:#9ABBD0;
+  color:#14232E;
+}
+.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:rgba(111,157,184,.14);
+  border-color:rgba(111,157,184,.42);
+  color:#C9DFEC;
+}
+.glossary-search,.plan-topic-search,.plan-topic-status{
+  background:var(--surface-2);
+  border-color:var(--border);
+}
+.pomodoro-launcher{
+  background:#2A4050;
+  border-color:#4B6678;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{
+  background:#344F60;
+  border-color:#648398;
+}
