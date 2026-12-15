@@ -187,12 +187,12 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
 
  const goalProgress=Math.min(100,Math.round(todayMinutes/goal*100));
  return <div className={`pomodoro-float-root ${open?"is-expanded":"is-minimized"}`} style={open&&position?{left:position.x,top:position.y,right:"auto",bottom:"auto"}:undefined}>
-  {!open?<button className="pomodoro-launcher" type="button" onClick={()=>setOpen(true)} aria-label="Reabrir Pomodoro" title="Reabrir Pomodoro"><Timer size={21}/><span>{timer.running?formatPomodoroTime(remainingMs):'Pomodoro'}</span><i className={timer.running?'is-running':''}/></button>:
+  {!open?<button className="pomodoro-launcher" type="button" onClick={()=>{setDetails(false);setOpen(true);}} aria-label="Reabrir Pomodoro" title="Reabrir Pomodoro"><Timer size={21}/><span>{timer.running?formatPomodoroTime(remainingMs):'Pomodoro'}</span><i className={timer.running?'is-running':''}/></button>:
   <section className="pomodoro-float" aria-label="Widget Pomodoro">
    <header className="pomodoro-float-head" onPointerDown={beginDrag} title="Arraste para mover o widget" aria-label="Mover widget Pomodoro"><div><span className="pomodoro-kicker">BANESTES APROVA</span><b><Timer size={15}/> Pomodoro</b></div><button type="button" onClick={()=>{setDetails(false);setOpen(false);}} aria-label="Minimizar Pomodoro" title="Minimizar — o atalho continuará visível"><X size={18}/></button></header>
    <div className="pomodoro-float-tabs">{Object.entries(LABELS).map(([key,label])=><button key={key} className={timer.phase===key?'selected':''} onClick={()=>changePhase(key)}>{label}</button>)}</div>
    <div className="pomodoro-float-clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" className="pomodoro-float-track"/><circle cx="50" cy="50" r="42" className="pomodoro-float-progress" strokeDasharray={circumference} strokeDashoffset={circumference*(1-progress)}/></svg><div><strong>{formatPomodoroTime(remainingMs)}</strong><small>{LABELS[timer.phase]}</small></div></div>
-   <div className="pomodoro-float-controls">{timer.running?<button className="primary" onClick={pause}><Pause size={16}/> Pausar</button>:<button className="primary" onClick={start}><Play size={16}/> {remainingMs===POMODORO_DURATIONS[timer.phase]?'Iniciar':'Continuar'}</button>}<button className="secondary" onClick={reset} title="Reiniciar"><RotateCcw size={16}/></button><button className="secondary" onClick={skip} title="Pular etapa"><SkipForward size={16}/></button></div>
+   <div className="pomodoro-float-controls">{timer.running?<button className="primary" onClick={pause}><Pause size={16}/> Pausar</button>:<button className="primary" onClick={start}><Play size={16}/> {remainingMs===POMODORO_DURATIONS[timer.phase]?'Iniciar':'Continuar'}</button>}<button className="secondary pomodoro-reset-button" onClick={reset} title="Zerar"><RotateCcw size={15}/> <span>Zerar</span></button><button className="secondary" onClick={skip} title="Pular etapa"><SkipForward size={16}/></button></div>
    {notice&&<p className="pomodoro-float-notice" role="status">{notice}</p>}
    <button className="pomodoro-details-toggle" onClick={()=>setDetails(value=>!value)}><Settings2 size={14}/> Meta diária e acompanhamento {details?<ChevronUp size={14}/>:<ChevronDown size={14}/>}</button>
    {details&&<div className="pomodoro-float-details">
@@ -205,7 +205,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
     <div className="pomodoro-sync-state">{syncError?<><CloudOff size={13}/> {syncError}</>:<><Cloud size={13}/> Meta e blocos sincronizados na conta</>}</div>
     <div className="pomodoro-float-history">{historyItems.map(item=><div key={item.id}><CheckCircle2 size={13}/><span>{item.subject}</span><small>{new Date(item.date).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div>)}{!historyItems.length&&<small>Nenhum bloco concluído ainda.</small>}</div>
    </div>}
-   <footer className="pomodoro-float-foot"><span>{timer.cycles} blocos de foco concluídos</span><span>25 / 5 / 15 min</span></footer>
+   <footer className="pomodoro-float-foot"><span>{todayMinutes} min líquidos hoje · {todayCount} pomodoros</span><span>25 / 5 / 15 min</span></footer>
   </section>}
  </div>;
 }
