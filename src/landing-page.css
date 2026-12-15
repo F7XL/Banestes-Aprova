@@ -428,3 +428,8 @@
 .landing-login-modal{max-height:min(90vh,820px);overflow-y:auto}
 @media(max-width:600px){.landing-login-modal{max-height:calc(100dvh - 24px);padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){.landing-auth-switch button{transition:none}}
+
+/* Alternância contextual entre login e cadastro, sem duplicar opções. */
+.landing-auth-alternate{margin-top:18px;text-align:center;color:#aebcba;font-size:13px;line-height:1.5}
+.landing-auth-alternate button{border:0;background:none;padding:2px 4px;color:#e0bb70;font-weight:800}
+.landing-auth-alternate button:hover{text-decoration:underline}
