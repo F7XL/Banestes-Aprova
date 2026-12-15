@@ -545,11 +545,10 @@ a{color:var(--link)}
 .app[data-theme="claro"] .notice.error,.app[data-theme="claro"] .error{background:#fae9e5;color:#8b3328;border-color:#d48a7b}
 
 /* Preferências de leitura e densidade, sem modificar os dados nem o layout funcional. */
-.app[data-font-size="small"] .content{font-size:13px}
-.app[data-font-size="normal"] .content{font-size:14px}
-.app[data-font-size="large"] .content{font-size:16px}
-.app[data-font-size="large"] .content p,.app[data-font-size="large"] .content li,
-.app[data-font-size="large"] .content label,.app[data-font-size="large"] .content button{font-size:1.04em}
+/* Os componentes legados usam tamanhos em px; zoom aplica a escala também a esses textos. */
+.app[data-font-size="small"] .content{zoom:.90}
+.app[data-font-size="normal"] .content{zoom:1}
+.app[data-font-size="large"] .content{zoom:1.10}
 .app[data-density="compact"] .content{--settings-gap:12px}
 .app[data-density="compact"] .stats{gap:10px}
 .app[data-density="compact"] .subject-grid,.app[data-density="compact"] .resource-grid{gap:10px}
@@ -603,4 +602,41 @@ a{color:var(--link)}
   .settings-theme-card{padding:11px}
   .settings-footer{align-items:stretch;flex-direction:column}
   .settings-reset{justify-content:center}
+}
+
+
+/* Movimento sutil da área de estudos: entrada, profundidade e resposta aos controles. */
+@keyframes trilora-rise-in{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.app .content>.page-heading,
+.app .content>.hero,
+.app .content>.stats,
+.app .content>.subject-grid,
+.app .content>.resource-grid,
+.app .content>.resource-card,
+.app .content>.settings-page{
+  animation:trilora-rise-in .48s cubic-bezier(.2,.7,.25,1) both;
+}
+.app .content>.stats{animation-delay:.05s}
+.app .content>.subject-grid,.app .content>.resource-grid{animation-delay:.09s}
+.app .content>.resource-card{animation-delay:.12s}
+.app .subject-card,.app .resource-card,.app .stat,.app .subject-panel,.app .settings-section{
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease;
+}
+.app .subject-card:hover,.app .resource-card:hover,.app .stat:hover,.app .settings-section:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(5,20,25,.12);
+}
+.app .nav,.app .primary,.app .secondary,.app .settings-choice,.app .settings-theme-card,.app .icon-btn{
+  transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.app .primary:hover,.app .settings-choice:hover,.app .settings-theme-card:hover{transform:translateY(-1px)}
+.app[data-reduced-motion="true"] .content>*{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  .app .content>*,.app .subject-card,.app .resource-card,.app .stat,.app .subject-panel,.app .settings-section,
+  .app .nav,.app .primary,.app .secondary,.app .settings-choice,.app .settings-theme-card,.app .icon-btn{
+    animation:none!important;transition:none!important;transform:none!important
+  }
 }
