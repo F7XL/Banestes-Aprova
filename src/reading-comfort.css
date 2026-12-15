@@ -1,0 +1,534 @@
+/* Ergonomia de leitura — leitura prolongada (sem alterar comportamento). */
+:root{
+  --bg:#151f25;
+  --header:#111c22;
+  --card:#1d2b32;
+  --accent:#263941;
+  --border:#3a4b53;
+  --text:#e0e7e9;
+  --muted:#aab8bd;
+  --surface:#1b2930;
+  --surface-2:#24353d;
+  --link:#91c0b0;
+  --reading-measure:72ch;
+}
+
+/* Ritmo tipográfico: conteúdo corrido em medida confortável; estruturas amplas seguem fluidas. */
+.lesson-intro,
+.lesson-section p,
+.lesson-example p,
+.topic-body p,
+.topic-description,
+.library-material-body > p,
+.library-material-body .eve-alert,
+.eve-section > p,
+.eve-section > ul,
+.eve-footnote,
+.briefing-markdown,
+.briefing-facts,
+.glossary-note,
+.library-note,
+.resource-detail,
+.quiz-explanation{
+  max-width:var(--reading-measure);
+  margin-inline:auto;
+  line-height:1.6;
+  letter-spacing:.005em;
+}
+.lesson-intro{font-size:14px;line-height:1.65;margin:0 0 22px}
+.lesson-sections{gap:14px}
+.lesson-section{padding:17px 19px}
+.lesson-section p,.lesson-example p,.topic-body p{font-size:13px;line-height:1.65}
+.lesson-example{padding:17px 19px;margin:17px auto}
+.lesson-quiz{margin-top:22px;padding:19px}
+.quiz-question{padding:16px 0}
+.quiz-options{gap:9px;margin-top:11px}
+.quiz-option{padding:10px 12px;line-height:1.55}
+.quiz-explanation{padding:11px 13px;line-height:1.65}
+
+.library-material-accordions{gap:11px}
+.library-material-body{padding:20px 22px;gap:16px;line-height:1.65}
+.library-material-body > p,
+.library-material-body .eve-alert{width:100%}
+.library-material-body > p{font-size:13px}
+.library-material-heading b{font-size:14px}
+.library-material-heading small{font-size:12px}
+.glossary-list{max-height: min(72vh, 780px);padding:2px 5px 2px 0}
+.glossary-search{min-height:48px;margin:16px 0 10px;background:var(--surface-2);transition:border-color .16s ease,background .16s ease}
+.glossary-search:focus-within{border-color:var(--link);background:var(--surface)}
+.glossary-search input{font-size:13px;min-height:44px}
+.glossary-search button{border-radius:7px;color:var(--muted);font-size:11px;padding:8px 10px}
+.glossary-search button:hover{background:var(--accent);color:var(--text)}
+.glossary-count{font-size:11px;margin:9px 2px 14px;color:#b4c0c4;font-variant-numeric:tabular-nums}
+.glossary-note{font-size:12px;line-height:1.65;margin-top:16px}
+
+.briefing-markdown{gap:13px;line-height:1.68}
+.briefing-markdown p,.briefing-list-item{font-size:13px;line-height:1.68}
+.briefing-markdown h2{font-size:20px;margin-top:15px}
+.briefing-markdown h3{font-size:17px;margin-top:13px}
+.briefing-markdown h4{font-size:15px;margin-top:11px}
+.briefing-list-item{padding-left:14px}
+.briefing-facts{gap:12px;padding-left:24px;font-size:13px;line-height:1.68}
+.briefing-facts li{padding-left:3px}
+.briefing-facts time{font-size:11px}
+
+.eve-body{gap:22px}
+.eve-alert{padding:17px 19px}
+.eve-alert p{font-size:13px;line-height:1.65}
+.eve-section{gap:12px}
+.eve-section h3{font-size:16px}
+.eve-section ul{font-size:13px;line-height:1.68;gap:11px;padding-left:22px}
+.eve-time-table{max-width:none;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.eve-time-table>div{padding:14px}
+.eve-footnote{font-size:12px;line-height:1.65}
+
+.topic-body{padding:16px 18px;margin-bottom:16px}
+.topic-body p{font-size:13px;line-height:1.65}
+.topic-list{padding-top:7px;padding-bottom:12px}
+.topic{padding-block:2px}
+.topic-toggle{padding:14px 0}
+.topic-name{font-size:13px;line-height:1.55}
+.plan-topic-filters{gap:12px;margin:18px 0 12px}
+.plan-topic-search,.plan-topic-status{min-height:46px;background:var(--surface-2)}
+.plan-topic-search input,.plan-topic-status select{font-size:13px;min-height:44px}
+.plan-topic-search button{color:var(--link);padding:7px}
+.plan-topic-search button:hover{color:var(--text)}
+.plan-topic-results{margin-bottom:15px;font-size:11px}
+.hint,.library-note{line-height:1.65;font-size:12px}
+
+/* Discrição dos auxiliares, sem reduzir área de toque nem remover estados de foco. */
+.pomodoro-launcher{
+  min-height:42px;padding:0 14px;gap:8px;
+  background:#1b3039;border-color:#3a535e;
+  box-shadow:0 5px 18px #0005;font-size:11px;
+  opacity:.92;transition:opacity .16s ease,background .16s ease,box-shadow .16s ease;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{opacity:1;background:#24404a;box-shadow:0 7px 22px #0006}
+.pomodoro-float{background:#172a33;border-color:#3a535e;box-shadow:0 14px 42px #0007}
+.pomodoro-float-foot,.pomodoro-sync-state{color:#a2b3b9}
+.pomodoro-float-details label{color:#c0cdd1}
+.glossary-search button,.plan-topic-search button,.text-btn,.secondary,.mark-btn{transition:background .16s ease,color .16s ease,border-color .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:2px solid var(--link);outline-offset:3px;
+}
+
+/* Tabelas, calendários e painéis comparativos preservam a largura disponível. */
+.eve-time-table,.study-calendar-content,.study-calendar-meta,.study-calendar-actions,
+.resource-grid,.stats,.subject-grid,.library-shortcut-grid{max-width:none}
+@media(max-width:700px){
+  .lesson-section{padding:15px}
+  .library-material-body{padding:16px}
+  .eve-section ul{padding-left:19px}
+  .pomodoro-launcher{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pomodoro-launcher,.glossary-search,.glossary-search button{transition:none}
+}
+
+
+/* Ajuste fino após validação visual — medida e ritmo de leitura. */
+:root{
+  --reading-measure:64ch;
+  --border:#32434a;
+  --surface:#1d2a30;
+  --surface-2:#223139;
+  --accent:#293a41;
+}
+
+/* A medida curta aplica-se somente ao conteúdo editorial; layouts de dados não entram aqui. */
+.lesson-intro,
+.lesson-section p,
+.lesson-example p,
+.topic-body p,
+.topic-description,
+.library-material-body > p,
+.library-material-body .eve-alert,
+.eve-section > p,
+.eve-section > ul,
+.eve-footnote,
+.briefing-markdown,
+.briefing-facts,
+.glossary-note,
+.library-note,
+.resource-detail,
+.quiz-explanation{
+  max-width:64ch;
+  line-height:1.62;
+}
+
+/* Mais separação entre unidades de leitura, sem aumentar a densidade de controles. */
+.lesson-sections{gap:18px}
+.lesson-section{padding-block:20px}
+.lesson-section p + p,.lesson-example p + p,.topic-body p + p{margin-top:13px}
+.lesson-example{margin-block:21px;padding-block:19px}
+.lesson-quiz{margin-top:26px}
+.quiz-question{padding-block:19px}
+.quiz-options{gap:11px;margin-top:14px}
+.quiz-explanation{margin-top:13px;padding-block:14px}
+
+.library-material-accordions{gap:14px}
+.library-material-body{padding-block:23px;gap:19px}
+.glossary-list{padding-block:5px}
+.glossary-note{margin-top:20px}
+.glossary-count{margin-block:11px 17px}
+
+.briefing-markdown{gap:17px;line-height:1.62}
+.briefing-markdown p,.briefing-list-item{line-height:1.62;margin-block:4px}
+.briefing-markdown h2{margin-top:20px}
+.briefing-markdown h3{margin-top:17px}
+.briefing-markdown h4{margin-top:14px}
+.briefing-facts{gap:15px;line-height:1.62}
+
+.eve-body{gap:26px}
+.eve-section{gap:15px}
+.eve-section ul{line-height:1.62;gap:14px}
+.eve-alert{padding-block:20px}
+.eve-footnote{margin-top:19px;line-height:1.62}
+
+.topic-body{padding-block:19px;margin-bottom:20px}
+.topic-body p + p{margin-top:13px}
+.topic-list{padding-block:10px 15px}
+.topic-toggle{padding-block:16px}
+.plan-topic-filters{margin-block:21px 15px}
+.plan-topic-results{margin-bottom:18px}
+
+/* Superfícies e contornos menos marcados; o texto principal permanece inalterado. */
+.lesson-section,.lesson-example,.lesson-quiz,.library-material-body,
+.eve-alert,.topic-body,.glossary-list,.pomodoro-float{
+  border-color:var(--border);
+}
+.glossary-search,.plan-topic-search,.plan-topic-status{
+  background:var(--surface-2);
+  border-color:var(--border);
+}
+.pomodoro-launcher{
+  background:#1d3037;
+  border-color:#344951;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{
+  background:#253b43;
+}
+
+
+/* Paleta Azul Bancário & Âmbar Quente — conforto visual para sessões prolongadas. */
+:root{
+  color-scheme:dark;
+  --bg:#142633;
+  --header:#102330;
+  --card:#1b3442;
+  --surface:#1a303d;
+  --surface-2:#213b49;
+  --accent:#d5a85d;
+  --border:#35515e;
+  --text:#e3edf0;
+  --muted:#a9bdc6;
+  --link:#e0b66d;
+  --reading-measure:64ch;
+}
+
+/* Mantém a hierarquia de leitura: marinho contido, texto suave e âmbar só como sinalização. */
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+header,.header,.topbar,.app-header{
+  background:var(--header);
+  border-color:var(--border);
+}
+.card,.panel,.surface,.lesson-section,.lesson-example,.lesson-quiz,
+.library-material-body,.eve-alert,.topic-body,.pomodoro-float{
+  background-color:var(--card);
+  border-color:var(--border);
+}
+.lesson-section,.lesson-example,.lesson-quiz,.library-material-body,
+.eve-alert,.topic-body,.glossary-list{
+  color:var(--text);
+}
+p,.lesson-intro,.lesson-section p,.lesson-example p,.topic-body p,
+.library-material-body > p,.briefing-markdown,.briefing-facts,
+.eve-section > p,.eve-section > ul,.eve-footnote,.quiz-explanation{
+  color:var(--text);
+}
+small,.muted,.hint,.library-note,.glossary-count,
+.pomodoro-float-foot,.pomodoro-sync-state{
+  color:var(--muted);
+}
+a,.link,.text-link{color:var(--link)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline-color:var(--link);
+}
+.glossary-search,.plan-topic-search,.plan-topic-status{
+  background:var(--surface-2);
+  border-color:var(--border);
+}
+.pomodoro-launcher{
+  background:#203946;
+  border-color:#405d69;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{
+  background:#294653;
+  border-color:#54717b;
+}
+
+
+/* Refinamento do banner principal e dos acentos âmbar após validação de contraste. */
+:root{
+  --accent:#a98a5b;
+  --link:#e2c99e;
+}
+
+/* Hero "Seu plano de preparação": âmbar queimado dessaturado, não um bloco amarelo. */
+.hero{
+  background:#39382f;
+  border-color:#5b5546;
+  color:#f3eee4;
+}
+.hero h1{
+  color:#f5f0e7;
+}
+.hero p:not(.eyebrow){
+  color:#e0ddd4;
+}
+.hero .eyebrow{
+  color:#d5b987;
+}
+.hero-icon{
+  background:#514a3b;
+  color:#e2c99e;
+  border:1px solid #716247;
+}
+
+/* Controles que usam âmbar: texto escuro em fundos claros e tons moderados. */
+button.accent,.btn-accent,.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:#b99a68;
+  border-color:#b99a68;
+  color:#172a34;
+}
+button.accent:hover,.btn-accent:hover{
+  background:#c5aa7e;
+  border-color:#c5aa7e;
+  color:#142633;
+}
+.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:#4b4437;
+  border-color:#6b5c43;
+  color:#f0dfbf;
+}
+
+
+/* Padronização final: uma única referência âmbar, com variações por opacidade. */
+:root{
+  --amber:#c2a477;
+  --amber-rgb:194,164,119;
+  --accent:var(--amber);
+  --link:#d8c19d;
+}
+
+/* Banner e ícone usam a mesma referência; apenas a superfície recebe transparência. */
+.hero{
+  background:rgba(var(--amber-rgb),.13);
+  border-color:rgba(var(--amber-rgb),.38);
+  color:var(--text);
+}
+.hero h1{color:#f2eee7}
+.hero p:not(.eyebrow){color:#d8e0e2}
+.hero .eyebrow{color:var(--amber)}
+.hero-icon{
+  background:rgba(var(--amber-rgb),.16);
+  color:var(--amber);
+  border:1px solid rgba(var(--amber-rgb),.42);
+}
+
+/* Botões sólidos: mesma cor-base, texto marinho para contraste forte. */
+button.accent,.btn-accent{
+  background:var(--amber);
+  border-color:var(--amber);
+  color:#172a34;
+}
+button.accent:hover,.btn-accent:hover{
+  background:#cfb58d;
+  border-color:#cfb58d;
+  color:#142633;
+}
+
+/* Badges permanecem escuros; o âmbar aparece como tinta, contorno e leve superfície. */
+.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:rgba(var(--amber-rgb),.14);
+  border-color:rgba(var(--amber-rgb),.48);
+  color:#ead8b9;
+}
+
+/* Foco e links derivam da mesma família cromática, sem novos tons quentes. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline-color:var(--amber);
+}
+a,.link,.text-link{color:#d8c19d}
+
+/* Paleta alternativa: azul-ardósia e sálvia fria, sem acentos âmbar.
+   Cores dessaturadas e superfícies próximas reduzem contraste ambiental,
+   preservando contraste textual e estados interativos perceptíveis. */
+:root{
+  color-scheme:dark;
+  --bg:#18272d;
+  --header:#152329;
+  --card:#21343b;
+  --surface:#1e3037;
+  --surface-2:#263b42;
+  --accent:#789f96;
+  --border:#3a5056;
+  --text:#e0e9e7;
+  --muted:#aebfbd;
+  --link:#a4c9bf;
+  --sage-rgb:120,159,150;
+  --reading-measure:64ch;
+}
+
+/* Superfícies frias, sem preto absoluto nem áreas cromáticas saturadas. */
+body{background:var(--bg);color:var(--text)}
+header,.header,.topbar,.app-header{
+  background:var(--header);
+  border-color:var(--border);
+}
+.card,.panel,.surface,.lesson-section,.lesson-example,.lesson-quiz,
+.library-material-body,.eve-alert,.topic-body,.pomodoro-float{
+  background-color:var(--card);
+  border-color:var(--border);
+}
+
+/* Banner principal e ícone compartilham o mesmo verde-sálvia discreto. */
+.hero{
+  background:rgba(var(--sage-rgb),.13);
+  border:1px solid rgba(var(--sage-rgb),.34);
+  color:var(--text);
+}
+.hero h1{color:#e8f0ed}
+.hero p:not(.eyebrow){color:#c7d6d2}
+.hero .eyebrow{color:#a8c9bf}
+.hero-icon{
+  background:rgba(var(--sage-rgb),.16);
+  border:1px solid rgba(var(--sage-rgb),.38);
+  color:#b5d2ca;
+}
+
+/* Acentos interativos: superfície sálvia média e texto escuro para legibilidade. */
+button.accent,.btn-accent{
+  background:#8eafa5;
+  border-color:#8eafa5;
+  color:#172a30;
+}
+button.accent:hover,.btn-accent:hover{
+  background:#a1beb5;
+  border-color:#a1beb5;
+  color:#14252b;
+}
+.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:rgba(var(--sage-rgb),.14);
+  border-color:rgba(var(--sage-rgb),.42);
+  color:#c6ddd6;
+}
+
+/* Links, foco e controles usam a mesma família fria; foco continua evidente. */
+a,.link,.text-link{color:var(--link)}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,summary:focus-visible{
+  outline:2px solid #a4c9bf;
+  outline-offset:3px;
+}
+.glossary-search,.plan-topic-search,.plan-topic-status{
+  background:var(--surface-2);
+  border-color:var(--border);
+}
+.pomodoro-launcher{
+  background:#263d43;
+  border-color:#45615f;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{
+  background:#304a4e;
+  border-color:#5b7771;
+}
+
+
+
+/* Paleta escolhida: azul-marinho e cinza-gelo. */
+:root{
+  color-scheme:dark;
+  --bg:#18232E;
+  --header:#141F2A;
+  --card:#243342;
+  --surface:#202F3D;
+  --surface-2:#2B3B49;
+  --accent:#6F9DB8;
+  --border:#405260;
+  --text:#E5EBF0;
+  --muted:#B3C0CA;
+  --link:#9FC4DC;
+  --reading-measure:64ch;
+}
+
+body{background:var(--bg);color:var(--text)}
+header,.header,.topbar,.app-header{
+  background:var(--header);
+  border-color:var(--border);
+}
+.card,.panel,.surface,.lesson-section,.lesson-example,.lesson-quiz,
+.library-material-body,.eve-alert,.topic-body,.pomodoro-float{
+  background-color:var(--card);
+  border-color:var(--border);
+}
+.lesson-section,.lesson-example,.lesson-quiz,.library-material-body,
+.eve-alert,.topic-body,.glossary-list{color:var(--text)}
+p,.lesson-intro,.lesson-section p,.lesson-example p,.topic-body p,
+.library-material-body > p,.briefing-markdown,.briefing-facts,
+.eve-section > p,.eve-section > ul,.eve-footnote,.quiz-explanation{
+  color:var(--text);
+}
+small,.muted,.hint,.library-note,.glossary-count,
+.pomodoro-float-foot,.pomodoro-sync-state{color:var(--muted)}
+a,.link,.text-link{color:var(--link)}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,summary:focus-visible{
+  outline:2px solid var(--link);
+  outline-offset:3px;
+}
+
+/* Hero e sinalização usam azul claro moderado, sem superfícies saturadas. */
+.hero{
+  background:rgba(111,157,184,.13);
+  border:1px solid rgba(111,157,184,.36);
+  color:var(--text);
+}
+.hero h1{color:#EDF3F7}
+.hero p:not(.eyebrow){color:#CAD6DF}
+.hero .eyebrow{color:#A9C9DD}
+.hero-icon{
+  background:rgba(111,157,184,.16);
+  border:1px solid rgba(111,157,184,.4);
+  color:#B7D2E2;
+}
+button.accent,.btn-accent{
+  background:#83ABC4;
+  border-color:#83ABC4;
+  color:#172633;
+}
+button.accent:hover,.btn-accent:hover{
+  background:#9ABBD0;
+  border-color:#9ABBD0;
+  color:#14232E;
+}
+.badge-amber,.pill-amber,[data-tone="amber"]{
+  background:rgba(111,157,184,.14);
+  border-color:rgba(111,157,184,.42);
+  color:#C9DFEC;
+}
+.glossary-search,.plan-topic-search,.plan-topic-status{
+  background:var(--surface-2);
+  border-color:var(--border);
+}
+.pomodoro-launcher{
+  background:#2A4050;
+  border-color:#4B6678;
+}
+.pomodoro-launcher:hover,.pomodoro-launcher:focus-visible{
+  background:#344F60;
+  border-color:#648398;
+}
