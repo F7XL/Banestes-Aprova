@@ -54,29 +54,40 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
       <section className="landing-hero">
         <div className="landing-hero-inner">
           <div className="landing-hero-copy">
-            <div className="landing-overline"><span/> PREPARAÇÃO ORGANIZADA A PARTIR DO EDITAL</div>
+            <div className="landing-overline"><span/> UMA JORNADA DE ESTUDO, ETAPA POR ETAPA</div>
             <h1>Do edital ao seu plano de estudos. <em>Avance com direção.</em></h1>
-            <p className="landing-lead">Organize as disciplinas, estude por etapas e pratique com questões e simulados. A TRILORA reúne ferramentas para transformar sua preparação em uma rotina mais clara.</p>
+            <p className="landing-lead">Transforme o conteúdo do edital em uma sequência de estudo, prática e revisão. A TRILORA reúne plano de estudos, disciplinas, questões e simulados para dar clareza ao próximo passo da sua preparação.</p>
             <div className="landing-hero-actions">
               <a className="landing-primary" href="#primeiro-percurso">Conhecer o Banestes 2026 <ArrowRight size={17}/></a>
               <button className="landing-secondary landing-secondary-button" onClick={openLogin}>Já tenho uma conta <LockKeyhole size={16}/></button>
             </div>
             <div className="landing-trust-note"><ShieldCheck size={16}/> Primeiro percurso: Técnico Bancário do Banestes 2026.</div>
           </div>
-          <div className="landing-visual" aria-label="Exemplo conceitual de organização da área de estudos">
-            <div className="visual-window">
-              <div className="visual-window-top"><div className="visual-dots"><i/><i/><i/></div><span>EXEMPLO DE ÁREA DE ESTUDOS</span><div className="visual-avatar">T</div></div>
-              <div className="visual-content">
-                <div className="visual-greeting"><div><small>ORGANIZE SUA PREPARAÇÃO</small><b>Um passo de cada vez.</b><p>Planeje, estude e pratique.</p></div><div className="visual-target"><Target size={22}/></div></div>
-                <div className="visual-metrics"><div><small>Planejamento</small><b>Plano de estudos</b><span><i style={{width:'68%'}}/></span></div><div><small>Prática</small><b>Questões e simulados</b><span><i style={{width:'82%'}}/></span></div></div>
-                <div className="visual-section-title">Etapas da preparação</div>
-                <div className="visual-study-row"><div className="visual-study-icon"><BookOpen size={17}/></div><div><b>Estudo por disciplina</b><small>Conteúdos organizados</small></div><ChevronRight size={17}/></div>
-                <div className="visual-study-row"><div className="visual-study-icon alt"><BrainCircuit size={17}/></div><div><b>Prática e revisão</b><small>Questões para consolidar o aprendizado</small></div><ChevronRight size={17}/></div>
-                <div className="visual-foot"><span><Check size={14}/> Organização para estudar melhor</span><span>TRILORA</span></div>
+          <div className="landing-visual" aria-label="Prévia ilustrativa da estrutura da área de estudos TRILORA">
+            <div className="visual-window trilora-product-preview">
+              <div className="visual-window-top"><div className="visual-dots"><i/><i/><i/></div><span>ÁREA DE ESTUDOS · BANESTES 2026</span><div className="visual-avatar">T</div></div>
+              <div className="preview-app-shell">
+                <aside className="preview-sidebar">
+                  <div className="preview-brand"><img src="/trilora-symbol.svg" alt=""/> <b>trilora</b></div>
+                  <small>SEU PERCURSO</small>
+                  <span className="active"><CalendarDays size={14}/> Plano de estudos</span>
+                  <span><BookOpen size={14}/> Disciplinas</span>
+                  <span><ClipboardCheck size={14}/> Questões</span>
+                  <span><ChartNoAxesCombined size={14}/> Desempenho</span>
+                  <div className="preview-sidebar-course"><b>Banestes 2026</b><small>Técnico Bancário</small></div>
+                </aside>
+                <div className="preview-main">
+                  <div className="preview-main-head"><div><small>SEU AMBIENTE DE PREPARAÇÃO</small><b>Plano de estudos</b></div><span>PRIMEIRO PERCURSO</span></div>
+                  <div className="preview-welcome"><div><small>ORGANIZE SUA ROTINA</small><b>Estude por etapas.</b><p>Consulte disciplinas, avance nos assuntos e pratique.</p></div><div className="preview-target"><Target size={21}/></div></div>
+                  <div className="preview-route-title"><b>Disciplinas do percurso</b><small>CONTEÚDO ORGANIZADO</small></div>
+                  <div className="preview-subject"><span className="preview-subject-icon"><BookOpen size={15}/></span><span><b>Conhecimentos Bancários</b><small>Conteúdos e assuntos do edital</small></span><ChevronRight size={15}/></div>
+                  <div className="preview-subject"><span className="preview-subject-icon amber"><FileText size={15}/></span><span><b>Língua Portuguesa</b><small>Estudo e revisão por assunto</small></span><ChevronRight size={15}/></div>
+                  <div className="preview-subject"><span className="preview-subject-icon"><BrainCircuit size={15}/></span><span><b>Raciocínio Lógico</b><small>Prática com questões</small></span><ChevronRight size={15}/></div>
+                  <div className="preview-next-step"><span>PRÓXIMA ETAPA</span><b>Estudar · praticar · revisar</b><i><span/></i></div>
+                </div>
               </div>
             </div>
-            <div className="visual-float"><div><ChartNoAxesCombined size={18}/></div><span><b>Acompanhe seu andamento</b><small>Use seu progresso para orientar revisões</small></span></div>
-            <p className="landing-visual-caption">Representação conceitual da proposta — não é uma captura da plataforma.</p>
+            <p className="landing-visual-caption">Prévia ilustrativa da estrutura e dos recursos existentes na área de estudos; não é uma captura de tela.</p>
           </div>
         </div>
         <div className="landing-hero-glow"/>
@@ -86,7 +97,7 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
         <div className="landing-exams-copy">
           <span className="landing-kicker">PRIMEIRO PERCURSO DISPONÍVEL</span>
           <h2>Comece sua preparação para o <em>Banestes 2026.</em></h2>
-          <p>O primeiro percurso da TRILORA é dedicado ao cargo de Técnico Bancário. A proposta é reunir planejamento, conteúdos por disciplina, questões e simulado em um só ambiente.</p>
+          <p>A jornada começa pelo cargo de Técnico Bancário. Neste percurso, planejamento, conteúdos por disciplina, questões e simulado se conectam em uma sequência de preparação.</p>
           <div className="landing-course-facts">
             <span><Check size={16}/> Conteúdo organizado por disciplina</span>
             <span><Check size={16}/> Plano intensivo de estudos</span>
@@ -109,7 +120,7 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
             <span className="landing-kicker">COMO FUNCIONA</span>
             <h2>Do conteúdo do edital <em>à prática.</em></h2>
             <p>O edital indica o que pode ser cobrado. A TRILORA ajuda a organizar esse conteúdo em etapas de estudo e revisão.</p>
-            <div className="landing-method-points">
+            <div className="landing-method-points landing-journey-track">
               <div><span className="landing-step-number">01</span><span><b>Entenda o conteúdo</b><small>Visualize as disciplinas e os assuntos que compõem a preparação.</small></span></div>
               <div><span className="landing-step-number">02</span><span><b>Organize sua rotina</b><small>Distribua os estudos conforme seu planejamento e tempo disponível.</small></span></div>
               <div><span className="landing-step-number">03</span><span><b>Pratique e revise</b><small>Resolva questões, faça simulados e retome os pontos difíceis.</small></span></div>
