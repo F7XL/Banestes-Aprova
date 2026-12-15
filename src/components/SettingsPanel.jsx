@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Palette, Type, Rows3, Accessibility, RotateCcw, UserRound } from 'lucide-react';
+import { Check, Palette, Type, Rows3, Accessibility, RotateCcw, UserRound, LockKeyhole } from 'lucide-react';
 
 const themes = [
   { id:'petroleo', name:'Petróleo & âmbar', description:'Identidade principal da TRILORA', colors:['#142b32','#1d3b40','#d7ad63'] },
@@ -8,8 +8,11 @@ const themes = [
   { id:'claro', name:'Claro', description:'Superfícies claras e contraste escuro', colors:['#edf2ef','#ffffff','#a77b36'] },
 ];
 
-export default function SettingsPanel({ settings, onChange, user, onSetUsername, usernameBusy, usernameError, usernameNotice }) {
+export default function SettingsPanel({ settings, onChange, user, onSetUsername, usernameBusy, usernameError, usernameNotice, onChangePassword, passwordBusy, passwordError, passwordNotice }) {
   const [usernameInput, setUsernameInput] = useState('');
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const update = (patch) => onChange(current => ({ ...current, ...patch }));
   const reset = () => onChange({ theme:'petroleo', fontSize:'normal', density:'comfortable', reduceMotion:false });
   return <div className="settings-page">
@@ -32,7 +35,24 @@ export default function SettingsPanel({ settings, onChange, user, onSetUsername,
       {usernameError && <p className="settings-account-error" role="alert">{usernameError}</p>}
       {usernameNotice && <p className="settings-account-success" role="status">{usernameNotice}</p>}
     </section>
-    <section className="settings-section">
+    
+    <section className="settings-section settings-password-section">
+      <div className="settings-section-heading"><span><LockKeyhole size={19}/></span><div><h2>Alterar senha</h2><p>Atualize a senha usada para entrar na sua conta TRILORA.</p></div></div>
+      <form className="settings-password-form" onSubmit={async event => {
+        event.preventDefault();
+        const result = await onChangePassword(currentPassword, newPassword, confirmNewPassword);
+        if (!result?.error) { setCurrentPassword(''); setNewPassword(''); setConfirmNewPassword(''); }
+      }}>
+        <label>Senha atual<input type="password" autoComplete="current-password" value={currentPassword} onChange={event=>setCurrentPassword(event.target.value)} required disabled={passwordBusy}/></label>
+        <label>Nova senha<input type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={event=>setNewPassword(event.target.value)} required disabled={passwordBusy}/></label>
+        <label>Confirmar nova senha<input type="password" autoComplete="new-password" minLength={8} value={confirmNewPassword} onChange={event=>setConfirmNewPassword(event.target.value)} required disabled={passwordBusy}/></label>
+        <small>A nova senha deve ter pelo menos 8 caracteres. Sua senha atual será verificada antes da alteração.</small>
+        <button className="primary" type="submit" disabled={passwordBusy || !currentPassword || newPassword.length<8 || !confirmNewPassword}>{passwordBusy?'Alterando…':'Alterar senha'}</button>
+      </form>
+      {passwordError && <p className="settings-account-error" role="alert">{passwordError}</p>}
+      {passwordNotice && <p className="settings-account-success" role="status">{passwordNotice}</p>}
+    </section>
+<section className="settings-section">
       <div className="settings-section-heading"><span><Palette size={19}/></span><div><h2>Paleta de cores</h2><p>Escolha o ambiente visual que deixa sua leitura mais confortável.</p></div></div>
       <div className="settings-theme-grid">
         {themes.map(theme=><button type="button" key={theme.id} className={settings.theme===theme.id?'settings-theme-card selected':'settings-theme-card'} onClick={()=>update({theme:theme.id})} aria-pressed={settings.theme===theme.id}>
