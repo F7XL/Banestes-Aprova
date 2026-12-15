@@ -35,8 +35,9 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
         <Brand />
         <button className="landing-mobile-toggle" aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen(value => !value)}>{mobileOpen ? <X/> : <Menu/>}</button>
         <nav className={mobileOpen ? 'landing-nav open' : 'landing-nav'} aria-label="Navegação principal">
-          <a href="#para-quem" onClick={() => setMobileOpen(false)}>Para quem</a>\n          <a href="#recursos" onClick={() => setMobileOpen(false)}>Recursos</a>
-          <a href="#como-funciona" onClick={() => setMobileOpen(false)}>Como funciona</a>\n          <a href="#concursos" onClick={() => setMobileOpen(false)}>Concursos</a>
+          <a href="#para-quem" onClick={() => setMobileOpen(false)}>Para quem</a>
+          <a href="#recursos" onClick={() => setMobileOpen(false)}>Recursos</a>
+          <a href="#como-funciona" onClick={() => setMobileOpen(false)}>Como funciona</a>
           <a href="#concursos" onClick={() => setMobileOpen(false)}>Concursos</a>
           <button className="landing-login-link" onClick={openLogin}>Entrar</button>
           <button className="landing-header-cta" onClick={openLogin}>Acessar plataforma <ArrowRight size={16}/></button>
