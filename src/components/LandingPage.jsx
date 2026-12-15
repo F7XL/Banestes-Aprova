@@ -27,7 +27,8 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
   const [signupName, setSignupName] = useState('');
   const [signupUsername, setSignupUsername] = useState('');
   const [signupEmail, setSignupEmail] = useState('');
-  const [signupPassword, setSignupPassword] = useState('');\n  const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
+  const [signupPassword, setSignupPassword] = useState('');
+  const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -50,7 +51,8 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
           <a href="#como-funciona" onClick={() => setMobileOpen(false)}>Como funciona</a>
           <a href="#recursos" onClick={() => setMobileOpen(false)}>Recursos</a>
           <a href="#para-quem" onClick={() => setMobileOpen(false)}>Para quem</a>
-          <button className="landing-login-link" onClick={openLogin}>Já tenho conta</button>\n          <button className="landing-login-link" onClick={openSignup}>Criar conta</button>
+          <button className="landing-login-link" onClick={openLogin}>Já tenho conta</button>
+          <button className="landing-login-link" onClick={openSignup}>Criar conta</button>
           <button className="landing-header-cta" onClick={openLogin}>Entrar <ArrowRight size={16}/></button>
         </nav>
       </div>
