@@ -52,3 +52,79 @@
 .landing-faq-list details p{font-size:10px;line-height:1.8;color:#b3c0ca;max-width:650px;margin:12px 28px 2px 0}
 @media(max-width:950px){.landing-audience-grid{grid-template-columns:repeat(2,1fr)}.landing-method-inner{gap:40px}.landing-faq-inner{gap:40px}}
 @media(max-width:700px){.landing-audience-inner{padding:70px 20px}.landing-audience-grid{grid-template-columns:1fr}.landing-audience-grid article{min-height:0}.landing-method-inner{grid-template-columns:1fr;padding:72px 20px;gap:35px}.landing-faq-inner{grid-template-columns:1fr;padding:70px 20px;gap:25px}}
+
+
+/* Ajustes de legibilidade e nitidez da landing page. */
+.landing-page {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
+}
+.landing-page .visual-window {
+  transform: none;
+}
+.landing-nav > a,
+.landing-login-link { font-size: 14px; }
+.landing-header-cta,
+.landing-primary { font-size: 14px; }
+.landing-overline,
+.landing-kicker { font-size: 11px; letter-spacing: 1.35px; }
+.landing-lead { font-size: 16px; line-height: 1.75; }
+.landing-secondary,
+.landing-trust-note { font-size: 13px; }
+.landing-section-heading > p,
+.landing-process-copy > p,
+.landing-exams-copy > p { font-size: 15px; line-height: 1.75; }
+.landing-feature-card h3 { font-size: 17px; }
+.landing-feature-card p { font-size: 13px; line-height: 1.75; }
+.landing-step > span { font-size: 15px; }
+.landing-step b { font-size: 16px; }
+.landing-step p { font-size: 13px; line-height: 1.7; }
+.landing-exam-card p { font-size: 13px; line-height: 1.75; }
+.landing-exam-card button { font-size: 13px; }
+.landing-cta-panel p { font-size: 14px; }
+.landing-footer-inner > p { font-size: 12px; }
+.landing-footer-inner > span { font-size: 11px; }
+.landing-audience-grid h3 { font-size: 15px; }
+.landing-audience-grid p { font-size: 13px; line-height: 1.7; }
+.landing-method-copy > p,
+.landing-faq-heading > p { font-size: 14px; line-height: 1.75; }
+.landing-method-points b { font-size: 14px; }
+.landing-method-points small { font-size: 12px; line-height: 1.7; }
+.landing-edital-title p { font-size: 12px; }
+.landing-edital-row b { font-size: 13px; }
+.landing-edital-row small { font-size: 11px; }
+.landing-edital-note { font-size: 10px; line-height: 1.7; }
+.landing-faq-list summary { font-size: 14px; }
+.landing-faq-list details p { font-size: 13px; line-height: 1.75; }
+.visual-window-top { font-size: 10px; }
+.visual-greeting small,
+.visual-metrics small { font-size: 10px; }
+.visual-greeting p { font-size: 12px; }
+.visual-metrics b { font-size: 13px; }
+.visual-section-title { font-size: 12px; }
+.visual-study-row b { font-size: 13px; }
+.visual-study-row small { font-size: 11px; }
+.visual-foot { font-size: 10px; }
+.visual-float b { font-size: 12px; }
+.visual-float small { font-size: 10px; }
+.landing-login-modal > p { font-size: 13px; }
+.landing-login-modal label { font-size: 13px; }
+.landing-login-error { font-size: 12px; }
+.landing-login-foot { font-size: 11px; }
+
+@media (max-width: 700px) {
+  .landing-hero h1 { font-size: clamp(39px, 10vw, 46px); }
+  .landing-lead { font-size: 15px; }
+  .landing-section-heading > p,
+  .landing-process-copy > p,
+  .landing-exams-copy > p { font-size: 14px; }
+  .landing-feature-card h3 { font-size: 16px; }
+  .landing-feature-card p,
+  .landing-audience-grid p,
+  .landing-step p { font-size: 13px; }
+  .landing-faq-list summary { font-size: 13px; }
+  .landing-cta-panel p { font-size: 13px; }
+}
