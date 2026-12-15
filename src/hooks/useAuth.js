@@ -14,6 +14,9 @@ export function useAuth(supabase, onInitError) {
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState('');
   const [authNotice, setAuthNotice] = useState('');
+  const [usernameBusy, setUsernameBusy] = useState(false);
+  const [usernameError, setUsernameError] = useState('');
+  const [usernameNotice, setUsernameNotice] = useState('');
   const signingIn = useRef(false);
 
   useEffect(() => {
@@ -142,6 +145,47 @@ export function useAuth(supabase, onInitError) {
     }
   }
 
+  async function setUsername(username) {
+    const normalizedUsername = String(username || '').trim().toLowerCase();
+    if (!supabase || !session?.user) return { error: new Error('Você precisa estar conectado.') };
+    if (!/^[a-z0-9][a-z0-9._-]{2,19}$/.test(normalizedUsername)) {
+      setUsernameError('Use de 3 a 20 caracteres: letras sem acento, números, ponto, hífen ou sublinhado.');
+      setUsernameNotice('');
+      return { error: new Error('Nome de usuário inválido.') };
+    }
+    if (session.user.user_metadata?.username) {
+      setUsernameError('Esta conta já possui um nome de usuário.');
+      setUsernameNotice('');
+      return { error: new Error('Nome de usuário já definido.') };
+    }
+    setUsernameBusy(true);
+    setUsernameError('');
+    setUsernameNotice('');
+    try {
+      const { data, error } = await supabase.functions.invoke('set-username', {
+        body: { username: normalizedUsername },
+      });
+      if (error || !data?.ok) {
+        if (data?.code === 'USERNAME_TAKEN') setUsernameError('Este nome de usuário já está em uso. Escolha outro.');
+        else if (data?.code === 'USERNAME_ALREADY_SET') setUsernameError('Esta conta já possui um nome de usuário.');
+        else setUsernameError('Não foi possível definir o nome de usuário. Confira o formato e tente novamente.');
+        return { error: error || new Error(data?.error || 'Falha ao definir nome de usuário.') };
+      }
+      const { error: refreshError } = await supabase.auth.refreshSession();
+      if (refreshError) {
+        const { data: userData } = await supabase.auth.getUser();
+        if (userData?.user) await supabase.auth.updateUser({ data: { ...userData.user.user_metadata, username: normalizedUsername } });
+      }
+      setUsernameNotice('Nome de usuário definido. Agora você também pode entrar usando esse nome.');
+      return { data };
+    } catch (error) {
+      setUsernameError('Ocorreu um erro ao definir o nome de usuário. Tente novamente.');
+      return { error };
+    } finally {
+      setUsernameBusy(false);
+    }
+  }
+
   async function signOut() {
     if (!supabase) return { error: new Error('Serviço de autenticação indisponível.') };
     setAuthError('');
@@ -157,6 +201,6 @@ export function useAuth(supabase, onInitError) {
 
   return {
     session, email, setEmail, password, setPassword, authBusy, authError, authNotice,
-    signIn, signUp, signOut,
+    signIn, signUp, signOut, setUsername, usernameBusy, usernameError, usernameNotice,
   };
 }
