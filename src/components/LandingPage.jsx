@@ -51,8 +51,6 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
           <a href="#como-funciona" onClick={() => setMobileOpen(false)}>Como funciona</a>
           <a href="#recursos" onClick={() => setMobileOpen(false)}>Recursos</a>
           <a href="#para-quem" onClick={() => setMobileOpen(false)}>Para quem</a>
-          <button className="landing-login-link" onClick={openLogin}>Já tenho conta</button>
-          <button className="landing-login-link" onClick={openSignup}>Criar conta</button>
           <button className="landing-header-cta" onClick={openLogin}>Entrar <ArrowRight size={16}/></button>
         </nav>
       </div>
@@ -212,10 +210,6 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
         <span className="landing-kicker">{authMode === 'login' ? 'ACESSO À PLATAFORMA' : 'NOVO CADASTRO'}</span>
         <h2 id="trilora-login-title">{authMode === 'login' ? 'Entre na sua conta.' : 'Crie sua conta TRILORA.'}</h2>
         <p>{authMode === 'login' ? 'Entre com seu nome de usuário ou endereço de e-mail.' : 'Escolha um nome de usuário exclusivo para acessar a plataforma sem precisar digitar seu e-mail.'}</p>
-        <div className="landing-auth-switch" role="group" aria-label="Tipo de acesso">
-          <button type="button" className={authMode === 'login' ? 'active' : ''} onClick={() => setAuthMode('login')}>Entrar</button>
-          <button type="button" className={authMode === 'signup' ? 'active' : ''} onClick={() => setAuthMode('signup')}>Criar conta</button>
-        </div>
         {authMode === 'login' ? <form onSubmit={signIn}>
           <label>Nome de usuário ou e-mail<input type="text" value={email} onChange={event => setEmail(event.target.value)} required autoComplete="username" placeholder="Seu usuário ou Gmail"/></label>
           <label>Senha<input type="password" value={password} onChange={event => setPassword(event.target.value)} required autoComplete="current-password"/></label>
@@ -231,6 +225,9 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
           {authNotice && <div className="landing-login-success" role="status">{authNotice}</div>}
           <button className="landing-primary login-submit" type="submit" disabled={authBusy || !canSignIn}>{authBusy ? 'Criando conta…' : 'Criar minha conta'} <ArrowRight size={17}/></button>
         </form>}
+        <div className="landing-auth-alternate">
+          {authMode === 'login' ? <>Não tem uma conta? <button type="button" onClick={() => setAuthMode('signup')}>Criar conta</button></> : <>Já tem uma conta? <button type="button" onClick={() => setAuthMode('login')}>Entrar</button></>}
+        </div>
         <div className="landing-login-foot"><LockKeyhole size={14}/> Seus dados de acesso são protegidos. O nome de usuário deve ser exclusivo.</div>
       </section>
     </div>}
