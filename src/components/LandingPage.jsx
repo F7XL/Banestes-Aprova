@@ -22,7 +22,12 @@ function Brand({ compact = false }) {
 }
 
 export default function LandingPage({ email, setEmail, password, setPassword, authBusy, authError, authNotice, error, signIn, signUp, canSignIn }) {
-  const [loginOpen, setLoginOpen] = useState(false);\n  const [authMode, setAuthMode] = useState('login');\n  const [signupName, setSignupName] = useState('');\n  const [signupUsername, setSignupUsername] = useState('');\n  const [signupEmail, setSignupEmail] = useState('');\n  const [signupPassword, setSignupPassword] = useState('');
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
+  const [signupName, setSignupName] = useState('');
+  const [signupUsername, setSignupUsername] = useState('');
+  const [signupEmail, setSignupEmail] = useState('');
+  const [signupPassword, setSignupPassword] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -32,7 +37,8 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [loginOpen]);
 
-  const openLogin = () => { setMobileOpen(false); setAuthMode('login'); setLoginOpen(true); };\n  const openSignup = () => { setMobileOpen(false); setAuthMode('signup'); setLoginOpen(true); };
+  const openLogin = () => { setMobileOpen(false); setAuthMode('login'); setLoginOpen(true); };
+  const openSignup = () => { setMobileOpen(false); setAuthMode('signup'); setLoginOpen(true); };
 
   return <div className="landing-page" id="inicio">
     <header className="landing-header">
