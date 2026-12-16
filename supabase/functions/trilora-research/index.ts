@@ -1,17 +1,26 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.0";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://banestes-aprova-theta.vercel.app",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Vary": "Origin",
-};
+const allowedOrigins = new Set([
+  "https://trilora-aprova.vercel.app",
+  "https://banestes-aprova-ysf113w63-corporate-office.vercel.app",
+  "https://banestes-aprova-theta.vercel.app",
+]);
 
-function response(body: unknown, status = 200) {
+function corsHeadersFor(origin: string | null): Record<string, string> {
+  const headers: Record<string, string> = {
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+  if (origin && allowedOrigins.has(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
+}
+
+function response(body: unknown, status = 200, origin: string | null = null) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
+    headers: { ...corsHeadersFor(origin), "Content-Type": "application/json; charset=utf-8" },
   });
 }
 
@@ -176,35 +185,43 @@ async function searchWeb(query: string, kind: string, apiKey: string) {
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return response({ error: "method_not_allowed" }, 405);
+  const origin = req.headers.get("Origin");
+  const corsHeaders = corsHeadersFor(origin);
+  if (origin && !allowedOrigins.has(origin)) {
+    return new Response(JSON.stringify({ error: "origin_not_allowed" }), {
+      status: 403,
+      headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
+    });
+  }
+  if (req.method === "OPTIONS") return new Response("ok", { status: 204, headers: corsHeaders });
+  if (req.method !== "POST") return response({ error: "method_not_allowed" }, 405, origin);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !anonKey || !serviceKey) {
-    return response({ error: "server_configuration_missing" }, 500);
+    return response({ error: "server_configuration_missing" }, 500, origin);
   }
 
   const authorization = req.headers.get("Authorization") || "";
   const token = authorization.replace(/^Bearer\s+/i, "");
-  if (!token) return response({ error: "not_authenticated" }, 401);
+  if (!token) return response({ error: "not_authenticated" }, 401, origin);
 
   const authClient = createClient(supabaseUrl, anonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data: authData, error: authError } = await authClient.auth.getUser(token);
-  if (authError || !authData.user) return response({ error: "not_authenticated" }, 401);
+  if (authError || !authData.user) return response({ error: "not_authenticated" }, 401, origin);
 
   let body: { query?: string; kind?: string };
   try {
     body = await req.json();
   } catch {
-    return response({ error: "invalid_json" }, 400);
+    return response({ error: "invalid_json" }, 400, origin);
   }
   const query = String(body.query || "").trim().slice(0, 180);
   const kind = body.kind === "exam" ? "exam" : "edital";
-  if (query.length < 2) return response({ error: "query_too_short" }, 400);
+  if (query.length < 2) return response({ error: "query_too_short" }, 400, origin);
 
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -214,10 +231,10 @@ Deno.serve(async (req: Request) => {
     { p_user_id: authData.user.id },
   );
   if (quotaError) {
-    return response({ error: "quota_unavailable", detail: "O controle diário ainda não está configurado." }, 503);
+    return response({ error: "quota_unavailable", detail: "O controle diário ainda não está configurado." }, 503, origin);
   }
   if (!quota?.allowed) {
-    return response({ error: "daily_limit_reached", quota }, 429);
+    return response({ error: "daily_limit_reached", quota }, 429, origin);
   }
 
   const tavilyKey = Deno.env.get("TAVILY_API_KEY");
@@ -266,5 +283,5 @@ Deno.serve(async (req: Request) => {
       catalog_source: "Radar Concursos",
       catalog_license: "CC BY 4.0",
     },
-  });
+  }, 200, origin);
 });
