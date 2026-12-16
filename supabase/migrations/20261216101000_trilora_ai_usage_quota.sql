@@ -54,6 +54,7 @@ as $$
 declare
   v_today date := (now() at time zone 'utc')::date;
   v_used integer;
+  v_allowed boolean := false;
   v_reset timestamptz := (((now() at time zone 'utc')::date + 1)::timestamp at time zone 'utc');
 begin
   if p_user_id is null then
@@ -69,14 +70,17 @@ begin
    where public.trilora_ai_usage_daily.requests_used < 5
   returning requests_used into v_used;
 
-  if v_used is null then
+  if v_used is not null then
+    v_allowed := true;
+  else
     select requests_used into v_used
       from public.trilora_ai_usage_daily
      where user_id = p_user_id and usage_date = v_today;
+    v_allowed := false;
   end if;
 
   return jsonb_build_object(
-    'allowed', v_used <= 5,
+    'allowed', v_allowed,
     'used', v_used,
     'daily_limit', 5,
     'remaining', greatest(5 - v_used, 0),
