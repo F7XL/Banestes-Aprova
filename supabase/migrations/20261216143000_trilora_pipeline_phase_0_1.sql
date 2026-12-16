@@ -317,4 +317,36 @@ grant execute on function public.consume_trilora_ai_request(uuid) to service_rol
 grant execute on function public.reserve_trilora_quota(uuid,uuid,text,text) to service_role;
 grant execute on function public.transition_trilora_run(uuid,uuid,text,boolean,text,text) to service_role;
 
+
+create or replace function public.start_trilora_run(p_run_id uuid, p_user_id uuid)
+returns public.trilora_pipeline_runs
+language plpgsql security definer set search_path = pg_catalog, public as $
+declare v_date date; v_run public.trilora_pipeline_runs%rowtype;
+begin
+  select usage_date into v_date from public.trilora_pipeline_runs
+    where id=p_run_id and user_id=p_user_id;
+  if not found then raise exception 'pipeline_run_not_found'; end if;
+  perform pg_advisory_xact_lock(hashtext(p_user_id::text || ':' || v_date::text));
+  select * into v_run from public.trilora_pipeline_runs
+    where id=p_run_id and user_id=p_user_id for update;
+  if not found or v_run.usage_date is distinct from v_date then raise exception 'pipeline_run_integrity_error'; end if;
+  if v_run.status<>'reserved' then raise exception 'pipeline_run_not_reserved'; end if;
+  update public.trilora_pipeline_runs set status='running',updated_at=now()
+    where id=p_run_id returning * into v_run;
+  return v_run;
+end $;
+
+revoke all on function public.start_trilora_run(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.start_trilora_run(uuid,uuid) to service_role;
+
+-- Association tables are writable only by trusted server code.
+revoke all on public.aula_fontes, public.questao_fontes from anon, authenticated;
+grant select on public.aula_fontes, public.questao_fontes to authenticated;
+drop policy if exists aula_fontes_owner_all on public.aula_fontes;
+drop policy if exists questao_fontes_owner_all on public.questao_fontes;
+create policy aula_fontes_owner_read on public.aula_fontes for select to authenticated
+  using ((select auth.uid())=user_id);
+create policy questao_fontes_owner_read on public.questao_fontes for select to authenticated
+  using ((select auth.uid())=user_id);
+
 commit;
