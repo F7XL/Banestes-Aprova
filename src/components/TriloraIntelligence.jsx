@@ -60,7 +60,7 @@ export default function TriloraIntelligence({ supabase }) {
     let invokeError;
     try {
       const result = await supabase.functions.invoke('trilora-research', {
-        body: { query: safeQuery, kind },
+        body: { query: safeQuery, kind, idempotencyKey: crypto.randomUUID() },
       });
       data = result.data;
       invokeError = result.error;
