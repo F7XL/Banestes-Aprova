@@ -304,14 +304,6 @@ begin
   v_valid := v_run.entrega_valida or coalesce(p_entrega_valida,false);
   if v_target='completed' and not v_valid then raise exception 'completed_requires_valid_delivery'; end if;
   if v_target='failed_recoverable' and v_valid then raise exception 'valid_delivery_not_recoverable'; end if;
-  if v_run.status='reserved' then raise exception 'reserved_must_transition_to_running'; end if;
-  if v_run.status='failed_recoverable' and v_target='failed_terminal' then
-    update public.trilora_pipeline_runs set status='failed_terminal',updated_at=now(),
-      erro_codigo=coalesce(p_erro_codigo,erro_codigo,'RETRY_TERMINATED'),
-      erro_detalhe=left(coalesce(p_erro_detalhe,erro_detalhe),1000)
-      where id=p_run_id returning * into v_run;
-    return v_run;
-  end if;
   if v_run.status<>'running' then raise exception 'invalid_pipeline_transition'; end if;
   if v_target='failed_recoverable' and v_run.tentativas>=2 then v_target:='failed_terminal'; end if;
   if v_target='failed_recoverable' and v_run.tentativas=1 and not v_valid then
