@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-set -euxo pipefail
-trap 'echo "ERROR at line $LINENO"' ERR
+set -euo pipefail
 
 : "${DATABASE_URL:?DATABASE_URL must point to the disposable CI database}"
 
@@ -16,7 +15,7 @@ psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -q \
 for i in $(seq 1 12); do
   (
     psql "$DATABASE_URL" -X -A -t -q -v ON_ERROR_STOP=1 \
-      -c "SET ROLE service_role; SELECT (public.consume_trilora_ai_request('$USER_ID')->>'allowed')::boolean;" \
+      -c "SET ROLE service_role; SELECT CASE WHEN (public.consume_trilora_ai_request('$USER_ID')->>'allowed')::boolean THEN 'true' ELSE 'false' END;" \
       > "$TMP_DIR/$i.out" 2> "$TMP_DIR/$i.err"
   ) &
   PIDS+=("$!")
