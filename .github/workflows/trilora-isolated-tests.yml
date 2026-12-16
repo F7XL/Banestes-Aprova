@@ -1,0 +1,46 @@
+name: TRILORA isolated resilience tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ["test/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-quota-concurrency:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: trilora_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d trilora_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/trilora_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Prepare isolated Supabase-compatible auth fixture
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/trilora-quota-fixture.sql
+      - name: Apply quota migration to disposable PostgreSQL
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261216101000_trilora_ai_usage_quota.sql
+      - name: Verify quota under concurrent requests
+        run: bash scripts/test-trilora-quota-concurrency.sh
