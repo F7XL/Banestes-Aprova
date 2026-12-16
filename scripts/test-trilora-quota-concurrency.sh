@@ -6,6 +6,7 @@ set -euo pipefail
 USER_ID="11111111-1111-4111-8111-111111111111"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
+PIDS=()
 
 psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -q \
   -c "INSERT INTO auth.users(id) VALUES ('$USER_ID');"
@@ -15,17 +16,26 @@ for i in $(seq 1 12); do
   (
     psql "$DATABASE_URL" -X -A -t -q -v ON_ERROR_STOP=1 \
       -c "SET ROLE service_role; SELECT (public.consume_trilora_ai_request('$USER_ID')->>'allowed')::boolean;" \
-      > "$TMP_DIR/$i"
+      > "$TMP_DIR/$i.out" 2> "$TMP_DIR/$i.err"
   ) &
+  PIDS+=("$!")
 done
-wait
 
-ALLOWED="$(grep -hxc 'true' "$TMP_DIR"/* | awk '{s += $1} END {print s+0}')"
-DENIED="$(grep -hxc 'false' "$TMP_DIR"/* | awk '{s += $1} END {print s+0}')"
+for pid in "${PIDS[@]}"; do
+  if ! wait "$pid"; then
+    echo "FAIL: a concurrent quota request returned a database error."
+    cat "$TMP_DIR"/*.err
+    exit 1
+  fi
+done
+
+ALLOWED="$(grep -hxc 'true' "$TMP_DIR"/*.out | awk '{s += $1} END {print s+0}')"
+DENIED="$(grep -hxc 'false' "$TMP_DIR"/*.out | awk '{s += $1} END {print s+0}')"
 USED="$(psql "$DATABASE_URL" -X -A -t -q -c "SELECT requests_used FROM public.trilora_ai_usage_daily WHERE user_id = '$USER_ID';" | tr -d '[:space:]')"
 
 if [[ "$ALLOWED" != "5" || "$DENIED" != "7" || "$USED" != "5" ]]; then
   echo "FAIL: allowed=$ALLOWED denied=$DENIED persisted_usage=$USED (expected 5/7/5)"
+  cat "$TMP_DIR"/*.out
   exit 1
 fi
 
