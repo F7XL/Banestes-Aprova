@@ -30,7 +30,8 @@ create table if not exists public.fontes_concurso (
   updated_at timestamptz not null default now(),
   foreign key (perfil_concurso_id, user_id)
     references public.perfis_concurso(id, user_id) on delete cascade,
-  unique (id, user_id, perfil_concurso_id)
+  unique (id, user_id, perfil_concurso_id),
+  unique (id, perfil_concurso_id)
 );
 create index if not exists fontes_concurso_profile_idx
   on public.fontes_concurso(user_id, perfil_concurso_id, status);
@@ -47,7 +48,7 @@ create table if not exists public.topicos_edital (
   updated_at timestamptz not null default now(),
   foreign key (perfil_concurso_id, user_id)
     references public.perfis_concurso(id, user_id) on delete cascade,
-  foreign key (parent_id) references public.topicos_edital(id) on delete set null,
+  foreign key (parent_id, user_id, perfil_concurso_id) references public.topicos_edital(id, user_id, perfil_concurso_id) on delete set null (parent_id),
   unique (id, user_id, perfil_concurso_id)
 );
 create index if not exists topicos_edital_profile_idx
@@ -129,7 +130,7 @@ alter table public.questions
   foreign key (perfil_concurso_id) references public.perfis_concurso(id) on delete set null;
 alter table public.questions
   add constraint questions_topico_edital_fk
-  foreign key (topico_edital_id) references public.topicos_edital(id) on delete set null (topico_edital_id);
+  foreign key (topico_edital_id, perfil_concurso_id) references public.topicos_edital(id, perfil_concurso_id) on delete set null (topico_edital_id);
 
 create or replace function public.enforce_pipeline_run_immutability()
 returns trigger language plpgsql set search_path = pg_catalog, public as $$
