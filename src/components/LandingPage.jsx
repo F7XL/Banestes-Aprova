@@ -17,7 +17,7 @@ const features = [
 function Brand({ compact = false }) {
   return <a className={compact ? 'trilora-brand compact' : 'trilora-brand'} href="#inicio" aria-label="Trilora — início">
     <img src="/trilora-symbol.svg" alt="" />
-    <span>trilora</span>
+    <span>TRILORA</span>
   </a>;
 }
 
@@ -74,7 +74,7 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
               <div className="visual-window-top"><div className="visual-dots"><i/><i/><i/></div><span>ÁREA DE ESTUDOS · BANESTES 2026</span><div className="visual-avatar">T</div></div>
               <div className="preview-app-shell">
                 <aside className="preview-sidebar">
-                  <div className="preview-brand"><img src="/trilora-symbol.svg" alt=""/> <b>trilora</b></div>
+                  <div className="preview-brand"><img src="/trilora-symbol.svg" alt=""/> <b>TRILORA</b></div>
                   <small>SEU PERCURSO</small>
                   <span className="active"><CalendarDays size={14}/> Plano de estudos</span>
                   <span><BookOpen size={14}/> Disciplinas</span>
@@ -187,11 +187,14 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
         </div>
       </section>
 
-      <section className="landing-cta-section">
-        <div className="landing-cta-panel">
-          <div><span className="landing-kicker">CONTINUE SUA JORNADA</span><h2>Organize seus estudos. <em>Avance etapa por etapa.</em></h2><p>Já possui acesso? Entre para continuar sua preparação.</p></div>
-          <div className="landing-hero-actions"><button className="landing-secondary landing-secondary-button" onClick={openLogin}>Entrar na TRILORA</button><button className="landing-primary" onClick={openSignup}>Criar minha conta <ArrowRight size={17}/></button></div>
-        </div>
+      <section className="landing-cta-section landing-back-top-section">
+        <a className="landing-back-top" href="#inicio" aria-label="Voltar ao topo da página" onClick={(event) => {
+          event.preventDefault();
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }}>
+          Voltar ao topo <span aria-hidden="true">↑</span>
+        </a>
       </section>
     </main>
 

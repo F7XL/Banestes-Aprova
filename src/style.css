@@ -665,6 +665,17 @@ a{color:var(--link)}
 @media(max-width:600px){.settings-password-form{grid-template-columns:1fr}.settings-password-form label:first-child,.settings-password-form>small{grid-column:auto}.settings-password-form>button{width:100%}}
 
 
+/* Ajustes de navegação mobile: o backdrop bloqueia toda a interface atrás do menu. */
+.sidebar-backdrop{display:none}
+@media(max-width:700px){.sidebar-backdrop{display:block;position:fixed;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:rgba(3,10,15,.68);z-index:10000;touch-action:none}.sidebar.show{z-index:10001}.app.mobile-menu-open .main,.app.mobile-menu-open .pomodoro-float-root{pointer-events:none!important;}}
+
+/* Atalho minimizado do Pomodoro: somente o ícone, sem ocupar espaço com rótulo. */
+.pomodoro-launcher{position:relative;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;justify-content:center;gap:0;border-radius:50%;font-size:0}
+.pomodoro-launcher svg{display:block;flex:none}
+.pomodoro-launcher i{position:absolute;right:3px;top:3px;width:8px;height:8px;border:1px solid #102733}
+@media(max-width:600px){.pomodoro-launcher{width:46px;min-width:46px;height:46px;min-height:46px}}
+
+
 /* TRILORA Intelligence — module shell and quota meter */
 .ai-quota-card{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:22px;margin-bottom:25px}
 .ai-quota-head{display:flex;align-items:center;gap:14px}
@@ -704,3 +715,32 @@ a{color:var(--link)}
 .ai-empty-results{margin-top:14px}
 @media(max-width:850px){.ai-research-form{grid-template-columns:1fr 1fr}.ai-research-form label:first-child{grid-column:1/-1}.ai-research-form button{grid-column:1/-1}}
 @media(max-width:520px){.ai-research-form{grid-template-columns:1fr}.ai-research-form label:first-child,.ai-research-form button{grid-column:auto}}
+
+
+
+/* TRILORA Intelligence — acesso informativo; o módulo permanece indisponível. */
+.intelligence-teaser{display:flex!important;align-items:center;gap:9px!important;margin:0 12px 18px!important;width:calc(100% - 24px)!important;min-height:56px;padding:10px 12px!important;border:1px solid var(--border)!important;border-radius:12px!important;background:var(--accent)!important;color:var(--text)!important;text-align:left;transition:border-color .2s,background-color .2s,box-shadow .2s!important}
+.intelligence-teaser>svg:first-child{flex:0 0 auto;color:var(--link)}
+.intelligence-teaser>span:nth-of-type(1){font-weight:800;flex:1;min-width:0}
+.intelligence-teaser:hover,.intelligence-teaser:focus-visible{border-color:var(--link)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--link) 16%,transparent)}
+.intelligence-teaser:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.intelligence-teaser-indicator{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:38px;color:var(--muted)}
+.intelligence-teaser-indicator>svg{display:block;color:var(--muted)}
+.intelligence-teaser-indicator>small{display:block;color:var(--link);font-size:8px;font-weight:850;line-height:1;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap}
+
+.intelligence-soon-backdrop{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:20px;background:rgba(5,16,24,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.intelligence-soon-card{position:relative;width:min(100%,460px);max-height:min(90vh,680px);overflow-y:auto;padding:34px 30px 28px;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--text);box-shadow:0 24px 70px rgba(0,0,0,.28);text-align:center;animation:intelligence-card-enter .22s ease-out both}
+.intelligence-soon-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--border);border-radius:50%;background:var(--surface,var(--accent));color:var(--muted);cursor:pointer}
+.intelligence-soon-close:hover{background:var(--accent);color:var(--text)}
+.intelligence-soon-mark{position:relative;display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border:1px solid color-mix(in srgb,var(--link) 38%,var(--border));border-radius:17px;background:var(--accent);color:var(--link);box-shadow:0 8px 24px color-mix(in srgb,var(--link) 12%,transparent)}
+.intelligence-soon-mark>span{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:23px;height:23px;border:2px solid var(--card);border-radius:50%;background:var(--link);color:#fff}
+.intelligence-soon-kicker{margin:0 0 12px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.13em}
+.intelligence-soon-kicker b{color:var(--link)}
+.intelligence-soon-card h2{max-width:360px;margin:0 auto 13px;color:var(--text);font-size:clamp(22px,5vw,27px);font-weight:800;line-height:1.2;letter-spacing:-.025em}
+.intelligence-soon-card>p:not(.intelligence-soon-kicker):not(.intelligence-soon-note){max-width:370px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.65}
+.intelligence-soon-note{margin:18px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--accent);color:var(--muted);font-size:12px;line-height:1.55}
+.intelligence-soon-action{display:inline-flex;align-items:center;justify-content:center;min-width:126px;min-height:42px;margin-top:22px;padding:0 22px;border:1px solid var(--link);border-radius:9px;background:var(--link);color:#fff;font-size:13px;font-weight:800;cursor:pointer;transition:filter .18s,transform .18s}
+.intelligence-soon-action:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@keyframes intelligence-card-enter{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.intelligence-soon-backdrop{padding:14px}.intelligence-soon-card{padding:30px 22px 24px;border-radius:15px}.intelligence-soon-card h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.intelligence-soon-card,.intelligence-soon-action{animation:none!important;transition:none!important}.intelligence-soon-action:hover{transform:none}}
