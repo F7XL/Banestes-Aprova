@@ -250,7 +250,7 @@ begin
           erro_detalhe='A segunda tentativa expirou sem concluir.',updated_at=now()
           where id=v_run.id returning * into v_run;
       end if;
-    end if
+    end if;
     if v_run.perfil_concurso_id is distinct from p_perfil_concurso_id or v_run.etapa <> p_etapa then
       return jsonb_build_object('allowed',false,'reason','idempotency_mismatch','run_id',v_run.id);
     end if;
