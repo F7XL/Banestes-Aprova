@@ -28,7 +28,7 @@ begin
     raise exception 'not_authenticated' using errcode = '28000';
   end if;
 
-  select coalesce(requests_used, 0)
+  select coalesce(max(requests_used), 0)
     into v_used
     from public.trilora_ai_usage_daily
    where user_id = v_user_id and usage_date = v_today;
