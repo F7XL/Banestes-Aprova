@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrainCircuit, ShieldCheck, Clock3, FileSearch, Sparkles, Gauge } from 'lucide-react';
+import { normalizeTriloraQuota, getTriloraQuotaPercent } from '../lib/trilora-quota.js';
 
 function formatReset(value) {
   if (!value) return 'na próxima virada do dia UTC';
@@ -36,10 +37,9 @@ export default function TriloraIntelligence({ supabase }) {
     return () => { active = false; };
   }, [supabase]);
 
-  const limit = Number(quota?.daily_limit || 5);
-  const used = Number(quota?.used || 0);
-  const remaining = Math.max(0, Number(quota?.remaining ?? limit - used));
-  const percent = Math.min(100, Math.round((used / Math.max(1, limit)) * 100));
+  const quotaView = normalizeTriloraQuota(quota);
+  const { dailyLimit: limit, used, remaining } = quotaView;
+  const percent = getTriloraQuotaPercent(used, limit);
 
   return (
     <>
@@ -65,7 +65,7 @@ export default function TriloraIntelligence({ supabase }) {
               <b>{remaining} solicitações restantes</b>
             </div>
             <div className="progress-line ai-progress"><i style={{ width: percent + '%' }} /></div>
-            <p className="hint">A cota é renovada diariamente. Próxima renovação: {formatReset(quota?.resets_at)} (horário exibido no seu dispositivo).</p>
+            <p className="hint">A cota é renovada diariamente. Próxima renovação: {formatReset(quotaView.resetsAt)} (horário exibido no seu dispositivo).</p>
           </>
         )}
         <div className="ai-safety-note"><ShieldCheck size={17} /><span>O limite é aplicado no banco de dados, não apenas na interface. Um usuário não consegue aumentar a própria cota pelo navegador.</span></div>
