@@ -784,3 +784,63 @@ a{color:var(--link)}
   .intelligence-word-stage span{display:none}
   .intelligence-word-stage span:first-child{display:block;position:static;opacity:1}
 }
+
+
+/* TRILORA Intelligence — contorno neon no acesso e na abertura do aviso. */
+.intelligence-teaser{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  transition:border-color .24s ease,box-shadow .24s ease,background-color .24s ease,transform .24s ease!important;
+}
+.intelligence-teaser::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  z-index:-1;
+  border-radius:14px;
+  padding:1.5px;
+  background:conic-gradient(from var(--intelligence-neon-angle,0deg),transparent 0 12%,rgba(83,218,238,.18) 18%,#70efff 27%,#5b9dff 38%,rgba(83,218,238,.18) 49%,transparent 58% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:0;
+  filter:drop-shadow(0 0 5px rgba(75,213,242,.85));
+  transition:opacity .22s ease;
+  pointer-events:none;
+}
+.intelligence-teaser:hover,
+.intelligence-teaser:focus-visible{
+  z-index:1;
+  transform:translateX(2px);
+  border-color:rgba(112,239,255,.9)!important;
+  background:linear-gradient(105deg,rgba(19,75,99,.38),var(--accent))!important;
+  box-shadow:0 0 8px rgba(71,207,239,.32),0 0 20px rgba(71,174,239,.2),inset 0 0 16px rgba(78,211,239,.1);
+}
+.intelligence-teaser:hover::before,
+.intelligence-teaser:focus-visible::before{
+  opacity:1;
+  animation:intelligence-neon-rotate 3.2s linear infinite;
+}
+.intelligence-teaser:focus-visible{outline:2px solid #8defff;outline-offset:4px}
+.intelligence-soon-screen{
+  border:1px solid rgba(112,225,245,.34);
+  outline:1px solid rgba(75,190,235,.16);
+  outline-offset:-8px;
+  box-shadow:inset 0 0 24px rgba(55,174,220,.055),inset 0 0 0 1px rgba(126,231,245,.08),0 0 28px rgba(48,174,225,.12);
+  animation:intelligence-screen-neon 4.8s ease-in-out infinite,intelligence-screen-enter .75s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes intelligence-neon-rotate{to{--intelligence-neon-angle:360deg}}
+@property --intelligence-neon-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes intelligence-screen-neon{
+  0%,100%{border-color:rgba(91,199,231,.28);box-shadow:inset 0 0 18px rgba(55,174,220,.045),inset 0 0 0 1px rgba(126,231,245,.06),0 0 18px rgba(48,174,225,.08)}
+  50%{border-color:rgba(116,235,255,.78);box-shadow:inset 0 0 34px rgba(55,174,220,.09),inset 0 0 0 1px rgba(126,231,245,.2),0 0 34px rgba(48,174,225,.22),0 0 72px rgba(48,174,225,.09)}
+}
+@keyframes intelligence-screen-enter{
+  from{opacity:.72;filter:brightness(.8)}
+  to{opacity:1;filter:brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .intelligence-teaser:hover,.intelligence-teaser:focus-visible{transform:none}
+  .intelligence-teaser:hover::before,.intelligence-teaser:focus-visible::before,.intelligence-soon-screen{animation:none!important}
+}
