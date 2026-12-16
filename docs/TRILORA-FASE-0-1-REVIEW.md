@@ -34,3 +34,24 @@
 - Sem merge.
 - Sem deploy.
 - Sem contratação de serviços.
+
+## Revisão técnica complementar — 16/12/2026
+
+Correções realizadas nesta branch após revisão do SQL e do fluxo:
+
+- Corrigido o núcleo de quota: a autorização agora depende de o INSERT ... ON CONFLICT ... RETURNING ter efetivamente incrementado a linha. Ao atingir cinco usos, a sexta solicitação retorna allowed=false e daily_limit_reached.
+- Corrigida a retentativa: reserve_trilora_quota já muda a execução elegível para running de forma atômica; a Edge Function não chama start_trilora_run novamente nessa segunda tentativa.
+- Reforçada a integridade das associações: aula_fontes valida que aula e fonte pertencem ao mesmo usuário; questao_fontes valida a propriedade da fonte associada.
+- Confirmado no arquivo versionado que start_trilora_run usa dollar quoting $$ ... $$ válido.
+
+## Pendências e limites que permanecem
+
+- A execução de SQL em PostgreSQL isolado continua pendente. Não foram validados por execução real: concorrência, deadlocks, RLS por role, constraints compostas, estorno e retentativa entre datas UTC.
+- O CI precisa ser confirmado para o head mais recente da branch; uma execução bem-sucedida em commit anterior não valida estes commits.
+- A interface ainda cria uma nova chave de idempotência a cada solicitação. O usuário não consegue acionar uma retentativa reaproveitando a mesma chave pela UI.
+- A tabela questions existente é compartilhada/publicável e não possui user_id. Esta fase acrescenta referências opcionais a perfil/tópico, mas não implementa autoria privada nem gravação de questões geradas.
+- A associação questao_fontes garante propriedade da fonte, mas a questão referenciada continua seguindo o modelo global atual de questions; validar o desenho de autoria antes de permitir gravação por usuário.
+- O provedor LLM permanece não configurado; geração de aulas e questões não faz parte desta entrega.
+- Não foi executado E2E autenticado nem pesquisa real com a sessão de um aluno.
+
+As correções acima são alterações apenas na branch da PR. A migration segue sem aplicação, e não houve alteração no banco, merge ou deploy.
