@@ -56,9 +56,17 @@ export default function TriloraIntelligence({ supabase }) {
     setSearchError('');
     setSearchInfo('');
     setResults([]);
-    const { data, error: invokeError } = await supabase.functions.invoke('trilora-research', {
-      body: { query: safeQuery, kind },
-    });
+    let data;
+    let invokeError;
+    try {
+      const result = await supabase.functions.invoke('trilora-research', {
+        body: { query: safeQuery, kind },
+      });
+      data = result.data;
+      invokeError = result.error;
+    } catch (error) {
+      invokeError = error;
+    }
     setSearching(false);
     if (invokeError) {
       setSearchError('Não foi possível consultar as fontes agora. Tente novamente mais tarde.');
