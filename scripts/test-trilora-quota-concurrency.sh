@@ -40,7 +40,7 @@ if [[ "$ALLOWED" != "5" || "$DENIED" != "7" || "$USED" != "5" ]]; then
 fi
 
 SIXTH="$(psql "$DATABASE_URL" -X -A -t -q -v ON_ERROR_STOP=1 \
-  -c "SET ROLE service_role; SELECT (public.consume_trilora_ai_request('$USER_ID')->>'allowed')::boolean;" | tr -d '[:space:]')"
+  -c "SET ROLE service_role; SELECT CASE WHEN (public.consume_trilora_ai_request('$USER_ID')->>'allowed')::boolean THEN 'true' ELSE 'false' END;" | tr -d '[:space:]')"
 
 if [[ "$SIXTH" != "false" ]]; then
   echo "FAIL: sixth request was not denied (result=$SIXTH)"
