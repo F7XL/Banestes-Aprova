@@ -20,6 +20,7 @@ export default function TriloraIntelligence({ supabase }) {
   const [searchError, setSearchError] = useState('');
   const [searchInfo, setSearchInfo] = useState('');
   const [results, setResults] = useState([]);
+  const [retryKey, setRetryKey] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -48,8 +49,7 @@ export default function TriloraIntelligence({ supabase }) {
   const { dailyLimit: limit, used, remaining } = quotaView;
   const percent = getTriloraQuotaPercent(used, limit);
 
-  async function runSearch(event) {
-    event.preventDefault();
+  async function performSearch(idempotencyKey) {
     const safeQuery = buildResearchQuery(query, kind);
     if (!safeQuery || searching) return;
     setSearching(true);
@@ -60,7 +60,7 @@ export default function TriloraIntelligence({ supabase }) {
     let invokeError;
     try {
       const result = await supabase.functions.invoke('trilora-research', {
-        body: { query: safeQuery, kind, idempotencyKey: crypto.randomUUID() },
+        body: { query: safeQuery, kind, idempotencyKey },
       });
       data = result.data;
       invokeError = result.error;
@@ -69,24 +69,40 @@ export default function TriloraIntelligence({ supabase }) {
     }
     setSearching(false);
     if (invokeError) {
+      setRetryKey('');
       setSearchError('Não foi possível consultar as fontes agora. Tente novamente mais tarde.');
       return;
     }
     if (data?.error === 'daily_limit_reached') {
+      setRetryKey('');
       setQuota(data.quota || quota);
       setSearchError('Você atingiu o limite diário de 5 solicitações. A cota será renovada na próxima virada do dia UTC.');
       return;
     }
     if (data?.error) {
+      setRetryKey('');
       setSearchError(data.error === 'quota_unavailable'
         ? 'O controle de uso ainda não está configurado no banco.'
         : 'A pesquisa não pôde ser concluída. Tente novamente mais tarde.');
       return;
     }
+    if (data?.run?.status === 'failed_recoverable' && data?.quota?.is_retry === false) {
+      setRetryKey(idempotencyKey);
+      setSearchInfo('A pesquisa não encontrou fontes válidas. Você pode tentar novamente uma vez, dentro de 15 minutos, sem consumir outra solicitação.');
+    } else {
+      setRetryKey('');
+    }
     const normalized = normalizeResearchResponse(data);
     setResults(normalized.results);
-    if (normalized.quota) setQuota(normalized.quota);
-    setSearchInfo(normalized.providers.message || '');
+    if (normalized.quota?.used !== undefined) setQuota(normalized.quota);
+    if (data?.run?.status !== 'failed_recoverable') {
+      setSearchInfo(normalized.providers.message || '');
+    }
+  }
+
+  async function runSearch(event) {
+    event.preventDefault();
+    await performSearch(crypto.randomUUID());
   }
 
   return (
@@ -136,6 +152,7 @@ export default function TriloraIntelligence({ supabase }) {
           </button>
         </form>
         {searchError && <div className="notice error ai-search-notice"><AlertCircle size={16}/>{searchError}</div>}
+        {retryKey && <div className="ai-search-notice"><button className="secondary" type="button" disabled={searching} onClick={() => performSearch(retryKey)}>Tentar novamente sem consumir outra solicitação</button></div>}
         {searchInfo && <p className="hint ai-search-notice">{searchInfo}</p>}
         {results.length > 0 && <div className="ai-search-results">
           <div className="section-head"><div><p className="eyebrow">RESULTADOS</p><h3>{results.length} fontes encontradas</h3></div></div>
