@@ -196,7 +196,7 @@ Deno.serve(async (req: Request) => {
   const { data: authData, error: authError } = await authClient.auth.getUser(token);
   if (authError || !authData.user) return response({ error: "not_authenticated" }, 401);
 
-  let body: { query?: string; kind?: string };
+  let body: { query?: string; kind?: string; idempotencyKey?: string };
   try {
     body = await req.json();
   } catch {
@@ -204,21 +204,46 @@ Deno.serve(async (req: Request) => {
   }
   const query = String(body.query || "").trim().slice(0, 180);
   const kind = body.kind === "exam" ? "exam" : "edital";
+  const idempotencyKey = String(body.idempotencyKey || "");
   if (query.length < 2) return response({ error: "query_too_short" }, 400);
+  if (!/^[a-zA-Z0-9:_-]{8,200}$/.test(idempotencyKey)) {
+    return response({ error: "invalid_idempotency_key" }, 400);
+  }
 
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data: quota, error: quotaError } = await admin.rpc(
-    "consume_trilora_ai_request",
-    { p_user_id: authData.user.id },
+    "reserve_trilora_quota",
+    {
+      p_user_id: authData.user.id,
+      p_perfil_concurso_id: null,
+      p_idempotency_key: idempotencyKey,
+      p_etapa: "pesquisar_e_validar",
+    },
   );
   if (quotaError) {
-    return response({ error: "quota_unavailable", detail: "O controle diário ainda não está configurado." }, 503);
+    return response({ error: "quota_unavailable", detail: "A reserva de uso não está configurada." }, 503);
   }
   if (!quota?.allowed) {
-    return response({ error: "daily_limit_reached", quota }, 429);
+    const status = quota?.reason === "daily_limit_reached" ? 429 : 409;
+    return response({ error: quota?.reason || "request_not_reserved", quota }, status);
   }
+
+  // A retry is atomically moved back to running by reserve_trilora_quota.
+  // Only first attempts are still in reserved and need the explicit start transition.
+  let leaseToken = quota.lease_token;
+  if (!quota.is_retry) {
+    const { data: started, error: startError } = await admin.rpc(
+      "start_trilora_run",
+      { p_run_id: quota.run_id, p_user_id: authData.user.id },
+    );
+    if (startError || !started?.lease_token) {
+      return response({ error: "pipeline_start_failed" }, 503);
+    }
+    leaseToken = started.lease_token;
+  }
+  if (!leaseToken) return response({ error: "pipeline_lease_unavailable" }, 503);
 
   const tavilyKey = Deno.env.get("TAVILY_API_KEY");
   let webResults: Record<string, unknown>[] = [];
@@ -254,11 +279,29 @@ Deno.serve(async (req: Request) => {
     return true;
   }).slice(0, 12);
 
+  const completed = results.length > 0;
+  const { data: runResult, error: transitionError } = await admin.rpc(
+    "transition_trilora_run",
+    {
+      p_run_id: quota.run_id,
+      p_user_id: authData.user.id,
+      p_next_status: completed ? "completed" : "failed_recoverable",
+      p_entrega_valida: completed,
+      p_erro_codigo: completed ? null : "NO_VALID_SOURCES",
+      p_erro_detalhe: completed ? null : "A pesquisa não retornou fontes válidas; uma retentativa poderá ser feita dentro de 15 minutos.",
+      p_lease_token: leaseToken,
+    },
+  );
+  if (transitionError || !runResult) {
+    return response({ error: "pipeline_transition_failed", run_id: quota.run_id }, 503);
+  }
+
   return response({
     query,
     kind,
     results,
     quota,
+    run: { id: quota.run_id, status: runResult.status, retry_expires_at: runResult.retry_expires_at || null },
     providers: {
       web_search_available: webSearchAvailable,
       catalog_available: catalogAvailable,
