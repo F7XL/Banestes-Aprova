@@ -663,3 +663,25 @@ a{color:var(--link)}
 .settings-password-form>small{grid-column:1/-1;color:var(--muted);font-size:11px;line-height:1.5}
 .settings-password-form>button{justify-self:start}
 @media(max-width:600px){.settings-password-form{grid-template-columns:1fr}.settings-password-form label:first-child,.settings-password-form>small{grid-column:auto}.settings-password-form>button{width:100%}}
+
+
+/* TRILORA Intelligence — module shell and quota meter */
+.ai-quota-card{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:22px;margin-bottom:25px}
+.ai-quota-head{display:flex;align-items:center;gap:14px}
+.ai-module-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--accent);color:var(--link)}
+.ai-quota-head h2{font:700 17px Manrope;margin:3px 0 4px;color:var(--text)}
+.ai-quota-head p:not(.eyebrow){font-size:11px;color:var(--muted);margin:0}
+.ai-quota-values{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:24px}
+.ai-quota-values strong{font:800 30px Manrope;color:var(--text)}
+.ai-quota-values strong span{font-size:16px;color:var(--muted);font-weight:600}
+.ai-quota-values>b{font-size:11px;color:var(--link)}
+.ai-progress{margin:10px 0 5px}
+.ai-safety-note,.ai-status-row{display:flex;align-items:flex-start;gap:9px;color:var(--link);font-size:11px;line-height:1.6}
+.ai-safety-note{margin-top:17px;padding:12px;background:var(--accent);border:1px solid var(--border);border-radius:9px}
+.ai-safety-note svg,.ai-status-row svg{flex:0 0 auto;margin-top:1px}
+.ai-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ai-feature-grid .resource-card{margin:0}
+.ai-feature-grid .resource-card>p:not(.eyebrow){min-height:70px}
+.ai-module-status{margin-top:22px}
+.ai-module-status .section-head{margin-top:0}
+@media(max-width:760px){.ai-feature-grid{grid-template-columns:1fr}.ai-quota-values{align-items:flex-start;flex-direction:column;gap:3px}.ai-quota-card{padding:17px}}
