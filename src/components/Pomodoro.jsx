@@ -187,7 +187,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
 
  const goalProgress=Math.min(100,Math.round(todayMinutes/goal*100));
  return <div className={`pomodoro-float-root ${open?"is-expanded":"is-minimized"}`} style={open&&position?{left:position.x,top:position.y,right:"auto",bottom:"auto"}:undefined}>
-  {!open?<button className="pomodoro-launcher" type="button" onClick={()=>{setDetails(false);setOpen(true);}} aria-label="Reabrir Pomodoro" title="Reabrir Pomodoro"><Timer size={21}/><span>{timer.running?formatPomodoroTime(remainingMs):'Pomodoro'}</span><i className={timer.running?'is-running':''}/></button>:
+  {!open?<button className="pomodoro-launcher" type="button" onClick={()=>{setDetails(false);setOpen(true);}} aria-label={`Abrir Pomodoro${timer.running?`, tempo restante ${formatPomodoroTime(remainingMs)}`:''} `} title={`Pomodoro${timer.running?` · ${formatPomodoroTime(remainingMs)}`:''}`}><Timer size={22}/><i className={timer.running?'is-running':''}/></button>:
   <section className="pomodoro-float" aria-label="Widget Pomodoro">
    <header className="pomodoro-float-head" onPointerDown={beginDrag} title="Arraste para mover o widget" aria-label="Mover widget Pomodoro"><div><span className="pomodoro-kicker">BANESTES APROVA</span><b><Timer size={15}/> Pomodoro</b></div><button type="button" onClick={()=>{setDetails(false);setOpen(false);}} aria-label="Minimizar Pomodoro" title="Minimizar — o atalho continuará visível"><X size={18}/></button></header>
    <div className="pomodoro-float-tabs">{Object.entries(LABELS).map(([key,label])=><button key={key} className={timer.phase===key?'selected':''} onClick={()=>changePhase(key)}>{label}</button>)}</div>
