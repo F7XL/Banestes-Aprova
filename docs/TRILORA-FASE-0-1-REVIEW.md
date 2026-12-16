@@ -61,3 +61,10 @@ As correções acima são alterações apenas na branch da PR. A migration segue
 - A interface agora mantém a chave de idempotência da primeira pesquisa quando o servidor retorna failed_recoverable e oferece uma ação explícita de retentativa. A retentativa usa a mesma chave; após a segunda tentativa ou outros estados, a chave é descartada.
 - A alteração da interface foi enviada posteriormente; portanto, o CI do commit anterior não valida ainda o head atualizado.
 - A consulta read-only ao Supabase de produção confirmou que questions_read_published é SELECT-only e que a tabela questions permanece no modelo global/publicável existente. Nenhuma escrita ou alteração de schema foi executada.
+
+### Recuperação de execuções abandonadas — revisão complementar
+
+- Cada tentativa recebe um `lease_token` exclusivo e validade de dois minutos. A transição final exige o token da tentativa ativa e lease ainda válido; uma execução antiga não consegue concluir depois que outra tentativa assumiu o mesmo `run_id`.
+- `reserve_trilora_quota` recupera registros `reserved` com mais de dois minutos e `running` com lease expirado. Na primeira tentativa, marca `failed_recoverable`, estorna a cota uma única vez e libera a retentativa de 15 minutos; na segunda tentativa, encerra como `failed_terminal`.
+- `start_trilora_run` e a retentativa devolvem o token da lease; a Edge Function o envia na transição final.
+- A migration permanece apenas versionada. A recuperação ainda requer teste de integração em PostgreSQL isolado, especialmente concorrência, expiração e estorno.
