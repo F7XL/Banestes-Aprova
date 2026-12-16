@@ -49,7 +49,8 @@ create table if not exists public.topicos_edital (
   foreign key (perfil_concurso_id, user_id)
     references public.perfis_concurso(id, user_id) on delete cascade,
   foreign key (parent_id, user_id, perfil_concurso_id) references public.topicos_edital(id, user_id, perfil_concurso_id) on delete set null (parent_id),
-  unique (id, user_id, perfil_concurso_id)
+  unique (id, user_id, perfil_concurso_id),
+  unique (id, perfil_concurso_id)
 );
 create index if not exists topicos_edital_profile_idx
   on public.topicos_edital(user_id, perfil_concurso_id, ordem);
