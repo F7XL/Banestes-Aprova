@@ -38,6 +38,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      - name: Smoke-test preview static delivery (25 GETs, max concurrency 5)
+        env:
+          TRILORA_PREVIEW_URL: https://trilora-aprova.vercel.app
+        run: node scripts/smoke-static-performance.mjs
       - name: Prepare isolated Supabase-compatible auth fixture
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/sql/trilora-quota-fixture.sql
       - name: Apply quota migration to disposable PostgreSQL
