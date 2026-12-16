@@ -55,3 +55,9 @@ Correções realizadas nesta branch após revisão do SQL e do fluxo:
 - Não foi executado E2E autenticado nem pesquisa real com a sessão de um aluno.
 
 As correções acima são alterações apenas na branch da PR. A migration segue sem aplicação, e não houve alteração no banco, merge ou deploy.
+### Atualização após CI e correção da interface
+
+- O workflow Validate concluiu com sucesso no commit 8654d180d9959a98977156de640005482ff67ad9 (npm ci, npm test e npm run build).
+- A interface agora mantém a chave de idempotência da primeira pesquisa quando o servidor retorna failed_recoverable e oferece uma ação explícita de retentativa. A retentativa usa a mesma chave; após a segunda tentativa ou outros estados, a chave é descartada.
+- A alteração da interface foi enviada posteriormente; portanto, o CI do commit anterior não valida ainda o head atualizado.
+- A consulta read-only ao Supabase de produção confirmou que questions_read_published é SELECT-only e que a tabela questions permanece no modelo global/publicável existente. Nenhuma escrita ou alteração de schema foi executada.
