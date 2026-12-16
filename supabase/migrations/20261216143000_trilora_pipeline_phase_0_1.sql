@@ -292,6 +292,9 @@ alter table public.aula_fontes enable row level security;
 alter table public.questao_fontes enable row level security;
 alter table public.trilora_pipeline_runs enable row level security;
 
+grant select, insert, update, delete on public.perfis_concurso, public.fontes_concurso,
+  public.topicos_edital, public.topico_fontes, public.aulas_topico to authenticated;
+
 create policy perfis_concurso_owner_all on public.perfis_concurso for all to authenticated
   using ((select auth.uid())=user_id) with check ((select auth.uid())=user_id);
 create policy fontes_concurso_owner_all on public.fontes_concurso for all to authenticated
