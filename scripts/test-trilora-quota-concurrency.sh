@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -euxo pipefail
+trap 'echo "ERROR at line $LINENO"' ERR
 
 : "${DATABASE_URL:?DATABASE_URL must point to the disposable CI database}"
 
