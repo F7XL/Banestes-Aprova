@@ -665,6 +665,17 @@ a{color:var(--link)}
 @media(max-width:600px){.settings-password-form{grid-template-columns:1fr}.settings-password-form label:first-child,.settings-password-form>small{grid-column:auto}.settings-password-form>button{width:100%}}
 
 
+/* Ajustes de navegação mobile: o backdrop bloqueia toda a interface atrás do menu. */
+.sidebar-backdrop{display:none}
+@media(max-width:700px){.sidebar-backdrop{display:block;position:fixed;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:rgba(3,10,15,.68);z-index:10000;touch-action:none}.sidebar.show{z-index:10001}.app.mobile-menu-open .main,.app.mobile-menu-open .pomodoro-float-root{pointer-events:none!important;}}
+
+/* Atalho minimizado do Pomodoro: somente o ícone, sem ocupar espaço com rótulo. */
+.pomodoro-launcher{position:relative;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;justify-content:center;gap:0;border-radius:50%;font-size:0}
+.pomodoro-launcher svg{display:block;flex:none}
+.pomodoro-launcher i{position:absolute;right:3px;top:3px;width:8px;height:8px;border:1px solid #102733}
+@media(max-width:600px){.pomodoro-launcher{width:46px;min-width:46px;height:46px;min-height:46px}}
+
+
 /* TRILORA Intelligence — module shell and quota meter */
 .ai-quota-card{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:22px;margin-bottom:25px}
 .ai-quota-head{display:flex;align-items:center;gap:14px}
