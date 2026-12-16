@@ -1,5 +1,5 @@
 -- Private per-user quota for TRILORA Intelligence.
--- The AI provider is intentionally not wired in this phase.
+-- Research is served by the server-side Supabase Edge Function.
 create table if not exists public.trilora_ai_usage_daily (
   user_id uuid not null references auth.users(id) on delete cascade,
   usage_date date not null,
@@ -11,11 +11,18 @@ create table if not exists public.trilora_ai_usage_daily (
 
 alter table public.trilora_ai_usage_daily enable row level security;
 revoke all on table public.trilora_ai_usage_daily from anon, authenticated;
+grant select on table public.trilora_ai_usage_daily to authenticated;
+drop policy if exists "Users can read their own TRILORA daily quota" on public.trilora_ai_usage_daily;
+create policy "Users can read their own TRILORA daily quota"
+on public.trilora_ai_usage_daily
+for select
+to authenticated
+using ((select auth.uid()) = user_id);
 
 create or replace function public.trilora_ai_quota_status()
 returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = pg_catalog, public
 as $$
 declare
