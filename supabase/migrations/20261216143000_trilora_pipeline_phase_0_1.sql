@@ -153,12 +153,17 @@ for each row execute function public.enforce_pipeline_run_immutability();
 
 create or replace function public._consume_quota_atomic(p_user_id uuid, p_usage_date date)
 returns jsonb language plpgsql security definer set search_path = pg_catalog, public as $$
-declare v_used integer; v_reset timestamptz;
+declare
+  v_used integer;
+  v_incremented boolean := false;
+  v_reset timestamptz;
 begin
   if p_user_id is null or p_usage_date is null then
     raise exception 'quota_user_and_date_required';
   end if;
+
   perform pg_advisory_xact_lock(hashtext(p_user_id::text || ':' || p_usage_date::text));
+
   insert into public.trilora_ai_usage_daily(user_id, usage_date, requests_used)
   values (p_user_id, p_usage_date, 1)
   on conflict (user_id, usage_date) do update
@@ -166,13 +171,24 @@ begin
         updated_at = now()
     where public.trilora_ai_usage_daily.requests_used < 5
   returning requests_used into v_used;
-  if v_used is null then
-    select requests_used into v_used from public.trilora_ai_usage_daily
+
+  v_incremented := found;
+  if not v_incremented then
+    select requests_used into v_used
+      from public.trilora_ai_usage_daily
       where user_id = p_user_id and usage_date = p_usage_date;
   end if;
+
   v_reset := ((p_usage_date + 1)::timestamp at time zone 'UTC');
-  return jsonb_build_object('allowed', v_used <= 5, 'used', v_used,
-    'daily_limit', 5, 'remaining', greatest(5-v_used,0), 'resets_at',v_reset,'timezone','UTC');
+  return jsonb_build_object(
+    'allowed', v_incremented,
+    'reason', case when v_incremented then null else 'daily_limit_reached' end,
+    'used', coalesce(v_used, 0),
+    'daily_limit', 5,
+    'remaining', greatest(5 - coalesce(v_used, 0), 0),
+    'resets_at', v_reset,
+    'timezone', 'UTC'
+  );
 end $$;
 
 create or replace function public.consume_trilora_ai_request(p_user_id uuid)
