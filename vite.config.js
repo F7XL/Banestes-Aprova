@@ -12,8 +12,8 @@ export default defineConfig({
               id.includes('/node_modules/scheduler/')) {
             return 'react-vendor';
           }
-          if (id.includes('/node_modules/@supabase/')) return 'supabase';
           if (id.includes('/node_modules/lucide-react/')) return 'icons';
+          // Supabase is left with its importers to avoid an empty forced chunk.
         },
       },
     },
