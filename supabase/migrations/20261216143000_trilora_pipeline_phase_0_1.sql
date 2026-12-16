@@ -278,7 +278,7 @@ begin
   return jsonb_build_object('allowed',true,'is_retry',false,'run_id',v_run.id,
     'used',(v_quota->>'used')::integer,'remaining',(v_quota->>'remaining')::integer,
     'daily_limit',5,'resets_at',v_reset,'lease_token',v_run.lease_token);
-end $;
+end $$;
 
 create or replace function public.transition_trilora_run(
   p_run_id uuid,p_user_id uuid,p_next_status text,p_entrega_valida boolean default false,
