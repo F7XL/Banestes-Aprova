@@ -208,7 +208,7 @@ a{color:var(--link)}
 /* Biblioteca: atalhos claros para áreas existentes e foco nos arquivos. */
 .library-shortcuts{margin:24px 0 30px}
 .library-shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.library-shortcut{display:flex;align-items:center;gap:14px;min-width:0;padding:18px;text-align:left;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.library-shortcut{display:flex;align-items:center;gap:14px;min-width:0;padding:18px;text-align:left;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);cursor:pointer;transition:border-color .18s ease,background .18s ease}
 .library-shortcut:hover{border-color:var(--accent);background:var(--surface-2,var(--surface))}
 .library-shortcut>span:nth-child(2){display:grid;gap:5px;flex:1;min-width:0}
 .library-shortcut b{font-size:14px}
