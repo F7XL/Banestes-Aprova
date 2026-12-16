@@ -14,12 +14,13 @@ Aplicação web de preparação para o concurso BANESTES 2026 — Técnico Banc�
 - Painel de desempenho, aproveitamento por disciplina, regularidade e caderno de erros.
 - Pomodoro com persistência local e sincronização de sessões de estudo.
 
-## Estado da revisão
-- Branch-base: `feature/prioridade-7-painel-desempenho-atualizada`.
-- Commit-base: `f3ff8390c769e3e26af40da0bb1f92867918bc38`.
-- As Prioridades 5, 6 e 7 estão em PRs empilhadas e ainda não foram integradas à branch principal.
-- O Pomodoro corrigido está publicado em produção; há correção adicional de sincronização na cadeia de PRs.
-- Última validação de integração registrada: 27 testes automatizados aprovados, build Vite concluído e npm audit sem vulnerabilidades. O auditor deve executar os comandos novamente e não assumir que o resultado permanece válido.
+## Estado da revisão (atualizado em 16/12/2026)
+- A branch principal atual é `main`; use-a como referência, não as antigas branches empilhadas das Prioridades 5, 6 e 7.
+- Simulado, sincronização, revisão adaptativa, painel de desempenho, Pomodoro e hooks de autenticação/desempenho possuem implementações mais recentes na `main`. As PRs antigas dessas funcionalidades foram encerradas como supersedidas; não recupere versões antigas sem demonstrar uma lacuna funcional.
+- A PR #38 (`feat/trilora-fase-0-1`) contém a primeira etapa do pipeline TRILORA Intelligence. Está em rascunho; CI passou, mas a migration ainda não foi aplicada, não houve merge/deploy e os testes SQL de integração e validação autenticada de ponta a ponta continuam pendentes.
+- A PR #39 consolida o bloqueio de interação do menu mobile sobre a `main` atual. CI de testes e build passou; ainda falta validação visual em dispositivo real. Não foi mesclada.
+- Não há autorização para alterar banco de produção, aplicar migrations, fazer merge ou publicar deploy durante a auditoria.
+- Os resultados de CI registrados são evidências pontuais dos commits consultados; execute novamente os comandos e não presuma que o resultado permanece válido para outros commits.
 
 ## Como executar localmente
 Requisitos: Node.js compatível com o projeto e npm.
@@ -65,6 +66,14 @@ Se o projeto exigir variáveis Supabase para inicializar a interface, use soment
 - Tipos permitidos em constraints e compatibilidade dos valores persistidos.
 - Índices e consultas para os limites de leitura usados pelo painel e pela revisão.
 - Comportamento offline/rede instável, quando aplicável.
+
+### E. TRILORA Intelligence (quando a PR #38 estiver no escopo)
+- Contratos e validação de entrada/saída; limite server-side de cinco solicitações por usuário/dia UTC; cache e idempotência.
+- Reserva de quota sob concorrência, retry recuperável único, estorno, leases, expiração e recuperação de execuções abandonadas.
+- Isolamento por proprietário do perfil, RLS, grants e execução privilegiada exclusivamente server-side.
+- Integridade das relações entre perfis, fontes, tópicos, aulas, questões e execuções.
+- Tavily é mecanismo de pesquisa, não provedor de inferência/LLM. Não declarar geração de aulas ou questões por IA como implementada sem evidência de provedor de inferência configurado.
+- Distinguir testes unitários de contratos, testes SQL em PostgreSQL isolado e E2E autenticado; não tratar um como substituto do outro.
 
 ### D. Qualidade e desempenho
 - Testes unitários, integração e cenários de regressão.
