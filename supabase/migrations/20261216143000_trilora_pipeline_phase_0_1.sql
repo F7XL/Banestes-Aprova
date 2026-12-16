@@ -31,7 +31,8 @@ create table if not exists public.fontes_concurso (
   foreign key (perfil_concurso_id, user_id)
     references public.perfis_concurso(id, user_id) on delete cascade,
   unique (id, user_id, perfil_concurso_id),
-  unique (id, perfil_concurso_id)
+  unique (id, perfil_concurso_id),
+  unique (id, user_id)
 );
 create index if not exists fontes_concurso_profile_idx
   on public.fontes_concurso(user_id, perfil_concurso_id, status);
@@ -80,21 +81,25 @@ create table if not exists public.aulas_topico (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   foreign key (topico_edital_id, user_id, perfil_concurso_id)
-    references public.topicos_edital(id, user_id, perfil_concurso_id) on delete cascade
+    references public.topicos_edital(id, user_id, perfil_concurso_id) on delete cascade,
+  unique (id, user_id)
 );
 
 create table if not exists public.aula_fontes (
-  aula_id uuid not null references public.aulas_topico(id) on delete cascade,
-  fonte_id uuid not null references public.fontes_concurso(id) on delete cascade,
+  aula_id uuid not null,
+  fonte_id uuid not null,
   user_id uuid not null references auth.users(id) on delete cascade,
-  primary key (aula_id, fonte_id)
+  primary key (aula_id, fonte_id),
+  foreign key (aula_id, user_id) references public.aulas_topico(id, user_id) on delete cascade,
+  foreign key (fonte_id, user_id) references public.fontes_concurso(id, user_id) on delete cascade
 );
 
 create table if not exists public.questao_fontes (
   question_id uuid not null references public.questions(id) on delete cascade,
-  fonte_id uuid not null references public.fontes_concurso(id) on delete cascade,
+  fonte_id uuid not null,
   user_id uuid not null references auth.users(id) on delete cascade,
-  primary key (question_id, fonte_id)
+  primary key (question_id, fonte_id),
+  foreign key (fonte_id, user_id) references public.fontes_concurso(id, user_id) on delete cascade
 );
 
 create table if not exists public.trilora_pipeline_runs (
