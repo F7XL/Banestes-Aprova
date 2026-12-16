@@ -188,8 +188,12 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
       </section>
 
       <section className="landing-cta-section landing-back-top-section">
-        <a className="landing-back-top" href="#inicio" aria-label="Voltar ao topo da página">
-          Voltar ao Topo <span aria-hidden="true">↑</span>
+        <a className="landing-back-top" href="#inicio" aria-label="Voltar ao topo da página" onClick={(event) => {
+          event.preventDefault();
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }}>
+          Voltar ao topo <span aria-hidden="true">↑</span>
         </a>
       </section>
     </main>
