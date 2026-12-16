@@ -230,12 +230,16 @@ Deno.serve(async (req: Request) => {
     return response({ error: quota?.reason || "request_not_reserved", quota }, status);
   }
 
-  const { data: started, error: startError } = await admin.rpc(
-    "start_trilora_run",
-    { p_run_id: quota.run_id, p_user_id: authData.user.id },
-  );
-  if (startError || !started) {
-    return response({ error: "pipeline_start_failed" }, 503);
+  // A retry is atomically moved back to running by reserve_trilora_quota.
+  // Only first attempts are still in reserved and need the explicit start transition.
+  if (!quota.is_retry) {
+    const { data: started, error: startError } = await admin.rpc(
+      "start_trilora_run",
+      { p_run_id: quota.run_id, p_user_id: authData.user.id },
+    );
+    if (startError || !started) {
+      return response({ error: "pipeline_start_failed" }, 503);
+    }
   }
 
   const tavilyKey = Deno.env.get("TAVILY_API_KEY");
