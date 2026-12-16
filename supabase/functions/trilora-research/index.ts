@@ -232,15 +232,18 @@ Deno.serve(async (req: Request) => {
 
   // A retry is atomically moved back to running by reserve_trilora_quota.
   // Only first attempts are still in reserved and need the explicit start transition.
+  let leaseToken = quota.lease_token;
   if (!quota.is_retry) {
     const { data: started, error: startError } = await admin.rpc(
       "start_trilora_run",
       { p_run_id: quota.run_id, p_user_id: authData.user.id },
     );
-    if (startError || !started) {
+    if (startError || !started?.lease_token) {
       return response({ error: "pipeline_start_failed" }, 503);
     }
+    leaseToken = started.lease_token;
   }
+  if (!leaseToken) return response({ error: "pipeline_lease_unavailable" }, 503);
 
   const tavilyKey = Deno.env.get("TAVILY_API_KEY");
   let webResults: Record<string, unknown>[] = [];
@@ -286,6 +289,7 @@ Deno.serve(async (req: Request) => {
       p_entrega_valida: completed,
       p_erro_codigo: completed ? null : "NO_VALID_SOURCES",
       p_erro_detalhe: completed ? null : "A pesquisa não retornou fontes válidas; uma retentativa poderá ser feita dentro de 15 minutos.",
+      p_lease_token: leaseToken,
     },
   );
   if (transitionError || !runResult) {
