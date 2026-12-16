@@ -1,12 +1,16 @@
 # Supabase Auth — leaked password protection
 
-The connected Supabase management tools do not expose the Auth password-security setting for this project. Do not claim it is enabled until the dashboard setting is changed and the Auth security advisor is clean.
+The connected Supabase project currently reports `auth_leaked_password_protection` as a warning.
 
-For project `kcrkcnnensafhfceudob`:
+**Plan requirement:** Supabase's official documentation states that leaked-password protection via HaveIBeenPwned is available on the Pro plan and above. Do not upgrade the project or incur charges without the owner's explicit approval.
 
-1. Open **Supabase Dashboard → Authentication → Settings → Password security**.
-2. Enable **Leaked password protection** (HaveIBeenPwned).
+For project `kcrkcnnensafhfceudob`, if the project is on Pro or above:
+
+1. Open **Supabase Dashboard → Authentication → Sign In / Providers → Email**.
+2. Enable **Prevent use of leaked passwords**.
 3. Save the setting.
-4. Re-run the project's Security Advisors and verify that `auth_leaked_password_protection` no longer appears.
+4. Re-run the project's Security Advisor and verify that `auth_leaked_password_protection` no longer appears.
 
-This setting is separate from database migrations. Enabling it may reject newly chosen passwords that are known to be compromised; existing accounts are not deleted.
+On the Free plan, this control is unavailable. Keep this warning documented as a plan limitation; do not claim it is fixed. Free-plan hardening alternatives include a minimum password length of at least 8 characters and stronger character requirements, configurable in the same Email provider settings. These alternatives do not replace HIBP checking.
+
+The connected Supabase tools do not expose a safe write operation for Auth project configuration. No Auth setting has been changed by this repository change.
