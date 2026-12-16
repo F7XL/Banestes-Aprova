@@ -115,6 +115,8 @@ create table if not exists public.trilora_pipeline_runs (
   cota_consumida boolean not null default true,
   cota_estornada_em timestamptz,
   retry_expires_at timestamptz,
+  lease_token uuid,
+  lease_expires_at timestamptz,
   erro_codigo text,
   erro_detalhe text check (erro_detalhe is null or char_length(erro_detalhe) <= 1000),
   created_at timestamptz not null default now(),
@@ -229,14 +231,36 @@ begin
     where user_id=p_user_id and idempotency_key=v_key for update;
   if found then
     if v_run.usage_date is distinct from v_lock_date then raise exception 'usage_date_mismatch'; end if;
+    if (v_run.status='reserved' and v_run.created_at < now()-interval '2 minutes') or
+       (v_run.status='running' and v_run.lease_expires_at is not null and v_run.lease_expires_at <= now()) then
+      if v_run.tentativas=1 and not v_run.entrega_valida then
+        if v_run.cota_consumida and v_run.cota_estornada_em is null then
+          update public.trilora_ai_usage_daily set requests_used=greatest(requests_used-1,0),updated_at=now()
+            where user_id=p_user_id and usage_date=v_run.usage_date;
+        end if;
+        update public.trilora_pipeline_runs set status='failed_recoverable',
+          cota_estornada_em=case when cota_consumida and cota_estornada_em is null then now() else cota_estornada_em end,
+          retry_expires_at=now()+interval '15 minutes',lease_token=null,lease_expires_at=null,
+          erro_codigo='STALE_EXECUTION_RECOVERED',
+          erro_detalhe='A execução expirou sem concluir; a cota foi estornada quando aplicável.',updated_at=now()
+          where id=v_run.id returning * into v_run;
+      else
+        update public.trilora_pipeline_runs set status='failed_terminal',lease_token=null,lease_expires_at=null,
+          erro_codigo='STALE_RETRY_EXHAUSTED',
+          erro_detalhe='A segunda tentativa expirou sem concluir.',updated_at=now()
+          where id=v_run.id returning * into v_run;
+      end if;
+    end if
     if v_run.perfil_concurso_id is distinct from p_perfil_concurso_id or v_run.etapa <> p_etapa then
       return jsonb_build_object('allowed',false,'reason','idempotency_mismatch','run_id',v_run.id);
     end if;
     if v_run.status='failed_recoverable' then
       if v_run.tentativas=1 and not v_run.entrega_valida and v_run.retry_expires_at >= now() then
-        update public.trilora_pipeline_runs set status='running',tentativas=2,updated_at=now()
-          where id=v_run.id;
-        return jsonb_build_object('allowed',true,'is_retry',true,'run_id',v_run.id,'daily_limit',5,'resets_at',v_reset);
+        update public.trilora_pipeline_runs set status='running',tentativas=2,
+          lease_token=gen_random_uuid(),lease_expires_at=now()+interval '2 minutes',updated_at=now()
+          where id=v_run.id returning * into v_run;
+        return jsonb_build_object('allowed',true,'is_retry',true,'run_id',v_run.id,
+          'lease_token',v_run.lease_token,'daily_limit',5,'resets_at',v_reset);
       end if;
       update public.trilora_pipeline_runs set status='failed_terminal',
         erro_codigo=coalesce(erro_codigo,'RETRY_EXPIRED_OR_EXHAUSTED'),updated_at=now() where id=v_run.id;
@@ -250,15 +274,15 @@ begin
   v_quota := public._consume_quota_atomic(p_user_id,v_today);
   if not coalesce((v_quota->>'allowed')::boolean,false) then return v_quota; end if;
   insert into public.trilora_pipeline_runs(user_id,perfil_concurso_id,usage_date,idempotency_key,etapa,status)
-    values(p_user_id,p_perfil_concurso_id,v_today,v_key,p_etapa,'reserved') returning id into v_id;
-  return jsonb_build_object('allowed',true,'is_retry',false,'run_id',v_id,
+    values(p_user_id,p_perfil_concurso_id,v_today,v_key,p_etapa,'reserved') returning * into v_run;
+  return jsonb_build_object('allowed',true,'is_retry',false,'run_id',v_run.id,
     'used',(v_quota->>'used')::integer,'remaining',(v_quota->>'remaining')::integer,
-    'daily_limit',5,'resets_at',v_reset);
-end $$;
+    'daily_limit',5,'resets_at',v_reset,'lease_token',v_run.lease_token);
+end $;
 
 create or replace function public.transition_trilora_run(
   p_run_id uuid,p_user_id uuid,p_next_status text,p_entrega_valida boolean default false,
-  p_erro_codigo text default null,p_erro_detalhe text default null
+  p_erro_codigo text default null,p_erro_detalhe text default null,p_lease_token uuid default null
 ) returns public.trilora_pipeline_runs language plpgsql security definer
 set search_path = pg_catalog, public as $$
 declare v_date date; v_run public.trilora_pipeline_runs%rowtype;
@@ -273,6 +297,10 @@ begin
   perform pg_advisory_xact_lock(hashtext(p_user_id::text || ':' || v_date::text));
   select * into v_run from public.trilora_pipeline_runs where id=p_run_id and user_id=p_user_id for update;
   if not found or v_run.usage_date is distinct from v_date then raise exception 'pipeline_run_integrity_error'; end if;
+  if v_run.status<>'running' or v_run.lease_token is distinct from p_lease_token or
+     v_run.lease_expires_at is null or v_run.lease_expires_at<=now() then
+    raise exception 'pipeline_lease_expired_or_superseded';
+  end if;
   v_valid := v_run.entrega_valida or coalesce(p_entrega_valida,false);
   if v_target='completed' and not v_valid then raise exception 'completed_requires_valid_delivery'; end if;
   if v_target='failed_recoverable' and v_valid then raise exception 'valid_delivery_not_recoverable'; end if;
@@ -294,11 +322,13 @@ begin
     end if;
     update public.trilora_pipeline_runs set status='failed_recoverable',entrega_valida=v_valid,
       retry_expires_at=now()+interval '15 minutes',cota_estornada_em=coalesce(v_refund,cota_estornada_em),
+      lease_token=null,lease_expires_at=null,
       erro_codigo=p_erro_codigo,erro_detalhe=left(p_erro_detalhe,1000),updated_at=now()
       where id=p_run_id returning * into v_run;
     return v_run;
   end if;
   update public.trilora_pipeline_runs set status=v_target,entrega_valida=v_valid,
+    lease_token=null,lease_expires_at=null,
     erro_codigo=p_erro_codigo,erro_detalhe=left(p_erro_detalhe,1000),updated_at=now()
     where id=p_run_id returning * into v_run;
   return v_run;
@@ -338,10 +368,10 @@ grant select on public.trilora_pipeline_runs to authenticated;
 revoke all on function public._consume_quota_atomic(uuid,date) from public,anon,authenticated;
 revoke all on function public.consume_trilora_ai_request(uuid) from public,anon,authenticated;
 revoke all on function public.reserve_trilora_quota(uuid,uuid,text,text) from public,anon,authenticated;
-revoke all on function public.transition_trilora_run(uuid,uuid,text,boolean,text,text) from public,anon,authenticated;
+revoke all on function public.transition_trilora_run(uuid,uuid,text,boolean,text,text,uuid) from public,anon,authenticated;
 grant execute on function public.consume_trilora_ai_request(uuid) to service_role;
 grant execute on function public.reserve_trilora_quota(uuid,uuid,text,text) to service_role;
-grant execute on function public.transition_trilora_run(uuid,uuid,text,boolean,text,text) to service_role;
+grant execute on function public.transition_trilora_run(uuid,uuid,text,boolean,text,text,uuid) to service_role;
 
 
 create or replace function public.start_trilora_run(p_run_id uuid, p_user_id uuid)
@@ -357,7 +387,8 @@ begin
     where id=p_run_id and user_id=p_user_id for update;
   if not found or v_run.usage_date is distinct from v_date then raise exception 'pipeline_run_integrity_error'; end if;
   if v_run.status<>'reserved' then raise exception 'pipeline_run_not_reserved'; end if;
-  update public.trilora_pipeline_runs set status='running',updated_at=now()
+  update public.trilora_pipeline_runs set status='running',lease_token=gen_random_uuid(),
+    lease_expires_at=now()+interval '2 minutes',updated_at=now()
     where id=p_run_id returning * into v_run;
   return v_run;
 end $$;
