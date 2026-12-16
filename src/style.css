@@ -846,4 +846,3 @@ a{color:var(--link)}
   .intelligence-teaser:hover::before,.intelligence-teaser:focus-visible::before,.intelligence-soon-screen{animation:none!important}
 }
 .intelligence-soon-screen{animation:none!important}
-}
