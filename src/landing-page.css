@@ -437,8 +437,29 @@
 
 /* Ajustes finais da landing page: marca padronizada e retorno ao topo. */
 .trilora-brand span{ text-transform:uppercase; letter-spacing:.04em; }
-.landing-back-top-section{display:flex;justify-content:center;padding-top:0;padding-bottom:56px}
-.landing-back-top{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 22px;border:1px solid #6f9db8;border-radius:999px;background:rgba(111,157,184,.12);color:#dceaf2;font-size:12px;font-weight:800;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
-.landing-back-top span{font-size:18px;line-height:1}
-.landing-back-top:hover{transform:translateY(-2px);background:rgba(111,157,184,.24);border-color:#9cc5dc}
-@media(max-width:700px){.landing-back-top-section{padding-bottom:40px}}
+.landing-back-top-section{
+  display:flex;justify-content:center;align-items:center;
+  padding:34px 24px 56px;margin-top:0;
+  border-top:1px solid #344b50;background:#12272d;
+}
+.landing-back-top{
+  display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  min-height:44px;padding:0 18px;border:1px solid #8e7448;border-radius:9px;
+  background:linear-gradient(135deg,#203a3b,#183238);color:#f0cd88;
+  font-size:12px;font-weight:800;letter-spacing:.015em;text-decoration:none;
+  box-shadow:0 5px 18px #07131124;
+  transition:background .25s ease,border-color .25s ease,color .25s ease,transform .35s cubic-bezier(.2,.7,.25,1),box-shadow .35s ease;
+}
+.landing-back-top span{
+  display:grid;place-items:center;width:23px;height:23px;border:1px solid #8e744866;
+  border-radius:7px;background:#d7a95718;color:#f0cd88;font-size:16px;line-height:1;
+  transition:transform .35s cubic-bezier(.2,.7,.25,1),background .25s ease;
+}
+.landing-back-top:hover{
+  transform:translateY(-2px);background:linear-gradient(135deg,#294847,#1b393b);
+  border-color:#d7a957;color:#ffe1a0;box-shadow:0 9px 24px #07131145;
+}
+.landing-back-top:hover span{transform:translateY(-2px);background:#d7a9572b}
+.landing-back-top:active{transform:translateY(0)}
+@media(max-width:700px){.landing-back-top-section{padding:28px 20px 40px}}
+@media(prefers-reduced-motion:reduce){.landing-back-top,.landing-back-top span{transition:none!important}.landing-back-top:hover{transform:none}}
