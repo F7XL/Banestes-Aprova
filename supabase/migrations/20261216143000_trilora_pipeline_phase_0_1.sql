@@ -325,7 +325,7 @@ grant execute on function public.transition_trilora_run(uuid,uuid,text,boolean,t
 
 create or replace function public.start_trilora_run(p_run_id uuid, p_user_id uuid)
 returns public.trilora_pipeline_runs
-language plpgsql security definer set search_path = pg_catalog, public as $
+language plpgsql security definer set search_path = pg_catalog, public as $$
 declare v_date date; v_run public.trilora_pipeline_runs%rowtype;
 begin
   select usage_date into v_date from public.trilora_pipeline_runs
@@ -339,7 +339,7 @@ begin
   update public.trilora_pipeline_runs set status='running',updated_at=now()
     where id=p_run_id returning * into v_run;
   return v_run;
-end $;
+end $$;
 
 revoke all on function public.start_trilora_run(uuid,uuid) from public,anon,authenticated;
 grant execute on function public.start_trilora_run(uuid,uuid) to service_role;
