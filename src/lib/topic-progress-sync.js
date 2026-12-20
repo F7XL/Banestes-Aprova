@@ -59,7 +59,7 @@ export function queueTopicProgressUpdate(rows, userId, topicId, completed, now =
   ];
 }
 
-export function mergeTopicProgressState(localDone, remoteRows, pendingRows, validTopicIds) {
+export function mergeTopicProgressState(localDone, remoteRows, pendingRows, userId, validTopicIds) {
   const allowedIds = validTopicIds instanceof Set ? validTopicIds : null;
   const merged = {};
 
@@ -78,7 +78,7 @@ export function mergeTopicProgressState(localDone, remoteRows, pendingRows, vali
     }
   }
 
-  for (const row of normalizeTopicProgressOutbox(pendingRows, pendingRows?.[0]?.user_id, allowedIds)) {
+  for (const row of normalizeTopicProgressOutbox(pendingRows, userId, allowedIds)) {
     merged[row.topic_id] = row.status === 'completed';
   }
 
