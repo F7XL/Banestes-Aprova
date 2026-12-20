@@ -32,6 +32,13 @@ const questions = topics.flatMap((topic, index) =>
     options: ['A', 'B', 'C', 'D', 'E'],
     correct_option: 'A',
     explanation: 'Explicação da questão.',
+    option_explanations: {
+      A: 'Correta. Justificativa A.',
+      B: 'Incorreta. Justificativa B.',
+      C: 'Incorreta. Justificativa C.',
+      D: 'Incorreta. Justificativa D.',
+      E: 'Incorreta. Justificativa E.',
+    },
     difficulty: 'medium',
   }))
 );
@@ -44,6 +51,14 @@ test('builds the exact 70-question blueprint with correct blocks and weights', (
   assert.equal(result.questions.filter((q) => q.examBlock === 'general').length, 30);
   assert.equal(result.questions.filter((q) => q.examBlock === 'specific').length, 40);
   assert.equal(result.questions.reduce((sum, q) => sum + q.weight, 0), 110);
+  assert.deepEqual(result.questions[0].optionExplanations, {
+    A: 'Correta. Justificativa A.',
+    B: 'Incorreta. Justificativa B.',
+    C: 'Incorreta. Justificativa C.',
+    D: 'Incorreta. Justificativa D.',
+    E: 'Incorreta. Justificativa E.',
+  });
+  assert.ok(result.questions.every((question) => question.optionExplanations?.A && question.optionExplanations?.B && question.optionExplanations?.C && question.optionExplanations?.D && question.optionExplanations?.E));
   for (const spec of EXAM_BLUEPRINT) {
     assert.equal(result.questions.filter((q) => q.subjectName === spec.name).length, spec.count);
   }
