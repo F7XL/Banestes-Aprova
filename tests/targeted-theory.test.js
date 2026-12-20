@@ -40,3 +40,12 @@ test('handles missing lesson sections and malformed diagnostic data safely', () 
   assert.deepEqual(rankLessonSections(null).sections, []);
   assert.equal(rankLessonSections({ sections: [] }, null).focusedCount, 0);
 });
+
+test('does not classify unanswered questions as mistakes after a page reload', () => {
+  const result = rankLessonSections(lesson, [
+    { text: 'Questão sobre crase', correct: 1, explanation: 'Regra da crase.' },
+  ], {});
+  assert.equal(result.missedCount, 0);
+  assert.equal(result.focusedCount, 0);
+  assert.equal(result.sections[0].title, lesson.sections[0][0]);
+});
