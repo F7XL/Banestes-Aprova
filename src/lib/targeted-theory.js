@@ -24,7 +24,8 @@ function meaningfulTokens(value) {
  */
 export function rankLessonSections(lesson, diagnosticQuestions = [], answers = {}) {
   const sections = Array.isArray(lesson?.sections) ? lesson.sections : [];
-  const missedQuestions = diagnosticQuestions.filter((question, index) => {
+  const diagnosticItems = Array.isArray(diagnosticQuestions) ? diagnosticQuestions : [];
+  const missedQuestions = diagnosticItems.filter((question, index) => {
     return Number.isInteger(question?.correct)
       && Object.prototype.hasOwnProperty.call(answers, index)
       && Number.isInteger(answers[index])
