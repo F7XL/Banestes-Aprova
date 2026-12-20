@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { summarizeTopicPerformance } from '../lib/study-recommendations.js';
 import { buildPerformanceDashboard } from '../lib/performance-dashboard.js';
+import { scopePerformanceAttempts } from '../lib/performance-data.js';
 
 /** Memoizes the adaptive review list and the candidate's performance dashboard. */
 export function usePerformance({
@@ -16,7 +17,10 @@ export function usePerformance({
   const safeTopics = Array.isArray(topics) ? topics : [];
   const safeSubjects = Array.isArray(subjects) ? subjects : [];
   const safeQuestions = Array.isArray(topicQuestions) ? topicQuestions : [];
-  const scopedAttempts = (Array.isArray(performanceAttempts) ? performanceAttempts : []).filter((attempt) => !userId || attempt?.user_id === userId);
+  const scopedAttempts = useMemo(
+    () => scopePerformanceAttempts(performanceAttempts, userId),
+    [performanceAttempts, userId],
+  );
   const adaptiveRecommendations = useMemo(
     () => summarizeTopicPerformance({
       topics: safeTopics.filter((topic) => !String(topic?.title || '').toLowerCase().includes('conteúdo programático do edital')),
