@@ -19,6 +19,15 @@ test('mantém ao menos uma questão em cada etapa quando há duas ou mais', () =
   }
 });
 
+test('limita o diagnóstico a cinco a dez questões quando há itens suficientes', () => {
+  const fifteen = splitTopicQuiz(Array.from({ length: 15 }, (_, id) => id));
+  const forty = splitTopicQuiz(Array.from({ length: 40 }, (_, id) => id));
+  assert.equal(fifteen.diagnostic.length, 5);
+  assert.equal(forty.diagnostic.length, 10);
+  assert.deepEqual(fifteen.practice.map(item => item.id), Array.from({ length: 10 }, (_, id) => id + 5));
+  assert.equal(new Set([...forty.diagnostic, ...forty.practice]).size, 40);
+});
+
 test('trata listas vazias e um único item sem quebrar o fluxo', () => {
   assert.deepEqual(splitTopicQuiz([]), { diagnostic: [], practice: [] });
   const only = { id: 'only' };
