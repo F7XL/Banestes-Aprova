@@ -24,7 +24,7 @@ test('limita o diagnóstico a cinco a dez questões quando há itens suficientes
   const forty = splitTopicQuiz(Array.from({ length: 40 }, (_, id) => id));
   assert.equal(fifteen.diagnostic.length, 5);
   assert.equal(forty.diagnostic.length, 10);
-  assert.deepEqual(fifteen.practice.map(item => item.id), Array.from({ length: 10 }, (_, id) => id + 5));
+  assert.deepEqual(fifteen.practice, Array.from({ length: 10 }, (_, id) => id + 5));
   assert.equal(new Set([...forty.diagnostic, ...forty.practice]).size, 40);
 });
 
