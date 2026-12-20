@@ -1,7 +1,7 @@
 export function splitTopicQuiz(questions) {
   const items = Array.isArray(questions) ? questions : [];
   if (items.length === 0) return { diagnostic: [], practice: [] };
-  if (items.length === 1) return { diagnostic: items, practice: items };
+  if (items.length === 1) return { diagnostic: items, practice: [] };
   // Reserve 5–10 questions for diagnosis when the topic has enough items.
   // Small sets are split proportionally so the final round stays distinct.
   const splitAt = items.length >= 6
