@@ -66,6 +66,7 @@ export function buildMockExam({ subjects, topics, topicQuestions, getQuiz, rando
         options: question.options,
         correct: 'ABCDE'.indexOf(question.correct_option),
         explanation: question.explanation || '',
+        optionExplanations: question.option_explanations,
         sourceReference: question.source_reference,
         difficulty: question.difficulty,
       })) : getQuiz(spec.name, topic)).filter((question) =>
