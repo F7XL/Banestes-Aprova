@@ -9,7 +9,9 @@ test('renders the topic diagnostic quiz before the lesson theory', () => {
   const theoryIndex = app.indexOf('<div className="lesson-kicker">MATERIAL DE ESTUDO');
   assert.ok(diagnosticIndex >= 0);
   assert.ok(theoryIndex > diagnosticIndex);
-  assert.match(app, /Tente resolver sem consultar o material/);
+  assert.match(app, /Responda sem consultar o material/);
+  assert.match(app, /stage==='diagnostic'&&practiceBlock/);
+  assert.match(app, /setTopicStage\(t\.id,'theory'\)/);
 });
 
 test('provides a verticalized edital tracker with topic status and question accuracy', () => {
