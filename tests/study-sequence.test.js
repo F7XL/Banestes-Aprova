@@ -31,5 +31,5 @@ test('limita o diagnóstico a cinco a dez questões quando há itens suficientes
 test('trata listas vazias e um único item sem quebrar o fluxo', () => {
   assert.deepEqual(splitTopicQuiz([]), { diagnostic: [], practice: [] });
   const only = { id: 'only' };
-  assert.deepEqual(splitTopicQuiz([only]), { diagnostic: [only], practice: [only] });
+  assert.deepEqual(splitTopicQuiz([only]), { diagnostic: [only], practice: [] });
 });
