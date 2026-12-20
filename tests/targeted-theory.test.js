@@ -14,7 +14,7 @@ test('prioritizes existing lesson sections that match missed diagnostic question
   const result = rankLessonSections(lesson, [
     { text: 'Como ocorre a crase antes de palavra feminina?', correct: 1, explanation: 'A crase depende da preposição e do artigo.' },
     { text: 'Qual é a regra de crase?', correct: 0, explanation: 'Observe a fusão da preposição a com o artigo.' },
-  ], { 0: 0, 1: 0 });
+  ], { 0: 0, 1: 1 });
 
   assert.equal(result.missedCount, 2);
   assert.equal(result.sections[0].title, '3. Crase');
