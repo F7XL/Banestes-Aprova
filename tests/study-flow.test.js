@@ -14,6 +14,16 @@ test('renders the topic diagnostic quiz before the lesson theory', () => {
   assert.match(app, /setTopicStage\(t\.id,'theory'\)/);
 });
 
+test('keeps diagnostic answers formative and out of scored question attempts', () => {
+  const finishIndex = app.indexOf('async function finishTopicQuiz');
+  const diagnosticGuard = app.indexOf("if(stage==='diagnostic')return;", finishIndex);
+  const attemptRows = app.indexOf('const rows=quiz.flatMap', finishIndex);
+  assert.ok(finishIndex >= 0);
+  assert.ok(diagnosticGuard > finishIndex);
+  assert.ok(attemptRows > diagnosticGuard);
+  assert.match(app, /não reduz sua pontuação de desempenho/);
+});
+
 test('provides a verticalized edital tracker with topic status and question accuracy', () => {
   assert.match(app, /EDITAL VERTICALIZADO/);
   assert.match(app, /Revisão pendente/);
