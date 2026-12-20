@@ -43,6 +43,7 @@ test('o progresso pendente local prevalece sobre uma leitura remota antiga', () 
       { 'topic-1': false, 'topic-2': true, unknown: true },
       [{ topic_id: 'topic-1', status: 'not_started' }, { topic_id: 'topic-2', status: 'not_started' }],
       pending,
+      userId,
       validIds,
     ),
     { 'topic-1': true, 'topic-2': false },
