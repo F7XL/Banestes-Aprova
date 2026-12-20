@@ -128,6 +128,7 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
   if(!userId||!supabase||!navigator.onLine||activeUserIdRef.current!==userId||syncingTopicProgressUsers.current.has(userId))return;
   syncingTopicProgressUsers.current.add(userId);
   const key='banestes-topic-progress-outbox-'+userId;
+  let failed=false;
   try{
    while(activeUserIdRef.current===userId&&navigator.onLine){
     const pending=normalizeTopicProgressOutbox(readStoredJson(localStorage,key,[]),userId);
@@ -148,8 +149,14 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
     }
    }
   }catch(error){
+   failed=true;
    if(activeUserIdRef.current===userId)setError('O progresso foi mantido neste dispositivo. A sincronização será tentada novamente quando a conexão estiver disponível: '+(error?.message||'erro inesperado'));
-  }finally{syncingTopicProgressUsers.current.delete(userId);}
+  }finally{
+   syncingTopicProgressUsers.current.delete(userId);
+   if(!failed&&activeUserIdRef.current===userId&&navigator.onLine&&normalizeTopicProgressOutbox(readStoredJson(localStorage,key,[]),userId).length){
+    void syncPendingTopicProgress(userId);
+   }
+  }
  }
  useEffect(()=>{
   if(!session||!supabase)return;
