@@ -114,3 +114,17 @@ test('does not create a review schedule without a valid assessment', () => {
   assert.equal(result.scheduled, null);
   assert.deepEqual(result.state, {});
 });
+
+test('derives review accuracy from correct and total answers when percentage is omitted', () => {
+  const result = recordTopicReviewResult({}, 'g1', {
+    accuracy: null, total: 4, correct: 3, reviewedAt: '2026-12-14T12:00:00.000Z',
+  });
+  assert.equal(result.scheduled.accuracy, 75);
+  assert.equal(result.scheduled.intervalDays, 4);
+});
+
+test('rotates local questions that do not have explicit ids using their stable bank index', () => {
+  const bank = [{ text: 'A' }, { text: 'B' }];
+  const attempts = [{ topic_id: 'g1', question_id: '0', attempted_at: '2026-12-13T12:00:00.000Z' }];
+  assert.deepEqual(selectReviewQuestions(bank, attempts, 'g1', 2).map((item) => item.text), ['B', 'A']);
+});
