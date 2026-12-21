@@ -201,7 +201,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
   writeStoredJson(localStorage,'banestes-study-cycle-'+userId,next);
  };
  const advanceCycle=()=>saveCycleState(current=>advanceStudyCycle(current,studyCycle.totalCycleItems));
- const startTopicReview=(topicId,subjectId)=>{setTopicStage(topicId,'review');openStudyTopic(topicId,subjectId);};
+ const startTopicReview=(topicId,subjectId)=>{setQuizAnswers(current=>({...current,[topicId+':review']:{}}));setQuizResults(current=>({...current,[topicId+':review']:null}));setTopicStage(topicId,'review');openStudyTopic(topicId,subjectId);};
  const openStudyTopic=(topicId,subjectId)=>{setSelected(subjectId);setPage('subjects');setExpanded({[subjectId]:true,['topic-'+topicId]:true});};
  const total=topics.length,completed=topics.filter(t=>done[t.id]).length;
  const todayKey=getLocalDateKey(todayDate);
@@ -279,8 +279,11 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
     const reviewResult=recordTopicReviewResult(cycleStateRef.current,topic.id,{accuracy:Math.round(result.score/quiz.length*100),total:quiz.length,correct:result.score,reviewedAt:date});
     if(reviewResult.scheduled)saveCycleState(reviewResult.state);
    }else setError('A revisão foi corrigida, mas não foi possível salvar suas tentativas. A próxima revisão não foi agendada.');
+   const reviewRows=quiz.map((question,index)=>({id:crypto.randomUUID(),user_id:ownerId,topic_id:topic.id,question_id:String(question.id??index),selected_option:Number.isInteger(answers[index])?'ABCDE'[answers[index]]:null,is_correct:answers[index]===question.correct,attempted_at:date,source:'review',question:{prompt:question.text,options:question.options,correct_option:'ABCDE'[question.correct],explanation:question.explanation||'',option_explanations:question.optionExplanations||null,source_reference:question.sourceReference||''}}));
+   const reviewSaved=await appendUserQueueItems(localStorage,'trilora-review-attempts-'+ownerId,ownerId,reviewRows,{ownerField:'user_id',maxItems:1000});
+   if(reviewSaved.ok&&activeUserIdRef.current===ownerId)setReviewAttempts(current=>[...reviewRows,...current].slice(0,1000));
+   else if(activeUserIdRef.current===ownerId)setError('A revisão foi corrigida, mas seu histórico detalhado não pôde ser salvo neste dispositivo.');
   }
- }
  }
  async function finishMockExam(){
   if(finishMockExamLock.current||mockFinished||mockQuestions.length!==70)return;
