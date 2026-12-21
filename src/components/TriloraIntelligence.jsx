@@ -106,7 +106,7 @@ export default function TriloraIntelligence({ supabase }) {
             <p>Cada conta tem sua própria cota, controlada no servidor.</p>
           </div>
         </div>
-        {loading ? <p className="muted">Consultando sua cota…</p> : error ? <div className="notice error">{error}</div> : (
+        {loading ? <p className="muted" role="status" aria-live="polite">Consultando sua cota…</p> : error ? <div className="notice error" role="alert">{error}</div> : (
           <>
             <div className="ai-quota-values">
               <strong>{used} <span>/ {limit}</span></strong>
@@ -121,7 +121,7 @@ export default function TriloraIntelligence({ supabase }) {
 
       <section className="resource-card ai-research-panel">
         <div className="section-head"><div><p className="eyebrow">PESQUISA DE FONTES</p><h2>Localizar editais e provas</h2></div><span className="pill">5 consultas/dia</span></div>
-        <form className="ai-research-form" onSubmit={runSearch}>
+        <form className="ai-research-form" onSubmit={runSearch} aria-busy={searching}>
           <label>O que deseja localizar?
             <input value={query} onChange={(event) => setQuery(event.target.value)} maxLength={180} placeholder="Ex.: BANESTES Técnico Bancário FCC 2026" />
           </label>
@@ -135,8 +135,8 @@ export default function TriloraIntelligence({ supabase }) {
             <Search size={16}/>{searching ? 'Pesquisando…' : 'Pesquisar fontes'}
           </button>
         </form>
-        {searchError && <div className="notice error ai-search-notice"><AlertCircle size={16}/>{searchError}</div>}
-        {searchInfo && <p className="hint ai-search-notice">{searchInfo}</p>}
+        {searchError && <div className="notice error ai-search-notice" role="alert"><AlertCircle size={16}/>{searchError}</div>}
+        <p className="hint ai-search-notice" role="status" aria-live="polite" aria-atomic="true">{searching ? 'Consultando as fontes…' : [results.length ? `${results.length} fontes encontradas.` : '', searchInfo].filter(Boolean).join(' ')}</p>
         {results.length > 0 && <div className="ai-search-results">
           <div className="section-head"><div><p className="eyebrow">RESULTADOS</p><h3>{results.length} fontes encontradas</h3></div></div>
           {results.map((item, index) => <article className="ai-search-result" key={item.url}>
