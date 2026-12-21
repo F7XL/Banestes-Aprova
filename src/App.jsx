@@ -354,7 +354,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
   const errors=[...wrong,...mockErrors].slice(0,200);
   setMockErrors(errors);
   writeStoredJson(localStorage,'banestes-mock-errors-'+session.user.id,errors);
-  const attempts=buildQuestionAttemptRows(mockQuestions,mockAnswers,session.user.id,date);
+  const attempts=buildQuestionAttemptRows(mockQuestions,mockAnswers,session.user.id,date,timingResult.questionTimings);
   let record;
   try{
    record=createMockExamSyncRecord({result,userId:session.user.id,startedAt:mockStartedAt||date,endedAt:date,durationSeconds,attempts});
