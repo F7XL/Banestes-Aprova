@@ -45,11 +45,12 @@ export function buildErrorNotebookEntries({
     const timestamp = attempt.attempted_at || '';
     const source = attempt.source === 'diagnostic' ? 'diagnostic'
       : attempt.source === 'review' ? 'review'
-      : simulatedEndTimes.has(timestamp) ? 'mock'
+      : attempt.source === 'mock' || simulatedEndTimes.has(timestamp) ? 'mock'
       : 'practice';
-    const key = [attempt.user_id || userId || '', questionId, timestamp, source].join('|');
+    const key = [attempt.user_id || userId || '', questionId, timestamp].join('|');
     const previous = uniqueAttempts.get(key);
-    if (!previous || (previous.source === 'local-practice-offline' && !attempt.source)) uniqueAttempts.set(key, attempt);
+    const priority = (row) => row?.source === 'review' || row?.source === 'diagnostic' || row?.source === 'mock' ? 3 : row?.source === 'local-practice-offline' ? 1 : 2;
+    if (!previous || priority(attempt) > priority(previous)) uniqueAttempts.set(key, attempt);
   }
 
   const entries = [];
