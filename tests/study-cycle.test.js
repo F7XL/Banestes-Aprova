@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceStudyCycle, buildStudyCycle, recordTopicReview, reviewIntervalDays } from '../src/lib/study-cycle.js';
+import { advanceStudyCycle, buildStudyCycle, recordTopicReview, recordTopicReviewResult, reviewIntervalDays, selectReviewQuestions } from '../src/lib/study-cycle.js';
 
 const now = Date.parse('2026-12-14T12:00:00.000Z');
 const subjects = [
@@ -20,9 +20,11 @@ const questions = [
 
 test('sets shorter review intervals for weak topics', () => {
   assert.equal(reviewIntervalDays(40), 1);
-  assert.equal(reviewIntervalDays(70), 3);
+  assert.equal(reviewIntervalDays(65), 2);
+  assert.equal(reviewIntervalDays(80), 4);
   assert.equal(reviewIntervalDays(90), 7);
-  assert.equal(reviewIntervalDays(98), 14);
+  assert.equal(reviewIntervalDays(98, 0), 14);
+  assert.equal(reviewIntervalDays(98, 2), 21);
 });
 
 test('schedules overdue reviews using direct topic ids for local practice questions', () => {
@@ -66,4 +68,63 @@ test('advances the cycle and records reviews without mutating prior state', () =
   assert.equal(advanced.cursor, 3);
   assert.deepEqual(initial, { cursor: 2, reviewedAtByTopic: {} });
   assert.equal(reviewed.reviewedAtByTopic.g1, '2026-12-14T12:00:00.000Z');
+});
+
+test('recalculates the next review from the latest assessed result', () => {
+  const first = recordTopicReviewResult({}, 'g1', {
+    accuracy: 45, total: 10, correct: 4, reviewedAt: '2026-12-14T12:00:00.000Z',
+  });
+  assert.equal(first.scheduled.intervalDays, 1);
+  assert.equal(first.scheduled.lapses, 1);
+  assert.equal(first.scheduled.streak, 0);
+  const second = recordTopicReviewResult(first.state, 'g1', {
+    accuracy: 90, total: 10, correct: 9, reviewedAt: '2026-12-15T12:00:00.000Z',
+  });
+  assert.equal(second.scheduled.intervalDays, 7);
+  assert.equal(second.scheduled.streak, 1);
+  assert.equal(second.scheduled.lapses, 1);
+  const third = recordTopicReviewResult(second.state, 'g1', {
+    accuracy: 98, total: 10, correct: 10, reviewedAt: '2026-12-22T12:00:00.000Z',
+  });
+  assert.equal(third.scheduled.intervalDays, 21);
+  assert.equal(third.scheduled.streak, 2);
+});
+
+test('shows a scheduled review only when its recalculated due date arrives', () => {
+  const scheduled = recordTopicReviewResult({}, 'g1', {
+    accuracy: 90, total: 5, correct: 4, reviewedAt: '2026-12-14T12:00:00.000Z',
+  }).state;
+  const before = buildStudyCycle({ topics, subjects, questions, reviewState: scheduled, now: Date.parse('2026-12-20T12:00:00.000Z') });
+  const due = buildStudyCycle({ topics, subjects, questions, reviewState: scheduled, now: Date.parse('2026-12-22T12:00:00.000Z') });
+  assert.equal(before.dueReviews.some((item) => item.topicId === 'g1'), false);
+  assert.equal(due.dueReviews.find((item) => item.topicId === 'g1')?.intervalDays, 7);
+});
+
+test('selects never-seen review questions first, then the least recently attempted', () => {
+  const bank = [{ id: 'q1' }, { id: 'q2' }, { id: 'q3' }];
+  const attempts = [
+    { topic_id: 'g1', question_id: 'q1', attempted_at: '2026-12-13T12:00:00.000Z' },
+    { topic_id: 'g1', question_id: 'q2', attempted_at: '2026-12-10T12:00:00.000Z' },
+  ];
+  assert.deepEqual(selectReviewQuestions(bank, attempts, 'g1', 3).map((item) => item.id), ['q3', 'q2', 'q1']);
+});
+
+test('does not create a review schedule without a valid assessment', () => {
+  const result = recordTopicReviewResult({}, 'g1', { accuracy: null, total: 0 });
+  assert.equal(result.scheduled, null);
+  assert.deepEqual(result.state, {});
+});
+
+test('derives review accuracy from correct and total answers when percentage is omitted', () => {
+  const result = recordTopicReviewResult({}, 'g1', {
+    accuracy: null, total: 4, correct: 3, reviewedAt: '2026-12-14T12:00:00.000Z',
+  });
+  assert.equal(result.scheduled.accuracy, 75);
+  assert.equal(result.scheduled.intervalDays, 4);
+});
+
+test('rotates local questions that do not have explicit ids using their stable bank index', () => {
+  const bank = [{ text: 'A' }, { text: 'B' }];
+  const attempts = [{ topic_id: 'g1', question_id: '0', attempted_at: '2026-12-13T12:00:00.000Z' }];
+  assert.deepEqual(selectReviewQuestions(bank, attempts, 'g1', 2).map((item) => item.text), ['B', 'A']);
 });

@@ -3,12 +3,12 @@ import { EXAM_BLUEPRINT } from './mock-exam.js';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HEADING_PATTERN = /conteúdo programático do edital/i;
 
-export function reviewIntervalDays(accuracy) {
-  if (accuracy == null) return 1;
-  if (accuracy < 60) return 1;
-  if (accuracy < 80) return 3;
+export function reviewIntervalDays(accuracy, streak = 0) {
+  if (accuracy == null || accuracy < 50) return 1;
+  if (accuracy < 70) return 2;
+  if (accuracy < 85) return 4;
   if (accuracy < 95) return 7;
-  return 14;
+  return streak >= 2 ? 21 : 14;
 }
 
 function hasSelectedOption(attempt) {
@@ -90,10 +90,33 @@ export function buildStudyCycle({
 
   const progressByTopic = new Map(progress.map((row) => [row.topic_id, row]));
   const reviewedAtByTopic = reviewState.reviewedAtByTopic || {};
+  const scheduleByTopic = reviewState.scheduleByTopic || {};
   const dueReviews = validTopics.flatMap((topic) => {
+    const scheduled = scheduleByTopic[topic.id];
     const performance = performanceByTopic.get(topic.id) || { total: 0, correct: 0, lastAttemptAt: null };
     const progressRow = progressByTopic.get(topic.id);
     const reviewedAt = reviewedAtByTopic[topic.id] || null;
+    if (scheduled?.nextReviewAt) {
+      const dueAt = Date.parse(scheduled.nextReviewAt);
+      if (!Number.isFinite(dueAt) || now < dueAt) return [];
+      const subject = subjects.find((item) => item.id === topic.subject_id);
+      return [{
+        topicId: topic.id,
+        topicTitle: topic.title,
+        subjectId: topic.subject_id,
+        subjectName: subject?.name || 'Disciplina',
+        total: Number(scheduled.total) || 0,
+        correct: Number(scheduled.correct) || 0,
+        accuracy: Number.isFinite(Number(scheduled.accuracy)) ? Number(scheduled.accuracy) : null,
+        intervalDays: Number(scheduled.intervalDays) || 1,
+        streak: Number(scheduled.streak) || 0,
+        lapses: Number(scheduled.lapses) || 0,
+        lastReviewedAt: scheduled.reviewedAt || reviewedAt || null,
+        nextReviewAt: new Date(dueAt).toISOString(),
+        overdueDays: Math.floor((now - dueAt) / DAY_MS),
+        scheduled: true,
+      }];
+    }
     const baseAt = latestTimestamp([performance.lastAttemptAt, progressRow?.last_studied_at, reviewedAt]);
     if (baseAt == null || (!performance.total && !completed[topic.id] && !progressRow)) return [];
     const accuracy = performance.total ? Math.round(performance.correct / performance.total * 100) : null;
@@ -110,9 +133,12 @@ export function buildStudyCycle({
       correct: performance.correct,
       accuracy,
       intervalDays,
+      streak: 0,
+      lapses: 0,
       lastReviewedAt: new Date(baseAt).toISOString(),
       nextReviewAt: new Date(nextReviewAt).toISOString(),
       overdueDays: Math.floor((now - nextReviewAt) / DAY_MS),
+      scheduled: false,
     }];
   }).sort((a, b) => Date.parse(a.nextReviewAt) - Date.parse(b.nextReviewAt) || (a.accuracy ?? -1) - (b.accuracy ?? -1));
 
@@ -157,4 +183,67 @@ export function recordTopicReview(state = {}, topicId, reviewedAt = new Date().t
       [topicId]: reviewedAt,
     },
   };
+}
+
+export function recordTopicReviewResult(state = {}, topicId, {
+  accuracy = null,
+  total = 0,
+  correct = 0,
+  reviewedAt = new Date().toISOString(),
+} = {}) {
+  if (!topicId || !Number.isFinite(Date.parse(reviewedAt)) || !Number.isFinite(Number(total)) || Number(total) <= 0) {
+    return { state, scheduled: null };
+  }
+  const hasAccuracy = accuracy !== null && accuracy !== undefined && Number.isFinite(Number(accuracy));
+  const safeAccuracy = hasAccuracy
+    ? Math.max(0, Math.min(100, Math.round(Number(accuracy))))
+    : Math.round(Math.max(0, Math.min(Number(total), Number(correct) || 0)) / Number(total) * 100);
+  const previous = state.scheduleByTopic?.[topicId] || {};
+  const previousStreak = Math.max(0, Number(previous.streak) || 0);
+  const previousLapses = Math.max(0, Number(previous.lapses) || 0);
+  const streak = safeAccuracy >= 80 ? previousStreak + 1 : 0;
+  const lapses = safeAccuracy < 60 ? previousLapses + 1 : previousLapses;
+  const intervalDays = reviewIntervalDays(safeAccuracy, streak);
+  const nextReviewAt = new Date(Date.parse(reviewedAt) + intervalDays * DAY_MS).toISOString();
+  const scheduled = {
+    accuracy: safeAccuracy,
+    total: Number(total),
+    correct: Math.max(0, Math.min(Number(total), Number(correct) || 0)),
+    reviewedAt: new Date(reviewedAt).toISOString(),
+    nextReviewAt,
+    intervalDays,
+    streak,
+    lapses,
+  };
+  return {
+    state: {
+      ...state,
+      reviewedAtByTopic: { ...(state.reviewedAtByTopic || {}), [topicId]: scheduled.reviewedAt },
+      scheduleByTopic: { ...(state.scheduleByTopic || {}), [topicId]: scheduled },
+    },
+    scheduled,
+  };
+}
+
+export function selectReviewQuestions(questions = [], attempts = [], topicId, limit = 5) {
+  const items = Array.isArray(questions) ? questions : [];
+  const relevantAttempts = (Array.isArray(attempts) ? attempts : []).filter((attempt) =>
+    (attempt.topic_id === topicId || (!attempt.topic_id && items.some((question) => question.id === attempt.question_id)))
+    && attempt.question_id != null
+  );
+  const lastAttemptByQuestion = new Map();
+  for (const attempt of relevantAttempts) {
+    const key = String(attempt.question_id);
+    const timestamp = Date.parse(attempt.attempted_at || '');
+    const previous = lastAttemptByQuestion.get(key);
+    if (!previous || (Number.isFinite(timestamp) && timestamp > previous.timestamp)) {
+      lastAttemptByQuestion.set(key, { timestamp: Number.isFinite(timestamp) ? timestamp : 0 });
+    }
+  }
+  return items.map((question, index) => {
+    const last = lastAttemptByQuestion.get(String(question.id ?? index));
+    return { question, index, unused: !last, lastAttemptAt: last?.timestamp ?? -1 };
+  }).sort((a, b) => Number(b.unused) - Number(a.unused) || a.lastAttemptAt - b.lastAttemptAt || a.index - b.index)
+    .slice(0, Math.max(1, Number(limit) || 5))
+    .map(({ question }) => question);
 }
