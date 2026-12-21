@@ -11,10 +11,10 @@ function difficultyOf(question) {
   return DIFFICULTY_WEIGHT[value] ? value : 'medium';
 }
 
-function classifyTopic({ total, uniqueQuestions, accuracy, recentAccuracy }) {
+function classifyTopic({ total, uniqueQuestions, accuracy, recentTotal, recentAccuracy }) {
   if (total < 3 || uniqueQuestions < 2) return { level: 'insufficient', label: 'Dados insuficientes', confidence: 'low', confidenceLabel: 'Baixa' };
   if (accuracy < 55) return { level: 'weak', label: 'Precisa de reforço', confidence: total >= 5 && uniqueQuestions >= 4 ? 'medium' : 'low', confidenceLabel: total >= 5 && uniqueQuestions >= 4 ? 'Média' : 'Baixa' };
-  if (total >= 10 && uniqueQuestions >= 7 && accuracy >= 80 && (recentAccuracy === null || recentAccuracy >= 75)) {
+  if (total >= 10 && uniqueQuestions >= 7 && accuracy >= 80 && recentTotal >= 3 && recentAccuracy >= 75) {
     return { level: 'mastered', label: 'Dominado', confidence: 'high', confidenceLabel: 'Alta' };
   }
   if (total >= 5 && uniqueQuestions >= 4) return { level: 'developing', label: 'Em desenvolvimento', confidence: 'medium', confidenceLabel: 'Média' };
@@ -76,7 +76,7 @@ export function buildMasteryMap({ topics = [], subjects = [], questions = [], at
       const accuracy = total ? Math.round(row.correct / total * 100) : null;
       const weightedAccuracy = row.weightedTotal ? Math.round(row.weightedCorrect / row.weightedTotal * 100) : null;
       const recentAccuracy = row.recentTotal ? Math.round(row.recentCorrect / row.recentTotal * 100) : null;
-      const classification = classifyTopic({ total, uniqueQuestions, accuracy: weightedAccuracy ?? 0, recentAccuracy });
+      const classification = classifyTopic({ total, uniqueQuestions, accuracy: weightedAccuracy ?? 0, recentTotal: row.recentTotal, recentAccuracy });
       const subject = subjectById.get(String(topic.subject_id));
       return {
         topicId: topic.id,
