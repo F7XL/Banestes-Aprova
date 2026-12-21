@@ -512,6 +512,11 @@ a{color:var(--link)}
 .app .searchbox input,.app .auth-card input,.app input,.app select,.app textarea{
   background:var(--header);color:var(--text);border-color:var(--border)
 }
+/* Plano diário: o seletor fica dentro de um label .stat, fora de .stats. */
+.app .resource-card > label.stat{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.app .resource-card > label.stat select{display:block;width:100%;min-height:44px;margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--header);color:var(--text);font:inherit;color-scheme:dark}
+.app[data-theme="claro"] .resource-card > label.stat select{color-scheme:light}
+
 .app .quiz-option{background:var(--surface);border-color:var(--border);color:var(--muted)}
 .app .quiz-option.correct{background:var(--quiz-correct-bg);border-color:var(--quiz-correct-border);color:#d3f1e2}
 .app .quiz-option.incorrect{background:var(--quiz-wrong-bg);border-color:var(--quiz-wrong-border);color:#ffe0d8}
