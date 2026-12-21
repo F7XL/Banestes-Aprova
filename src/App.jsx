@@ -75,6 +75,20 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
   if(!mobile)return;
   const sidebar=mobileSidebarRef.current;
   const previousFocus=document.activeElement;
+  const scrollY=window.scrollY;
+  const root=document.documentElement;
+  const body=document.body;
+  const previousRootStyles={overflow:root.style.overflow,overscrollBehavior:root.style.overscrollBehavior};
+  const previousBodyStyles={position:body.style.position,top:body.style.top,left:body.style.left,right:body.style.right,width:body.style.width,overflow:body.style.overflow,overscrollBehavior:body.style.overscrollBehavior};
+  root.style.overflow='hidden';
+  root.style.overscrollBehavior='none';
+  body.style.position='fixed';
+  body.style.top=`-${scrollY}px`;
+  body.style.left='0';
+  body.style.right='0';
+  body.style.width='100%';
+  body.style.overflow='hidden';
+  body.style.overscrollBehavior='none';
   const getFocusable=()=>Array.from(sidebar?.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')||[]);
   getFocusable()[0]?.focus();
   const handleMobileMenuKeyDown=(event)=>{
@@ -89,7 +103,11 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
   document.addEventListener('keydown',handleMobileMenuKeyDown);
   return()=>{
    document.removeEventListener('keydown',handleMobileMenuKeyDown);
-   if(previousFocus?.isConnected&&typeof previousFocus.focus==='function')previousFocus.focus();
+   root.style.overflow=previousRootStyles.overflow;
+   root.style.overscrollBehavior=previousRootStyles.overscrollBehavior;
+   Object.assign(body.style,previousBodyStyles);
+   window.scrollTo(0,scrollY);
+   if(previousFocus?.isConnected&&typeof previousFocus.focus==='function')previousFocus.focus({preventScroll:true});
   };
  },[mobile]);
  useEffect(()=>{if(!['subjects','mock'].includes(page)||lessonModules)return;let active=true;Promise.all([import('./lib/lesson-content.js'),import('./lib/quiz-content.js')]).then(([lesson,quiz])=>{if(active)setLessonModules({lesson,quiz});}).catch(error=>{if(active)setError('Não foi possível carregar o conteúdo de estudo: '+(error?.message||'erro inesperado'));});return()=>{active=false;};},[page,lessonModules]);
