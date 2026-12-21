@@ -194,7 +194,8 @@ export function recordTopicReviewResult(state = {}, topicId, {
   if (!topicId || !Number.isFinite(Date.parse(reviewedAt)) || !Number.isFinite(Number(total)) || Number(total) <= 0) {
     return { state, scheduled: null };
   }
-  const safeAccuracy = Number.isFinite(Number(accuracy))
+  const hasAccuracy = accuracy !== null && accuracy !== undefined && Number.isFinite(Number(accuracy));
+  const safeAccuracy = hasAccuracy
     ? Math.max(0, Math.min(100, Math.round(Number(accuracy))))
     : Math.round(Math.max(0, Math.min(Number(total), Number(correct) || 0)) / Number(total) * 100);
   const previous = state.scheduleByTopic?.[topicId] || {};
