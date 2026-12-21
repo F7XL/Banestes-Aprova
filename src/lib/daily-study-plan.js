@@ -15,7 +15,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
       id: `review:${topic.id}`, topicId: topic.id, subjectId: topic.subject_id,
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'review', label: 'Revisão vencida', durationMinutes: 20,
-      priority: 120 + Math.min(30, Math.max(0, Number(dueReview.overdueDays) || 0)) * 1.5
+      priority: 1000 + Math.min(30, Math.max(0, Number(dueReview.overdueDays) || 0)) * 1.5
         + (accuracy === null ? 0 : (100 - accuracy) * 0.2)
         + Math.max(0, Number(dueReview.lapses) || 0) * 3,
       reason: `Vencida há ${Math.max(0, Number(dueReview.overdueDays) || 0)} dia(s)${accuracy === null ? '' : ` · ${accuracy}% de acertos`}. Faça uma avaliação para recalcular o próximo intervalo.`,
@@ -30,7 +30,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
       id: `weak:${topic.id}`, topicId: topic.id, subjectId: topic.subject_id,
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'weak', label: 'Reforço prioritário', durationMinutes: 30,
-      priority: 90 + (accuracy === null ? 0 : (55 - accuracy) * 0.5) + Math.min(errors, 10) + Math.min(errorCount, 10) * 2,
+      priority: 500 + (accuracy === null ? 0 : (55 - accuracy) * 0.5) + Math.min(errors, 10) + Math.min(errorCount, 10) * 2,
       reason: `Desempenho abaixo do esperado${accuracy === null ? '' : ` (${accuracy}% ponderado)`}${errorCount ? ` · ${errorCount} erros no caderno` : ''}. Retome a teoria e pratique questões.`,
     };
   }
@@ -39,7 +39,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
       id: `reinforce:${topic.id}`, topicId: topic.id, subjectId: topic.subject_id,
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'reinforce', label: 'Consolidar', durationMinutes: 25,
-      priority: 62 + (accuracy === null ? 0 : (80 - accuracy) * 0.35) + Math.min(errorCount, 10) * 2,
+      priority: 300 + (accuracy === null ? 0 : (80 - accuracy) * 0.35) + Math.min(errorCount, 10) * 2,
       reason: `Consolide o assunto com prática ativa${accuracy === null ? '' : `; aproveitamento atual de ${accuracy}%`}${errorCount ? ` · ${errorCount} erros no caderno` : ''}.`,
     };
   }
@@ -48,7 +48,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
       id: `new:${topic.id}`, topicId: topic.id, subjectId: topic.subject_id,
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'new', label: 'Conteúdo novo', durationMinutes: 30,
-      priority: 42 + (subject?.exam_block === 'specific' ? 5 : 0),
+      priority: 150 + (subject?.exam_block === 'specific' ? 5 : 0),
       reason: total === 0 ? 'Ainda não há respostas suficientes. Comece pelo diagnóstico, depois avance para teoria e prática.' : 'Amplie a amostra de questões para avaliar seu domínio com mais segurança.',
     };
   }
@@ -57,7 +57,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
       id: `maintain:${topic.id}`, topicId: topic.id, subjectId: topic.subject_id,
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'maintain', label: 'Manutenção', durationMinutes: 20,
-      priority: 25,
+      priority: 40,
       reason: 'Mantenha a consistência com uma rodada curta de questões.',
     };
   }
@@ -102,8 +102,8 @@ export function buildDailyStudyPlan({
     const available = orderedSubjects.map((id) => bySubject.get(id)?.[0]).filter(Boolean);
     if (!available.length) break;
     const ranked = [...available].sort((a, b) => {
-      const scoreA = a.priority + Math.log2(Math.max(1, a.subjectWeight)) * 2 - (a.subjectId === lastSubjectId ? 18 : 0);
-      const scoreB = b.priority + Math.log2(Math.max(1, b.subjectWeight)) * 2 - (b.subjectId === lastSubjectId ? 18 : 0);
+      const scoreA = a.priority + Math.log2(Math.max(1, a.subjectWeight)) * 2 - (a.subjectId === lastSubjectId ? 200 : 0);
+      const scoreB = b.priority + Math.log2(Math.max(1, b.subjectWeight)) * 2 - (b.subjectId === lastSubjectId ? 200 : 0);
       return scoreB - scoreA || a.topicTitle.localeCompare(b.topicTitle, 'pt-BR');
     });
     let chosen = ranked.find((task) => usedMinutes + task.durationMinutes <= capacity);
