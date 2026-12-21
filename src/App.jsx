@@ -198,7 +198,9 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
   const next=typeof nextOrUpdater==='function'?nextOrUpdater(cycleStateRef.current):nextOrUpdater;
   cycleStateRef.current=next;
   setCycleState(()=>next);
-  writeStoredJson(localStorage,'banestes-study-cycle-'+userId,next);
+  const saved=writeStoredJson(localStorage,'banestes-study-cycle-'+userId,next);
+  if(!saved)setError('O estado da revisão foi atualizado nesta sessão, mas não pôde ser salvo neste dispositivo.');
+  return saved;
  };
  const advanceCycle=()=>saveCycleState(current=>advanceStudyCycle(current,studyCycle.totalCycleItems));
  const startTopicReview=(topicId,subjectId)=>{setQuizAnswers(current=>({...current,[topicId+':review']:{}}));setQuizResults(current=>({...current,[topicId+':review']:null}));setTopicStage(topicId,'review');openStudyTopic(topicId,subjectId);};
