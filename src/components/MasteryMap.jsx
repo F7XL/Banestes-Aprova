@@ -20,20 +20,20 @@ export default function MasteryMap({ data, onOpenTopic }) {
     <div className="page-heading"><p className="eyebrow">INTELIGÊNCIA DE APRENDIZAGEM</p><h1>Mapa de domínio</h1><p>Veja quais assuntos já estão consistentes e quais ainda precisam de prática. A classificação usa até 180 dias de respostas registradas e não confunde poucas questões com domínio.</p></div>
     <section className="stats">
       <div className="stat"><span>Precisam de reforço</span><b>{counts.weak}</b><small>aproveitamento ponderado abaixo de 55%</small></div>
-      <div className="stat"><span>Em desenvolvimento</span><b>{counts.developing}</b><small>evidência ainda insuficiente para domínio</small></div>
+      <div className="stat"><span>Em desenvolvimento</span><b>{counts.developing}</b><small>amostra mínima ainda não atingida</small></div>
       <div className="stat"><span>Dominados</span><b>{counts.mastered}</b><small>amostra e desempenho consistentes</small></div>
-      <div className="stat"><span>Dados insuficientes</span><b>{counts.insufficient}</b><small>necessário ampliar a amostra</small></div>
+      <div className="stat"><span>Dados insuficientes</span><b>{counts.insufficient}</b><small>menos de 3 respostas ou menos de 2 questões diferentes</small></div>
     </section>
     <section className="resource-card" style={{ marginBottom: 18 }}>
       <div className="section-head"><div><p className="eyebrow">VISÃO POR DISCIPLINA</p><h2>Cobertura e aproveitamento</h2></div></div>
       {(data?.subjects || []).length ? <div style={{ display: 'grid', gap: 15 }}>{data.subjects.map((subject) => <article key={subject.subjectId}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}><b>{subject.subjectName}</b><small className="muted">{subject.practicedTopics}/{subject.topicCount} tópicos praticados · {subject.accuracy === null ? 'sem aproveitamento' : subject.accuracy + '%'}</small></div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}><b>{subject.subjectName}</b><small className="muted">{subject.practicedTopics}/{subject.topicCount} tópicos com prática iniciada · {subject.evaluatedTopics} com amostra mínima · {subject.accuracy === null ? 'sem aproveitamento' : subject.accuracy + '%'}</small></div>
         <div className="progress-line" role="progressbar" aria-label={'Cobertura de ' + subject.subjectName} aria-valuemin={0} aria-valuemax={100} aria-valuenow={subject.coverage}><i style={{ width: subject.coverage + '%' }} /></div>
         <small className="muted">{subject.masteredTopics} dominados · {subject.weakTopics} precisam de reforço · {subject.total} respostas</small>
       </article>)}</div> : <p className="muted">Nenhuma disciplina disponível.</p>}
     </section>
     <section className="resource-card">
-      <div className="section-head"><div><p className="eyebrow">MAPA POR TÓPICO</p><h2>Seu nível de domínio</h2></div><span className="pill">{data?.evaluatedTopics || 0}/{data?.totalTopics || 0} avaliados</span></div>
+      <div className="section-head"><div><p className="eyebrow">MAPA POR TÓPICO</p><h2>Seu nível de domínio</h2></div><span className="pill">{data?.evaluatedTopics || 0}/{data?.totalTopics || 0} com amostra mínima</span></div>
       <div className="resource-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', marginBottom: 15 }}>
         <label className="stat">Pesquisar<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Disciplina ou tópico" /></label>
         <label className="stat">Disciplina<select value={subjectId} onChange={(event) => setSubjectId(event.target.value)}><option value="all">Todas</option>{(data?.subjects || []).map((subject) => <option key={subject.subjectId} value={subject.subjectId}>{subject.subjectName}</option>)}</select></label>
