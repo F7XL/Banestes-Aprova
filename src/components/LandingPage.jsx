@@ -82,8 +82,8 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
     <header className="landing-header">
       <div className="landing-header-inner">
         <Brand />
-        <button className="landing-mobile-toggle" aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen(value => !value)}>{mobileOpen ? <X/> : <Menu/>}</button>
-        <nav className={mobileOpen ? 'landing-nav open' : 'landing-nav'} aria-label="Navegação principal">
+        <button type="button" className="landing-mobile-toggle" aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={mobileOpen} aria-controls="landing-primary-navigation" onClick={() => setMobileOpen(value => !value)}>{mobileOpen ? <X/> : <Menu/>}</button>
+        <nav id="landing-primary-navigation" className={mobileOpen ? 'landing-nav open' : 'landing-nav'} aria-label="Navegação principal">
           <a href="#primeiro-percurso" onClick={() => setMobileOpen(false)}>Banestes 2026</a>
           <a href="#como-funciona" onClick={() => setMobileOpen(false)}>Como funciona</a>
           <a href="#recursos" onClick={() => setMobileOpen(false)}>Recursos</a>
