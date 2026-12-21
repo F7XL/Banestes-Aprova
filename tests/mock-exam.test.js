@@ -134,3 +134,16 @@ test('persists attempts only for database UUID question IDs and records unanswer
   assert.equal(unanswered[0].selected_option, null);
   assert.equal(unanswered[0].is_correct, false);
 });
+
+import { buildMockErrorEntries } from '../src/lib/study-utils.js';
+
+test('does not classify unanswered questions as errors in the mock error notebook', () => {
+  const exam = [
+    { text: 'Respondida incorretamente', options: ['A','B','C','D','E'], correct: 1, topicTitle: 'Tópico', subjectName: 'Português' },
+    { text: 'Em branco', options: ['A','B','C','D','E'], correct: 0, topicTitle: 'Tópico', subjectName: 'Português' },
+  ];
+  const errors = buildMockErrorEntries(exam, { 0: 2 }, '2026-12-20T10:00:00.000Z');
+  assert.equal(errors.length, 1);
+  assert.equal(errors[0].question, 'Respondida incorretamente');
+  assert.equal(errors[0].chosenAnswer, 'C');
+});
