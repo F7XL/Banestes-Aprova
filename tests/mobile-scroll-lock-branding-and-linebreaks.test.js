@@ -18,11 +18,9 @@ test('mobile drawer locks document scrolling and restores the original position 
 test('briefing renderer converts literal escaped line breaks before rendering text', () => {
   const renderer = readFileSync(new URL('../src/components/briefing-renderers.jsx', import.meta.url), 'utf8');
 
-  assert.match(renderer, /replace\(\/\\\\r\\\\n\|\\\\n\|\\\\r\/g,'\\n'\)/);
-  assert.match(renderer, /const lines=String\\(parsed/);
-  assert.match(renderer, /\\.replace\\(\/\\\\\\\\r\\\\\\\\n\\|\\\\\\\\n\\|\\\\\\\\r\/g/);
+  assert.ok(renderer.includes("replace(/\\\\r\\\\n|\\\\n|\\\\r/g,'\\n')"));
+  assert.ok(renderer.includes("const lines=String(parsed??'').replace("));
 });
-
 test('Pomodoro widget uses the TRILORA brand instead of the legacy product name', () => {
   const pomodoro = readFileSync(new URL('../src/components/Pomodoro.jsx', import.meta.url), 'utf8');
 
