@@ -109,3 +109,18 @@ test('does not declare mastery without a minimum of recent responses', () => {
   const result = buildMasteryMap({ subjects, topics, questions, attempts: rows, now });
   assert.notEqual(result.topics.find((topic) => topic.topicId === 't1').level, 'mastered');
 });
+
+test('deduplicates an offline attempt after it is synchronized', () => {
+  const attempt = {
+    user_id: 'student-1', question_id: 'q0', selected_option: 'A',
+    is_correct: true, attempted_at: '2026-12-19T10:00:00.000Z',
+  };
+  const result = buildMasteryMap({
+    subjects, topics, questions,
+    attempts: [attempt, { ...attempt, source: 'local-practice-offline', id: 'offline-1' }],
+    now,
+  });
+  const crase = result.topics.find((topic) => topic.topicId === 't1');
+  assert.equal(crase.total, 1);
+  assert.equal(crase.uniqueQuestions, 1);
+});
