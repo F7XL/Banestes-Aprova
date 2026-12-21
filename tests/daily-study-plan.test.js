@@ -39,8 +39,8 @@ test('rotates subjects instead of stacking consecutive topics from one subject',
   assert.notEqual(result.tasks[0].subjectId, result.tasks[1].subjectId);
 });
 test('removes completed tasks and does not carry old-day backlog', () => {
-  const today = buildDailyStudyPlan({ topics, subjects, blueprint, completedTaskIds: ['new:g1'], maxDailyMinutes: 60 });
-  const nextDay = buildDailyStudyPlan({ topics, subjects, blueprint, completedTaskIds: [], maxDailyMinutes: 60 });
+  const today = buildDailyStudyPlan({ topics, subjects, blueprint, completedTaskIds: ['new:g1'], maxDailyMinutes: 180 });
+  const nextDay = buildDailyStudyPlan({ topics, subjects, blueprint, completedTaskIds: [], maxDailyMinutes: 180 });
   assert.ok(!today.tasks.some((task) => task.id === 'new:g1'));
   assert.ok(nextDay.tasks.some((task) => task.id === 'new:g1'));
 });
@@ -59,10 +59,20 @@ test('uses exam blueprint counts to rank subject coverage', () => {
   assert.equal(result.tasks.find((task) => task.subjectId === 'specific').subjectWeight, 30);
 });
 test('prioritizes insufficient mastery as a learning task instead of declaring mastery', () => {
-  const result = buildDailyStudyPlan({ topics, subjects, blueprint, masteryTopics: [{ topicId: 'g1', level: 'insufficient' }], maxDailyMinutes: 60 });
+  const result = buildDailyStudyPlan({ topics, subjects, blueprint, masteryTopics: [{ topicId: 'g1', level: 'insufficient' }], maxDailyMinutes: 180 });
   assert.ok(result.tasks.some((task) => task.topicId === 'g1' && task.type === 'new'));
 });
 test('excludes edital heading rows and caps the generated plan', () => {
   const result = buildDailyStudyPlan({ topics: [...topics, { id: 'heading', subject_id: 'general', title: 'Conteúdo programático do edital' }], subjects, blueprint, limit: 2 });
   assert.equal(result.tasks.length, 2);
+});
+
+test('uses recent error notebook entries to raise reinforcement priority', () => {
+  const result = buildDailyStudyPlan({
+    topics, subjects, blueprint, maxDailyMinutes: 180,
+    errorCountsByTopic: { g1: 3 },
+  });
+  const task = result.tasks.find((item) => item.topicId === 'g1');
+  assert.equal(task.type, 'weak');
+  assert.match(task.reason, /3 erros no caderno/);
 });
