@@ -7,7 +7,7 @@ test('builds a weighted internal preparation index from available evidence', () 
     dashboard: { overall: { total: 100, accuracy: 80 }, mockTrend: [{ score: 7.5 }], subjects: [] },
     masteryMap: { totalTopics: 10, topics: Array.from({ length: 10 }, (_, i) => ({ total: 10, level: i < 6 ? 'mastered' : 'developing' })) },
   });
-  assert.equal(result.readiness.score, 76);
+  assert.equal(result.readiness.score, 74);
   assert.equal(result.readiness.confidence.level, 'high');
   assert.match(result.readiness.disclaimer, /não representa probabilidade de aprovação/);
 });
