@@ -55,6 +55,16 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
     if (attempt.is_correct) row.correct += 1;
     previousBySubject.set(subject.id, row);
   }
+  const previousByTopic = new Map();
+  for (const attempt of previousAttempts) {
+    const question = questionById.get(attempt.question_id);
+    const topic = topicById.get(attempt.topic_id || question?.topic_id);
+    if (!topic) continue;
+    const row = previousByTopic.get(topic.id) || { total: 0, correct: 0 };
+    row.total += 1;
+    if (attempt.is_correct) row.correct += 1;
+    previousByTopic.set(topic.id, row);
+  }
   for (const attempt of recentAttempts) {
     const question = questionById.get(attempt.question_id);
     const topic = topicById.get(attempt.topic_id || question?.topic_id);
@@ -87,6 +97,12 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
   const topicErrors = [...byTopic.values()].filter((row) => row.total >= 2 && row.correct < row.total)
     .map((row) => ({ ...row, errors: row.total - row.correct, errorRate: Math.round((row.total - row.correct) / row.total * 100) }))
     .sort((a, b) => b.errors - a.errors || b.errorRate - a.errorRate).slice(0, 5);
+  const topicPerformance = [...byTopic.values()].map((row) => {
+    const previous = previousByTopic.get(row.topicId) || { total: 0, correct: 0 };
+    const previousAccuracy = previous.total ? Math.round(previous.correct / previous.total * 100) : null;
+    const accuracy = Math.round(row.correct / row.total * 100);
+    return { ...row, accuracy, previousTotal: previous.total, previousAccuracy, accuracyDelta: previousAccuracy === null ? null : accuracy - previousAccuracy };
+  }).filter((row) => row.total >= 3).sort((a, b) => (a.accuracyDelta ?? 0) - (b.accuracyDelta ?? 0));
 
   const currentWeek = startOfWeek(now);
   const weeklyPerformance = [];
@@ -134,6 +150,7 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
     overall,
     subjects: subjectsPerformance,
     topicErrors,
+    topicPerformance,
     weekly: weeklyPerformance,
     mockTrend,
     study: { sessions: recentSessions.length, seconds: studySeconds, minutes: Math.round(studySeconds / 60), sessionTypes },
