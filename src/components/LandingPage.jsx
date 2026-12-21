@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight, BookOpen, BrainCircuit, CalendarDays, ChartNoAxesCombined,
   Check, ChevronRight, ClipboardCheck, FileText, GraduationCap,
@@ -30,12 +30,49 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
   const [signupPassword, setSignupPassword] = useState('');
   const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const loginDialogRef = useRef(null);
 
   useEffect(() => {
     if (!loginOpen) return undefined;
-    const onKeyDown = (event) => { if (event.key === 'Escape') setLoginOpen(false); };
+    const dialog = loginDialogRef.current;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    const getFocusable = () => Array.from(dialog?.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ) || []);
+    document.body.style.overflow = 'hidden';
+    (dialog?.querySelector('input:not([disabled])') || getFocusable()[0] || dialog)?.focus();
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setLoginOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = getFocusable();
+      if (!items.length) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected && typeof previousFocus.focus === 'function') previousFocus.focus();
+    };
   }, [loginOpen]);
 
   const openLogin = () => { setMobileOpen(false); setAuthMode('login'); setLoginOpen(true); };
@@ -207,8 +244,8 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
     </footer>
 
     {loginOpen && <div className="landing-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setLoginOpen(false); }}>
-      <section className="landing-login-modal" role="dialog" aria-modal="true" aria-labelledby="trilora-login-title">
-        <button className="landing-modal-close" aria-label="Fechar" onClick={() => setLoginOpen(false)}><X size={19}/></button>
+      <section ref={loginDialogRef} tabIndex={-1} className="landing-login-modal" role="dialog" aria-modal="true" aria-labelledby="trilora-login-title">
+        <button className="landing-modal-close" type="button" aria-label="Fechar" onClick={() => setLoginOpen(false)}><X size={19}/></button>
         <Brand compact/>
         <span className="landing-kicker">{authMode === 'login' ? 'ACESSO À PLATAFORMA' : 'NOVO CADASTRO'}</span>
         <h2 id="trilora-login-title">{authMode === 'login' ? 'Entre na sua conta.' : 'Crie sua conta TRILORA.'}</h2>
