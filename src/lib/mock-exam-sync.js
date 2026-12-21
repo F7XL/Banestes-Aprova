@@ -36,7 +36,7 @@ export function createMockExamSyncRecord({ result, userId, startedAt, endedAt, d
     userId,
     startedAt,
     attemptedAt: endedAt,
-    result,
+    result: { ...result },
     sessionId: null,
     session: {
       user_id: userId,
@@ -54,7 +54,7 @@ export function createMockExamSyncRecord({ result, userId, startedAt, endedAt, d
       earnedWeight: result.earnedWeight,
       maxWeight: result.maxWeight,
       subjectBreakdown: result.subjectBreakdown,
-      topicBreakdown: result.topicBreakdown,
+      topicBreakdown: result.topicBreakdown || [],
       questionTimings: result.questionTimings || [],
       averageSecondsPerQuestion: result.averageSecondsPerQuestion ?? null,
       timedQuestionCount: result.timedQuestionCount ?? null,
