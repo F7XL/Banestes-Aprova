@@ -9,8 +9,8 @@ test('Trilora Intelligence announces loading, search results and errors to assis
   assert.match(page, /className="notice error" role="alert"/);
   assert.match(page, /className="ai-research-form" onSubmit=\{runSearch\} aria-busy=\{searching\}/);
   assert.match(page, /className="notice error ai-search-notice" role="alert"/);
-  assert.match(page, /Consultando as fontes…<\/p>/);
-  assert.match(page, /h3 role="status" aria-live="polite">\{results\.length\} fontes encontradas/);
+  assert.match(page, /role="status" aria-live="polite" aria-atomic="true"[\s\S]*searching \? 'Consultando as fontes…'/);
+  assert.match(page, /<h3>\{results\.length\} fontes encontradas<\/h3>/);
 });
 
 test('Pomodoro exposes the selected phase and expanded details state', () => {
@@ -19,5 +19,5 @@ test('Pomodoro exposes the selected phase and expanded details state', () => {
   assert.match(page, /role="group" aria-label="Etapa do Pomodoro"/);
   assert.match(page, /aria-pressed=\{timer\.phase===key\}/);
   assert.match(page, /aria-expanded=\{details\} aria-controls="pomodoro-float-details"/);
-  assert.match(page, /id="pomodoro-float-details" className="pomodoro-float-details" hidden=\\{!details\\}/);
+  assert.match(page, /id="pomodoro-float-details" className="pomodoro-float-details" hidden=\{!details\}/);
 });
