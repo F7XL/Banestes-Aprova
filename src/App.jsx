@@ -194,6 +194,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
    }
   },{threshold:[0,0.5,1]});
   document.querySelectorAll('[data-mock-question-index]').forEach(element=>observer.observe(element));
+  const checkpoint=setInterval(()=>{const now=performance.now();const paused=pauseQuestionTimers(mockQuestionTimingRef.current,now);commit(resumeQuestionTimers(paused,mockVisibleQuestionIndexesRef.current,now));},5000);
   const onVisibilityChange=()=>{
    const now=performance.now();
    if(document.visibilityState==='hidden')commit(pauseQuestionTimers(mockQuestionTimingRef.current,now));
@@ -202,6 +203,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
   document.addEventListener('visibilitychange',onVisibilityChange);
   return()=>{
    observer.disconnect();
+   clearInterval(checkpoint);
    document.removeEventListener('visibilitychange',onVisibilityChange);
    commit(pauseQuestionTimers(mockQuestionTimingRef.current,performance.now()));
   };
