@@ -36,7 +36,7 @@ export function resumeQuestionTimers(state, visibleIndexes, now = 0) {
   return { elapsedMsByIndex: { ...(state?.elapsedMsByIndex || {}) }, activeSinceByIndex };
 }
 
-export function finalizeQuestionTimings(state, now, questions = []) {
+export function finalizeQuestionTimings(state, now, questions = [], answers = {}) {
   const paused = pauseQuestionTimers(state, now);
   const questionTimings = (Array.isArray(questions) ? questions : []).map((question, index) => ({
     index,
@@ -44,7 +44,7 @@ export function finalizeQuestionTimings(state, now, questions = []) {
     subjectName: question?.subjectName || 'Disciplina não identificada',
     topicTitle: question?.topicTitle || 'Tópico não identificado',
     seconds: Math.round((paused.elapsedMsByIndex[index] || 0) / 1000),
-    answered: true,
+    answered: Number.isInteger(answers[index]) && answers[index] >= 0 && answers[index] <= 4,
   }));
   const totalSeconds = questionTimings.reduce((sum, item) => sum + item.seconds, 0);
   return {
