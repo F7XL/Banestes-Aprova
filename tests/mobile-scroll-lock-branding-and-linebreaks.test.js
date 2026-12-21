@@ -27,3 +27,10 @@ test('Pomodoro widget uses the TRILORA brand instead of the legacy product name'
   assert.match(pomodoro, /pomodoro-kicker">TRILORA</);
   assert.doesNotMatch(pomodoro, /pomodoro-kicker">BANESTES APROVA</);
 });
+
+test('application shell does not render a literal escaped newline between page sections', () => {
+  const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
+
+  assert.doesNotMatch(app, /\\\\n\s*\{page===/);
+  assert.match(app, /\}\n\s*\{page==='evolution'/);
+});
