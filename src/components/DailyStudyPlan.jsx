@@ -1,16 +1,17 @@
 import React, { useMemo, useState } from 'react';
 import { readStoredJson, writeStoredJson } from '../lib/study-utils.js';
 import { buildDailyStudyPlan } from '../lib/daily-study-plan.js';
+import { getLocalDateKey } from '../lib/local-date.js';
 
 const CAPACITIES = [60, 90, 120, 150, 180];
 
-export default function DailyStudyPlan({ userId, topics, subjects, performanceByTopic, masteryTopics, dueReviews, completed, blueprint, defaultMinutes = 90, onOpenTopic, onStartReview }) {
+export default function DailyStudyPlan({ userId, topics, subjects, performanceByTopic, masteryTopics, dueReviews, errorCountsByTopic, completed, blueprint, defaultMinutes = 90, onOpenTopic, onStartReview }) {
   const storageKey = `trilora-daily-plan-${userId}`;
   const [saved, setSaved] = useState(() => readStoredJson(localStorage, storageKey, {}));
-  const dayKey = new Date().toLocaleDateString('en-CA');
+  const dayKey = getLocalDateKey();
   const completedTaskIds = saved.dayKey === dayKey && Array.isArray(saved.completedTaskIds) ? saved.completedTaskIds : [];
   const [capacity, setCapacity] = useState(() => CAPACITIES.includes(saved.capacity) ? saved.capacity : Math.min(120, Math.max(60, Number(defaultMinutes) || 90)));
-  const plan = useMemo(() => buildDailyStudyPlan({ topics, subjects, performanceByTopic, masteryTopics, dueReviews, completed, completedTaskIds, maxDailyMinutes: capacity, blueprint }), [topics, subjects, performanceByTopic, masteryTopics, dueReviews, completed, completedTaskIds.join('|'), capacity, blueprint]);
+  const plan = useMemo(() => buildDailyStudyPlan({ topics, subjects, performanceByTopic, masteryTopics, dueReviews, errorCountsByTopic, completed, completedTaskIds, maxDailyMinutes: capacity, blueprint }), [topics, subjects, performanceByTopic, masteryTopics, dueReviews, errorCountsByTopic, completed, completedTaskIds.join('|'), capacity, blueprint]);
   const persist = (next) => { if (writeStoredJson(localStorage, storageKey, next)) setSaved(next); };
   const toggleTask = (taskId) => {
     const current = saved.dayKey === dayKey && Array.isArray(saved.completedTaskIds) ? saved.completedTaskIds : [];
