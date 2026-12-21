@@ -16,11 +16,16 @@ test('renders the topic diagnostic quiz before the lesson theory', () => {
 
 test('keeps diagnostic answers formative and out of scored question attempts', () => {
   const finishIndex = app.indexOf('async function finishTopicQuiz');
-  const diagnosticGuard = app.indexOf("if(stage==='diagnostic')return;", finishIndex);
+  const diagnosticBranch = app.indexOf("if(stage==='diagnostic'){", finishIndex);
+  const diagnosticPersist = app.indexOf("trilora-diagnostic-attempts-", diagnosticBranch);
+  const diagnosticReturn = app.indexOf("return;", diagnosticPersist);
   const attemptRows = app.indexOf('const rows=quiz.flatMap', finishIndex);
   assert.ok(finishIndex >= 0);
-  assert.ok(diagnosticGuard > finishIndex);
-  assert.ok(attemptRows > diagnosticGuard);
+  assert.ok(diagnosticBranch > finishIndex);
+  assert.ok(diagnosticPersist > diagnosticBranch);
+  assert.ok(diagnosticReturn > diagnosticPersist);
+  assert.ok(attemptRows > diagnosticReturn);
+  assert.match(app, /source:'diagnostic'/);
   assert.match(app, /não reduz sua pontuação de desempenho/);
 });
 
