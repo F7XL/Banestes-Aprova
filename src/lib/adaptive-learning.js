@@ -5,7 +5,8 @@ export function buildAdaptiveLearningPlan({ diagnosticQuestions = [], diagnostic
   const questions = Array.isArray(diagnosticQuestions) ? diagnosticQuestions : [];
   const answers = diagnosticAnswers && typeof diagnosticAnswers === 'object' ? diagnosticAnswers : {};
   const answered = questions.filter((_, index) => Number.isInteger(answers[index]));
-  const correct = answered.filter((question, index) => answers[questions.indexOf(question)] === question.correct).length;
+  let correct = 0;
+  questions.forEach((question, index) => { if (Number.isInteger(answers[index]) && answers[index] === question.correct) correct += 1; });
   const accuracy = answered.length ? Math.round(correct / answered.length * 100) : null;
   const weakMastery = mastery?.level === 'weak';
   const mastered = mastery?.level === 'mastered';
