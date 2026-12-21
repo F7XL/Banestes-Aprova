@@ -57,3 +57,25 @@ test('keeps old mock error snapshots visible without inventing retry options', (
   assert.equal(entries[0].legacy, true);
   assert.equal(entries[0].retryable, false);
 });
+
+test('preserves review source when a review retry is also present in remote attempts', () => {
+  const retry = { user_id: userId, question_id: 'q1', selected_option: 'A', is_correct: false, attempted_at: '2026-12-03T10:00:00.000Z' };
+  const entries = buildErrorNotebookEntries({
+    userId, questions, topics, subjects,
+    attempts: [retry],
+    reviewAttempts: [{ ...retry, id: 'review-1', source: 'review' }],
+  });
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].source, 'review');
+  assert.equal(entries[0].recurrence, 1);
+});
+
+test('records unanswered questions as errors without inventing a selected answer', () => {
+  const entries = buildErrorNotebookEntries({
+    userId, questions, topics, subjects,
+    attempts: [{ user_id: userId, question_id: 'q1', selected_option: null, is_correct: false, attempted_at: '2026-12-04T10:00:00.000Z' }],
+  });
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].selectedIndex, null);
+  assert.equal(entries[0].correctIndex, 1);
+});
