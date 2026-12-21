@@ -47,12 +47,14 @@ export function finalizeQuestionTimings(state, now, questions = [], answers = {}
     answered: Number.isInteger(answers[index]) && answers[index] >= 0 && answers[index] <= 4,
   }));
   const totalSeconds = questionTimings.reduce((sum, item) => sum + item.seconds, 0);
+  const timedQuestionCount = questionTimings.filter((item) => item.seconds > 0).length;
   return {
     state: paused,
     questionTimings,
     totalSeconds,
-    averageSecondsPerQuestion: questionTimings.length
-      ? Math.round((totalSeconds / questionTimings.length) * 10) / 10
+    timedQuestionCount,
+    averageSecondsPerQuestion: timedQuestionCount
+      ? Math.round((totalSeconds / timedQuestionCount) * 10) / 10
       : null,
   };
 }
