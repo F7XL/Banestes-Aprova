@@ -1,9 +1,5 @@
+import { hasSelectedOption } from './attempt-utils.js';
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-function hasSelectedOption(attempt) {
-  if (!Object.prototype.hasOwnProperty.call(attempt, 'selected_option')) return true;
-  return attempt.selected_option != null && String(attempt.selected_option).trim() !== '';
-}
 
 export function summarizeTopicPerformance({ topics, subjects, questions, attempts, completed = {}, now = Date.now(), limit = 8 }) {
   const questionTopics = new Map(questions.map((question) => [question.id, question.topic_id]));
