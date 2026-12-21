@@ -24,7 +24,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
 
   const accuracy = validAccuracy(mastery?.weightedAccuracy ?? performance?.accuracy);
   const total = Number(performance?.total) || Number(mastery?.total) || 0;
-  const errors = Math.max(0, Number(performance?.total) - Number(performance?.correct));
+  const errors = Math.max(0, (Number(performance?.total) || 0) - (Number(performance?.correct) || 0));
   if (mastery?.level === 'weak' || errorCount >= 2 || (total >= 2 && accuracy !== null && accuracy < 55)) {
     return {
       id: `weak:${topic.id}`, topicId: topic.id, subjectId: topic.subject_id,
@@ -102,8 +102,8 @@ export function buildDailyStudyPlan({
     const available = orderedSubjects.map((id) => bySubject.get(id)?.[0]).filter(Boolean);
     if (!available.length) break;
     const ranked = [...available].sort((a, b) => {
-      const scoreA = a.priority + Math.log2(Math.max(1, a.subjectWeight)) * 2 - (a.subjectId === lastSubjectId ? 200 : 0);
-      const scoreB = b.priority + Math.log2(Math.max(1, b.subjectWeight)) * 2 - (b.subjectId === lastSubjectId ? 200 : 0);
+      const scoreA = a.priority + Math.log2(Math.max(1, a.subjectWeight)) * 2 - (a.subjectId === lastSubjectId ? 400 : 0);
+      const scoreB = b.priority + Math.log2(Math.max(1, b.subjectWeight)) * 2 - (b.subjectId === lastSubjectId ? 400 : 0);
       return scoreB - scoreA || a.topicTitle.localeCompare(b.topicTitle, 'pt-BR');
     });
     let chosen = ranked.find((task) => usedMinutes + task.durationMinutes <= capacity);
