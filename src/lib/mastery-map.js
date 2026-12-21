@@ -95,6 +95,7 @@ export function buildMasteryMap({ topics = [], subjects = [], questions = [], at
   const subjectRows = subjects.map((subject) => {
     const rows = topicRows.filter((topic) => topic.subjectId === subject.id);
     const practiced = rows.filter((topic) => topic.total > 0);
+    const evaluated = rows.filter((topic) => topic.total >= 3 && topic.uniqueQuestions >= 2);
     const total = practiced.reduce((sum, topic) => sum + topic.total, 0);
     const correct = practiced.reduce((sum, topic) => sum + topic.correct, 0);
     const mastered = rows.filter((topic) => topic.level === 'mastered').length;
@@ -102,7 +103,7 @@ export function buildMasteryMap({ topics = [], subjects = [], questions = [], at
     return {
       subjectId: subject.id, subjectName: subject.name, total, correct,
       accuracy: total ? Math.round(correct / total * 100) : null,
-      topicCount: rows.length, practicedTopics: practiced.length,
+      topicCount: rows.length, practicedTopics: practiced.length, evaluatedTopics: evaluated.length,
       masteredTopics: mastered, weakTopics: weak,
       coverage: rows.length ? Math.round(practiced.length / rows.length * 100) : 0,
     };
@@ -118,7 +119,8 @@ export function buildMasteryMap({ topics = [], subjects = [], questions = [], at
     subjects: subjectRows,
     counts,
     totalTopics: topicRows.length,
-    evaluatedTopics: topicRows.filter((topic) => topic.total > 0).length,
+    evaluatedTopics: topicRows.filter((topic) => topic.total >= 3 && topic.uniqueQuestions >= 2).length,
+    practicedTopics: topicRows.filter((topic) => topic.total > 0).length,
     windowDays: Math.max(1, Number(windowDays) || 180),
   };
 }
