@@ -886,3 +886,53 @@ a{color:var(--link)}
  .mock-performance-table-wrap{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch}
  .mock-performance-table{min-width:560px!important}
 }
+
+
+/* Bloco 9 — fundamentos responsivos para telas estreitas e alturas reduzidas. */
+.app,
+.main,
+.content {
+  min-width: 0;
+}
+.app {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+}
+.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(25px + env(safe-area-inset-bottom, 0px));
+}
+.sidebar .nav {
+  min-height: 44px;
+}
+.sidebar .mobile-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  .sidebar {
+    padding-top: calc(25px + env(safe-area-inset-top, 0px));
+  }
+  .topbar {
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+  }
+  .content {
+    padding-bottom: calc(45px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    scroll-behavior: auto;
+  }
+}
