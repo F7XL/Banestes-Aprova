@@ -177,10 +177,9 @@ test('returns null accuracy when all questions in a topic are unanswered', () =>
   assert.equal(rows[0].unanswered, 1);
 });
 
-test('keeps per-question timing outside the question_attempts row schema', () => {
+test('persists measured per-question time on existing attempt rows', () => {
   const rows = buildQuestionAttemptRows([
     { id: '00000000-0000-4000-8000-000000000003', correct: 1 },
-  ], { 0: 0 }, 'user-id', '2026-12-14T10:00:00.000Z');
-  assert.equal(rows.length, 1);
-  assert.equal(Object.hasOwn(rows[0], 'time_spent_seconds'), false);
+  ], { 0: 0 }, 'user-id', '2026-12-14T10:00:00.000Z', [{ index: 0, seconds: 37 }]);
+  assert.equal(rows[0].time_spent_seconds, 37);
 });
