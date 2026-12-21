@@ -13,6 +13,6 @@ test('mobile bottom navigation reserves content space at every supported width',
 test('mobile navigation drawer can be closed with Escape and has a named close button', () => {
   const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
 
-  assert.match(app, /handleMobileMenuKeyDown=\(event\)=>\{if\(event\.key==='Escape'\)setMobile\(false\);\}/);
+  assert.match(app, /if\(event\.key==='Escape'\)\{event\.preventDefault\(\);setMobile\(false\);return;\}/);
   assert.match(app, /className="icon-btn mobile-close" aria-label="Fechar menu"/);
 });
