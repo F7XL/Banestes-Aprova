@@ -402,7 +402,6 @@ a{color:var(--link)}
 
 /* Pomodoro mobile: painel flutuante compacto, sem anel e com área segura para o atalho. */
 @media(max-width:600px){
-  .app{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
   .pomodoro-float-root{
     position:fixed!important;
     right:12px!important;
@@ -764,6 +763,7 @@ a{color:var(--link)}
 /* Navegação inferior para as áreas mais usadas em telas móveis. */
 .mobile-bottom-nav{display:none}
 @media(max-width:700px){
+  .app{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
   .mobile-bottom-nav{
     position:fixed;
     inset:auto 0 0;
