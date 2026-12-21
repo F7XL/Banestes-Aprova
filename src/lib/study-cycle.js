@@ -1,3 +1,4 @@
+import { hasSelectedOption } from './attempt-utils.js';
 import { EXAM_BLUEPRINT } from './mock-exam.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -9,11 +10,6 @@ export function reviewIntervalDays(accuracy, streak = 0) {
   if (accuracy < 85) return 4;
   if (accuracy < 95) return 7;
   return streak >= 2 ? 21 : 14;
-}
-
-function hasSelectedOption(attempt) {
-  if (!Object.prototype.hasOwnProperty.call(attempt, 'selected_option')) return true;
-  return attempt.selected_option != null && String(attempt.selected_option).trim() !== '';
 }
 
 function latestTimestamp(values) {
