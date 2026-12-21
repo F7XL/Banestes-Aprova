@@ -40,6 +40,7 @@ export default function App(){
  const [lessonModules,setLessonModules]=useState(null);
  const [optionExplanationsLoadedUserId,setOptionExplanationsLoadedUserId]=useState(null);
  const explanationFetchUsers=useRef(new Set());
+ const intelligenceDialogRef=useRef(null);
  const [preferences,setPreferences]=useState({theme:'petroleo',fontSize:'normal',density:'comfortable',reduceMotion:false});
  const [todayDate,setTodayDate]=useState(()=>new Date());
  const [page,setPage]=useState('home'),[showIntelligenceSoon,setShowIntelligenceSoon]=useState(false),[planTopicFilter,setPlanTopicFilter]=useState('all'),[mockQuestions,setMockQuestions]=useState([]),[mockAnswers,setMockAnswers]=useState({}),[mockFinished,setMockFinished]=useState(false),[pendingMockSync,setPendingMockSync]=useState(false),[mockStartedAt,setMockStartedAt]=useState(null),[mockOwnerId,setMockOwnerId]=useState(null),[mockHistory,setMockHistory]=useState([]),[mockErrors,setMockErrors]=useState([]),[diagnosticAttempts,setDiagnosticAttempts]=useState([]),[reviewAttempts,setReviewAttempts]=useState([]),[mockRemainingSeconds,setMockRemainingSeconds]=useState(EXAM_DURATION_SECONDS),[mockQuestionTimings,setMockQuestionTimings]=useState({}),[mockCurrentIndex,setMockCurrentIndex]=useState(0),[performanceAttempts,setPerformanceAttempts]=useState([]),[studySessions,setStudySessions]=useState([]),[briefings,setBriefings]=useState([]),[topicQuestions,setTopicQuestions]=useState([]),[subjects,setSubjects]=useState([]),[topics,setTopics]=useState([]),[materials,setMaterials]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[selected,setSelected]=useState(null),[expanded,setExpanded]=useState({}),[query,setQuery]=useState(''),[done,setDone]=useState({}),[mobile,setMobile]=useState(false),[materialUrl,setMaterialUrl]=useState(''),[quizAnswers,setQuizAnswers]=useState({}),[quizResults,setQuizResults]=useState({}),[topicStages,setTopicStages]=useState({}),[topicProgressRows,setTopicProgressRows]=useState([]),[cycleState,setCycleState]=useState({cursor:0,reviewedAtByTopic:{}}),[adaptiveTargetHours,setAdaptiveTargetHours]=useState(63),[adaptiveMaxDailyMinutes,setAdaptiveMaxDailyMinutes]=useState(120),[adaptiveCapacityMode,setAdaptiveCapacityMode]=useState('auto'),[adaptiveTargetMode,setAdaptiveTargetMode]=useState('auto');
@@ -48,6 +49,27 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
  const syncingTopicAttemptUsers=useRef(new Set()),syncingTopicProgressUsers=useRef(new Set());
  const doneRef=useRef(done),cycleStateRef=useRef(cycleState);
  const userId=session?.user?.id||null;
+ useEffect(()=>{
+  if(!showIntelligenceSoon)return;
+  const dialog=intelligenceDialogRef.current;
+  const previousFocus=document.activeElement;
+  const getFocusable=()=>Array.from(dialog?.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')||[]);
+  getFocusable()[0]?.focus();
+  const handleDialogKeyDown=(event)=>{
+   if(event.key==='Escape'){setShowIntelligenceSoon(false);return;}
+   if(event.key!=='Tab')return;
+   const items=getFocusable();
+   if(!items.length){event.preventDefault();dialog?.focus();return;}
+   const first=items[0],last=items[items.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  };
+  document.addEventListener('keydown',handleDialogKeyDown);
+  return()=>{
+   document.removeEventListener('keydown',handleDialogKeyDown);
+   if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus();
+  };
+ },[showIntelligenceSoon]);
  useEffect(()=>{
   if(!mobile)return;
   const handleMobileMenuKeyDown=(event)=>{if(event.key==='Escape')setMobile(false);};
@@ -425,5 +447,5 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
  <button type="button" className={page==='plan'?'active':''} aria-current={page==='plan'?'page':undefined} onClick={()=>{setPage('plan');setMobile(false);}}><Clock3 size={19}/><span>Plano</span></button>
  <button type="button" className={page==='mock'?'active':''} aria-current={page==='mock'?'page':undefined} onClick={()=>{setPage('mock');setMobile(false);}}><ClipboardList size={19}/><span>Simulado</span></button>
  <button type="button" className={page==='evolution'?'active':''} aria-current={page==='evolution'?'page':undefined} onClick={()=>{setPage('evolution');setMobile(false);}}><FileText size={19}/><span>Evolução</span></button>
- </nav>{showIntelligenceSoon&&<div className="intelligence-soon-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setShowIntelligenceSoon(false);}} onKeyDown={event=>{if(event.key==='Escape')setShowIntelligenceSoon(false);}}><section className="intelligence-soon-card" role="dialog" aria-modal="true" aria-labelledby="intelligence-soon-title" aria-describedby="intelligence-soon-description"><button type="button" className="intelligence-soon-close" aria-label="Fechar aviso" onClick={()=>setShowIntelligenceSoon(false)}><X size={19}/></button><div className="intelligence-soon-mark"><Sparkles size={24}/><span><Lock size={12}/></span></div><p className="intelligence-soon-kicker">TRILORA <b>INTELLIGENCE</b> · EM BREVE</p><h2 id="intelligence-soon-title">Seu assistente de estudos está em preparação</h2><p id="intelligence-soon-description">Estamos preparando recursos de pesquisa, explicações e questões personalizadas para apoiar sua rotina de estudos.</p><p className="intelligence-soon-note">Este recurso ainda não está disponível. As funcionalidades atuais de estudo continuam normalmente acessíveis.</p><button type="button" className="intelligence-soon-action" onClick={()=>setShowIntelligenceSoon(false)}>Entendi</button></section></div>}<Pomodoro key={session.user.id} menuOpen={mobile} userId={session.user.id} subjects={subjects} supabase={supabase} initialGoalMinutes={session.user.user_metadata?.daily_study_goal_minutes||120}/></div>;
+ </nav>{showIntelligenceSoon&&<div className="intelligence-soon-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setShowIntelligenceSoon(false);}}><section ref={intelligenceDialogRef} tabIndex={-1} className="intelligence-soon-card" role="dialog" aria-modal="true" aria-labelledby="intelligence-soon-title" aria-describedby="intelligence-soon-description"><button type="button" className="intelligence-soon-close" aria-label="Fechar aviso" onClick={()=>setShowIntelligenceSoon(false)}><X size={19}/></button><div className="intelligence-soon-mark"><Sparkles size={24}/><span><Lock size={12}/></span></div><p className="intelligence-soon-kicker">TRILORA <b>INTELLIGENCE</b> · EM BREVE</p><h2 id="intelligence-soon-title">Seu assistente de estudos está em preparação</h2><p id="intelligence-soon-description">Estamos preparando recursos de pesquisa, explicações e questões personalizadas para apoiar sua rotina de estudos.</p><p className="intelligence-soon-note">Este recurso ainda não está disponível. As funcionalidades atuais de estudo continuam normalmente acessíveis.</p><button type="button" className="intelligence-soon-action" onClick={()=>setShowIntelligenceSoon(false)}>Entendi</button></section></div>}<Pomodoro key={session.user.id} menuOpen={mobile} userId={session.user.id} subjects={subjects} supabase={supabase} initialGoalMinutes={session.user.user_metadata?.daily_study_goal_minutes||120}/></div>;
 }
