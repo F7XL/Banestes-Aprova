@@ -57,6 +57,7 @@ export function createMockExamSyncRecord({ result, userId, startedAt, endedAt, d
       topicBreakdown: result.topicBreakdown,
       questionTimings: result.questionTimings || [],
       averageSecondsPerQuestion: result.averageSecondsPerQuestion ?? null,
+      timedQuestionCount: result.timedQuestionCount ?? null,
     },
     attempts,
   };
