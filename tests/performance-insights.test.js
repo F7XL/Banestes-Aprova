@@ -24,7 +24,7 @@ test('does not invent an index without evidence', () => {
 });
 test('compares subject performance and highlights meaningful decline', () => {
   const result = buildPerformanceInsights({
-    dashboard: { overall: { total: 40, accuracy: 60 }, subjects: [{ subjectId: 's1', name: 'Português', total: 10, accuracy: 40, accuracyDelta: -12, previousAccuracy: 52 }] },
+    dashboard: { overall: { total: 40, accuracy: 60 }, comparison: { accuracyDelta: -12 }, subjects: [{ subjectId: 's1', name: 'Português', total: 10, accuracy: 40, accuracyDelta: -12, previousAccuracy: 52 }] },
     masteryMap: { topics: [], totalTopics: 0 },
   });
   assert.equal(result.subjectAlerts[0].trend, 'down');
