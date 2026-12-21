@@ -1,13 +1,7 @@
+import { hasSelectedOption } from './attempt-utils.js';
+import { getLocalDateKey } from './local-date.js';
+
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-function hasSelectedOption(attempt) {
-  if (!Object.prototype.hasOwnProperty.call(attempt, 'selected_option')) return true;
-  return attempt.selected_option != null && String(attempt.selected_option).trim() !== '';
-}
-
-function localDateKey(date) {
-  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
-}
 
 function startOfWeek(timestamp) {
   const date = new Date(timestamp);
@@ -81,7 +75,7 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
     byTopic.set(topic.id, topicRow);
 
     const week = startOfWeek(Date.parse(attempt.attempted_at));
-    const key = localDateKey(week);
+    const key = getLocalDateKey(week);
     const weekRow = weekly.get(key) || { week: key, total: 0, correct: 0 };
     weekRow.total += 1;
     if (attempt.is_correct) weekRow.correct += 1;
@@ -108,7 +102,7 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
   const weeklyPerformance = [];
   for (let offset = 5; offset >= 0; offset -= 1) {
     const date = new Date(currentWeek.getTime() - offset * 7 * 24 * 60 * 60 * 1000);
-    const key = localDateKey(date);
+    const key = getLocalDateKey(date);
     const row = weekly.get(key) || { week: key, total: 0, correct: 0 };
     weeklyPerformance.push({ ...row, accuracy: row.total ? Math.round(row.correct / row.total * 100) : null });
   }

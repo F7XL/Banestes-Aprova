@@ -1,4 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
+import { getLocalDateKey } from '../lib/local-date.js';
 import {Play,Pause,RotateCcw,SkipForward,Timer,X,ChevronDown,ChevronUp,BookOpen,CheckCircle2,Settings2,Target,Cloud,CloudOff} from 'lucide-react';
 import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodoroRemainingMs,formatPomodoroTime,getDailyFocusMinutes,isPomodoroSession,POMODORO_SESSION_TYPES,clampPomodoroPosition,getPendingPomodoroSessions,getPomodoroSessionTimes} from '../lib/pomodoro.js';
 
@@ -8,7 +9,6 @@ const HISTORY_LIMIT=100;
 function readJson(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback;}catch{return fallback;}}
 function readTimer(key){return normalizePomodoroState(readJson(key,null));}
 function readHistory(key){const value=readJson(key,[]);return Array.isArray(value)?value:[];}
-function getLocalDateKey(value){const d=new Date(value);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
 function getSessionSubject(row,subjects){try{const notes=JSON.parse(row.notes||'{}');if(notes.subjectName)return notes.subjectName;}catch{}return subjects.find(item=>item.id===row.subject_id)?.name||'Estudo geral';}
 
 export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initialGoalMinutes=120,onSessionSaved,menuOpen=false}){

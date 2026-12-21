@@ -1,10 +1,6 @@
+import { hasSelectedOption } from './attempt-utils.js';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DIFFICULTY_WEIGHT = { easy: 1, medium: 1.15, hard: 1.3 };
-
-function hasSelectedOption(attempt) {
-  if (!Object.prototype.hasOwnProperty.call(attempt || {}, 'selected_option')) return true;
-  return attempt.selected_option != null && String(attempt.selected_option).trim() !== '';
-}
 
 function difficultyOf(question) {
   const value = String(question?.difficulty || '').toLowerCase();
