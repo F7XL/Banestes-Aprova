@@ -44,10 +44,6 @@ export function buildErrorNotebookEntries({
     if (!attempt || (userId && attempt.user_id !== userId)) continue;
     const questionId = String(attempt.question_id || '');
     const timestamp = attempt.attempted_at || '';
-    const source = attempt.source === 'diagnostic' ? 'diagnostic'
-      : attempt.source === 'review' ? 'review'
-      : attempt.source === 'mock' || simulatedEndTimes.has(timestamp) ? 'mock'
-      : 'practice';
     const key = [attempt.user_id || userId || '', questionId, timestamp].join('|');
     const previous = uniqueAttempts.get(key);
     const priority = (row) => row?.source === 'review' || row?.source === 'diagnostic' || row?.source === 'mock' ? 3 : row?.source === 'local-practice-offline' ? 1 : 2;
