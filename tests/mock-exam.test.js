@@ -127,7 +127,6 @@ test('persists attempts only for database UUID question IDs and records unanswer
     question_id: '00000000-0000-4000-8000-000000000001',
     selected_option: 'C',
     is_correct: true,
-    time_spent_seconds: 0,
     attempted_at: '2026-12-14T10:00:00.000Z',
   });
   const unanswered = buildQuestionAttemptRows([
@@ -178,9 +177,10 @@ test('returns null accuracy when all questions in a topic are unanswered', () =>
   assert.equal(rows[0].unanswered, 1);
 });
 
-test('persists measured per-question time on attempt rows', () => {
+test('keeps per-question timing outside the question_attempts row schema', () => {
   const rows = buildQuestionAttemptRows([
     { id: '00000000-0000-4000-8000-000000000003', correct: 1 },
-  ], { 0: 0 }, 'user-id', '2026-12-14T10:00:00.000Z', [{ index: 0, seconds: 37 }]);
-  assert.equal(rows[0].time_spent_seconds, 37);
+  ], { 0: 0 }, 'user-id', '2026-12-14T10:00:00.000Z');
+  assert.equal(rows.length, 1);
+  assert.equal(Object.hasOwn(rows[0], 'time_spent_seconds'), false);
 });
