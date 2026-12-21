@@ -4,7 +4,7 @@ import { buildPerformanceInsights } from '../src/lib/performance-insights.js';
 
 test('builds a weighted internal preparation index from available evidence', () => {
   const result = buildPerformanceInsights({
-    dashboard: { overall: { total: 100, accuracy: 80 }, mockTrend: [{ score: 7.5 }], subjects: [] },
+    dashboard: { overall: { total: 100, accuracy: 80 }, mockTrend: [{ score: 7.2 }, { score: 7.5 }], subjects: [] },
     masteryMap: { totalTopics: 10, topics: Array.from({ length: 10 }, (_, i) => ({ total: 10, level: i < 6 ? 'mastered' : 'developing' })) },
   });
   assert.equal(result.readiness.score, 74);
@@ -46,7 +46,7 @@ test('does not call a small recent sample a reliable decline', () => {
   assert.ok(result.signals.some((item) => item.title === 'Amostra ainda pequena'));
   assert.equal(result.readiness.confidence.level, 'low');
 });
-test('keeps subject alerts limited to topics with at least three attempts', () => {
+test('keeps subject alerts limited to subjects with at least three attempts', () => {
   const result = buildPerformanceInsights({
     dashboard: { overall: { total: 50, accuracy: 70 }, subjects: [{ name: 'A', total: 2, accuracy: 0 }, { name: 'B', total: 3, accuracy: 50 }] },
     masteryMap: { topics: [], totalTopics: 0 },
