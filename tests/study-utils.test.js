@@ -52,17 +52,18 @@ test('returns zero for an empty or zero-weight exam', () => {
   assert.equal(calculateWeightedScore([{ correct: 0, weight: 0 }], { 0: 0 }).score, 0);
 });
 
-test('builds error entries only for incorrect or unanswered questions', () => {
+test('builds error entries only for answered questions marked incorrect', () => {
   const questions = [
     { text: 'Q1', options: ['a', 'b'], correct: 1, explanation: 'why', topicTitle: 'T', subjectName: 'S' },
     { text: 'Q2', options: ['c', 'd'], correct: 0, explanation: 'because', topicTitle: 'T2', subjectName: 'S2' },
   ];
   const errors = buildMockErrorEntries(questions, { 0: 1 }, '2026-12-13T00:00:00.000Z');
-  assert.equal(errors.length, 1);
-  assert.equal(errors[0].question, 'Q2');
-  assert.equal(errors[0].correctAnswer, 'c');
-  assert.equal(errors[0].chosenAnswer, undefined);
-  assert.equal(errors[0].date, '2026-12-13T00:00:00.000Z');
+  assert.equal(errors.length, 0);
+  const answeredWrong = buildMockErrorEntries(questions, { 0: 0 }, '2026-12-13T00:00:00.000Z');
+  assert.equal(answeredWrong.length, 1);
+  assert.equal(answeredWrong[0].question, 'Q1');
+  assert.equal(answeredWrong[0].correctAnswer, 'b');
+  assert.equal(answeredWrong[0].chosenAnswer, 'a');
 });
 
 test('accepts only a 70-question draft with an answer map', () => {
