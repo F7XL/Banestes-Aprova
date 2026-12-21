@@ -255,30 +255,39 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
     return;
    }
   const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  let attemptsPersisted=quiz.length===0;
+  let attemptsPersisted=true;
   const rows=quiz.flatMap((question,index)=>uuid.test(String(question.id||''))?[{user_id:ownerId,question_id:question.id,selected_option:Number.isInteger(answers[index])?'ABCDE'[answers[index]]:null,is_correct:answers[index]===question.correct,attempted_at:date}]:[]);
   const localRows=quiz.flatMap((question,index)=>uuid.test(String(question.id||''))?[]:[{id:crypto.randomUUID(),user_id:ownerId,topic_id:topic.id,question_id:String(question.id??index),selected_option:Number.isInteger(answers[index])?'ABCDE'[answers[index]]:null,is_correct:answers[index]===question.correct,attempted_at:date,source:stage==='review'?'review':'local-practice',question:{prompt:question.text,options:question.options,correct_option:'ABCDE'[question.correct],explanation:question.explanation||'',option_explanations:question.optionExplanations||null,source_reference:question.sourceReference||''}}]);
-  if(localRows.length){const key='banestes-local-question-attempts-'+ownerId;const queued=await appendUserQueueItems(localStorage,key,ownerId,localRows,{ownerField:'user_id',maxItems:1000});if(queued.ok&&activeUserIdRef.current===ownerId){attemptsPersisted=true;setPerformanceAttempts(previous=>[...localRows,...previous].slice(0,1000));}else if(!queued.ok&&activeUserIdRef.current===ownerId)setError('Não foi possível preservar as tentativas locais no navegador.');}
-  if(rows.length){
-  try{
-   if(!supabase)throw new Error('Conexão com o banco indisponível.');
-   const {error:attemptError}=await supabase.from('question_attempts').insert(rows);
-   if(attemptError)throw attemptError;
-   if(activeUserIdRef.current===ownerId){attemptsPersisted=true;setPerformanceAttempts(previous=>[...rows,...previous].slice(0,1000));}
-  }catch(attemptError){
-   const offlineRows=rows.map(row=>({...row,id:crypto.randomUUID(),topic_id:topic.id,source:'local-practice-offline'}));
+  if(localRows.length){
    const key='banestes-local-question-attempts-'+ownerId;
-   const saved=await appendUserQueueItems(localStorage,key,ownerId,offlineRows,{ownerField:'user_id',maxItems:1000});
-   if(saved.ok){
-    if(activeUserIdRef.current===ownerId){attemptsPersisted=true;setPerformanceAttempts(current=>[...offlineRows,...current].slice(0,1000));}
-    if(activeUserIdRef.current===ownerId)setError('Resultado corrigido. A conexão falhou e as tentativas foram preservadas somente neste dispositivo; elas ainda não foram sincronizadas com sua conta. '+(attemptError?.message||''));
-   }else if(activeUserIdRef.current===ownerId)setError('Resultado corrigido, mas não foi possível preservar as tentativas no navegador. Não feche esta página até recuperar a conexão.');
+   const queued=await appendUserQueueItems(localStorage,key,ownerId,localRows,{ownerField:'user_id',maxItems:1000});
+   if(queued.ok&&activeUserIdRef.current===ownerId)setPerformanceAttempts(previous=>[...localRows,...previous].slice(0,1000));
+   else {attemptsPersisted=false;if(activeUserIdRef.current===ownerId)setError('Não foi possível preservar as tentativas locais no navegador.');}
+  }
+  if(rows.length){
+   try{
+    if(!supabase)throw new Error('Conexão com o banco indisponível.');
+    const {error:attemptError}=await supabase.from('question_attempts').insert(rows);
+    if(attemptError)throw attemptError;
+    if(activeUserIdRef.current===ownerId)setPerformanceAttempts(previous=>[...rows,...previous].slice(0,1000));
+   }catch(attemptError){
+    const offlineRows=rows.map(row=>({...row,id:crypto.randomUUID(),topic_id:topic.id,source:stage==='review'?'review-offline':'local-practice-offline'}));
+    const key='banestes-local-question-attempts-'+ownerId;
+    const saved=await appendUserQueueItems(localStorage,key,ownerId,offlineRows,{ownerField:'user_id',maxItems:1000});
+    if(saved.ok&&activeUserIdRef.current===ownerId){
+     setPerformanceAttempts(current=>[...offlineRows,...current].slice(0,1000));
+     if(activeUserIdRef.current===ownerId)setError('Resultado corrigido. A conexão falhou e as tentativas foram preservadas somente neste dispositivo; elas ainda não foram sincronizadas com sua conta. '+(attemptError?.message||''));
+    }else{
+     attemptsPersisted=false;
+     if(activeUserIdRef.current===ownerId)setError('Resultado corrigido, mas não foi possível preservar as tentativas no navegador. Não feche esta página até recuperar a conexão.');
+    }
+   }
   }
   if(stage==='review'&&activeUserIdRef.current===ownerId){
    if(attemptsPersisted){
     const reviewResult=recordTopicReviewResult(cycleStateRef.current,topic.id,{accuracy:Math.round(result.score/quiz.length*100),total:quiz.length,correct:result.score,reviewedAt:date});
     if(reviewResult.scheduled)saveCycleState(reviewResult.state);
-   }else setError('A revisão foi corrigida, mas não foi possível salvar suas tentativas. A próxima revisão não foi agendada.');
+   }else setError('A revisão foi corrigida, mas não foi possível salvar todas as tentativas. A próxima revisão não foi agendada.');
    const reviewRows=quiz.map((question,index)=>({id:crypto.randomUUID(),user_id:ownerId,topic_id:topic.id,question_id:String(question.id??index),selected_option:Number.isInteger(answers[index])?'ABCDE'[answers[index]]:null,is_correct:answers[index]===question.correct,attempted_at:date,source:'review',question:{prompt:question.text,options:question.options,correct_option:'ABCDE'[question.correct],explanation:question.explanation||'',option_explanations:question.optionExplanations||null,source_reference:question.sourceReference||''}}));
    const reviewSaved=await appendUserQueueItems(localStorage,'trilora-review-attempts-'+ownerId,ownerId,reviewRows,{ownerField:'user_id',maxItems:1000});
    if(reviewSaved.ok&&activeUserIdRef.current===ownerId)setReviewAttempts(current=>[...reviewRows,...current].slice(0,1000));
