@@ -5,6 +5,7 @@ import {
   buildMockExam,
   validateExamComposition,
   calculateSubjectBreakdown,
+  calculateTopicBreakdown,
   formatExamTime,
   remainingExamSeconds,
   buildQuestionAttemptRows,
@@ -146,4 +147,32 @@ test('does not classify unanswered questions as errors in the mock error noteboo
   assert.equal(errors.length, 1);
   assert.equal(errors[0].question, 'Respondida incorretamente');
   assert.equal(errors[0].chosenAnswer, 'C');
+});
+
+
+test('calculates topic performance while separating wrong and unanswered questions', () => {
+  const exam = [
+    { subjectName: 'Português', topicTitle: 'Crase', correct: 1 },
+    { subjectName: 'Português', topicTitle: 'Crase', correct: 0 },
+    { subjectName: 'Português', topicTitle: 'Crase', correct: 2 },
+    { subjectName: 'Bancários', topicTitle: 'Pix', correct: 3 },
+  ];
+  const rows = calculateTopicBreakdown(exam, { 0: 1, 1: 2, 3: 0 });
+  const crase = rows.find((row) => row.topic === 'Crase');
+  const pix = rows.find((row) => row.topic === 'Pix');
+  assert.deepEqual(
+    { total: crase.total, answered: crase.answered, correct: crase.correct, incorrect: crase.incorrect, unanswered: crase.unanswered, accuracy: crase.accuracy },
+    { total: 3, answered: 2, correct: 1, incorrect: 1, unanswered: 1, accuracy: 50 },
+  );
+  assert.equal(pix.accuracy, 0);
+  assert.equal(pix.unanswered, 0);
+});
+
+test('returns null accuracy when all questions in a topic are unanswered', () => {
+  const rows = calculateTopicBreakdown([
+    { subjectName: 'Português', topicTitle: 'Interpretação', correct: 0 },
+  ], {});
+  assert.equal(rows[0].accuracy, null);
+  assert.equal(rows[0].incorrect, 0);
+  assert.equal(rows[0].unanswered, 1);
 });
