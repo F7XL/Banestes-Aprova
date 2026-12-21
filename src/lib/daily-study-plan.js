@@ -77,7 +77,9 @@ export function buildDailyStudyPlan({
     if (!topic?.id || !topic?.subject_id || /conteúdo programático do edital/i.test(topic.title || '')) return [];
     const task = taskForTopic(topic, subjectById.get(topic.subject_id),
       performanceByTopic[topic.id], masteryByTopic.get(topic.id), dueByTopic.get(topic.id), completed, Number(errorCountsByTopic[topic.id]) || 0);
-    return task ? [{ ...task, subjectWeight: subjectWeight(subjectById.get(topic.subject_id), blueprint) }] : [];
+    const subject = subjectById.get(topic.subject_id);
+    const spec = blueprint.find((item) => item.name === subject?.name);
+    return task ? [{ ...task, subjectWeight: subjectWeight(subject, blueprint), examBlock: subject?.exam_block || 'general', examQuestionCount: spec?.count ?? null }] : [];
   }).filter((task) => !completedTaskIds.includes(task.id));
 
   const bySubject = new Map();
