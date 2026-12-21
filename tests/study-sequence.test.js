@@ -16,7 +16,7 @@ test('mantém ao menos uma questão em cada etapa quando há duas ou mais', () =
     const result = splitTopicQuiz(Array.from({ length: count }, (_, id) => id));
     assert.ok(result.diagnostic.length >= 1);
     assert.ok(result.practice.length >= 1);
-    assert.equal(result.diagnostic.length + result.practice.length, count);
+    assert.equal(result.diagnostic.length + result.practice.length + result.verification.length, count);
   }
 });
 
