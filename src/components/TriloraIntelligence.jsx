@@ -112,7 +112,7 @@ export default function TriloraIntelligence({ supabase }) {
               <strong>{used} <span>/ {limit}</span></strong>
               <b>{remaining} solicitações restantes</b>
             </div>
-            <div className="progress-line ai-progress"><i style={{ width: percent + '%' }} /></div>
+            <div className="progress-line ai-progress" role="progressbar" aria-label="Solicitações utilizadas" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={Math.min(limit, Math.max(0, used))} aria-valuetext={used + ' de ' + limit + ' consultas utilizadas'}><i style={{ width: percent + '%' }} /></div>
             <p className="hint">A cota é renovada diariamente. Próxima renovação: {formatReset(quotaView.resetsAt)} (UTC).</p>
           </>
         )}

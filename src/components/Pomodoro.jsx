@@ -200,7 +200,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
     <select id="pomodoro-subject" value={subjectId} onChange={event=>setSubjectId(event.target.value)}><option value="">Estudo geral</option>{subjects.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>
     <div className="pomodoro-goal-head"><label htmlFor="pomodoro-goal"><Target size={14}/> Meta diária de foco</label><span>{todayMinutes}/{goal} min</span></div>
     <select id="pomodoro-goal" value={goal} onChange={event=>changeGoal(event.target.value)} disabled={goalSaving}>{[30,60,90,120,150,180,240,300,360].map(value=><option key={value} value={value}>{value>=60?Math.floor(value/60)+'h'+(value%60?' '+value%60+'min':''):value+' minutos'} por dia</option>)}</select>
-    <div className="pomodoro-goal-track"><i style={{width:goalProgress+'%'}}/></div>
+    <div className="pomodoro-goal-track" role="progressbar" aria-label="Meta diária de foco" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={Math.min(todayMinutes,goal)} aria-valuetext={todayMinutes+' de '+goal+' minutos'}><i style={{width:goalProgress+'%'}}/></div>
     <div className="pomodoro-float-today"><span><b>{todayMinutes} min</b> foco hoje</span><span><b>{todayCount}</b> blocos concluídos</span></div>
     <div className="pomodoro-sync-state">{syncError?<><CloudOff size={13}/> {syncError}</>:<><Cloud size={13}/> Meta e blocos sincronizados na conta</>}</div>
     <div className="pomodoro-float-history">{historyItems.map(item=><div key={item.id}><CheckCircle2 size={13}/><span>{item.subject}</span><small>{new Date(item.date).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div>)}{!historyItems.length&&<small>Nenhum bloco concluído ainda.</small>}</div>
