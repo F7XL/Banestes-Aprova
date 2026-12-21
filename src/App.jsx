@@ -16,13 +16,14 @@ import { useAuth } from './hooks/useAuth.js';
 import Pomodoro from './components/Pomodoro.jsx';
 const SettingsPanel = React.lazy(() => import('./components/SettingsPanel.jsx'));
 import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,removeSyncedTopicAttemptRows,toggleProgressState} from './lib/study-utils.js';
-import {buildMockExam,calculateSubjectBreakdown,formatExamTime,remainingExamSeconds,buildQuestionAttemptRows,EXAM_DURATION_SECONDS} from './lib/mock-exam.js';
+import {buildMockExam,calculateSubjectBreakdown,formatExamTime,remainingExamSeconds,buildQuestionAttemptRows,EXAM_DURATION_SECONDS,EXAM_BLUEPRINT} from './lib/mock-exam.js';
 import {createMockExamSyncRecord,readMockExamOutbox,mockExamOutboxKey,syncMockExamRecord} from './lib/mock-exam-sync.js';
 import { appendUserQueueItems, upsertUserQueueItem, removeUserQueueItems, mutateUserQueue, runUserQueueTask } from './lib/user-queue.js';
 import { usePerformance } from './hooks/usePerformance.js';
 import { buildStudyCycle, advanceStudyCycle, recordTopicReviewResult, selectReviewQuestions } from './lib/study-cycle.js';
 import { buildMasteryMap } from './lib/mastery-map.js';
 import MasteryMap from './components/MasteryMap.jsx';
+import DailyStudyPlan from './components/DailyStudyPlan.jsx';
 import { calculateAdaptiveStudyPlan, calculateAdaptiveDailyCapacity, calculateAdaptiveTargetHours, resolveAdaptiveDailyCapacity } from './lib/adaptive-study-plan.js';
 import { getLocalDateKey, getMsUntilNextLocalDay } from './lib/local-date.js';
 import {createClient} from '@supabase/supabase-js';
@@ -181,6 +182,15 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
  const {adaptiveRecommendations,performanceDashboard}=usePerformance({userId,topics,subjects,topicQuestions,performanceAttempts,done,mockHistory,studySessions});
  const studyCycle=useMemo(()=>buildStudyCycle({topics,subjects,questions:topicQuestions,attempts:performanceAttempts,completed:done,progress:topicProgressRows,reviewState:cycleState,cursor:cycleState.cursor}),[topics,subjects,topicQuestions,performanceAttempts,done,topicProgressRows,cycleState]);
   const masteryMap=useMemo(()=>buildMasteryMap({topics,subjects,questions:topicQuestions,attempts:performanceAttempts}),[topics,subjects,topicQuestions,performanceAttempts]);
+ const dailyPlanErrorCounts=useMemo(()=>{
+  const entries=buildErrorNotebookEntries({userId,attempts:performanceAttempts,questions:topicQuestions,topics,subjects,diagnostics:diagnosticAttempts,reviewAttempts,mockSessions:studySessions,legacyMockErrors:mockErrors});
+  const cutoff=Date.now()-90*24*60*60*1000;
+  return entries.reduce((counts,entry)=>{
+   const timestamp=Date.parse(entry.date||'');
+   if(entry.topicId&&Number.isFinite(timestamp)&&timestamp>=cutoff&&timestamp<=Date.now())counts[entry.topicId]=(counts[entry.topicId]||0)+1;
+   return counts;
+  },{});
+ },[userId,performanceAttempts,topicQuestions,topics,subjects,diagnosticAttempts,reviewAttempts,studySessions,mockErrors]);
  const mark=(id)=>{
   if(!userId)return;
   const next=toggleProgressState(doneRef.current,id);
@@ -347,6 +357,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
  {studyCycle.upcoming.length>1&&<div style={{display:'grid',gap:7,marginTop:16}}><b className="muted">NA SEQUÊNCIA</b>{studyCycle.upcoming.slice(1,4).map((item,index)=><div key={item.cycleIndex} style={{display:'flex',justifyContent:'space-between',gap:10,alignItems:'center',padding:'8px 0',borderTop:'1px solid #e2e8f0'}}><span><small className="muted">{index+1}º · {item.subjectName}</small><b style={{display:'block',fontSize:12}}>{item.topicTitle}</b></span><button className="text-btn" onClick={()=>openStudyTopic(item.topicId,item.subjectId)}>Abrir <ChevronRight size={14}/></button></div>)}</div>}
  <p className="hint">As revisões vencidas têm prioridade. Se perder um dia, retome por esta próxima atividade, sem acumular carga.</p>
 </section>
+<DailyStudyPlan key={userId} userId={userId} topics={topics} subjects={subjects} performanceByTopic={studyCycle.performanceByTopic} masteryTopics={masteryMap.topics} dueReviews={studyCycle.dueReviews} errorCountsByTopic={dailyPlanErrorCounts} completed={done} blueprint={EXAM_BLUEPRINT} defaultMinutes={Math.min(120,effectiveMaxDailyMinutes)} onOpenTopic={openStudyTopic} onStartReview={startTopicReview}/>
 <section className="resource-card" style={{marginBottom:22}}>
  <div className="section-head"><div><p className="eyebrow">FECHAMENTO DIÁRIO</p><h2>Resultado de hoje</h2></div><span className="pill">{dailyGoalProgress>=100?'Meta de foco atingida':dailyGoalProgress+'% da meta'}</span></div>
  <div className="progress-line"><i style={{width:dailyGoalProgress+'%'}}/></div>
