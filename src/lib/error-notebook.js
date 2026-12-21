@@ -1,3 +1,5 @@
+import { hasSelectedOption } from './attempt-utils.js';
+
 const normalizeText = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 function optionIndex(value) {
@@ -41,7 +43,7 @@ export function buildErrorNotebookEntries({
   const uniqueAttempts = new Map();
 
   for (const attempt of [...(Array.isArray(attempts) ? attempts : []), ...(Array.isArray(reviewAttempts) ? reviewAttempts : [])]) {
-    if (!attempt || (userId && attempt.user_id !== userId)) continue;
+    if (!attempt || !hasSelectedOption(attempt) || (userId && attempt.user_id !== userId)) continue;
     const questionId = String(attempt.question_id || '');
     const timestamp = attempt.attempted_at || '';
     const key = [attempt.user_id || userId || '', questionId, timestamp].join('|');
@@ -80,7 +82,7 @@ export function buildErrorNotebookEntries({
   }
 
   for (const diagnostic of Array.isArray(diagnostics) ? diagnostics : []) {
-    if (!diagnostic || diagnostic.user_id !== userId || diagnostic.is_correct === true) continue;
+    if (!diagnostic || !hasSelectedOption(diagnostic) || diagnostic.user_id !== userId || diagnostic.is_correct === true) continue;
     const questionId = String(diagnostic.question_id || '');
     const question = questionById.get(questionId);
     const snapshot = getQuestionSnapshot(question, diagnostic);

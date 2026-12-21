@@ -38,7 +38,7 @@ export function calculateWeightedScore(questions, answers) {
 
 export function buildMockErrorEntries(questions, answers, date = new Date().toISOString()) {
   return questions.flatMap((question, index) => {
-    if (answers[index] === question.correct) return [];
+    if (!Number.isInteger(answers[index]) || answers[index] < 0 || answers[index] > 4 || answers[index] === question.correct) return [];
     return [{
       question: question.text,
       correctAnswer: question.options?.[question.correct],
