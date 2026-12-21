@@ -30,12 +30,16 @@ export function buildMasteryMap({ topics = [], subjects = [], questions = [], at
   const subjectById = new Map(subjects.map((subject) => [String(subject.id), subject]));
   const cutoff = now - Math.max(1, Number(windowDays) || 180) * DAY_MS;
   const stats = new Map();
+  const seenAttempts = new Set();
 
   for (const attempt of attempts) {
     if (!hasSelectedOption(attempt)) continue;
     const timestamp = Date.parse(attempt.attempted_at);
     if (!Number.isFinite(timestamp) || timestamp < cutoff || timestamp > now) continue;
     const questionId = String(attempt.question_id || '');
+    const attemptKey = [attempt.user_id || '', questionId, attempt.attempted_at, attempt.selected_option ?? ''].join('|');
+    if (seenAttempts.has(attemptKey)) continue;
+    seenAttempts.add(attemptKey);
     const question = questionById.get(questionId);
     const topicId = String(attempt.topic_id || question?.topic_id || '');
     if (!topicId) continue;
