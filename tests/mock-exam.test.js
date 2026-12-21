@@ -127,6 +127,7 @@ test('persists attempts only for database UUID question IDs and records unanswer
     question_id: '00000000-0000-4000-8000-000000000001',
     selected_option: 'C',
     is_correct: true,
+    time_spent_seconds: 0,
     attempted_at: '2026-12-14T10:00:00.000Z',
   });
   const unanswered = buildQuestionAttemptRows([
