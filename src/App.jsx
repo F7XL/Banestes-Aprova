@@ -180,7 +180,7 @@ const mergedHistory=[...remoteHistory,...localHistory.filter(item=>!remoteHistor
 setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'banestes-mock-errors-'+session.user.id,[]));setDiagnosticAttempts(readStoredJson(localStorage,'trilora-diagnostic-attempts-'+session.user.id,[]));setReviewAttempts(readStoredJson(localStorage,'trilora-review-attempts-'+session.user.id,[]));const draft=readStoredJson(localStorage,'banestes-mock-draft-'+session.user.id,null);if(isValidMockDraft(draft)){setMockQuestions(draft.questions);setMockAnswers(draft.answers);setMockStartedAt(draft.startedAt||new Date().toISOString());mockQuestionTimingRef.current=createQuestionTimingState(draft.questionTimings||{});setMockQuestionTimings({...mockQuestionTimingRef.current.elapsedMsByIndex});mockVisibleQuestionIndexesRef.current=new Set();setMockOwnerId(session.user.id);setMockFinished(false);}else{setMockQuestions([]);setMockAnswers({});setMockStartedAt(null);mockQuestionTimingRef.current=createQuestionTimingState();setMockQuestionTimings({});mockVisibleQuestionIndexesRef.current=new Set();setMockOwnerId(session.user.id);setMockFinished(false);}setLoadedUserId(userId);setLoading(false);if(progressOutbox.length)void syncPendingTopicProgress(userId);if(readMockExamOutbox(localStorage,userId).length)await syncPendingMockExams(userId);})();return()=>{active=false;};},[userId]);
  useEffect(()=>{if(!mockStartedAt||!mockQuestions.length||mockFinished)return;const tick=()=>setMockRemainingSeconds(remainingExamSeconds(mockStartedAt));tick();const timer=setInterval(tick,1000);return()=>clearInterval(timer);},[mockStartedAt,mockQuestions.length,mockFinished]);
  useEffect(()=>{
-  if(!mockStartedAt||!mockQuestions.length||mockFinished||typeof IntersectionObserver==='undefined')return;
+  if(page!=='mock'||!mockStartedAt||!mockQuestions.length||mockFinished||typeof IntersectionObserver==='undefined')return;
   const commit=(next)=>{mockQuestionTimingRef.current=next;setMockQuestionTimings({...next.elapsedMsByIndex});};
   const observer=new IntersectionObserver(entries=>{
    if(document.visibilityState!=='visible')return;
@@ -207,7 +207,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
    document.removeEventListener('visibilitychange',onVisibilityChange);
    commit(pauseQuestionTimers(mockQuestionTimingRef.current,performance.now()));
   };
- },[mockStartedAt,mockQuestions.length,mockFinished]);
+ },[page,mockStartedAt,mockQuestions.length,mockFinished]);
 
  useEffect(()=>{if(mockOwnerId!==userId||!mockStartedAt||mockQuestions.length!==70||mockFinished||mockRemainingSeconds!==0)return;void finishMockExam();},[mockOwnerId,userId,mockStartedAt,mockQuestions.length,mockFinished,mockRemainingSeconds]);
  useEffect(()=>{if(!userId)return;const saved=readStoredJson(localStorage,'banestes-adaptive-plan-'+userId,{targetHours:63,maxDailyMinutes:120,capacityMode:'auto',targetMode:'auto'});setAdaptiveTargetHours(Math.max(1,Math.min(300,Number(saved.targetHours)||63)));setAdaptiveMaxDailyMinutes(Math.max(30,Math.min(600,Number(saved.maxDailyMinutes)||120)));setAdaptiveCapacityMode(saved.capacityMode==='manual'?'manual':'auto');setAdaptiveTargetMode(saved.targetMode==='manual'?'manual':'auto');},[userId]);
