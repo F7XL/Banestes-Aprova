@@ -346,7 +346,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
   const score=calculateWeightedScore(mockQuestions,mockAnswers);
   const breakdown=calculateSubjectBreakdown(mockQuestions,mockAnswers);
   const durationSeconds=Math.max(0,Math.min(EXAM_DURATION_SECONDS,Math.floor((Date.parse(date)-Date.parse(mockStartedAt||date))/1000)));
-  const answered=mockQuestions.reduce((count,_,index)=>count+(Number.isInteger(mockAnswers[index])?1:0),0);const result={id:crypto.randomUUID(),date,correct:score.correct,total:score.total,answered,incorrect:answered-score.correct,unanswered:score.total-answered,weighted:score.score,earnedWeight:score.earnedWeight,maxWeight:score.maxWeight,durationSeconds,subjectBreakdown:breakdown,topicBreakdown:calculateTopicBreakdown(mockQuestions,mockAnswers)};const timingResult=finalizeQuestionTimings(mockQuestionTimingRef.current,performance.now(),mockQuestions,mockAnswers);mockQuestionTimingRef.current=timingResult.state;setMockQuestionTimings({...timingResult.state.elapsedMsByIndex});result.questionTimings=timingResult.questionTimings;result.averageSecondsPerQuestion=timingResult.averageSecondsPerQuestion;
+  const answered=mockQuestions.reduce((count,_,index)=>count+(Number.isInteger(mockAnswers[index])?1:0),0);const result={id:crypto.randomUUID(),date,correct:score.correct,total:score.total,answered,incorrect:answered-score.correct,unanswered:score.total-answered,weighted:score.score,earnedWeight:score.earnedWeight,maxWeight:score.maxWeight,durationSeconds,subjectBreakdown:breakdown,topicBreakdown:calculateTopicBreakdown(mockQuestions,mockAnswers)};const timingResult=finalizeQuestionTimings(mockQuestionTimingRef.current,performance.now(),mockQuestions,mockAnswers);mockQuestionTimingRef.current=timingResult.state;setMockQuestionTimings({...timingResult.state.elapsedMsByIndex});result.questionTimings=timingResult.questionTimings;result.averageSecondsPerQuestion=timingResult.averageSecondsPerQuestion;result.timedQuestionCount=timingResult.timedQuestionCount;
   const history=[result,...mockHistory].slice(0,20);
   setMockHistory(history);
   writeStoredJson(localStorage,'banestes-mock-history-'+session.user.id,history);
@@ -354,7 +354,7 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
   const errors=[...wrong,...mockErrors].slice(0,200);
   setMockErrors(errors);
   writeStoredJson(localStorage,'banestes-mock-errors-'+session.user.id,errors);
-  const attempts=buildQuestionAttemptRows(mockQuestions,mockAnswers,session.user.id,date,timingResult.questionTimings);
+  const attempts=buildQuestionAttemptRows(mockQuestions,mockAnswers,session.user.id,date);
   let record;
   try{
    record=createMockExamSyncRecord({result,userId:session.user.id,startedAt:mockStartedAt||date,endedAt:date,durationSeconds,attempts});
