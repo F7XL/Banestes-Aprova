@@ -152,9 +152,8 @@ export function remainingExamSeconds(startedAt, now = Date.now()) {
   return Math.max(0, EXAM_DURATION_SECONDS - Math.floor((now - start) / 1000));
 }
 
-export function buildQuestionAttemptRows(questions, answers, userId, attemptedAt = new Date().toISOString(), questionTimings = []) {
+export function buildQuestionAttemptRows(questions, answers, userId, attemptedAt = new Date().toISOString()) {
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  const secondsByIndex = new Map((Array.isArray(questionTimings) ? questionTimings : []).map((item) => [item.index, Math.max(0, Math.floor(Number(item.seconds) || 0))]));
   return questions.flatMap((question, index) => {
     if (!uuid.test(String(question.id || ''))) return [];
     const selected = answers[index];
@@ -163,7 +162,6 @@ export function buildQuestionAttemptRows(questions, answers, userId, attemptedAt
       question_id: question.id,
       selected_option: Number.isInteger(selected) && selected >= 0 && selected <= 4 ? 'ABCDE'[selected] : null,
       is_correct: selected === question.correct,
-      time_spent_seconds: secondsByIndex.get(index) ?? 0,
       attempted_at: attemptedAt,
     }];
   });
