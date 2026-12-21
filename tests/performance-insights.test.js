@@ -5,7 +5,7 @@ import { buildPerformanceInsights } from '../src/lib/performance-insights.js';
 test('builds a weighted internal preparation index from available evidence', () => {
   const result = buildPerformanceInsights({
     dashboard: { overall: { total: 100, accuracy: 80 }, mockTrend: [{ score: 7.2 }, { score: 7.5 }], subjects: [] },
-    masteryMap: { totalTopics: 10, topics: Array.from({ length: 10 }, (_, i) => ({ total: 10, level: i < 6 ? 'mastered' : 'developing' })) },
+    masteryMap: { totalTopics: 10, topics: Array.from({ length: 10 }, (_, i) => ({ total: 10, uniqueQuestions: 7, level: i < 6 ? 'mastered' : 'developing' })) },
   });
   assert.equal(result.readiness.score, 74);
   assert.equal(result.readiness.confidence.level, 'high');
@@ -33,7 +33,7 @@ test('compares subject performance and highlights meaningful decline', () => {
 test('reports topic coverage and weak-topic count', () => {
   const result = buildPerformanceInsights({
     dashboard: { overall: { total: 35, accuracy: 65 }, mockTrend: [] },
-    masteryMap: { totalTopics: 4, topics: [{ total: 5, level: 'weak' }, { total: 4, level: 'mastered' }, { total: 0, level: 'insufficient' }, { total: 0, level: 'insufficient' }] },
+    masteryMap: { totalTopics: 4, topics: [{ total: 5, uniqueQuestions: 3, level: 'weak' }, { total: 4, uniqueQuestions: 3, level: 'mastered' }, { total: 0, uniqueQuestions: 0, level: 'insufficient' }, { total: 0, uniqueQuestions: 0, level: 'insufficient' }] },
   });
   assert.deepEqual(result.summary, { evaluatedTopics: 2, totalTopics: 4, mastered: 1, weak: 1, coverage: 50 });
   assert.ok(result.signals.some((item) => item.title.includes('precisam de reforço')));
@@ -53,4 +53,19 @@ test('keeps subject alerts limited to subjects with at least three attempts', ()
   });
   assert.equal(result.subjectAlerts.length, 1);
   assert.equal(result.subjectAlerts[0].name, 'B');
+});
+
+test('does not count a topic with only two answers as sufficiently evaluated', () => {
+  const result = buildPerformanceInsights({
+    dashboard: { overall: { total: 2, accuracy: 50 }, mockTrend: [] },
+    masteryMap: { totalTopics: 4, topics: [
+      { total: 2, uniqueQuestions: 2, level: 'insufficient' },
+      { total: 0, uniqueQuestions: 0, level: 'insufficient' },
+      { total: 0, uniqueQuestions: 0, level: 'insufficient' },
+      { total: 0, uniqueQuestions: 0, level: 'insufficient' },
+    ] },
+  });
+  assert.equal(result.summary.evaluatedTopics, 0);
+  assert.equal(result.summary.coverage, 0);
+  assert.equal(result.readiness.components.some((item) => item.key === 'mastery'), false);
 });

@@ -6,7 +6,7 @@ export function buildPerformanceInsights({ dashboard, masteryMap } = {}) {
   const overall = dashboard?.overall || { total: 0, correct: 0, accuracy: null };
   const mockTrend = Array.isArray(dashboard?.mockTrend) ? dashboard.mockTrend : [];
   const masteryTopics = Array.isArray(masteryMap?.topics) ? masteryMap.topics : [];
-  const evaluated = masteryTopics.filter((topic) => Number(topic.total) > 0);
+  const evaluated = masteryTopics.filter((topic) => Number(topic.total) >= 3 && Number(topic.uniqueQuestions) >= 2);
   const mastered = evaluated.filter((topic) => topic.level === 'mastered').length;
   const weak = evaluated.filter((topic) => topic.level === 'weak').length;
   const recentMock = mockTrend.at(-1) || null;
@@ -49,7 +49,7 @@ export function buildPerformanceInsights({ dashboard, masteryMap } = {}) {
   }
   if (weak > 0) signals.push({ type: 'warning', title: weak + ' tópico(s) precisam de reforço', detail: 'Priorize esses assuntos no plano diário e acompanhe se os próximos resultados melhoram.' });
   if (masteryMap?.totalTopics > 0 && evaluated.length < masteryMap.totalTopics) {
-    signals.push({ type: 'info', title: 'Há tópicos sem evidência suficiente', detail: (masteryMap.totalTopics - evaluated.length) + ' tópicos ainda precisam de respostas para uma avaliação confiável.' });
+    signals.push({ type: 'info', title: 'Há tópicos sem evidência suficiente', detail: (masteryMap.totalTopics - evaluated.length) + ' tópicos ainda não atingiram 3 respostas em pelo menos 2 questões diferentes.' });
   }
   if (recentMock && mockTrend.length >= 2) {
     const previous = mockTrend.at(-2);
