@@ -1,5 +1,3 @@
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 function validAccuracy(value) {
   const number = Number(value);
   return Number.isFinite(number) ? Math.max(0, Math.min(100, number)) : null;
@@ -33,7 +31,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'weak', label: 'Reforço prioritário', durationMinutes: 30,
       priority: 90 + (accuracy === null ? 0 : (55 - accuracy) * 0.5) + Math.min(errors, 10) + Math.min(errorCount, 10) * 2,
-      reason: `Desempenho abaixo do esperado${accuracy === null ? '' : ` (${accuracy}% ponderado)`}. Retome a teoria e pratique questões.`,
+      reason: `Desempenho abaixo do esperado${accuracy === null ? '' : ` (${accuracy}% ponderado)`}${errorCount ? ` · ${errorCount} erros no caderno` : ''}. Retome a teoria e pratique questões.`,
     };
   }
   if (mastery?.level === 'developing' || errorCount > 0 || (total > 0 && accuracy !== null && accuracy < 80)) {
@@ -42,7 +40,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'reinforce', label: 'Consolidar', durationMinutes: 25,
       priority: 62 + (accuracy === null ? 0 : (80 - accuracy) * 0.35) + Math.min(errorCount, 10) * 2,
-      reason: `Consolide o assunto com prática ativa${accuracy === null ? '' : `; aproveitamento atual de ${accuracy}%`}.`,
+      reason: `Consolide o assunto com prática ativa${accuracy === null ? '' : `; aproveitamento atual de ${accuracy}%`}${errorCount ? ` · ${errorCount} erros no caderno` : ''}.`,
     };
   }
   if (!completed[topic.id] || mastery?.level === 'insufficient' || total === 0) {
