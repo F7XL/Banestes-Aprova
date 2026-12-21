@@ -195,7 +195,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
    <div className="pomodoro-float-controls">{timer.running?<button className="primary" onClick={pause}><Pause size={16}/> Pausar</button>:<button className="primary" onClick={start}><Play size={16}/> {remainingMs===POMODORO_DURATIONS[timer.phase]?'Iniciar':'Continuar'}</button>}<button className="secondary pomodoro-reset-button" onClick={reset} title="Zerar"><RotateCcw size={15}/> <span>Zerar</span></button><button className="secondary" onClick={skip} title="Pular etapa"><SkipForward size={16}/></button></div>
    {notice&&<p className="pomodoro-float-notice" role="status">{notice}</p>}
    <button type="button" className="pomodoro-details-toggle" aria-expanded={details} aria-controls="pomodoro-float-details" onClick={()=>setDetails(value=>!value)}><Settings2 size={14}/> Meta diária e acompanhamento {details?<ChevronUp size={14}/>:<ChevronDown size={14}/>}</button>
-   {details&&<div id="pomodoro-float-details" className="pomodoro-float-details">
+   <div id="pomodoro-float-details" className="pomodoro-float-details" hidden={!details}>
     <label htmlFor="pomodoro-subject"><BookOpen size={14}/> Matéria estudada</label>
     <select id="pomodoro-subject" value={subjectId} onChange={event=>setSubjectId(event.target.value)}><option value="">Estudo geral</option>{subjects.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>
     <div className="pomodoro-goal-head"><label htmlFor="pomodoro-goal"><Target size={14}/> Meta diária de foco</label><span>{todayMinutes}/{goal} min</span></div>
@@ -204,7 +204,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
     <div className="pomodoro-float-today"><span><b>{todayMinutes} min</b> foco hoje</span><span><b>{todayCount}</b> blocos concluídos</span></div>
     <div className="pomodoro-sync-state">{syncError?<><CloudOff size={13}/> {syncError}</>:<><Cloud size={13}/> Meta e blocos sincronizados na conta</>}</div>
     <div className="pomodoro-float-history">{historyItems.map(item=><div key={item.id}><CheckCircle2 size={13}/><span>{item.subject}</span><small>{new Date(item.date).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small></div>)}{!historyItems.length&&<small>Nenhum bloco concluído ainda.</small>}</div>
-   </div>}
+   </div>
    <footer className="pomodoro-float-foot"><span>{todayMinutes} min líquidos hoje · {todayCount} pomodoros</span><span>25 / 5 / 15 min</span></footer>
   </section>}
  </div>;
