@@ -304,7 +304,13 @@ a{color:var(--link)}
   width:100%;
   max-width:100%;
   min-width:0;
-  overflow-x:hidden;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+}
+.mock-performance-table-wrap:focus-visible{
+  outline:2px solid var(--link);
+  outline-offset:3px;
 }
 .mock-performance-table{
   width:100%;
