@@ -45,5 +45,13 @@ test('finalizes visible question timings and computes the average', () => {
   assert.equal(result.questionTimings[0].seconds, 2);
   assert.equal(result.questionTimings[1].seconds, 2);
   assert.equal(result.averageSecondsPerQuestion, 2);
+  assert.equal(result.questionTimings[0].answered, false);
   assert.equal(result.totalSeconds, 4);
+});
+
+test('does not invent an average when no question was observed', () => {
+  const result = finalizeQuestionTimings(createQuestionTimingState(), 100, [{ id: 'q1' }], {});
+  assert.equal(result.averageSecondsPerQuestion, null);
+  assert.equal(result.timedQuestionCount, 0);
+  assert.equal(result.questionTimings[0].answered, false);
 });
