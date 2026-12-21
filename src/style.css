@@ -804,3 +804,31 @@ a{color:var(--link)}
   .mobile-bottom-nav button{font-size:9px;gap:3px}
   .mobile-bottom-nav button svg{width:17px;height:17px}
 }
+
+
+/* Ajustes de legibilidade e toque para a área autenticada em celulares. */
+@media(max-width:700px){
+  .page-heading h1{font-size:24px;line-height:1.25;letter-spacing:-.4px}
+  .page-heading>p:last-child{font-size:13px;line-height:1.65}
+  .section-head{align-items:flex-start;flex-wrap:wrap;gap:8px}
+  .section-head h2{font-size:17px;line-height:1.35}
+  .resource-card{padding:15px}
+  .stats{margin-bottom:24px}
+  .stat{padding:13px}
+  .stat b{font-size:22px}
+  .quiz-question{padding:16px 0}
+  .quiz-question>b,.quiz-question-head>b{font-size:13px;line-height:1.55}
+  .quiz-option{min-height:44px;align-items:center;padding:10px 11px;font-size:13px;line-height:1.45}
+  .quiz-option input{width:18px;height:18px;flex:none;margin:1px 0 0}
+  .quiz-actions{flex-direction:column;align-items:stretch;gap:8px}
+  .quiz-actions>.primary,.quiz-actions>.secondary{width:100%;min-height:44px}
+  .quiz-score{font-size:12px;line-height:1.6;text-align:left}
+  .content button.primary,.content button.secondary{min-height:44px}
+  .content a.text-btn,.content button.text-btn{min-height:40px;align-items:center}
+}
+@media(max-width:380px){
+  .content{padding-inline:12px}
+  .resource-card{padding:13px}
+  .stat b{font-size:20px}
+  .quiz-option{padding:10px}
+}
