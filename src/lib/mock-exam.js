@@ -166,3 +166,38 @@ export function buildQuestionAttemptRows(questions, answers, userId, attemptedAt
     }];
   });
 }
+
+
+export function calculateTopicBreakdown(questions, answers) {
+  const groups = new Map();
+  for (const [index, question] of (Array.isArray(questions) ? questions : []).entries()) {
+    const topic = String(question?.topicTitle || 'Tópico não identificado');
+    const subject = String(question?.subjectName || 'Disciplina não identificada');
+    const key = subject + '|' + topic;
+    const row = groups.get(key) || {
+      topic,
+      subject,
+      total: 0,
+      answered: 0,
+      correct: 0,
+      incorrect: 0,
+      unanswered: 0,
+    };
+    row.total += 1;
+    const selected = answers?.[index];
+    if (!Number.isInteger(selected) || selected < 0 || selected > 4) {
+      row.unanswered += 1;
+    } else {
+      row.answered += 1;
+      if (selected === question.correct) row.correct += 1;
+      else row.incorrect += 1;
+    }
+    groups.set(key, row);
+  }
+  return [...groups.values()]
+    .map((row) => ({
+      ...row,
+      accuracy: row.answered ? Math.round((row.correct / row.answered) * 100) : null,
+    }))
+    .sort((a, b) => (a.accuracy ?? -1) - (b.accuracy ?? -1) || b.incorrect - a.incorrect || a.subject.localeCompare(b.subject) || a.topic.localeCompare(b.topic));
+}
