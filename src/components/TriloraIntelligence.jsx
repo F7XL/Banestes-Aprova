@@ -136,10 +136,9 @@ export default function TriloraIntelligence({ supabase }) {
           </button>
         </form>
         {searchError && <div className="notice error ai-search-notice" role="alert"><AlertCircle size={16}/>{searchError}</div>}
-        {searching && <p className="hint ai-search-notice" role="status" aria-live="polite">Consultando as fontes…</p>}
-        {searchInfo && <p className="hint ai-search-notice" role="status" aria-live="polite">{searchInfo}</p>}
+        <p className="hint ai-search-notice" role="status" aria-live="polite" aria-atomic="true">{searching ? 'Consultando as fontes…' : [results.length ? `${results.length} fontes encontradas.` : '', searchInfo].filter(Boolean).join(' ')}</p>
         {results.length > 0 && <div className="ai-search-results">
-          <div className="section-head"><div><p className="eyebrow">RESULTADOS</p><h3 role="status" aria-live="polite">{results.length} fontes encontradas</h3></div></div>
+          <div className="section-head"><div><p className="eyebrow">RESULTADOS</p><h3>{results.length} fontes encontradas</h3></div></div>
           {results.map((item, index) => <article className="ai-search-result" key={item.url}>
             <div className="ai-search-result-meta"><span className="pill">{item.official ? 'Domínio governamental' : item.source}</span>{item.publishedDate && <small>{item.publishedDate}</small>}</div>
             <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} <ExternalLink size={14}/></a></h3>
