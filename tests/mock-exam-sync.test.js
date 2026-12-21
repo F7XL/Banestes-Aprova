@@ -29,6 +29,7 @@ const attempts = [{
   question_id: questionId,
   selected_option: 'A',
   is_correct: true,
+  time_spent_seconds: 18,
   attempted_at: result.date,
 }];
 
@@ -111,6 +112,7 @@ test('idempotency query uses only columns present in question_attempts', async (
   assert.match(query.columns, /attempted_at/);
   assert.match(query.columns, /selected_option/);
   assert.match(query.columns, /is_correct/);
+  assert.match(query.columns, /time_spent_seconds/);
   assert.doesNotMatch(query.columns, /topic_id/);
 });
 
@@ -195,6 +197,7 @@ test('persists question timings in session notes and validates them during idemp
   const notes = JSON.parse(supabase.state.sessions[0].notes);
   assert.equal(notes.questionTimings[0].seconds, 18);
   assert.equal(notes.averageSecondsPerQuestion, 18);
+  assert.equal(supabase.state.attempts[0].time_spent_seconds, 18);
   await syncMockExamRecord({ supabase, record });
   assert.equal(supabase.state.attempts.length, 1);
 });
