@@ -26,6 +26,7 @@ const attempts = [{
   question_id: questionId,
   selected_option: 'A',
   is_correct: true,
+  time_spent_seconds: 18,
   attempted_at: result.date,
 }];
 
@@ -183,4 +184,18 @@ test('rejects tampered outbox attempts that belong to another user', async () =>
   const record = makeRecord();
   record.attempts[0] = { ...record.attempts[0], user_id: '00000000-0000-4000-8000-000000000098' };
   await assert.rejects(syncMockExamRecord({ supabase: fakeSupabase(), record }), /registro do simulado inválido/);
+});
+
+test('persists question timings in session notes and validates them during idempotent retries', async () => {
+  const record = makeRecord();
+  record.result.questionTimings = [{ index: 0, questionId, seconds: 18, subjectName: 'Português', topicTitle: 'Crase', answered: true }];
+  record.result.averageSecondsPerQuestion = 18;
+  const supabase = fakeSupabase();
+  await syncMockExamRecord({ supabase, record });
+  const notes = JSON.parse(supabase.state.sessions[0].notes);
+  assert.equal(notes.questionTimings[0].seconds, 18);
+  assert.equal(notes.averageSecondsPerQuestion, 18);
+  assert.equal(supabase.state.attempts[0].time_spent_seconds, 18);
+  await syncMockExamRecord({ supabase, record });
+  assert.equal(supabase.state.attempts.length, 1);
 });
