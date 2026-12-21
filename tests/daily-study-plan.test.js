@@ -56,7 +56,10 @@ test('does not invent recommendations when there are no topics', () => {
 });
 test('uses exam blueprint counts to rank subject coverage', () => {
   const result = buildDailyStudyPlan({ topics, subjects, blueprint, maxDailyMinutes: 120 });
-  assert.equal(result.tasks.find((task) => task.subjectId === 'specific').subjectWeight, 30);
+  const specificTask = result.tasks.find((task) => task.subjectId === 'specific');
+  assert.equal(specificTask.subjectWeight, 30);
+  assert.equal(specificTask.examBlock, 'specific');
+  assert.equal(specificTask.examQuestionCount, 15);
 });
 test('prioritizes insufficient mastery as a learning task instead of declaring mastery', () => {
   const result = buildDailyStudyPlan({ topics, subjects, blueprint, masteryTopics: [{ topicId: 'g1', level: 'insufficient' }], maxDailyMinutes: 180 });
