@@ -34,3 +34,12 @@ test('provides a verticalized edital tracker with topic status and question accu
   assert.match(app, /Revisão pendente/);
   assert.match(app, /Sem questões respondidas/);
 });
+
+test('runs adaptive practice and a distinct verification stage after theory', () => {
+  assert.match(app, /buildAdaptiveLearningPlan/);
+  assert.match(app, /selectAdaptiveQuestions\(quizParts\.practice/);
+  assert.match(app, /selectAdaptiveQuestions\(quizParts\.verification/);
+  assert.match(app, /setTopicStage\(t\.id,'practice'\)/);
+  assert.match(app, /setTopicStage\(t\.id,'verification'\)/);
+  assert.match(app, /setTopicStage\(t\.id,'complete'\)/);
+});
