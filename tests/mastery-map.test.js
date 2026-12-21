@@ -124,3 +124,17 @@ test('deduplicates an offline attempt after it is synchronized', () => {
   assert.equal(crase.total, 1);
   assert.equal(crase.uniqueQuestions, 1);
 });
+
+test('distinguishes started practice from enough evidence to evaluate a topic', () => {
+  const result = buildMasteryMap({
+    subjects, topics, questions,
+    attempts: attemptsFor('t1', 0, 2, 1),
+    now,
+  });
+  const portuguese = result.subjects.find((subject) => subject.subjectId === 's1');
+  assert.equal(portuguese.practicedTopics, 1);
+  assert.equal(portuguese.evaluatedTopics, 0);
+  assert.equal(result.practicedTopics, 1);
+  assert.equal(result.evaluatedTopics, 0);
+  assert.equal(result.counts.insufficient, 4);
+});
