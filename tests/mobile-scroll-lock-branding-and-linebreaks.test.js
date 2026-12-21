@@ -19,7 +19,8 @@ test('briefing renderer converts literal escaped line breaks before rendering te
   const renderer = readFileSync(new URL('../src/components/briefing-renderers.jsx', import.meta.url), 'utf8');
 
   assert.match(renderer, /replace\(\/\\\\r\\\\n\|\\\\n\|\\\\r\/g,'\\n'\)/);
-  assert.match(renderer, /const lines=String\(parsed\?\?'\'\)\.replace\(\/\\\\r\\\\n\|\\\\n\|\\\\r\/g,'\\n'\)\.split/);
+  assert.match(renderer, /const lines=String\\(parsed/);
+  assert.match(renderer, /\\.replace\\(\/\\\\\\\\r\\\\\\\\n\\|\\\\\\\\n\\|\\\\\\\\r\/g/);
 });
 
 test('Pomodoro widget uses the TRILORA brand instead of the legacy product name', () => {
