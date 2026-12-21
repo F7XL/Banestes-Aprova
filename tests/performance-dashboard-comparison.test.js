@@ -133,6 +133,7 @@ test('compares current performance with the previous equivalent 42-day period', 
     attempts: [
       { question_id: 'q1', is_correct: true, attempted_at: '2026-12-10T10:00:00.000Z' },
       { question_id: 'q1', is_correct: true, attempted_at: '2026-12-11T10:00:00.000Z' },
+      { question_id: 'q1', is_correct: true, attempted_at: '2026-12-12T10:00:00.000Z' },
       { question_id: 'q1', is_correct: true, attempted_at: '2026-10-10T10:00:00.000Z' },
       { question_id: 'q1', is_correct: false, attempted_at: '2026-10-11T10:00:00.000Z' },
     ],
