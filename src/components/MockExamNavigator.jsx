@@ -20,7 +20,7 @@ export default function MockExamNavigator({ questions, answers, currentIndex, on
       <div className="mock-exam-progress-track" role="progressbar" aria-label="Progresso das respostas" aria-valuemin={0} aria-valuemax={summary.total} aria-valuenow={summary.answered}>
         <span style={{ width: summary.progress + '%' }} />
       </div>
-      <div className="mock-exam-question-grid" aria-label="Ir diretamente para uma questão">
+      <div className="mock-exam-question-grid" role="group" aria-label="Ir diretamente para uma questão">
         {items.map((item) => <button
           key={item.questionId || item.index}
           type="button"
