@@ -240,7 +240,7 @@ export function selectReviewQuestions(questions = [], attempts = [], topicId, li
     }
   }
   return items.map((question, index) => {
-    const last = lastAttemptByQuestion.get(String(question.id));
+    const last = lastAttemptByQuestion.get(String(question.id ?? index));
     return { question, index, unused: !last, lastAttemptAt: last?.timestamp ?? -1 };
   }).sort((a, b) => Number(b.unused) - Number(a.unused) || a.lastAttemptAt - b.lastAttemptAt || a.index - b.index)
     .slice(0, Math.max(1, Number(limit) || 5))
