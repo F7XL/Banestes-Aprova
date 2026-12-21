@@ -109,6 +109,7 @@ test('idempotency query uses only columns present in question_attempts', async (
   assert.match(query.columns, /attempted_at/);
   assert.match(query.columns, /selected_option/);
   assert.match(query.columns, /is_correct/);
+  assert.match(query.columns, /time_spent_seconds/);
   assert.doesNotMatch(query.columns, /topic_id/);
 });
 
