@@ -20,7 +20,7 @@ export default function MasteryMap({ data, onOpenTopic }) {
     <div className="page-heading"><p className="eyebrow">INTELIGÊNCIA DE APRENDIZAGEM</p><h1>Mapa de domínio</h1><p>Veja quais assuntos já estão consistentes e quais ainda precisam de prática. A classificação usa até 180 dias de respostas registradas e não confunde poucas questões com domínio.</p></div>
     <section className="stats">
       <div className="stat"><span>Precisam de reforço</span><b>{counts.weak}</b><small>aproveitamento ponderado abaixo de 55%</small></div>
-      <div className="stat"><span>Em desenvolvimento</span><b>{counts.developing}</b><small>amostra mínima ainda não atingida</small></div>
+      <div className="stat"><span>Em desenvolvimento</span><b>{counts.developing}</b><small>prática em andamento; domínio ainda não confirmado</small></div>
       <div className="stat"><span>Dominados</span><b>{counts.mastered}</b><small>amostra e desempenho consistentes</small></div>
       <div className="stat"><span>Dados insuficientes</span><b>{counts.insufficient}</b><small>menos de 3 respostas ou menos de 2 questões diferentes</small></div>
     </section>
