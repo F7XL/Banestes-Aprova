@@ -48,7 +48,7 @@ test('starts a review assessment instead of allowing a manual completion marker'
   assert.match(app, /startTopicReview/);
   assert.match(app, /setTopicStage\(topicId,'review'\)/);
   assert.match(app, /selectReviewQuestions\(quiz,performanceAttempts,t\.id/);
-  assert.match(app, /Fazer avaliação de revisão/);
+  assert.match(app, /Iniciar avaliação de revisão/);
   assert.match(app, /Fazer avaliação/);
   assert.match(app, /Corrigir revisão/);
   assert.match(app, /recordTopicReviewResult/);
