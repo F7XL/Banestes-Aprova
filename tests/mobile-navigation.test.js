@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 test('mobile bottom navigation reserves content space at every supported width', () => {
   const css = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
   assert.ok(
-    css.includes('@media(max-width:700px){\\n  .app{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}\\n  .mobile-bottom-nav{'),
+    css.includes('@media(max-width:700px){\n  .app{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}\n  .mobile-bottom-nav{'),
     'content must clear the fixed bottom bar and iPhone safe area through 700px',
   );
 });
