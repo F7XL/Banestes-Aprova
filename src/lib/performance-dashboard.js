@@ -32,6 +32,11 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
     const time = Date.parse(attempt.attempted_at);
     return Number.isFinite(time) && time >= cutoff && time <= now;
   });
+  const previousAttempts = attempts.filter((attempt) => {
+    if (!hasSelectedOption(attempt)) return false;
+    const time = Date.parse(attempt.attempted_at);
+    return Number.isFinite(time) && time >= cutoff - 42 * DAY_MS && time < cutoff;
+  });
 
   const overall = { total: recentAttempts.length, correct: recentAttempts.filter((item) => item.is_correct).length };
   overall.accuracy = overall.total ? Math.round(overall.correct / overall.total * 100) : null;
@@ -39,6 +44,27 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
   const bySubject = new Map();
   const byTopic = new Map();
   const weekly = new Map();
+  const previousBySubject = new Map();
+  for (const attempt of previousAttempts) {
+    const question = questionById.get(attempt.question_id);
+    const topic = topicById.get(attempt.topic_id || question?.topic_id);
+    const subject = topic && subjectById.get(topic.subject_id);
+    if (!subject) continue;
+    const row = previousBySubject.get(subject.id) || { total: 0, correct: 0 };
+    row.total += 1;
+    if (attempt.is_correct) row.correct += 1;
+    previousBySubject.set(subject.id, row);
+  }
+  const previousByTopic = new Map();
+  for (const attempt of previousAttempts) {
+    const question = questionById.get(attempt.question_id);
+    const topic = topicById.get(attempt.topic_id || question?.topic_id);
+    if (!topic) continue;
+    const row = previousByTopic.get(topic.id) || { total: 0, correct: 0 };
+    row.total += 1;
+    if (attempt.is_correct) row.correct += 1;
+    previousByTopic.set(topic.id, row);
+  }
   for (const attempt of recentAttempts) {
     const question = questionById.get(attempt.question_id);
     const topic = topicById.get(attempt.topic_id || question?.topic_id);
@@ -62,11 +88,21 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
     weekly.set(key, weekRow);
   }
 
-  const subjectsPerformance = [...bySubject.values()].map((row) => ({ ...row, accuracy: Math.round(row.correct / row.total * 100) }))
-    .sort((a, b) => a.accuracy - b.accuracy || b.total - a.total);
+  const subjectsPerformance = [...bySubject.values()].map((row) => {
+    const previous = previousBySubject.get(row.subjectId) || { total: 0, correct: 0 };
+    const previousAccuracy = previous.total ? Math.round(previous.correct / previous.total * 100) : null;
+    const accuracy = Math.round(row.correct / row.total * 100);
+    return { ...row, accuracy, previousTotal: previous.total, previousAccuracy, accuracyDelta: previousAccuracy === null ? null : accuracy - previousAccuracy };
+  }).sort((a, b) => a.accuracy - b.accuracy || b.total - a.total);
   const topicErrors = [...byTopic.values()].filter((row) => row.total >= 2 && row.correct < row.total)
     .map((row) => ({ ...row, errors: row.total - row.correct, errorRate: Math.round((row.total - row.correct) / row.total * 100) }))
     .sort((a, b) => b.errors - a.errors || b.errorRate - a.errorRate).slice(0, 5);
+  const topicPerformance = [...byTopic.values()].map((row) => {
+    const previous = previousByTopic.get(row.topicId) || { total: 0, correct: 0 };
+    const previousAccuracy = previous.total ? Math.round(previous.correct / previous.total * 100) : null;
+    const accuracy = Math.round(row.correct / row.total * 100);
+    return { ...row, accuracy, previousTotal: previous.total, previousAccuracy, accuracyDelta: previousAccuracy === null ? null : accuracy - previousAccuracy };
+  }).filter((row) => row.total >= 3).sort((a, b) => (a.accuracyDelta ?? 0) - (b.accuracyDelta ?? 0));
 
   const currentWeek = startOfWeek(now);
   const weeklyPerformance = [];
@@ -102,14 +138,39 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
     acc[item.session_type] = (acc[item.session_type] || 0) + 1;
     return acc;
   }, {});
+  const previousSessions = sessions.filter((item) => {
+    const time = Date.parse(item.started_at);
+    return Number.isFinite(time) && time >= cutoff - 42 * DAY_MS && time < cutoff;
+  });
+  const previousStudySeconds = previousSessions.reduce((sum, item) => sum + Math.max(0, Number(item.duration_seconds) || 0), 0);
+  const previousCorrect = previousAttempts.filter((item) => item.is_correct).length;
+  const previousAccuracy = previousAttempts.length ? Math.round(previousCorrect / previousAttempts.length * 100) : null;
 
   return {
     overall,
     subjects: subjectsPerformance,
     topicErrors,
+    topicPerformance,
     weekly: weeklyPerformance,
     mockTrend,
     study: { sessions: recentSessions.length, seconds: studySeconds, minutes: Math.round(studySeconds / 60), sessionTypes },
     hasAttemptData: recentAttempts.length > 0,
+    comparison: {
+      currentDays: 42,
+      previousDays: 42,
+      attemptsDelta: recentAttempts.length - previousAttempts.length,
+      previousAttempts: previousAttempts.length,
+      previousAccuracy,
+      accuracyDelta: previousAccuracy === null || overall.accuracy === null ? null : overall.accuracy - previousAccuracy,
+      studyMinutesDelta: Math.round((studySeconds - previousStudySeconds) / 60),
+      previousStudyMinutes: Math.round(previousStudySeconds / 60),
+      subjects: subjectsPerformance.map((row) => ({ subjectId: row.subjectId, name: row.name, previousAccuracy: row.previousAccuracy, accuracyDelta: row.accuracyDelta, previousTotal: row.previousTotal })),
+    },
+    mockComparison: (() => {
+      const ordered = [...mockTrend];
+      const current = ordered.at(-1);
+      const previous = ordered.at(-2);
+      return { current: current || null, previous: previous || null, scoreDelta: current && previous ? Math.round((current.score - previous.score) * 100) / 100 : null };
+    })(),
   };
 }
