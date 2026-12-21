@@ -7,7 +7,7 @@ test('app layout uses dynamic viewport sizing and prevents horizontal page overf
   assert.match(css, /\.app\s*\{[^}]*min-height:\s*100vh;[^}]*min-height:\s*100dvh;/s);
   assert.match(css, /\.app\s*\{[^}]*overflow-x:\s*clip;/s);
   assert.match(css, /body\s*\{[^}]*overflow-x:\s*clip;/s);
-  assert.match(css, /\.main,\s*\.content\s*\{[^}]*min-width:\s*0;/s);
+  assert.match(css, /\.app,\s*\.main,\s*\.content\s*\{[^}]*min-width:\s*0;/s);
 });
 
 test('mobile sidebar remains scrollable on short screens and respects safe areas', () => {
