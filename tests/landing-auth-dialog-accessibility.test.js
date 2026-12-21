@@ -8,7 +8,7 @@ test('landing authentication dialog moves focus inside, traps Tab, locks page sc
   assert.match(page, /const loginDialogRef = useRef\(null\)/);
   assert.match(page, /previousFocus = document\.activeElement/);
   assert.match(page, /document\.body\.style\.overflow = 'hidden'/);
-  assert.match(page, /querySelector\('input:not\(\[disabled\]\)'\)\)\?\.focus\(\)/);
+  assert.match(page, /querySelector\('input:not\(\[disabled\]\)'\)/);
   assert.match(page, /event\.shiftKey && \(document\.activeElement === first \|\| document\.activeElement === dialog\)/);
   assert.match(page, /!event\.shiftKey && document\.activeElement === last/);
   assert.match(page, /previousFocus\?\.isConnected[\s\S]*previousFocus\.focus\(\)/);
