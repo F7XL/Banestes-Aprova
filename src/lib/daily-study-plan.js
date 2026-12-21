@@ -10,7 +10,7 @@ function subjectWeight(subject, blueprint) {
   return spec ? spec.count * spec.weight : (subject?.exam_block === 'specific' ? 2 : 1);
 }
 
-function taskForTopic(topic, subject, performance, mastery, dueReview, completed) {
+function taskForTopic(topic, subject, performance, mastery, dueReview, completed, errorCount = 0) {
   if (dueReview) {
     const accuracy = validAccuracy(dueReview.accuracy);
     return {
@@ -27,21 +27,21 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
   const accuracy = validAccuracy(mastery?.weightedAccuracy ?? performance?.accuracy);
   const total = Number(performance?.total) || Number(mastery?.total) || 0;
   const errors = Math.max(0, Number(performance?.total) - Number(performance?.correct));
-  if (mastery?.level === 'weak' || (total >= 2 && accuracy !== null && accuracy < 55)) {
+  if (mastery?.level === 'weak' || errorCount >= 2 || (total >= 2 && accuracy !== null && accuracy < 55)) {
     return {
       id: `weak:${topic.id}`, topicId: topic.id, subjectId: topic.subject_id,
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'weak', label: 'Reforço prioritário', durationMinutes: 30,
-      priority: 90 + (accuracy === null ? 0 : (55 - accuracy) * 0.5) + Math.min(errors, 10),
+      priority: 90 + (accuracy === null ? 0 : (55 - accuracy) * 0.5) + Math.min(errors, 10) + Math.min(errorCount, 10) * 2,
       reason: `Desempenho abaixo do esperado${accuracy === null ? '' : ` (${accuracy}% ponderado)`}. Retome a teoria e pratique questões.`,
     };
   }
-  if (mastery?.level === 'developing' || (total > 0 && accuracy !== null && accuracy < 80)) {
+  if (mastery?.level === 'developing' || errorCount > 0 || (total > 0 && accuracy !== null && accuracy < 80)) {
     return {
       id: `reinforce:${topic.id}`, topicId: topic.id, subjectId: topic.subject_id,
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'reinforce', label: 'Consolidar', durationMinutes: 25,
-      priority: 62 + (accuracy === null ? 0 : (80 - accuracy) * 0.35),
+      priority: 62 + (accuracy === null ? 0 : (80 - accuracy) * 0.35) + Math.min(errorCount, 10) * 2,
       reason: `Consolide o assunto com prática ativa${accuracy === null ? '' : `; aproveitamento atual de ${accuracy}%`}.`,
     };
   }
@@ -68,7 +68,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
 
 export function buildDailyStudyPlan({
   topics = [], subjects = [], performanceByTopic = {}, masteryTopics = [],
-  dueReviews = [], completed = {}, completedTaskIds = [], maxDailyMinutes = 90,
+  dueReviews = [], completed = {}, completedTaskIds = [], errorCountsByTopic = {}, maxDailyMinutes = 90,
   blueprint = [], limit = 12,
 } = {}) {
   const capacity = Math.max(15, Math.min(600, Number(maxDailyMinutes) || 90));
@@ -78,7 +78,7 @@ export function buildDailyStudyPlan({
   const candidates = topics.flatMap((topic) => {
     if (!topic?.id || !topic?.subject_id || /conteúdo programático do edital/i.test(topic.title || '')) return [];
     const task = taskForTopic(topic, subjectById.get(topic.subject_id),
-      performanceByTopic[topic.id], masteryByTopic.get(topic.id), dueByTopic.get(topic.id), completed);
+      performanceByTopic[topic.id], masteryByTopic.get(topic.id), dueByTopic.get(topic.id), completed, Number(errorCountsByTopic[topic.id]) || 0);
     return task ? [{ ...task, subjectWeight: subjectWeight(subjectById.get(topic.subject_id), blueprint) }] : [];
   }).filter((task) => !completedTaskIds.includes(task.id));
 
