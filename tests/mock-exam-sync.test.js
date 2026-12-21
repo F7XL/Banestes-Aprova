@@ -20,6 +20,9 @@ const result = {
   maxWeight: 1,
   durationSeconds: 60,
   subjectBreakdown: [],
+  questionTimings: [{ index: 0, questionId, seconds: 18, subjectName: 'Português', topicTitle: 'Crase', answered: true }],
+  averageSecondsPerQuestion: 18,
+  timedQuestionCount: 1,
 };
 const attempts = [{
   user_id: userId,
@@ -187,8 +190,6 @@ test('rejects tampered outbox attempts that belong to another user', async () =>
 
 test('persists question timings in session notes and validates them during idempotent retries', async () => {
   const record = makeRecord();
-  record.result.questionTimings = [{ index: 0, questionId, seconds: 18, subjectName: 'Português', topicTitle: 'Crase', answered: true }];
-  record.result.averageSecondsPerQuestion = 18;
   const supabase = fakeSupabase();
   await syncMockExamRecord({ supabase, record });
   const notes = JSON.parse(supabase.state.sessions[0].notes);
