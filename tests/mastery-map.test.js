@@ -103,3 +103,9 @@ test('handles missing collections safely', () => {
   assert.equal(result.totalTopics, 0);
   assert.equal(result.topics.length, 0);
 });
+
+test('does not declare mastery without a minimum of recent responses', () => {
+  const rows = attemptsFor('t1', 0, 10, 10, Array.from({ length: 10 }, (_, index) => 40 + index));
+  const result = buildMasteryMap({ subjects, topics, questions, attempts: rows, now });
+  assert.notEqual(result.topics.find((topic) => topic.topicId === 't1').level, 'mastered');
+});
