@@ -30,6 +30,7 @@ export function buildErrorNotebookEntries({
   topics = [],
   subjects = [],
   diagnostics = [],
+  reviewAttempts = [],
   mockSessions = [],
   legacyMockErrors = [],
 } = {}) {
@@ -39,7 +40,7 @@ export function buildErrorNotebookEntries({
   const simulatedEndTimes = new Set(mockSessions.filter((session) => session?.session_type === 'simulated_exam').map((session) => session.ended_at).filter(Boolean));
   const uniqueAttempts = new Map();
 
-  for (const attempt of Array.isArray(attempts) ? attempts : []) {
+  for (const attempt of [...(Array.isArray(attempts) ? attempts : []), ...(Array.isArray(reviewAttempts) ? reviewAttempts : [])]) {
     if (!attempt || (userId && attempt.user_id !== userId)) continue;
     const questionId = String(attempt.question_id || '');
     const timestamp = attempt.attempted_at || '';
@@ -73,7 +74,7 @@ export function buildErrorNotebookEntries({
       date: attempt.attempted_at || '',
       source: attempt.source === 'diagnostic' ? 'diagnostic'
         : attempt.source === 'review' ? 'review'
-        : simulatedEndTimes.has(attempt.attempted_at) ? 'mock' : 'practice',
+        : attempt.source === 'mock' || simulatedEndTimes.has(attempt.attempted_at) ? 'mock' : 'practice',
       selectedOption: snapshot.selectedIndex,
       correctOption: snapshot.correctIndex,
       ...snapshot,
