@@ -1,7 +1,9 @@
 import { hasSelectedOption } from './attempt-utils.js';
+import { dedupePerformanceAttempts } from './performance-data.js';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function summarizeTopicPerformance({ topics, subjects, questions, attempts, completed = {}, now = Date.now(), limit = 8 }) {
+  attempts = dedupePerformanceAttempts(attempts);
   const questionTopics = new Map(questions.map((question) => [question.id, question.topic_id]));
   const subjectById = new Map(subjects.map((subject) => [subject.id, subject]));
   const byTopic = new Map();
