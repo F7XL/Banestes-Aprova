@@ -151,7 +151,7 @@ const cases = [
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Open Finance, Pix, moedas digitais, inovação e transformação digital",
     "url": "https://www.youtube.com/watch?v=DJOcTvZC3zc",
-    "label": "Banco Central: diferença entre Drex e Pix"
+    "label": "Banco Central: Drex x Pix — explicação conceitual (2023)"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",
