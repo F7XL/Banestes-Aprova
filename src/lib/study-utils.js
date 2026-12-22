@@ -98,7 +98,7 @@ export function groupTopicAttemptRowsByTimestamp(rows) {
 }
 
 export function getTopicAttemptKey(row) {
-  return String(row?.question_id || '') + '|' + String(row?.attempted_at || '');
+  return [row?.question_id || '', row?.attempted_at || '', row?.selected_option ?? ''].join('|');
 }
 
 export function removeSyncedTopicAttemptRows(rows, syncedKeys) {
