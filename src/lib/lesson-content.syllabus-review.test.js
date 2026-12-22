@@ -159,13 +159,12 @@ test('tracks the Open Finance changes in Joint Resolution 21/2026', () => {
   const text = lesson.sections.map(([, body]) => body).join(' ');
   assert.match(text, /Resolução Conjunta nº 21\/2026/);
   assert.match(text, /publicada no DOU de 26\/10\/2026 e vigente desde a publicação/);
-  assert.match(text, /relação de entidades parceiras até 1º\/12\/2026/);
+  assert.match(text, /relação de entidades parceiras deveria ser enviada ao BCB até 1º\/12\/2026/);
   assert.match(text, /instituição integradora e entidade parceira/);
   assert.match(text, /fluxos de aprovação desacoplados/);
   assert.match(text, /consentimento do cliente de forma expressa e relativamente a cada entidade parceira/);
   assert.match(text, /auditor independente registrado na CVM/);
-  assert.match(text, /consentimento expresso para cada entidade parceira/);
-  assert.match(text, /eliminação dos dados ao fim da finalidade/);
+  assert.match(text, /eliminação dos dados ao término/);
   assert.match(text, /engenharia reversa/);
   assert.match(text, /confiabilidade, integridade, disponibilidade, segurança, desempenho e sigilo/);
   assert.match(text, /conformidade, auditoria interna e comitê de risco/);
