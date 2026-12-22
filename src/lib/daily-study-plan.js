@@ -49,7 +49,7 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
       type: 'new', label: 'Conteúdo novo', durationMinutes: 30,
       priority: 150 + (subject?.exam_block === 'specific' ? 5 : 0),
-      reason: total === 0 ? 'Ainda não há respostas suficientes. Comece pelo diagnóstico, depois avance para teoria e prática.' : 'Amplie a amostra de questões para avaliar seu domínio com mais segurança.',
+      reason: total === 0 ? 'Comece pela teoria e pelo exemplo; depois resolva as questões de fixação.' : 'Amplie a amostra de questões para avaliar seu domínio com mais segurança.',
     };
   }
   if (accuracy !== null && accuracy < 95) {
