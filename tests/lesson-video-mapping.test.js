@@ -39,6 +39,12 @@ const cases = [
     url: 'https://eaulas.usp.br/portal/home.action/video?idItem=14040',
     label: 'USP: análise de investimentos — VPL e TIR',
   },
+  {
+    subject: 'Vendas, Negociação e Atendimento',
+    title: 'Negociação: conceitos, etapas, estratégias e técnicas',
+    url: 'https://www.youtube.com/watch?v=RpYqbyqsqao',
+    label: 'Escola Politécnica da USP: ZOPA, BATNA e negociação',
+  },
 ];
 
 for (const item of cases) {
