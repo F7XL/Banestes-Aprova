@@ -12,8 +12,8 @@ const cases = [
   {
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores",
-    "url": "https://www.youtube.com/watch?v=iW2A_l4PbEY",
-    "label": "B3: mercado de capitais e ofertas públicas"
+    "url": "https://www.youtube.com/watch?v=Tmwpyno8w9k",
+    "label": "Matérias para concursos: mercado de capitais — mercados primário e secundário"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",
