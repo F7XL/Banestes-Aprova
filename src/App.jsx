@@ -183,7 +183,7 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
    for(const [attemptedAt,rows] of groupTopicAttemptRowsByTimestamp(pending)){
     if(activeUserIdRef.current!==userId)throw new Error('A sessão mudou durante a sincronização.');
     const ids=[...new Set(rows.map(row=>row.question_id))];
-    const existing=await supabase.from('question_attempts').select('question_id,attempted_at').eq('user_id',userId).eq('attempted_at',attemptedAt).in('question_id',ids);
+    const existing=await supabase.from('question_attempts').select('question_id,attempted_at,selected_option').eq('user_id',userId).eq('attempted_at',attemptedAt).in('question_id',ids);
     if(existing.error)throw existing.error;
     if(activeUserIdRef.current!==userId)throw new Error('A sessão mudou durante a sincronização.');
     const existingKeys=new Set((existing.data||[]).map(getTopicAttemptKey));
