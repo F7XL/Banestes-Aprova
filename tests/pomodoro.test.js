@@ -150,3 +150,23 @@ test('recovers valid Pomodoro timestamps and migrates older entries without star
   });
   assert.equal(getPomodoroSessionTimes({ date: 'invalid' }), null);
 });
+
+
+test('preserves more than 200 study sessions when a Pomodoro session is added', async () => {
+  const { mergeStudySessionRows } = await import('../src/lib/pomodoro.js');
+  const previous = Array.from({ length: 250 }, (_, index) => ({ id: `session-${index}` }));
+  const next = mergeStudySessionRows(previous, { id: 'new-pomodoro-session' });
+  assert.equal(next.length, 251);
+  assert.equal(next[0].id, 'new-pomodoro-session');
+  assert.equal(next.some((row) => row.id === 'session-249'), true);
+  assert.equal(next.some((row) => row.id === 'session-0'), true);
+});
+
+test('replaces an existing synced Pomodoro session without increasing history size', async () => {
+  const { mergeStudySessionRows } = await import('../src/lib/pomodoro.js');
+  const previous = [{ id: 'local-focus-1' }, ...Array.from({ length: 220 }, (_, index) => ({ id: `session-${index}` }))];
+  const next = mergeStudySessionRows(previous, { id: 'remote-focus-1', client_session_id: 'local-focus-1' });
+  assert.equal(next.length, 221);
+  assert.equal(next[0].id, 'remote-focus-1');
+  assert.equal(next.some((row) => row.id === 'local-focus-1'), false);
+});
