@@ -126,7 +126,7 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
  doneRef.current=done;
  cycleStateRef.current=cycleState;
  async function syncPendingMockExams(userId=session?.user?.id){
-  if(!userId||!supabase||activeUserIdRef.current!==userId)return;
+  if(!userId||!supabase||!navigator.onLine||activeUserIdRef.current!==userId)return;
   return runUserQueueTask(userId,'mock-exam-sync',async()=>{
   if(activeUserIdRef.current!==userId||syncingMockExamUsers.current.has(userId))return;
   syncingMockExamUsers.current.add(userId);
@@ -235,7 +235,7 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
  useEffect(()=>{
   if(!session||!supabase)return;
   const userId=session.user.id;
-  const retry=()=>{void syncPendingTopicAttempts(userId);void syncPendingTopicProgress(userId);};
+  const retry=()=>{if(!navigator.onLine)return;void syncPendingMockExams(userId);void syncPendingTopicAttempts(userId);void syncPendingTopicProgress(userId);};
   retry();
   window.addEventListener('online',retry);
   return()=>window.removeEventListener('online',retry);
