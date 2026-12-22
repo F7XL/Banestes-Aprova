@@ -378,7 +378,7 @@ test('Revisão normativa: PGBL e VGBL refletem a Lei 14.803/2024', () => {
   assert.match(text, /PGBL para PGBL; VGBL para VGBL/i);
   assert.match(text, /IR incide sobre o valor total recebido/i);
   assert.match(text, /IR incide.*rendimentos/i);
-  assert.ok(lesson.sourceUrl?.includes('lei/l14803.htm'));
+  assert.ok(lesson.sourceUrl?.includes('gov.br/susep'));
 });
 
 test('Peso 2 — Conhecimentos Bancários: os 18 tópicos recebem aprofundamento específico', () => {
@@ -515,7 +515,7 @@ test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
   assert.match(negotiation, /BATNA/);
   assert.match(negotiation, /ZOPA/);
   const profile = getLesson('Vendas, Negociação e Atendimento', {title:'Perfil, necessidades e comportamento do consumidor de produtos financeiros'}).sections.map(x=>x.join(' ')).join(' ');
-  assert.match(profile, /participantes abrangidos pela norma/);
+  assert.match(profile, /integrantes do sistema de distribuição e consultores abrangidos pela norma/);
 });
 
 test('uses a dedicated Sebrae video for client prospecting', () => {
@@ -564,7 +564,7 @@ test('tracks the phased effective dates of CMN Resolution 5.346/2026', () => {
   assert.match(text, /aprovação do conselho de administração/);
   assert.match(text, /1º\/01\/2028/);
   assert.match(text, /regra geral da Res\. 4\.966 entrou em vigor em 1º\/01\/2025/);
-  assert.match(text, /taxa efetiva originalmente contratada gere inconsistência/);
+  assert.match(text, /taxa efetiva originalmente contratada gerar inconsistência/);
   assert.match(text, /taxas de mercado para operações semelhantes/);
   assert.match(text, /ativos e passivos financeiros não derivativos classificados a valor justo no resultado/);
   assert.match(text, /novo art\. 6º-A/);
