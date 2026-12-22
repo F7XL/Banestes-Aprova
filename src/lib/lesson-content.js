@@ -741,7 +741,7 @@ const m05TopicDeepening = [
 ]],
 
 ];
-const m05Specific = /conhecimentos bancários|securitários/i.test(subject) ? (m05TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
+const m05Specific = /conhecimentos bancários|securitários/i.test(subject) ? (m05TopicDeepening.find(entry => entry && entry[0] instanceof RegExp && entry[0].test(title))?.[1] || null) : null;
 const m04TopicDeepening = [
 [/^Ética e moral: conceitos/i,[
 ['4. Juízo ético e decisão','Analise fatos, pessoas afetadas, deveres, direitos, consequências e regras aplicáveis. Uma decisão legal pode ainda ser inadequada se explorar vulnerabilidade, ocultar informação ou favorecer interesse privado.'],
