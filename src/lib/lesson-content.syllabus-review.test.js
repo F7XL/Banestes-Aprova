@@ -290,6 +290,11 @@ test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () =
   assert.match(text, /seguros de vida e integridade física e os demais seguros com importância segurada/i);
   assert.match(text, /120 dias/i);
   assert.match(text, /não são idênticos nos arts\. 86 e 87/i);
+  assert.match(text, /art\. 77, parágrafo único/);
+  assert.match(text, /art\. 83/);
+  assert.match(text, /art\. 87, § 6º/);
+  assert.match(text, /multa de 2%/);
+  assert.match(text, /art\. 88/);
   assert.ok(lesson.sourceUrl?.includes('gov.br/susep'));
 });
 
