@@ -39,9 +39,16 @@ test('runs adaptive practice and a distinct verification stage after theory', ()
   assert.match(app, /buildAdaptiveLearningPlan/);
   assert.match(app, /selectAdaptiveQuestions\(quizParts\.practice/);
   assert.match(app, /selectAdaptiveQuestions\(quizParts\.verification/);
-  assert.match(app, /setTopicStage\(t\.id,'practice'\)/);
+  assert.match(app, /quizParts\.practice\.length\?'practice':'complete'/);
   assert.match(app, /setTopicStage\(t\.id,'verification'\)/);
   assert.match(app, /setTopicStage\(t\.id,'complete'\)/);
+});
+
+test('does not strand topics when the diagnostic leaves no practice questions', () => {
+  assert.match(app, /quizParts\.practice\.length\?'practice':'complete'/);
+  assert.match(app, /!activeQuiz\.length&&\(stage==='practice'\|\|stage==='verification'\)/);
+  assert.match(app, /O diagnóstico já utilizou as questões disponíveis/);
+  assert.match(app, /stage==='diagnostic'&&!activeQuiz\.length/);
 });
 
 test('starts a review assessment instead of allowing a manual completion marker', () => {
