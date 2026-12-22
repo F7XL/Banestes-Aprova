@@ -627,7 +627,10 @@ test('updates PGBL/VGBL portability and tax-regime timing under Law 14.803/2024'
   assert.match(text, /PGBL para PGBL/);
   assert.match(text, /VGBL para VGBL/);
   assert.match(text, /não é permitida portabilidade entre PGBL e VGBL/);
-  assert.match(text, /não apresente a exigência de manter o mesmo regime tributário como regra geral/);
+  assert.match(text, /FAQ da SUSEP PGBL\/VGBL, modificada em 22\/09\/2022/);
+  assert.match(text, /ainda afirma que os planos devem estar sujeitos ao mesmo regime tributário/);
+  assert.match(text, /Esse trecho é anterior à Lei nº 14\.803\/2024 e à IN Conjunta nº 1\/2025/);
+  assert.match(text, /Não reproduza a FAQ antiga como se fosse uma atualização normativa posterior/);
   assert.match(text, /prazo de acumulação devem ser transferidas/);
   assert.match(text, /Instrução Normativa Conjunta RFB\/Previc\/Susep nº 1\/2025/);
   assert.match(text, /alterada pela nº 2\/2025/);
