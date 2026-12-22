@@ -68,5 +68,5 @@ test('upserts a newly synced session without truncating an existing long history
   assert.equal(next.length, 251);
   assert.equal(next[0].id, 'new-session');
   assert.equal(upsertStudySession(next, { id: 'session-100', updated: true }).length, 251);
-  assert.equal(upsertStudySession(next, { id: 'session-100', updated: true })[101].updated, true);
+  assert.equal(upsertStudySession(next, { id: 'session-100', updated: true })[0].updated, true);
 });
