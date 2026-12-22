@@ -629,6 +629,9 @@ test('updates PGBL/VGBL portability and tax-regime timing under Law 14.803/2024'
   assert.match(text, /não é permitida portabilidade entre PGBL e VGBL/);
   assert.match(text, /não apresente a exigência de manter o mesmo regime tributário como regra geral/);
   assert.match(text, /prazo de acumulação devem ser transferidas/);
+  assert.match(text, /Instrução Normativa Conjunta RFB\/Previc\/Susep nº 1\/2025/);
+  assert.match(text, /Solução de Consulta Cosit nº 172\/2026/);
+  assert.match(text, /data da portabilidade ou migração é o termo inicial/);
   assert.match(text, /Lei nº 14\.803\/2024/);
   assert.ok(lesson.sourceUrl.includes('gov.br/susep'));
 });
