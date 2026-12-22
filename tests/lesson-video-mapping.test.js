@@ -45,6 +45,24 @@ const cases = [
     url: 'https://www.youtube.com/watch?v=RpYqbyqsqao',
     label: 'Escola Politécnica da USP: ZOPA, BATNA e negociação',
   },
+  {
+    subject: 'Conhecimentos Bancários/Securitários',
+    title: 'Previdência complementar aberta',
+    url: 'https://www.youtube.com/watch?v=oDFDN9bA8uk',
+    label: 'Itaú Private Bank: PGBL x VGBL, impostos e sucessão',
+  },
+  {
+    subject: 'Conhecimentos Bancários/Securitários',
+    title: 'Bancassurance',
+    url: 'https://www.youtube.com/watch?v=cSeDMrGJ1kE',
+    label: 'Bancassurance 2.0: produto no centro da experiência do cliente',
+  },
+  {
+    subject: 'Conhecimentos Bancários/Securitários',
+    title: 'Resolução CMN nº 4.966/2021',
+    url: 'https://www.youtube.com/watch?v=lboErNcYEVA',
+    label: 'BIP Brasil: 2ª reunião técnica — Resolução CMN 4.966',
+  },
 ];
 
 for (const item of cases) {
