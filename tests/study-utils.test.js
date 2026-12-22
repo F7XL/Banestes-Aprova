@@ -109,6 +109,27 @@ test('groups offline question attempts by timestamp for safe idempotent retries'
   assert.notEqual(getTopicAttemptKey({ ...a, selected_option: 'A' }), getTopicAttemptKey({ ...a, selected_option: 'B' }));
 });
 
+test('reconciles offline attempts and rejects conflicting persisted answers', async () => {
+  const { reconcileTopicAttemptRows, getTopicAttemptKey } = await import('../src/lib/study-utils.js');
+  const pending = [
+    { question_id: 'q1', attempted_at: '2026-12-14T12:00:00.000Z', selected_option: 'A', is_correct: true },
+    { question_id: 'q2', attempted_at: '2026-12-14T12:00:00.000Z', selected_option: 'B', is_correct: false },
+  ];
+  const result = reconcileTopicAttemptRows(pending, [
+    { ...pending[0] },
+  ]);
+  assert.deepEqual(result.missingRows, [pending[1]]);
+  assert.deepEqual([...result.syncedKeys], [getTopicAttemptKey(pending[0])]);
+  assert.throws(
+    () => reconcileTopicAttemptRows([pending[0]], [{ ...pending[0], selected_option: 'C', is_correct: false }]),
+    /dados diferentes/,
+  );
+  assert.throws(
+    () => reconcileTopicAttemptRows([pending[0]], [{ ...pending[0], is_correct: false }]),
+    /dados diferentes/,
+  );
+});
+
 test('removes only synchronized offline rows and preserves pending and local-only history', async () => {
   const { removeSyncedTopicAttemptRows, getTopicAttemptKey } = await import('../src/lib/study-utils.js');
   const synced = { source: 'local-practice-offline', question_id: 'q1', attempted_at: '2026-12-14T12:00:00.000Z' };
