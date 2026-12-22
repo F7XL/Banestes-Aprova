@@ -1,7 +1,12 @@
 const OFFLINE_ATTEMPT_SOURCES = new Set(['local-practice-offline', 'review-offline', 'mock-offline']);
 
+/**
+ * Local bundled question IDs can be reused by different topics. Include the
+ * topic in the identity when available, while preserving compatibility between
+ * remote and offline representations of UUID-backed database questions.
+ */
 export function getPerformanceAttemptKey(attempt) {
-  return [attempt?.user_id || '', attempt?.question_id || '', attempt?.attempted_at || '', attempt?.selected_option ?? ''].join('|');
+  return [attempt?.user_id || '', attempt?.topic_id || '', attempt?.question_id || '', attempt?.attempted_at || '', attempt?.selected_option ?? ''].join('|');
 }
 
 function sourcePriority(attempt) {
