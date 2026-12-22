@@ -18,14 +18,14 @@ const cases = [
   {
     "subject": "Conhecimentos Bancários/Securitários",
     "title": "Resolução CMN nº 4.966/2021",
-    "url": "https://www.youtube.com/watch?v=VvsB4oOvZgc",
-    "label": "Resolução CMN 4.966/2021: aula para o Banestes 2026"
+    "url": "https://www.youtube.com/watch?v=lboErNcYEVA",
+    "label": "BIP Brasil: 2ª reunião técnica — Resolução CMN 4.966"
   },
   {
     "subject": "Ética, Compliance e ESG",
     "title": "ESG aplicado ao setor financeiro",
-    "url": "https://www.youtube.com/watch?v=oUEid4biNgo",
-    "label": "ANBIMA: sustentabilidade e investimentos ESG"
+    "url": "https://www.youtube.com/live/z8oqX2phfTA",
+    "label": "ANBIMA: investimentos de impacto e finanças sustentáveis"
   },
   {
     "subject": "Ética, Compliance e ESG",
@@ -42,8 +42,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "Integridade, transparência, responsabilidade e conflitos de interesse",
-    "url": "https://www.youtube.com/watch?v=x2n7B-b4wxA",
-    "label": "Escola da Câmara: integridade e controles internos"
+    "url": "https://www.youtube.com/watch?v=-mYiPVgZow8",
+    "label": "CGU: prevenção e regulação de conflitos de interesse"
   },
   {
     "subject": "Ética, Compliance e ESG",
@@ -108,8 +108,8 @@ const cases = [
   {
     "subject": "Vendas, Negociação e Atendimento",
     "title": "Produtos e serviços bancários: características, benefícios e adequação ao perfil",
-    "url": "https://www.youtube.com/watch?v=MNrQw0J06Ho",
-    "label": "Conhecimentos Bancários: produtos e serviços"
+    "url": "https://www.youtube.com/watch?v=NSHPVPk7xcE",
+    "label": "VAR Financeiro: produtos e serviços bancários — conceitos e categorias"
   },
   {
     "subject": "Atualidades do Mercado Financeiro",
@@ -138,8 +138,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "ESG aplicado ao setor financeiro",
-    "url": "https://www.youtube.com/watch?v=oUEid4biNgo",
-    "label": "ANBIMA: sustentabilidade e investimentos ESG"
+    "url": "https://www.youtube.com/live/z8oqX2phfTA",
+    "label": "ANBIMA: investimentos de impacto e finanças sustentáveis"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",
