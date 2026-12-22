@@ -48,8 +48,8 @@ const cases = [
   {
     subject: 'Conhecimentos Bancários/Securitários',
     title: 'Previdência complementar aberta',
-    url: 'https://www.youtube.com/watch?v=oDFDN9bA8uk',
-    label: 'Itaú Private Bank: PGBL x VGBL, impostos e sucessão',
+    url: 'https://www.youtube.com/watch?v=N5GRatfWrcA',
+    label: 'Brasilprev: tributação da previdência — regimes progressivo e regressivo em 2026',
   },
   {
     subject: 'Conhecimentos Bancários/Securitários',
