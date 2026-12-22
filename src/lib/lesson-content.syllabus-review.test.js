@@ -563,6 +563,22 @@ test('uses verified videos for interest and broader financial-math applications'
   assert.equal(banking.videoUrl, 'https://www.youtube.com/watch?v=iXyWWqCMHE4');
 });
 
+test('flags older Open Finance and PLD videos as conceptual supplements', () => {
+  const openFinance = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Open Finance, Pix, meios eletrônicos de pagamento e inovação',
+  });
+  assert.equal(openFinance.videoUrl, 'https://www.youtube.com/watch?v=XE9Qo9_0P24');
+  assert.match(openFinance.videoDescription, /antes da Resolução Conjunta nº 21\/2026/i);
+  assert.match(openFinance.videoDescription, /complemente com as mudanças recentes/i);
+
+  const pld = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF',
+  });
+  assert.equal(pld.videoUrl, 'https://www.youtube.com/watch?v=npbIrIY-uKQ');
+  assert.match(pld.videoDescription, /material conceitual de 2022/i);
+  assert.match(pld.videoDescription, /Circular BCB nº 3\.978\/2020/i);
+});
+
 test('uses the CVM Educacional video for capital-market structure', () => {
   const currentAffairs = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
