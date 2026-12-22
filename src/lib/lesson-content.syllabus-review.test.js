@@ -363,3 +363,33 @@ test('Revisão normativa: PGBL e VGBL refletem a Lei 14.803/2024', () => {
   assert.match(text, /IR incide.*rendimentos/i);
   assert.ok(lesson.sourceUrl?.includes('lei/l14803.htm'));
 });
+
+test('Peso 2 — Conhecimentos Bancários: os 18 tópicos recebem aprofundamento específico', () => {
+  const topics = publishedSyllabus.find(([subject]) => /Conhecimentos Bancários/.test(subject))[1];
+  assert.equal(topics.length, 18);
+  for (const title of topics) {
+    const lesson = getLesson('Conhecimentos Bancários/Securitários', { title });
+    const sections = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(sections, /[1-5]\. /, `Complemento numerado ausente: ${title}`);
+    assert.ok(lesson.sections.length >= 8, `Poucas seções após aprofundamento: ${title}`);
+  }
+});
+
+test('Peso 2 — Conhecimentos Bancários: distinções legais e regulatórias críticas', () => {
+  const cases = [
+    ['Instituições financeiras e Instituições de Pagamento: conceitos, tipos, funções e operações', /Lei nº 12\.865\/2013/],
+    ['Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento', /FGC protege apenas instrumentos elegíveis/i],
+    ['Mercado financeiro e de capitais: conceitos básicos e principais instrumentos', /mercado primário|mercado secundário/i],
+    ['Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF', /Lei nº 9\.613\/1998/],
+    ['Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)', /Lei nº 15\.040\/2024/],
+    ['Previdência complementar aberta', /Lei nº 14\.803\/2024/],
+    ['Títulos de capitalização', /cota de capitalização, cota de sorteio e cota de carregamento/i],
+    ['Consórcio', /Lei nº 11\.795\/2008/],
+    ['Resolução CMN nº 4.966/2021', /perdas esperadas/i],
+  ];
+  for (const [title, expected] of cases) {
+    const lesson = getLesson('Conhecimentos Bancários/Securitários', { title });
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Distinção/regra crítica ausente em: ${title}`);
+  }
+});
