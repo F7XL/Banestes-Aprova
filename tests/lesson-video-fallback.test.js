@@ -30,8 +30,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "Ética no serviço público e nas instituições financeiras",
-    "url": "https://www.youtube.com/watch?v=gt9hpRIPBl0",
-    "label": "Estratégia Concursos: ética no serviço público"
+    "url": "https://www.youtube.com/watch?v=lfwsj-o8j5s",
+    "label": "Estratégia Concursos: ética no serviço público — resumo em uma aula"
   },
   {
     "subject": "Ética, Compliance e ESG",
