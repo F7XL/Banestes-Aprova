@@ -70,9 +70,22 @@ test('excludes edital heading rows and caps the generated plan', () => {
   assert.equal(result.tasks.length, 2);
 });
 
-test('uses recent error notebook entries to raise reinforcement priority', () => {
+test('keeps repeated errors below the mastery sample as consolidation, not weak status', () => {
   const result = buildDailyStudyPlan({
     topics, subjects, blueprint, maxDailyMinutes: 180,
+    performanceByTopic: { g1: { total: 2, correct: 0, accuracy: 0 } },
+    masteryTopics: [{ topicId: 'g1', level: 'insufficient', total: 2, uniqueQuestions: 1, weightedAccuracy: 0 }],
+    errorCountsByTopic: { g1: 3 },
+  });
+  const task = result.tasks.find((item) => item.topicId === 'g1');
+  assert.equal(task.type, 'reinforce');
+});
+
+test('uses recent error notebook entries to raise reinforcement priority after enough evidence', () => {
+  const result = buildDailyStudyPlan({
+    topics, subjects, blueprint, maxDailyMinutes: 180,
+    performanceByTopic: { g1: { total: 3, correct: 0, accuracy: 0 } },
+    masteryTopics: [{ topicId: 'g1', level: 'weak', total: 3, uniqueQuestions: 2, weightedAccuracy: 0 }],
     errorCountsByTopic: { g1: 3 },
   });
   const task = result.tasks.find((item) => item.topicId === 'g1');
