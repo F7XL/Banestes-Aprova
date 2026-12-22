@@ -544,6 +544,19 @@ test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
   assert.match(profile, /integrantes do sistema de distribuição e consultores abrangidos pela norma/);
 });
 
+test('uses the CVM Educacional video for capital-market structure', () => {
+  const currentAffairs = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
+  });
+  assert.equal(currentAffairs.videoUrl, 'https://www.youtube.com/watch?v=3kkDKX6I24w');
+  assert.match(currentAffairs.videoDescription, /CVM Educacional/i);
+
+  const banking = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Mercado financeiro e de capitais: conceitos básicos e principais instrumentos',
+  });
+  assert.equal(banking.videoUrl, 'https://www.youtube.com/watch?v=3kkDKX6I24w');
+});
+
 test('uses a verified Estratégia lesson for public-service ethics', () => {
   const lesson = getLesson('Ética, Compliance e ESG', {
     title: 'Ética no serviço público e nas instituições financeiras',
