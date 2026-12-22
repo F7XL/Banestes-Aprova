@@ -106,6 +106,36 @@ export function getTopicAttemptKey(row) {
   return [row?.question_id || '', row?.attempted_at || '', row?.selected_option ?? ''].join('|');
 }
 
+/** Reconciles pending offline attempts without dropping conflicting persisted answers. */
+export function reconcileTopicAttemptRows(rows, existingRows) {
+  const persistedByQuestion = new Map();
+  for (const row of Array.isArray(existingRows) ? existingRows : []) {
+    const matches = persistedByQuestion.get(row?.question_id) || [];
+    matches.push(row);
+    persistedByQuestion.set(row?.question_id, matches);
+  }
+
+  const syncedKeys = new Set();
+  const missingRows = [];
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const persisted = persistedByQuestion.get(row?.question_id) || [];
+    if (!persisted.length) {
+      missingRows.push(row);
+      continue;
+    }
+    const hasConflict = persisted.some((saved) =>
+      (saved.selected_option ?? null) !== (row.selected_option ?? null) ||
+      Boolean(saved.is_correct) !== Boolean(row.is_correct)
+    );
+    if (hasConflict) {
+      throw new Error('Já existe uma tentativa para esta questão e horário com dados diferentes. A fila foi preservada para revisão.');
+    }
+    syncedKeys.add(getTopicAttemptKey(row));
+  }
+
+  return { syncedKeys, missingRows };
+}
+
 export function removeSyncedTopicAttemptRows(rows, syncedKeys) {
   return (Array.isArray(rows) ? rows : []).filter((row) =>
     !OFFLINE_ATTEMPT_SOURCES.has(row?.source) || !syncedKeys.has(getTopicAttemptKey(row)),
