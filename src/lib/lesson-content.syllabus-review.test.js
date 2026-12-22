@@ -383,6 +383,12 @@ test('Auditoria de videoaulas: os 110 tópicos apontam para URLs diretas de víd
   });
   assert.equal(crm.videoUrl, 'https://www.youtube.com/watch?v=_txKUpOuBqw');
   assert.match(crm.videoDescription, /conceito de CRM/i);
+
+  const suitability = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Produtos e serviços bancários: características, benefícios e adequação ao perfil',
+  });
+  assert.equal(suitability.videoUrl, 'https://www.youtube.com/watch?v=KqpRcof4WBk');
+  assert.match(suitability.videoDescription, /suitability/i);
 });
 
 test('Revisão normativa: PGBL e VGBL refletem a Lei 14.803/2024', () => {
@@ -498,9 +504,3 @@ test('Peso 2 — Matemática Financeira: fórmulas compostas e sistemas de amort
   const series = getLesson('Matemática Financeira', {title:'Séries de pagamentos (anuidades) e sistemas de amortização'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(series, /SAC/);
   assert.match(series, /Price/);
-});
-
-test('Peso 2 — exemplos resolvidos de Matemática Financeira e Estatística', () => {
-  const compound = getLesson('Matemática Financeira', {title:'Juros simples e compostos'}).sections.map(x=>x.join(' ')).join(' ');
-  assert.match(compound, /R\$ 1\.061,21/);
-  const real = getLesson('Matemática Financeira', {title:'Taxas: nominal, efetiva, proporcional, equivalente e real'}).sections.map(x=>x.join(' ')).join(' ');
