@@ -159,6 +159,24 @@ const cases = [
     "url": "https://www.youtube.com/watch?v=XE9Qo9_0P24",
     "label": "Banco Central: como funciona o Open Finance"
   },
+  {
+    "subject": "Noções de Probabilidade e Estatística",
+    "title": "Conceitos básicos de estatística e análise de dados",
+    "url": "https://www.youtube.com/watch?v=5ctWgFOizkQ",
+    "label": "Aula de Estatística: população, amostra e organização de dados"
+  },
+  {
+    "subject": "Conhecimentos Bancários/Securitários",
+    "title": "Captação, intermediação e aplicação de recursos financeiros",
+    "url": "https://www.youtube.com/watch?v=yd_63XuFPU0",
+    "label": "Dicionário do Mercado: intermediação financeira direta e indireta"
+  },
+  {
+    "subject": "Matemática Financeira",
+    "title": "Razão, proporção, porcentagem e variação percentual",
+    "url": "https://www.youtube.com/watch?v=8hLlwI51R8M",
+    "label": "Descomplica: razão, proporção e porcentagem"
+  },
 ]; 
 
 for (const item of cases) {
