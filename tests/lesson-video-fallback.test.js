@@ -78,8 +78,8 @@ const cases = [
   {
     "subject": "Língua Portuguesa",
     "title": "Flexão nominal e verbal",
-    "url": "https://www.youtube.com/watch?v=ltrzPijgKi4",
-    "label": "Prof. Álvaro Ferreira: morfologia e classes de palavras"
+    "url": "https://www.youtube.com/watch?v=Ur0UkrvSxKU",
+    "label": "Preparação Concurso: classes de palavras e flexões nominal e verbal"
   },
   {
     "subject": "Língua Portuguesa",
@@ -102,8 +102,8 @@ const cases = [
   {
     "subject": "Vendas, Negociação e Atendimento",
     "title": "Educação financeira e orientação ao cliente",
-    "url": "https://www.youtube.com/watch?v=BAUrAG1RlJU",
-    "label": "CVM: suitability e perfil do investidor"
+    "url": "https://www.youtube.com/watch?v=cI4uyJ57DZc",
+    "label": "Banco Central: superendividamento e educação financeira"
   },
   {
     "subject": "Vendas, Negociação e Atendimento",
@@ -111,7 +111,31 @@ const cases = [
     "url": "https://www.youtube.com/watch?v=MNrQw0J06Ho",
     "label": "Conhecimentos Bancários: produtos e serviços"
   }
-];
+  {
+    "subject": "Atualidades do Mercado Financeiro",
+    "title": "Educação financeira, inclusão financeira e proteção do consumidor financeiro",
+    "url": "https://www.youtube.com/watch?v=8tm1dzYKENw",
+    "label": "Banco Central: cidadania financeira, educação e proteção"
+  },
+  {
+    "subject": "Conhecimentos Bancários/Securitários",
+    "title": "Educação financeira e proteção do consumidor de produtos e serviços financeiros",
+    "url": "https://www.youtube.com/watch?v=8tm1dzYKENw",
+    "label": "Banco Central: cidadania financeira, educação e proteção"
+  },
+  {
+    "subject": "Vendas, Negociação e Atendimento",
+    "title": "Perfil, necessidades e comportamento do consumidor de produtos financeiros",
+    "url": "https://www.youtube.com/watch?v=TssjUIsyeXY",
+    "label": "ANBIMA: perfil do investidor e adequação de produtos"
+  },
+  {
+    "subject": "Língua Portuguesa",
+    "title": "Pronomes",
+    "url": "https://www.youtube.com/watch?v=4LVbsP4v13c",
+    "label": "Português com Letícia: pronomes"
+  },
+]; 
 
 for (const item of cases) {
   test(`applies the curated direct video to fallback lesson: ${item.title}`, () => {
