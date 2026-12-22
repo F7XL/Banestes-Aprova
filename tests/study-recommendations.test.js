@@ -14,6 +14,7 @@ const topics = [
 ];
 const questions = [
   { id: 'q1', topic_id: 't1' },
+  { id: 'q1b', topic_id: 't1' },
   { id: 'q2', topic_id: 't2' },
   { id: 'q3', topic_id: 't3' },
 ];
@@ -22,6 +23,7 @@ test('ranks weak topics ahead of new topics and applies edital weight', () => {
   const attempts = [
     { question_id: 'q1', is_correct: false, attempted_at: '2026-12-13T10:00:00.000Z' },
     { question_id: 'q1', is_correct: false, attempted_at: '2026-12-13T11:00:00.000Z' },
+    { question_id: 'q1b', is_correct: false, attempted_at: '2026-12-13T11:30:00.000Z' },
     { question_id: 'q2', is_correct: true, attempted_at: '2026-12-13T10:00:00.000Z' },
     { question_id: 'q2', is_correct: false, attempted_at: '2026-12-13T11:00:00.000Z' },
   ];
@@ -30,6 +32,7 @@ test('ranks weak topics ahead of new topics and applies edital weight', () => {
   assert.equal(result[0].category, 'weak');
   assert.equal(result[0].accuracy, 0);
   assert.equal(result.find((item) => item.topicId === 't3').category, 'new');
+  assert.equal(result.find((item) => item.topicId === 't1').uniqueQuestions, 2);
 });
 
 test('ignores attempts older than 90 days and unknown question IDs', () => {
@@ -86,7 +89,30 @@ test('uses topic-scoped local practice attempts when question IDs are not in the
   const result = summarizeTopicPerformance({ topics, subjects, questions: [], attempts, now });
   assert.equal(result.find((item) => item.topicId === 't1').total, 2);
   assert.equal(result.find((item) => item.topicId === 't1').accuracy, 0);
-  assert.equal(result.find((item) => item.topicId === 't1').category, 'weak');
+  assert.equal(result.find((item) => item.topicId === 't1').category, 'reinforce');
+});
+
+test('does not classify repeated answers to one question as a weak topic', () => {
+  const attempts = Array.from({ length: 4 }, (_, index) => ({
+    question_id: 'q1', selected_option: 'A', is_correct: false,
+    attempted_at: new Date(now - index * 1000).toISOString(),
+  }));
+  const item = summarizeTopicPerformance({ topics, subjects, questions, attempts, now }).find((row) => row.topicId === 't1');
+  assert.equal(item.total, 4);
+  assert.equal(item.uniqueQuestions, 1);
+  assert.equal(item.category, 'reinforce');
+});
+
+test('classifies low performance as weak only after three answers across two questions', () => {
+  const attempts = [
+    { question_id: 'q1', selected_option: 'A', is_correct: false, attempted_at: '2026-12-13T10:00:00.000Z' },
+    { question_id: 'q1', selected_option: 'B', is_correct: false, attempted_at: '2026-12-13T11:00:00.000Z' },
+    { question_id: 'q1b', selected_option: 'C', is_correct: false, attempted_at: '2026-12-13T12:00:00.000Z' },
+  ];
+  const item = summarizeTopicPerformance({ topics, subjects, questions, attempts, now }).find((row) => row.topicId === 't1');
+  assert.equal(item.total, 3);
+  assert.equal(item.uniqueQuestions, 2);
+  assert.equal(item.category, 'weak');
 });
 
 test('does not inflate adaptive recommendations with identical offline and remote rows', () => {
