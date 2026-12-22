@@ -616,3 +616,19 @@ test('distinguishes the 22-principle institutional summary from the 27-principle
   assert.match(text, /Títulos II e III/);
   assert.ok(lesson.sourceUrl.includes('ri.banestes.com.br/docs/banestes-2020'));
 });
+
+test('updates PGBL/VGBL portability and tax-regime timing under Law 14.803/2024', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Previdência complementar aberta',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /declaração completa/);
+  assert.match(text, /contribuição ao regime oficial/);
+  assert.match(text, /PGBL para PGBL/);
+  assert.match(text, /VGBL para VGBL/);
+  assert.match(text, /não é permitida portabilidade entre PGBL e VGBL/);
+  assert.match(text, /não apresente a exigência de manter o mesmo regime tributário como regra geral/);
+  assert.match(text, /prazo de acumulação devem ser transferidas/);
+  assert.match(text, /Lei nº 14\.803\/2024/);
+  assert.ok(lesson.sourceUrl.includes('gov.br/susep'));
+});
