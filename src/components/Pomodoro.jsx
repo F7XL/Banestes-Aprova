@@ -103,6 +103,13 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
    const localId='local-'+Date.now();
    const entry={id:localId,date:completedAt,startedAt,endedAt:completedAt,subject:subject?.name||'Estudo geral',subjectId:subject?.id||null,minutes:25,synced:false};
    setHistory(previous=>[entry,...previous].slice(0,HISTORY_LIMIT));
+   onSessionSaved?.({
+    id:localId,user_id:userId,subject_id:subject?.id||null,
+    started_at:startedAt,ended_at:completedAt,duration_seconds:1500,
+    session_type:'study',
+    notes:JSON.stringify({source:'pomodoro',subjectName:subject?.name||'Estudo geral',focusMinutes:25}),
+    local_pending:true,
+   });
    setNotice('Bloco de foco concluído. Faça uma pausa.');
    void persistFocusSession({id:localId,startedAt,endedAt:completedAt,subjectId:subject?.id||null,subjectName:subject?.name||'Estudo geral'});
   }else setNotice('Pausa concluída. Volte aos estudos.');
@@ -131,7 +138,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
    setHistory(previous=>previous.map(row=>row.id===id?{...row,synced:true}:row));
    setCloudSessions(previous=>[data,...previous.filter(row=>row.id!==data.id)].slice(0,100));
    setSyncError('');
-   onSessionSaved?.(data);
+   onSessionSaved?.({...data,client_session_id:id});
    return true;
   }catch(error){
    setSyncError(error?.message||'Falha ao sincronizar o bloco.');
