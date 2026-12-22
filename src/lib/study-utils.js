@@ -75,6 +75,18 @@ export function getPendingTopicAttemptRows(rows, userId) {
   );
 }
 
+/** Maps local offline attempts to the columns supported by question_attempts. */
+export function buildTopicAttemptInsertRows(rows, userId) {
+  if (!userId || !Array.isArray(rows)) return [];
+  return rows.filter((row) => row?.user_id === userId).map((row) => ({
+    user_id: userId,
+    question_id: row.question_id,
+    selected_option: row.selected_option ?? null,
+    is_correct: Boolean(row.is_correct),
+    attempted_at: row.attempted_at,
+  }));
+}
+
 export function groupTopicAttemptRowsByTimestamp(rows) {
   const groups = new Map();
   for (const row of Array.isArray(rows) ? rows : []) {
