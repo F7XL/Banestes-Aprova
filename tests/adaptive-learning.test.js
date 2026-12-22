@@ -3,26 +3,33 @@ import assert from 'node:assert/strict';
 import { splitTopicQuiz } from '../src/lib/study-sequence.js';
 import { buildAdaptiveLearningPlan, selectAdaptiveQuestions } from '../src/lib/adaptive-learning.js';
 
-test('splits question banks into disjoint diagnostic, practice and verification pools', () => {
+test('allocates every question to practice and verification after theory', () => {
   for (let count = 0; count <= 40; count += 1) {
     const questions = Array.from({ length: count }, (_, id) => ({ id }));
     const parts = splitTopicQuiz(questions);
-    const combined = [...parts.diagnostic, ...parts.practice, ...parts.verification];
+    const combined = [...parts.practice, ...parts.verification];
+    assert.deepEqual(parts.diagnostic, []);
     assert.equal(combined.length, count);
     assert.equal(new Set(combined.map((item) => item.id)).size, count);
-    if (count > 1) assert.ok(parts.practice.length >= 1);
-    if (count >= 3) assert.ok(parts.verification.length >= 1);
+    if (count > 0) assert.ok(parts.practice.length >= 1);
+    if (count > 1) assert.ok(parts.verification.length >= 1);
   }
 });
 
-test('keeps one-question topics in diagnosis without repeating the item', () => {
+test('keeps one-question topics in practice without repeating the item', () => {
   const only = { id: 'only' };
-  assert.deepEqual(splitTopicQuiz([only]), { diagnostic: [only], practice: [], verification: [] });
+  assert.deepEqual(splitTopicQuiz([only]), { diagnostic: [], practice: [only], verification: [] });
 });
 
-test('reserves at least five and at most ten diagnostic questions for large banks', () => {
-  assert.equal(splitTopicQuiz(Array.from({ length: 15 }, (_, id) => id)).diagnostic.length, 5);
-  assert.equal(splitTopicQuiz(Array.from({ length: 40 }, (_, id) => id)).diagnostic.length, 10);
+test('splits large banks between practice and verification without reserving a pre-theory diagnosis', () => {
+  const fifteen = splitTopicQuiz(Array.from({ length: 15 }, (_, id) => id));
+  const forty = splitTopicQuiz(Array.from({ length: 40 }, (_, id) => id));
+  assert.equal(fifteen.diagnostic.length, 0);
+  assert.equal(fifteen.practice.length, 11);
+  assert.equal(fifteen.verification.length, 4);
+  assert.equal(forty.diagnostic.length, 0);
+  assert.equal(forty.practice.length, 28);
+  assert.equal(forty.verification.length, 12);
 });
 
 test('routes low diagnostic performance to foundational theory and easy practice', () => {
