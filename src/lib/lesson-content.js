@@ -610,6 +610,65 @@ const m03TopicDeepening = [
 ]]
 ];
 const m03Specific = /atualidades do mercado financeiro/i.test(subject) ? (m03TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
+const m05TopicDeepening = [
+[/^Sistema Financeiro Nacional/i,[
+['1. Base legal e arquitetura','O SFN é estruturado por órgãos normativos, entidades supervisoras e operadores. A Lei nº 4.595/1964 organiza o sistema bancário e atribui ao CMN funções normativas e ao Banco Central funções executivas e de supervisão. Não classifique uma entidade pela marca comercial: observe sua natureza jurídica e autorização.'],
+['2. CMN e Banco Central','O CMN estabelece diretrizes de política monetária, creditícia e cambial nos limites legais. O Banco Central executa a política monetária, emite moeda, administra reservas, supervisiona instituições autorizadas e opera instrumentos de liquidez. O Copom, órgão do BCB, define a meta para a taxa Selic.'],
+['3. Segmentos e supervisores','CVM regula e fiscaliza o mercado de valores mobiliários; CNSP estabelece diretrizes de seguros privados e Susep supervisiona o mercado; CNPC normatiza previdência complementar fechada e Previc fiscaliza entidades fechadas. Não confunda órgão normativo com supervisor.'],
+['4. Operadores e enquadramento','Bancos múltiplos, comerciais, de investimento, cooperativas, corretoras, distribuidoras, sociedades de crédito, seguradoras e instituições de pagamento exercem atividades distintas. Instituição de pagamento não é automaticamente instituição financeira e possui limites legais próprios.'],
+['5. Competência e pegadinhas','Para cada instituição, pergunte: normatiza, autoriza, fiscaliza ou opera? A CVM não supervisiona depósitos bancários comuns; a Susep não fiscaliza fundos de pensão fechados; o CMN não atende diretamente clientes.']
+]],
+[/^Instituições financeiras e Instituições de Pagamento/i,[
+['1. Instituição financeira','A Lei nº 4.595/1964 define instituições financeiras por sua atividade de coleta, intermediação ou aplicação de recursos financeiros próprios ou de terceiros e custódia de valores de propriedade de terceiros, nos termos legais. A autorização e supervisão cabem à autoridade competente.'],
+['2. Tipos e funções','Banco comercial capta depósitos à vista e concede crédito; banco de investimento atua em operações de investimento e mercado de capitais; banco múltiplo opera por carteiras autorizadas; cooperativa presta serviços financeiros aos associados, conforme regulação. As carteiras determinam o escopo permitido.'],
+['3. Instituição de pagamento','A Lei nº 12.865/2013 disciplina arranjos e instituições de pagamento. Estas podem gerir conta de pagamento, emitir instrumento, credenciar aceitação ou iniciar transação, conforme modalidade autorizada. Não realizam, por essa condição, atividade privativa de instituição financeira, como concessão irrestrita de crédito com recursos próprios captados como depósito.'],
+['4. Arranjo, instituidor e participantes','Arranjo de pagamento é conjunto de regras e procedimentos que disciplina serviço de pagamento aceito por mais de um recebedor. Instituidor organiza o arranjo; emissor disponibiliza instrumento ou conta; credenciador habilita recebedores; subcredenciador participa da cadeia de aceitação.'],
+['5. Comparação em prova','Conta de depósito bancário e conta de pagamento não são sinônimos. Cartão pode ser instrumento de débito, crédito ou pré-pago; a função do cartão não define sozinha a natureza do emissor. Identifique quem mantém a conta, liquida e assume cada obrigação.']
+]],
+[/^Produtos e serviços bancários/i,[
+['1. Contas e depósitos','Conta corrente/de depósito à vista permite movimentação conforme contrato e normas; poupança possui remuneração regulada; conta de pagamento registra recursos para executar transações. Diferencie saldo disponível, limite de crédito e recursos efetivamente depositados.'],
+['2. Meios de pagamento e cartões','Cartão de débito movimenta saldo disponível; crédito utiliza limite concedido e gera fatura; pré-pago utiliza recursos previamente aportados. Pix é transferência instantânea; boleto é instrumento de cobrança; TED é transferência interbancária conforme regras operacionais.'],
+['3. Crédito e custo total','Empréstimo entrega recursos sem vinculação necessária a compra específica; financiamento costuma estar vinculado a bem ou finalidade. Compare taxa, prazo, tarifas, tributos, seguros, encargos e CET. Parcela menor não significa custo total menor.'],
+['4. Investimentos e risco','Depósitos, títulos públicos, CDB, LCI/LCA, fundos, ações e debêntures têm emissores, riscos, liquidez e regimes tributários distintos. FGC protege apenas instrumentos elegíveis e dentro dos limites e condições regulamentares; não cobre ações, fundos ou qualquer investimento indistintamente.'],
+['5. Canais e dever de informação','Agência, internet banking, aplicativo, central, caixas eletrônicos e correspondentes são canais com controles e limites distintos. A instituição deve informar custos, riscos, condições, bloqueios e meios de contestação de forma clara.']
+]],
+[/^Captação, intermediação e aplicação/i,[
+['1. Captação','Captação reúne recursos de clientes ou investidores por instrumentos como depósitos, CDB e letras financeiras, observadas as regras de cada produto. O recurso captado gera obrigação para a instituição, com prazo, remuneração e condições pactuadas.'],
+['2. Intermediação financeira','A instituição conecta agentes superavitários e deficitários, transformando prazos, valores e riscos. Essa transformação cria riscos de crédito, liquidez, mercado, taxa de juros e descasamento entre ativos e passivos.'],
+['3. Aplicação de recursos','Aplicar significa alocar recursos em operações de crédito, títulos, valores mobiliários ou ativos permitidos. A decisão considera retorno esperado, risco, liquidez, capital regulatório, concentração e limites internos.'],
+['4. Spread e margem','Spread bancário é diferença entre taxas de operações de crédito e custo de captação, não sinônimo de lucro líquido. Inadimplência, tributos, despesas administrativas, compulsórios, custo de capital e margem influenciam o preço do crédito.'],
+['5. Risco e liquidez','Transformar depósitos de curto prazo em empréstimos longos pode gerar risco de liquidez. Gestão de ativos e passivos (ALM), reservas, diversificação, limites e testes de estresse ajudam a administrar descasamentos.']
+]],
+[/^Mercado financeiro e de capitais/i,[
+['1. Segmentos do mercado','Mercado monetário administra liquidez e operações de curto prazo; crédito financia consumo e produção; câmbio negocia moedas; capitais canaliza poupança para emissores por valores mobiliários. As fronteiras funcionais não eliminam interdependências.'],
+['2. Primário e secundário','No mercado primário, a emissão capta recursos para o emissor. No secundário, investidores negociam ativos já emitidos entre si; a negociação não representa nova captação direta pelo emissor, mas favorece liquidez e formação de preços.'],
+['3. Instrumentos de dívida e participação','Ação representa participação societária e pode conferir direitos políticos e patrimoniais. Debênture representa dívida da companhia emissora. CDB é depósito a prazo emitido por instituição financeira; título público é obrigação do Tesouro Nacional.'],
+['4. Fundos e valores mobiliários','Fundo reúne recursos de cotistas sob política e regulamento próprios, administrado por prestadores de serviços. Cota representa fração do patrimônio; rentabilidade não é garantida e risco depende da carteira. CVM regula fundos e ofertas de valores mobiliários conforme competência.'],
+['5. Risco, retorno e liquidez','Risco de crédito é possibilidade de inadimplemento; mercado decorre de oscilação de preços; liquidez é dificuldade/custo de converter ativo em dinheiro; operacional decorre de falhas de processos, pessoas, sistemas ou eventos externos. Maior retorno esperado não é garantia.']
+]],
+[/^Política monetária, Copom/i,[
+['1. Objetivo e instrumentos','Política monetária influencia condições de liquidez, juros e crédito para perseguir objetivos definidos no arcabouço legal e no regime de metas de inflação. Instrumentos incluem operações de mercado aberto, redesconto e recolhimentos compulsórios.'],
+['2. CMN, Copom e Selic','O CMN estabelece diretrizes do regime de metas; o Copom decide a meta da Selic. A Selic efetiva é apurada nas operações compromissadas de um dia com títulos públicos federais e tende a ficar próxima da meta por atuação do Banco Central.'],
+['3. Transmissão','A elevação da Selic tende a encarecer captação e crédito, moderar consumo e investimento e influenciar câmbio e expectativas. Os efeitos aparecem com defasagens e dependem de condições fiscais, externas e de oferta; não há relação mecânica imediata.'],
+['4. Inflação e juros reais','Inflação é aumento generalizado e persistente do nível de preços. IPCA é índice oficial de referência do regime de metas. Juros reais exatos satisfazem (1+i_nominal)=(1+i_real)(1+inflação); subtrair inflação da taxa nominal é aproximação.'],
+['5. Leitura de indicadores','Compare sempre período, unidade, variação mensal/acumulada, índice e base. PIB mede produção; IPCA mede preços ao consumidor; câmbio é preço relativo entre moedas; desemprego mede situação do mercado de trabalho. Não trate indicadores distintos como equivalentes.']
+]],
+[/^Open Finance, Pix/i,[
+['1. Pix e arranjo','Pix é arranjo de pagamentos instantâneos instituído pelo Banco Central. Permite transferências e pagamentos em disponibilidade contínua, observadas regras de participantes, limites, autenticação, prevenção a fraude e liquidação.'],
+['2. Participantes e modalidades','Participantes podem atuar como provedores de conta transacional, iniciadores, liquidantes ou participantes indiretos, conforme regras. Chave Pix é identificador facultativo; QR Code contém dados para iniciar pagamento e não é a própria liquidação.'],
+['3. Mecanismo Especial de Devolução','MED é mecanismo para facilitar devolução em hipóteses de fraude, golpe ou falha operacional previstas nas regras do Pix. Não equivale a chargeback universal nem cobre mero desacordo comercial ou arrependimento. A recuperação depende da análise e de saldo disponível/rastreável.'],
+['4. Open Finance','Open Finance permite compartilhamento padronizado de dados e serviços entre instituições participantes, mediante consentimento, autenticação e confirmação do cliente. O consentimento tem finalidade e prazo, pode ser revogado e não significa autorização automática para movimentar valores.'],
+['5. Distinções essenciais','Pix é infraestrutura de pagamento; Open Finance é ecossistema de compartilhamento e iniciação; moeda eletrônica representa valor armazenado em sistema eletrônico; criptoativo privado não é moeda soberana; Drex é iniciativa de CBDC e infraestrutura tokenizada.']
+]],
+[/^Prevenção à lavagem de dinheiro/i,[
+['1. Marco legal','A Lei nº 9.613/1998 tipifica lavagem de dinheiro e estabelece deveres de prevenção para pessoas e setores obrigados. A Lei nº 13.260/2016 trata do terrorismo; financiamento do terrorismo envolve prover ou reunir recursos para atos ou organizações terroristas, independentemente de a origem dos recursos ser lícita ou ilícita.'],
+['2. Abordagem baseada em risco','Instituições devem avaliar riscos de clientes, produtos, canais, operações e localidades e adotar controles proporcionais. Conheça seu cliente, beneficiário final, propósito da relação e origem/destino dos recursos quando aplicável. Cadastro não é ato meramente formal.'],
+['3. Monitoramento e sinais de alerta','Operações incompatíveis com renda, atividade, perfil, estrutura societária ou padrão transacional podem exigir análise. Um alerta não prova crime: deve ser contextualizado, documentado e tratado por procedimento interno. Fracionamento, circulação sem propósito aparente e terceiros sem relação econômica podem ser indicadores.'],
+['4. Coaf e comunicação','Coaf é unidade de inteligência financeira que recebe, analisa e dissemina informações de inteligência financeira às autoridades competentes. A instituição obrigada comunica operações nos prazos e hipóteses legais/regulatórias, preservando sigilo; não informa o cliente sobre comunicação de suspeita (proibição de tipping off).'],
+['5. Etapas e distinções','Colocação introduz recursos ilícitos no sistema; ocultação dissimula origem e trilha; integração busca conferir aparência lícita. As etapas são modelo didático, podem se sobrepor e não precisam ocorrer em sequência rígida.']
+]]
+];
+const m05Specific = /conhecimentos bancários|securitários/i.test(subject) ? (m05TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
 const m04TopicDeepening = [
 [/^Ética e moral: conceitos/i,[
 ['4. Juízo ético e decisão','Analise fatos, pessoas afetadas, deveres, direitos, consequências e regras aplicáveis. Uma decisão legal pode ainda ser inadequada se explorar vulnerabilidade, ocultar informação ou favorecer interesse privado.'],
@@ -687,7 +746,7 @@ const m04TopicDeepening = [
 const m04Specific = /ética, compliance/i.test(subject) ? (m04TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
 const attachVideo=lesson=>{
 const sections=lesson.sections||[];
-const deepening=m01Specific||m03Specific||m04Specific||(subjectDeepening&&sections.length<12?subjectDeepening:[]);
+const deepening=m01Specific||m03Specific||m04Specific||m05Specific||(subjectDeepening&&sections.length<12?subjectDeepening:[]);
 return {...lesson,sections:[...sections,...deepening],...(selectedVideo?{videoUrl:selectedVideo.url,videoLabel:selectedVideo.label,videoDescription:selectedVideo.description}:{})};
 };
 topicGuides.push(
