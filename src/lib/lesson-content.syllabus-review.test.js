@@ -150,3 +150,41 @@ test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', (
   }
   assert.equal(checked, 110);
 });
+
+test('Revisão normativa: o tópico de moedas digitais informa o estágio atual do Drex', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(text, /Drex/i);
+  assert.match(text, /fase 2 do piloto foi encerrada/i);
+  assert.match(text, /operações do piloto são simuladas/i);
+  assert.match(text, /não confunda.*Drex com Pix/i);
+});
+
+test('Revisão normativa: o Guia de Conduta Ética contempla os princípios oficiais do Banestes', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ').toLowerCase();
+  for (const principle of [
+    'probidade', 'prudência', 'idoneidade', 'temperança', 'respeito', 'responsabilidade',
+    'lealdade', 'aptidão', 'capacitação', 'legalidade', 'transparência', 'discrição',
+    'sigilo', 'hierarquia', 'igualdade de tratamento', 'exercício adequado do cargo',
+    'uso apropriado do tempo de trabalho', 'zelo', 'cooperação', 'tolerância',
+    'liberdade de expressão', 'administração financeira pessoal',
+  ]) assert.ok(text.includes(principle), `Princípio ausente no Guia Banestes: ${principle}`);
+  assert.match(text, /nepotismo|favoritismo/i);
+  assert.match(text, /assédio moral, sexual/i);
+});
+
+test('Revisão normativa: a Resolução CMN 4.966 considera a alteração de 2026', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Resolução CMN nº 4.966/2021',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.346\/2026/);
+  assert.match(text, /31\/12\/2027/);
+  assert.match(text, /30\/06\/2027/);
+  assert.match(text, /1º\/01\/2028/);
+});
