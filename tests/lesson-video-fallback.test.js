@@ -6,8 +6,8 @@ const cases = [
   {
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Atualidades e tendências do mercado financeiro brasileiro",
-    "url": "https://youtube.com/live/VZ_3CCQb2XE",
-    "label": "Gran: Reta Final FCC — Atualidades do Mercado Financeiro (Banestes 2026)"
+    "url": "https://www.youtube.com/watch?v=iW2A_l4PbEY",
+    "label": "B3: mercado de capitais e ofertas públicas — aula complementar"
   },
   {
     "subject": "Atualidades do Mercado Financeiro",
@@ -36,8 +36,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)",
-    "url": "https://www.youtube.com/watch?v=SKMrISMpiok",
-    "label": "Aula específica: Guia de Conduta Ética do Banestes — concurso 2026"
+    "url": "https://www.youtube.com/watch?v=bdkDcMixHrU",
+    "label": "Masterclass: Ética, Compliance e ESG — Banestes"
   },
   {
     "subject": "Ética, Compliance e ESG",
