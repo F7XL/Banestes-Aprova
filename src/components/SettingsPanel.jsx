@@ -78,6 +78,6 @@ export default function SettingsPanel({ settings, onChange, user, onSetUsername,
       <div className="settings-section-heading"><span><Accessibility size={19}/></span><div><h2>Conforto e acessibilidade</h2><p>Reduza animações e transições da interface.</p></div></div>
       <label className="settings-toggle"><span><b>Reduzir movimento</b><small>Desativa transições decorativas sempre que possível.</small></span><input type="checkbox" checked={Boolean(settings.reduceMotion)} onChange={event=>update({reduceMotion:event.target.checked})}/><i/></label>
     </section>
-    <div className="settings-footer"><p>As preferências ficam vinculadas ao seu usuário neste navegador. Elas não alteram seus dados de estudo.</p><button type="button" className="secondary settings-reset" onClick={reset}><RotateCcw size={15}/> Restaurar padrão</button></div>
+    <div className="settings-footer"><p>As preferências ficam salvas neste navegador e neste dispositivo. Elas não alteram seus dados de estudo e não são sincronizadas automaticamente com outros dispositivos.</p><button type="button" className="secondary settings-reset" onClick={reset}><RotateCcw size={15}/> Restaurar padrão</button></div>
   </div>;
 }
