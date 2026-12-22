@@ -1,14 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BrainCircuit, ShieldCheck, Clock3, FileSearch, Sparkles, Gauge, Search, ExternalLink, AlertCircle } from 'lucide-react';
-import { normalizeTriloraQuota, getTriloraQuotaPercent } from '../lib/trilora-quota.js';
+import { normalizeTriloraQuota, getTriloraQuotaPercent, formatTriloraQuotaReset } from '../lib/trilora-quota.js';
 import { buildResearchQuery, normalizeResearchResponse } from '../lib/trilora-research.js';
-
-function formatReset(value) {
-  if (!value) return 'na próxima virada do dia UTC';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'na próxima virada do dia UTC';
-  return date.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-}
 
 export default function TriloraIntelligence({ supabase }) {
   const [quota, setQuota] = useState(null);
@@ -26,15 +19,22 @@ export default function TriloraIntelligence({ supabase }) {
     async function loadQuota() {
       setLoading(true);
       setError('');
-      const { data, error: rpcError } = await supabase.rpc('trilora_ai_quota_status');
-      if (!active) return;
-      if (rpcError) {
-        setError('O controle de cotas ainda não está ativo no banco. A migração precisa ser aplicada antes de liberar o módulo.');
+      try {
+        const { data, error: rpcError } = await supabase.rpc('trilora_ai_quota_status');
+        if (!active) return;
+        if (rpcError) {
+          setError('O controle de cotas ainda não está ativo no banco. A migração precisa ser aplicada antes de liberar o módulo.');
+          setQuota(null);
+        } else {
+          setQuota(data);
+        }
+      } catch {
+        if (!active) return;
+        setError('Não foi possível consultar sua cota agora. Verifique sua conexão e tente novamente.');
         setQuota(null);
-      } else {
-        setQuota(data);
+      } finally {
+        if (active) setLoading(false);
       }
-      setLoading(false);
     }
     if (supabase) loadQuota();
     else {
@@ -113,7 +113,7 @@ export default function TriloraIntelligence({ supabase }) {
               <b>{remaining} solicitações restantes</b>
             </div>
             <div className="progress-line ai-progress" role="progressbar" aria-label="Solicitações utilizadas" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={Math.min(limit, Math.max(0, used))} aria-valuetext={used + ' de ' + limit + ' consultas utilizadas'}><i style={{ width: percent + '%' }} /></div>
-            <p className="hint">A cota é renovada diariamente. Próxima renovação: {formatReset(quotaView.resetsAt)} (UTC).</p>
+            <p className="hint">A cota é renovada diariamente. Próxima renovação: {formatTriloraQuotaReset(quotaView.resetsAt)} (UTC).</p>
           </>
         )}
         <div className="ai-safety-note"><ShieldCheck size={17} /><span>A cota é verificada no servidor antes de cada pesquisa. Ela não pode ser alterada pelo navegador.</span></div>
