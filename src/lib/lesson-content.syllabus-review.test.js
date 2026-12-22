@@ -281,7 +281,10 @@ test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () =
   assert.match(text, /11\/12\/2025/);
   assert.match(text, /30 dias/);
   assert.match(text, /documentos complementares/i);
-  assert.match(text, /não confunda prazo de análise com prazo de pagamento/i);
+  assert.match(text, /suspensão só pode ocorrer uma vez/i);
+  assert.match(text, /500 vezes o salário mínimo vigente/i);
+  assert.match(text, /120 dias/i);
+  assert.match(text, /manifestação sobre cobertura, não para pagamento/i);
   assert.ok(lesson.sourceUrl?.includes('gov.br/susep'));
 });
 
