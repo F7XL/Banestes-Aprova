@@ -25,3 +25,21 @@ test('M01 e M03–M09: os guias recebem aprofundamento transversal específico d
   }
 });
 
+test('M06: the annuity example rounds the Price installment correctly', () => {
+  const lesson = getLesson('Matemática Financeira', {
+    title: 'Séries de pagamentos (anuidades) e sistemas de amortização',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ') + ' ' + lesson.example;
+  assert.match(text, /aproximadamente R\$ 408,03/);
+  assert.doesNotMatch(text, /R\$ 408,04/);
+});
+
+test('M07: Bayes example respects the base rate and false-positive rate', () => {
+  const lesson = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Probabilidade condicional e independência de eventos',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ') + ' ' + lesson.example;
+  assert.match(text, /P\(Bⱼ\|A\)/);
+  assert.match(text, /1% realmente fraudulenta/);
+  assert.match(text, /9\/\(9\+49,5\)≈15,4%/);
+});
