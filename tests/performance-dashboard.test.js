@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildPerformanceDashboard } from '../src/lib/performance-dashboard.js';
+import { mergePerformanceAttempts, getPerformanceAttemptKey } from '../src/lib/performance-data.js';
 
 const now = Date.parse('2026-12-14T12:00:00.000Z');
 const subjects = [
@@ -125,4 +126,42 @@ test('includes topic-scoped local practice attempts without database question ro
   });
   assert.deepEqual(result.overall, { total: 2, correct: 1, accuracy: 50 });
   assert.equal(result.subjects.find((row) => row.subjectId === 's1').accuracy, 50);
+});
+
+
+test('does not count an offline queue row twice after its remote insert succeeded', () => {
+  const persisted = {
+    user_id: 'student-1', question_id: 'question-1', selected_option: 'B',
+    is_correct: false, attempted_at: '2026-12-21T10:00:00.000Z',
+  };
+  const offline = { ...persisted, source: 'local-practice-offline', topic_id: 'topic-1' };
+  assert.deepEqual(mergePerformanceAttempts([offline], [persisted], 'student-1'), [persisted]);
+});
+
+test('keeps a distinct answer when question and timestamp match', () => {
+  const persisted = {
+    user_id: 'student-1', question_id: 'question-1', selected_option: 'B',
+    is_correct: false, attempted_at: '2026-12-21T10:00:00.000Z',
+  };
+  const offline = { ...persisted, selected_option: 'C', is_correct: true, source: 'review-offline' };
+  const merged = mergePerformanceAttempts([offline], [persisted], 'student-1');
+  assert.deepEqual(merged, [persisted, offline]);
+  assert.notEqual(getPerformanceAttemptKey(offline), getPerformanceAttemptKey(persisted));
+});
+
+test('preserves local-only attempts and filters rows from other users', () => {
+  const persisted = {
+    user_id: 'student-1', question_id: 'question-1', selected_option: 'B',
+    is_correct: false, attempted_at: '2026-12-21T10:00:00.000Z',
+  };
+  const duplicate = { ...persisted, source: 'local-practice-offline' };
+  const localOnly = {
+    user_id: 'student-1', question_id: 'local-question', selected_option: 'A',
+    is_correct: true, attempted_at: '2026-12-21T11:00:00.000Z', source: 'local-practice',
+  };
+  const otherUser = { ...persisted, user_id: 'student-2' };
+  assert.deepEqual(
+    mergePerformanceAttempts([duplicate, localOnly, otherUser], [persisted, otherUser], 'student-1'),
+    [persisted, localOnly],
+  );
 });
