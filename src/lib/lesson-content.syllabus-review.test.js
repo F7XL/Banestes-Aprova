@@ -609,12 +609,12 @@ test('uses a verified Estratégia lesson for public-service ethics', () => {
   assert.match(lesson.videoDescription, /princípios, deveres e conduta profissional/i);
 });
 
-test('uses verified Sebrae videos for relationship marketing and post-sale', () => {
+test('uses verified Sebrae videos for interpersonal communication and post-sale', () => {
   const relationship = getLesson('Vendas, Negociação e Atendimento', {
     title: 'Comunicação interpessoal, relacionamento e técnicas de atendimento presencial e digital',
   });
-  assert.equal(relationship.videoUrl, 'https://www.youtube.com/watch?v=EXc0s5vkGiY');
-  assert.match(relationship.videoDescription, /relacionamento com clientes após a venda/i);
+  assert.equal(relationship.videoUrl, 'https://www.youtube.com/watch?v=BRV3IcQlkXY');
+  assert.match(relationship.videoDescription, /relações interpessoais no ambiente profissional/i);
 
   const postSale = getLesson('Vendas, Negociação e Atendimento', {
     title: 'Técnicas de vendas e pós-venda',
