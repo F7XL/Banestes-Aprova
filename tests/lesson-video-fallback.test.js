@@ -25,7 +25,7 @@ const cases = [
     "subject": "Ética, Compliance e ESG",
     "title": "ESG aplicado ao setor financeiro",
     "url": "https://www.youtube.com/live/z8oqX2phfTA",
-    "label": "ANBIMA: investimentos de impacto e finanças sustentáveis"
+    "label": "Instituto Clima e Sociedade: financiamento da transição verde"
   },
   {
     "subject": "Ética, Compliance e ESG",
@@ -139,7 +139,7 @@ const cases = [
     "subject": "Ética, Compliance e ESG",
     "title": "ESG aplicado ao setor financeiro",
     "url": "https://www.youtube.com/live/z8oqX2phfTA",
-    "label": "ANBIMA: investimentos de impacto e finanças sustentáveis"
+    "label": "Instituto Clima e Sociedade: financiamento da transição verde"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",
