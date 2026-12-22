@@ -162,12 +162,13 @@ test('tracks the Open Finance changes in Joint Resolution 21/2026', () => {
   assert.match(text, /relação de entidades parceiras até 1º\/12\/2026/);
   assert.match(text, /instituição integradora e entidade parceira/);
   assert.match(text, /fluxos de aprovação desacoplados/);
-  assert.match(text, /vedou à instituição transmissora ou detentora propor ao cliente a revogação/);
-  assert.match(text, /suspeita fundada de fraude/);
+  assert.match(text, /consentimento do cliente de forma expressa e relativamente a cada entidade parceira/);
+  assert.match(text, /auditor independente registrado na CVM/);
   assert.match(text, /consentimento expresso para cada entidade parceira/);
   assert.match(text, /eliminação dos dados ao fim da finalidade/);
   assert.match(text, /engenharia reversa/);
-  assert.match(text, /conselho de administração e diretoria/);
+  assert.match(text, /confiabilidade, integridade, disponibilidade, segurança, desempenho e sigilo/);
+  assert.match(text, /conformidade, auditoria interna e comitê de risco/);
   assert.match(text, /numero=21&tipo=Resolu/);
 });
 
