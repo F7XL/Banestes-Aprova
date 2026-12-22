@@ -22,3 +22,9 @@ export async function fetchAllStudySessions(supabase, userId, { pageSize = 500 }
 
   return { data: rows, error: null };
 }
+
+export function upsertStudySession(sessions, session) {
+  if (!session?.id) return Array.isArray(sessions) ? sessions : [];
+  const previous = Array.isArray(sessions) ? sessions : [];
+  return [session, ...previous.filter((row) => row?.id !== session.id)];
+}

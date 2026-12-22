@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchAllStudySessions } from '../src/lib/study-session-query.js';
+import { fetchAllStudySessions, upsertStudySession } from '../src/lib/study-session-query.js';
 
 function createSupabaseStub(pages) {
   const requestedRanges = [];
@@ -59,4 +59,14 @@ test('returns query errors without presenting a partial history as complete', as
   const result = await fetchAllStudySessions(client, 'user-1');
   assert.equal(result.data, null);
   assert.equal(result.error.message, 'query failed');
+});
+
+
+test('upserts a newly synced session without truncating an existing long history', () => {
+  const previous = Array.from({ length: 250 }, (_, index) => ({ id: `session-${index}` }));
+  const next = upsertStudySession(previous, { id: 'new-session' });
+  assert.equal(next.length, 251);
+  assert.equal(next[0].id, 'new-session');
+  assert.equal(upsertStudySession(next, { id: 'session-100', updated: true }).length, 251);
+  assert.equal(upsertStudySession(next, { id: 'session-100', updated: true })[0].updated, true);
 });
