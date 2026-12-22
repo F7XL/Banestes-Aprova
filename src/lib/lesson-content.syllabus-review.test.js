@@ -426,3 +426,25 @@ test('Peso 2 — Informática e Vendas: todos os tópicos recebem guia específi
     }
   }
 });
+
+test('Peso 2 — atualizações normativas: LGPD, Gemini Workspace e CET', () => {
+  const lgpd = getLesson('Informática e Comportamentos Digitais', {title:'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(lgpd, /Resolução CD\/ANPD nº 15\/2024/);
+  assert.match(lgpd, /três dias úteis/);
+  const ai = getLesson('Informática e Comportamentos Digitais', {title:'Inteligência Artificial: conceitos básicos, aprendizado de máquina, IA generativa, automação, chatbots, PLN, Gemini no Google Workspace'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(ai, /Gemini no Google Workspace/);
+  assert.match(ai, /Gmail, Docs, Sheets, Slides, Drive e Chat/);
+  const finance = getLesson('Matemática Financeira', {title:'Cálculo financeiro aplicado a crédito e investimentos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(finance, /Resolução CMN nº 4\.881\/2020/);
+  assert.match(finance, /tarifas, tributos, seguros/);
+});
+test('Peso 2 — Matemática Financeira: fórmulas compostas e sistemas de amortização', () => {
+  const interest = getLesson('Matemática Financeira', {title:'Juros simples e compostos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(interest, /J=C·i·n/);
+  assert.match(interest, /M=C\(1\+i\)\^n/);
+  const rates = getLesson('Matemática Financeira', {title:'Taxas: nominal, efetiva, proporcional, equivalente e real'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(rates, /1\+i_real/);
+  const series = getLesson('Matemática Financeira', {title:'Séries de pagamentos (anuidades) e sistemas de amortização'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(series, /SAC/);
+  assert.match(series, /Price/);
+});
