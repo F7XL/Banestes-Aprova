@@ -668,6 +668,77 @@ const m05TopicDeepening = [
 ['5. Etapas e distinções','Colocação introduz recursos ilícitos no sistema; ocultação dissimula origem e trilha; integração busca conferir aparência lícita. As etapas são modelo didático, podem se sobrepor e não precisam ocorrer em sequência rígida.']
 ]]
 ];
+[/^Educação financeira e proteção do consumidor/i,[
+['1. Educação financeira','Educação financeira desenvolve conhecimentos, atitudes e comportamentos para administrar orçamento, poupar, comparar crédito, planejar objetivos e compreender riscos. Não se resume a oferecer produtos ou recomendar investimentos.'],
+['2. Crédito responsável e CET','Antes da contratação, compare Custo Efetivo Total, taxa, prazo, tarifas, tributos, seguros e encargos. A parcela cabe no orçamento? Considere renda líquida, despesas essenciais e capacidade de pagamento, não apenas o limite aprovado.'],
+['3. Direitos do consumidor','O CDC exige informação adequada e clara, proteção contra publicidade enganosa/abusiva e práticas abusivas, prevenção e tratamento do superendividamento e facilitação da defesa do consumidor. Contratos e ofertas devem ser compreensíveis.'],
+['4. Superendividamento','A Lei nº 14.181/2021 alterou o CDC e fortaleceu prevenção e tratamento do superendividamento da pessoa natural de boa-fé, preservando o mínimo existencial. Não confunda superendividamento com qualquer atraso isolado.'],
+['5. Atendimento e prova','Identifique vulnerabilidade, explique custos e riscos sem pressionar, ofereça canais de reclamação e registre informações. Educação financeira não transfere ao consumidor a responsabilidade por práticas inadequadas do fornecedor.']
+]],
+[/^Noções de seguros/i,[
+['1. Contrato e marco legal','A Lei nº 15.040/2024 disciplina contratos de seguro privado e entrou em vigor em 11/12/2025. O contrato garante interesse legítimo contra riscos predeterminados mediante prêmio. Leia a lei atual, não reproduza automaticamente regras antigas do Código Civil revogadas ou alteradas.'],
+['2. Elementos e participantes','Seguradora assume o risco; segurado é titular do interesse garantido; estipulante contrata seguro coletivo por conta de grupo; beneficiário recebe capital/indenização quando indicado; corretor intermedeia. Prêmio remunera a garantia; sinistro é evento previsto como risco coberto.'],
+['3. Risco, cobertura e exclusão','A cobertura delimita riscos, interesses, limites, vigência e condições. Exclusões e restrições precisam ser claras. Franquia é parcela do prejuízo suportada pelo segurado quando prevista; carência é período em que determinadas coberturas ainda não produzem efeitos.'],
+['4. Deveres de informação e boa-fé','Proponente e segurado devem responder com exatidão às perguntas relevantes e observar deveres legais de informação. A seguradora deve apresentar condições claras e não pode ampliar exclusões por interpretação incompatível com o contrato e a lei.'],
+['5. Sinistro e regulação','Aviso de sinistro comunica evento potencialmente coberto. A seguradora regula e liquida o sinistro, podendo solicitar documentos pertinentes e justificados. A manifestação sobre cobertura e o pagamento da indenização têm prazos e regimes distintos na Lei nº 15.040/2024.'],
+['6. Modalidades','Seguro de pessoas cobre riscos relativos à vida e integridade; seguro de danos protege interesses patrimoniais e responsabilidades. Seguro empresarial pode combinar coberturas, mas cada risco e limite deve estar contratado.']
+]],
+[/^Previdência complementar aberta/i,[
+['1. Natureza jurídica','PGBL é plano de previdência complementar aberta; VGBL é seguro de pessoas com cobertura por sobrevivência. Ambos acumulam recursos para pagamento futuro, mas não são juridicamente idênticos.'],
+['2. Tributação','PGBL pode permitir dedução de contribuições dentro do limite legal e requisitos tributários; no resgate/benefício, IR incide sobre o total recebido. VGBL não permite dedução e, em regra, o IR incide sobre os rendimentos.'],
+['3. Regimes tributários','A tabela progressiva segue alíquotas do IR aplicáveis; a regressiva reduz alíquotas conforme prazo de acumulação de cada contribuição. A Lei nº 14.803/2024 permite optar pelo regime até a obtenção do benefício ou a requisição do primeiro resgate, sendo a opção irretratável.'],
+['4. Custos e risco','Avalie taxa de administração, carregamento, política do FIE, composição da carteira, risco, horizonte e ausência de rentabilidade mínima garantida na fase de acumulação. Taxas reduzem o saldo acumulado.'],
+['5. Resgate e portabilidade','Resgate é retirada sujeita a carência, regras e tributação. Portabilidade transfere reservas sem equivaler a saque, observados requisitos de espécie e regime tributário. Não confunda PGBL com VGBL nem previdência aberta com fundo de pensão fechado.']
+]],
+[/^Títulos de capitalização/i,[
+['1. Natureza e finalidade','Título de capitalização é produto regulado e aprovado pela Susep, com pagamento único ou periódico, prazo de vigência e regras de sorteio e resgate. Não é depósito bancário nem investimento com rentabilidade equivalente a CDB.'],
+['2. Cotas do pagamento','O pagamento pode ser dividido em cota de capitalização, cota de sorteio e cota de carregamento. A parcela destinada à formação do capital não corresponde necessariamente ao total pago, pois existem custos e recursos para sorteios.'],
+['3. Modalidades','Modalidades possuem finalidades e regras distintas, como tradicional, popular, incentivo, instrumento de garantia e filantropia premiável. Verifique modalidade, condições de sorteio, cessão de direitos e regras de resgate.'],
+['4. Resgate e remuneração','O resgate pode ser inferior ao total pago, especialmente antes do prazo final, conforme condições aprovadas. Índice de atualização, juros e carência seguem o plano; não presuma liquidez diária ou rentabilidade de investimento bancário.'],
+['5. Comparação e adequação','Explique prazo, carência, sorteios, percentuais de resgate, custos e possibilidade de perda nominal. Não apresente sorteio como retorno provável nem título como substituto universal de poupança ou investimento.']
+]],
+[/^Bancassurance/i,[
+['1. Conceito','Bancassurance é modelo de distribuição de seguros por meio de instituições bancárias, em parceria com seguradoras. O banco atua como canal de relacionamento/comercialização nos limites legais e contratuais; a seguradora assume o risco do contrato.'],
+['2. Papéis e responsabilidades','Identifique quem é seguradora, estipulante, corretor ou representante, conforme a estrutura. A marca do banco não significa que ele assuma automaticamente o risco securitário.'],
+['3. Oferta adequada','A oferta deve identificar cobertura, prêmio, exclusões, franquias, carências, vigência, beneficiários e canais de sinistro. Venda condicionada de seguro à concessão de crédito pode caracterizar prática abusiva, ressalvadas hipóteses legais específicas.'],
+['4. Consentimento e transparência','Seguro deve ser contratado com informação e manifestação válidas do consumidor. Não inclua cobertura sem consentimento nem esconda custos no pacote bancário.'],
+['5. Pós-venda','Oriente sobre alteração cadastral, renovação, cancelamento, sinistro, assistência e reclamações. Diferencie a responsabilidade de distribuição da responsabilidade técnica e contratual da seguradora.']
+]],
+[/^Consórcio/i,[
+['1. Conceito e estrutura','Consórcio é reunião de pessoas em grupo, com prazo e número de cotas determinados, promovida por administradora autorizada pelo Banco Central, para propiciar aquisição de bens ou serviços por autofinanciamento. Não é operação de crédito bancário tradicional.'],
+['2. Contemplação','Contemplação ocorre por sorteio ou lance, conforme contrato e disponibilidade do grupo. Pagamento de lance não garante contemplação fora das regras; sorteio depende de condições e recursos do grupo.'],
+['3. Crédito e utilização','A carta de crédito corresponde ao valor contratado atualizado conforme regras. Após contemplação, há análise documental e garantias previstas; a administradora paga o fornecedor conforme procedimento, não entrega necessariamente dinheiro livre ao consorciado.'],
+['4. Taxas e fundo comum','Prestação pode incluir fundo comum, taxa de administração, fundo de reserva e seguro, se contratados. Taxa de administração não é juros de financiamento; inadimplência e exclusão têm consequências contratuais e legais.'],
+['5. Regulação e riscos','Lei nº 11.795/2008 e regulamentação do BCB disciplinam consórcios. Verifique autorização da administradora, contrato, reajuste do crédito, regras de desistência, restituição e contemplação. Não há promessa de contemplação imediata.']
+]],
+[/^Regulação e supervisão dos mercados/i,[
+['1. Competências','CMN e CNSP são órgãos normativos em seus segmentos; Banco Central, CVM e Susep exercem supervisão/fiscalização em suas áreas; Previc supervisiona entidades fechadas de previdência complementar. A competência depende da atividade regulada.'],
+['2. Autorizações','Instituições financeiras e de pagamento dependem de autorização do Banco Central nos termos aplicáveis; ofertas e participantes do mercado de valores mobiliários submetem-se às regras da CVM; seguradoras e entidades abertas são supervisionadas pela Susep.'],
+['3. Regulação prudencial e conduta','Regulação prudencial busca solidez, capital, liquidez e gestão de riscos. Regras de conduta protegem clientes, transparência, adequação, prevenção a conflitos e integridade de mercado. Uma instituição pode estar sujeita a ambas.'],
+['4. Fiscalização e sanções','Supervisores podem requisitar informações, inspecionar, determinar correções e aplicar medidas/sanções conforme lei e devido processo. Não confunda orientação normativa, autorização, fiscalização e julgamento judicial.'],
+['5. Aplicação em questão','Associe atividade e entidade: valores mobiliários/CVM; bancos e pagamentos/BCB; seguros e capitalização/Susep; previdência fechada/Previc. Verifique quando a norma atribui competência compartilhada ou específica.']
+]],
+[/^Atendimento, comercialização e adequação/i,[
+['1. Conheça o cliente','Identifique objetivos, necessidades, horizonte, renda, capacidade de pagamento, conhecimento, experiência, tolerância a risco e restrições relevantes. Cadastro e perfil devem ser atualizados e utilizados com finalidade legítima.'],
+['2. Suitability e adequação','Recomendação de investimento deve ser compatível com objetivos, situação financeira e conhecimento do cliente, conforme regras aplicáveis. Não basta colher assinatura em formulário: a análise deve ser coerente com o produto e a operação.'],
+['3. Crédito e seguros','Adequação também exige avaliar capacidade de pagamento, necessidade real de cobertura, riscos excluídos, custo total e condições. Produto mais rentável para o distribuidor não é necessariamente adequado ao cliente.'],
+['4. Informação e consentimento','Explique riscos, custos, liquidez, carência, prazo, garantias, tributação e possibilidade de perda. Obtenha consentimento livre e documente a oferta sem induzir erro ou omitir informação relevante.'],
+['5. Conflito e recusa','Identifique remuneração variável, metas, incentivos e conflitos. Se produto não for adequado, informe a incompatibilidade e não o apresente como recomendação apropriada; observe regras para eventual operação por iniciativa do cliente.']
+]],
+[/^Portabilidade/i,[
+['1. Conceito','Portabilidade transfere operação ou recursos entre instituições/produtos conforme regime específico, preservando direitos e condições previstas. Não é sinônimo de quitação por dinheiro entregue ao cliente nem de resgate de investimento.'],
+['2. Portabilidade de crédito','Na portabilidade de crédito, o cliente solicita transferência da dívida para outra instituição, que liquida o saldo devedor na instituição original. Compare taxa, prazo, CET, saldo e valor total; não aceite alongamento disfarçado como economia.'],
+['3. Portabilidade previdenciária','Em PGBL/VGBL, a transferência de reservas observa requisitos legais e regulamentares, inclusive espécie do plano e regime tributário. A operação não deve ser tratada como saque quando realizada nos termos próprios.'],
+['4. Portabilidade de salário e cadastro','Portabilidade salarial transfere valores creditados para conta indicada pelo beneficiário conforme regras do BCB. Não confunda com transferência de conta de depósitos, portabilidade de crédito ou transferência de investimentos.'],
+['5. Direitos e cuidados','A instituição deve informar condições, prazos, custos e canais de solicitação. Confirme identidade e autenticidade do pedido, proteja dados e evite obstáculos indevidos ou oferta condicionada.']
+]],
+[/^Resolução CMN nº 4\.966/i,[
+['1. Objeto e alcance','A Resolução CMN nº 4.966/2021 estabelece conceitos e critérios contábeis para instrumentos financeiros e relações de proteção (hedge) aplicáveis às instituições financeiras e demais instituições autorizadas pelo Banco Central. Não é norma geral de concessão de crédito ao consumidor.'],
+['2. Classificação e mensuração','A classificação dos ativos financeiros considera modelo de negócios e características dos fluxos de caixa contratuais. Categorias de mensuração e critérios de reconhecimento afetam resultado, patrimônio e divulgação. Não confunda classificação contábil com classificação comercial de produto.'],
+['3. Perdas esperadas','O modelo de perda esperada exige reconhecer provisão para perdas de crédito considerando informações históricas, atuais e prospectivas. A abordagem substitui a lógica puramente incorrida da norma anterior, observadas regras de estágio e mensuração.'],
+['4. Estágios de risco','Em linhas gerais, aumento significativo do risco de crédito desde o reconhecimento inicial conduz ao reconhecimento de perdas esperadas para a vida toda; ativos sem aumento significativo permanecem com horizonte de 12 meses; ativos com problema de recuperação exigem tratamento específico.'],
+['5. Atualizações e transição','A resolução recebeu alterações posteriores, inclusive a Resolução CMN nº 5.346/2026. Para prova, utilize o texto consolidado e observe datas de vigência e regras de transição de cada dispositivo; não extrapole prazo de uma alteração para todo o normativo.']
+]],
 const m05Specific = /conhecimentos bancários|securitários/i.test(subject) ? (m05TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
 const m04TopicDeepening = [
 [/^Ética e moral: conceitos/i,[
