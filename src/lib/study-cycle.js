@@ -65,18 +65,20 @@ export function buildStudyCycle({
   progress = [],
   reviewState = {},
   now = Date.now(),
+  windowDays = 180,
   cursor = 0,
   previewLimit = 6,
 }) {
   const validTopics = topics.filter((topic) => !HEADING_PATTERN.test(topic.title || ''));
   const questionTopicById = new Map(questions.map((question) => [question.id, question.topic_id]));
   attempts = dedupePerformanceAttempts(attempts);
+  const cutoff = now - Math.max(1, Number(windowDays) || 180) * DAY_MS;
   const performanceByTopic = new Map();
 
   for (const attempt of attempts) {
     if (!hasSelectedOption(attempt)) continue;
     const timestamp = Date.parse(attempt.attempted_at || '');
-    if (!Number.isFinite(timestamp) || timestamp > now) continue;
+    if (!Number.isFinite(timestamp) || timestamp < cutoff || timestamp > now) continue;
     const topicId = attempt.topic_id || questionTopicById.get(attempt.question_id);
     if (!topicId) continue;
     const row = performanceByTopic.get(topicId) || { total: 0, correct: 0, lastAttemptAt: null };
