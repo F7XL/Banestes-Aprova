@@ -283,3 +283,56 @@ test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () =
   assert.match(text, /não confunda prazo de análise com prazo de pagamento/i);
   assert.ok(lesson.sourceUrl?.includes('gov.br/susep'));
 });
+
+test('Revisão aprofundada: Matemática Financeira preserva fórmulas e distinções de regime', () => {
+  const rates = getLesson('Matemática Financeira', {
+    title: 'Taxas: nominal, efetiva, proporcional, equivalente e real',
+  });
+  const ratesText = rates.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(ratesText, /\(1\+i_nominal\)=\(1\+i_real\)\(1\+inflação\)/);
+  assert.match(ratesText, /taxas proporcionais/);
+  assert.match(ratesText, /taxas equivalentes/);
+
+  const discount = getLesson('Matemática Financeira', {
+    title: 'Capitalização e desconto simples e composto',
+  });
+  const discountText = discount.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(discountText, /desconto racional/i);
+  assert.match(discountText, /desconto comercial/i);
+  assert.match(discountText, /A=N\/\(1\+i\)\^n/);
+});
+
+test('Revisão aprofundada: Probabilidade e Estatística distingue população, amostra e eventos', () => {
+  const dispersion = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação',
+  });
+  const dispersionText = dispersion.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(dispersionText, /σ²=Σ\(x−μ\)²\/N/);
+  assert.match(dispersionText, /s²=Σ\(x−x̄\)²\/\(n−1\)/);
+  assert.match(dispersionText, /CV=/);
+
+  const conditional = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Probabilidade condicional e independência de eventos',
+  });
+  const conditionalText = conditional.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(conditionalText, /P\(A\|B\)=P\(A∩B\)\/P\(B\)/);
+  assert.match(conditionalText, /mutuamente exclusivos/);
+});
+
+test('Revisão aprofundada: Vendas e Atendimento cobre CRM, negociação e pós-venda', () => {
+  const crm = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Gestão do relacionamento com clientes (CRM)',
+  });
+  const crmText = crm.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(crmText, /histórico de atendimento/i);
+  assert.match(crmText, /churn/i);
+  assert.match(crmText, /dados.*corretos, atualizados/i);
+
+  const negotiation = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Negociação: conceitos, etapas, estratégias e técnicas',
+  });
+  const negotiationText = negotiation.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(negotiationText, /BATNA/i);
+  assert.match(negotiationText, /interesses/i);
+  assert.match(negotiationText, /formalize condições/i);
+});
