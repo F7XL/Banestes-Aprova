@@ -597,9 +597,84 @@ const m03TopicDeepening = [
 ]]
 ];
 const m03Specific = /atualidades do mercado financeiro/i.test(subject) ? (m03TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
+const m04TopicDeepening = [
+[/^Ética e moral: conceitos/i,[
+['4. Juízo ético e decisão','Analise fatos, pessoas afetadas, deveres, direitos, consequências e regras aplicáveis. Uma decisão legal pode ainda ser inadequada se explorar vulnerabilidade, ocultar informação ou favorecer interesse privado.'],
+['5. Princípios em tensão','Dilemas podem envolver sigilo, transparência, lealdade, imparcialidade e interesse público. Resolva a tensão pela finalidade legítima, proporcionalidade, norma aplicável e orientação institucional, sem escolher arbitrariamente um princípio.'],
+['6. Ética individual e cultura','Conduta ética depende de decisões individuais e de ambiente organizacional: liderança pelo exemplo, regras claras, treinamento, controles e proteção a quem reporta irregularidades.'],
+['7. Aplicação prática','Diante de vantagem pessoal, pressão comercial ou informação confidencial, identifique o risco de conflito, interrompa a conduta inadequada, procure orientação e registre o encaminhamento.']
+]],
+[/^Ética no serviço público e nas instituições financeiras/i,[
+['4. Princípios constitucionais','A administração pública observa legalidade, impessoalidade, moralidade, publicidade e eficiência. Publicidade não elimina sigilo legal; eficiência não autoriza descumprir direitos ou controles.'],
+['5. Deveres no atendimento','Atue com urbanidade, imparcialidade, zelo, diligência e respeito. Não use cargo, acesso a sistemas ou informação privilegiada para benefício próprio ou de terceiros.'],
+['6. Sigilo e transparência','Informações de clientes, operações e dados pessoais devem ser acessadas e compartilhadas apenas por necessidade e base legítima. Transparência institucional convive com sigilo bancário, proteção de dados e segurança.'],
+['7. Responsabilização','Desvio de conduta pode gerar consequências disciplinares, civis, administrativas e penais, conforme o fato e a legislação. Reporte deve ocorrer por canal apropriado e com preservação de evidências.']
+]],
+[/^Integridade, transparência, responsabilidade e conflitos/i,[
+['4. Conflito real, potencial e aparente','Real ocorre quando o interesse privado já interfere na decisão; potencial pode interferir futuramente; aparente compromete a confiança pela percepção razoável de parcialidade. Os três exigem avaliação e, quando cabível, declaração.'],
+['5. Presentes e hospitalidades','Avalie valor, frequência, finalidade, momento, origem e expectativa de contrapartida. Recuse ou declare ofertas que possam influenciar decisões, gerar obrigação ou comprometer a independência. Siga limites e procedimentos internos.'],
+['6. Informação privilegiada','Não utilize informação não pública obtida no trabalho para negociar, orientar terceiros ou obter vantagem. Restrinja acesso, preserve registros e observe barreiras de informação e regras internas.'],
+['7. Tratamento do conflito','Declare a situação, procure orientação, afaste-se da decisão quando necessário e documente medidas mitigadoras. Não tente resolver conflito apenas com promessa de imparcialidade.']
+]],
+[/^Governança corporativa/i,[
+['4. Conselho e diretoria','Conselho de administração orienta estratégia e supervisiona a gestão; diretoria executa decisões e administra operações. Comitês apoiam matérias específicas, sem eliminar a responsabilidade dos órgãos competentes.'],
+['5. Fiscalização e asseguração','Conselho fiscal, auditoria interna e auditoria independente têm papéis distintos. Auditoria interna avalia processos e controles; auditoria independente emite opinião sobre demonstrações financeiras dentro do escopo contratado.'],
+['6. Três linhas','Gestão operacional identifica e administra riscos; funções de risco e compliance apoiam, monitoram e desafiam; auditoria interna fornece avaliação independente. A governança supervisiona a eficácia do conjunto.'],
+['7. Transparência e prestação de contas','Divulgue informações relevantes, consistentes e tempestivas, respeitando sigilos e regras de mercado. Accountability exige explicar decisões, assumir consequências e corrigir falhas.']
+]],
+[/^Compliance: conceito/i,[
+['4. Ciclo de gestão de riscos','Identifique eventos, avalie probabilidade e impacto, priorize, defina resposta, estabeleça controles e monitore indicadores. Risco residual permanece após controles e deve ser aceito por autoridade competente.'],
+['5. Controles internos','Preventivos evitam ocorrência; detectivos identificam desvios; corretivos tratam causa e consequência. Segregação de funções, alçadas, conciliação, dupla checagem e trilhas de auditoria reduzem erros e fraude.'],
+['6. Canal de denúncia e investigação','Canais devem ser acessíveis, confidenciais e protegidos contra retaliação. Investigações precisam de independência, imparcialidade, preservação de evidências, contraditório quando cabível e documentação.'],
+['7. Programa de integridade','Inclui apoio da alta administração, avaliação de riscos, código, treinamento, diligência de terceiros, controles, canal, investigação, remediação e melhoria contínua. Efetividade depende de aplicação e monitoramento, não apenas de documento.']
+]],
+[/^Prevenção e combate à corrupção/i,[
+['4. Lei Anticorrupção','A Lei 12.846/2013 prevê responsabilização objetiva administrativa e civil da pessoa jurídica por atos lesivos contra a administração pública nacional ou estrangeira. A responsabilização da pessoa jurídica não exige comprovar culpa nos termos legais.'],
+['5. Lavagem de dinheiro','Colocação insere recursos ilícitos no sistema; ocultação dificulta rastreamento; integração procura conferir aparência lícita. As etapas são modelo explicativo e podem se sobrepor ou ocorrer de formas distintas.'],
+['6. Deveres de prevenção','Conheça cliente e beneficiário final, mantenha cadastro, monitore operações, avalie sinais de alerta e comunique operações suspeitas ao Coaf conforme regras. Comunicação não equivale a acusação nem deve ser revelada ao cliente.'],
+['7. Fraude e resposta','Fraude pode envolver falsidade, desvio, manipulação ou engenharia social. Preserve registros, interrompa risco quando autorizado, reporte por canal interno e não conduza investigação informal que comprometa evidências.']
+]],
+[/^Proteção de dados pessoais e privacidade/i,[
+['4. Agentes de tratamento','Controlador decide finalidades e meios; operador trata dados em nome do controlador; encarregado atua como canal entre controlador, titulares e ANPD. A classificação depende das decisões efetivamente tomadas, não apenas do nome contratual.'],
+['5. Bases legais e dados sensíveis','Cada tratamento precisa de base legal adequada. Dados sensíveis têm hipóteses próprias no art. 11; consentimento não é a única base possível e não deve ser presumido. Proteção do crédito e obrigação legal têm requisitos específicos.'],
+['6. Direitos e decisões automatizadas','Titular pode exercer direitos como confirmação, acesso, correção e eliminação nos limites legais. O art. 20 prevê direito de solicitar revisão de decisões tomadas unicamente com base em tratamento automatizado que afetem interesses.'],
+['7. Segurança e incidentes','Aplique controle de acesso, minimização, criptografia quando cabível, retenção limitada e resposta a incidentes. Compartilhamento deve ter finalidade e base legal; acesso por curiosidade é inadequado.']
+]],
+[/^ESG: conceitos/i,[
+['4. Materialidade','Materialidade identifica temas ESG relevantes para impactos da organização e para riscos e oportunidades que afetam seu desempenho. A avaliação deve considerar contexto, partes interessadas, cadeia de valor e horizonte temporal.'],
+['5. Métricas e metas','Indicadores devem ter definição, linha de base, escopo, periodicidade e evidência. Metas precisam ser mensuráveis e acompanhadas; compromissos vagos não comprovam desempenho.'],
+['6. Greenwashing','Evite alegações ambientais ou sociais sem evidência, comparações enganosas, omissão de impactos negativos e uso de selo sem critério verificável. Comunicação deve refletir práticas e resultados reais.'],
+['7. Governança ESG','Responsabilidades, supervisão, controles, remuneração, auditoria e transparência integram ESG à gestão. A dimensão de governança sustenta a credibilidade das ações ambientais e sociais.']
+]],
+[/^Sustentabilidade e responsabilidade socioambiental/i,[
+['4. Externalidades e impactos','Externalidade ocorre quando atividade gera custo ou benefício a terceiros não refletido integralmente no preço. Poluição, uso de recursos e impactos comunitários podem gerar riscos jurídicos, reputacionais e financeiros.'],
+['5. Risco climático','Risco físico decorre de eventos agudos ou mudanças crônicas do clima; risco de transição decorre de políticas, tecnologia, mercado e preferências na passagem para economia de baixo carbono.'],
+['6. Responsabilidade na cadeia','A organização deve avaliar fornecedores, direitos humanos, condições de trabalho, impactos ambientais e mecanismos de reparação. Diligência deve ser proporcional ao risco e acompanhada de evidências.'],
+['7. Economia circular','Reduzir, reutilizar, reparar e reciclar diminui desperdício e pressão sobre recursos. Indicadores de consumo, resíduos e emissões ajudam a medir evolução, mas precisam de limites e metodologia claros.']
+]],
+[/^ESG aplicado ao setor financeiro/i,[
+['4. Risco socioambiental e climático','Carteiras de crédito e investimento podem estar expostas a riscos físicos, de transição, trabalhistas, ambientais e de governança dos clientes. Avalie concentração, garantias, localização e horizonte de exposição.'],
+['5. Crédito e investimento responsável','Critérios ESG podem integrar análise de contraparte, projeto, garantias e monitoramento. Não substituem capacidade de pagamento, análise financeira, suitability ou diligência regulatória.'],
+['6. Produtos sustentáveis','Rótulos verdes, sociais ou sustentáveis devem ter critérios, uso de recursos, metas e prestação de contas claros. Verifique risco de greenwashing e diferença entre intenção, compromisso e resultado medido.'],
+['7. Governança e regulação','Políticas, limites, responsabilidades, dados, cenários e controles integram riscos socioambientais à governança financeira. A instituição deve documentar decisões e acompanhar exposição ao longo do tempo.']
+]],
+[/^Desenvolvimento sustentável, Agenda 2030/i,[
+['4. Os 17 ODS','Os Objetivos de Desenvolvimento Sustentável abrangem pobreza, fome, saúde, educação, igualdade, água, energia, trabalho, inovação, redução de desigualdades, cidades, consumo, clima, oceanos, ecossistemas, instituições e parcerias.'],
+['5. Interdependência','Os ODS são integrados: avanço em um objetivo pode apoiar ou dificultar outro. Avalie impactos cruzados, grupos afetados, território e horizonte temporal, evitando tratar metas isoladamente.'],
+['6. Papel das organizações','Empresas e instituições financeiras podem contribuir por produtos, crédito, investimento, inclusão, práticas de trabalho e gestão de impactos. Relacione iniciativas a metas e indicadores verificáveis.'],
+['7. Agenda 2030 e prestação de contas','A Agenda 2030 estabelece objetivos e metas globais, não uma certificação automática. Relatórios devem explicar contribuição, método, limites, resultados e eventuais impactos adversos.']
+]],
+[/^Guia de Conduta Ética do Banestes/i,[
+['4. Aplicação dos princípios','Probidade, prudência, discrição, sigilo, igualdade de tratamento e zelo devem orientar situações concretas. Exemplo: acesso a cadastro só por necessidade de trabalho; atendimento sem favorecimento; uso de recursos institucionais para finalidade autorizada.'],
+['5. Conflitos e relações','Declare interesses pessoais que possam afetar decisões, evite nepotismo/favoritismo e observe incompatibilidades de atividades. Trate clientes, fornecedores, concorrentes e agentes públicos com respeito e imparcialidade.'],
+['6. Sigilo e meios digitais','Proteja informações de clientes, empregados e instituição em e-mail, internet, intranet e redes sociais. Não publique, encaminhe ou consulte dados sem autorização e finalidade funcional.'],
+['7. Orientação e denúncia','Em dúvida, procure orientação pelos canais institucionais e registre fatos com objetividade. O Banestes divulga canais para acionar o Conselho de Conduta Ética; reporte não autoriza retaliação ou exposição indevida de envolvidos.']
+]]
+];
+const m04Specific = /ética, compliance/i.test(subject) ? (m04TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
 const attachVideo=lesson=>{
 const sections=lesson.sections||[];
-const deepening=m01Specific||m03Specific||(subjectDeepening&&sections.length<12?subjectDeepening:[]);
+const deepening=m01Specific||m03Specific||m04Specific||(subjectDeepening&&sections.length<12?subjectDeepening:[]);
 return {...lesson,sections:[...sections,...deepening],...(selectedVideo?{videoUrl:selectedVideo.url,videoLabel:selectedVideo.label,videoDescription:selectedVideo.description}:{})};
 };
 topicGuides.push(
