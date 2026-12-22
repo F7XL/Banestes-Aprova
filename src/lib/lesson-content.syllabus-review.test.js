@@ -544,6 +544,25 @@ test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
   assert.match(profile, /integrantes do sistema de distribuição e consultores abrangidos pela norma/);
 });
 
+test('uses verified videos for interest and broader financial-math applications', () => {
+  const interest = getLesson('Matemática Financeira', {
+    title: 'Juros simples e compostos',
+  });
+  assert.equal(interest.videoUrl, 'https://www.youtube.com/watch?v=Qs5XLKqRC0Y');
+  assert.match(interest.videoDescription, /capitalização simples e composta/i);
+
+  const credit = getLesson('Matemática Financeira', {
+    title: 'Cálculo financeiro aplicado a crédito e investimentos',
+  });
+  assert.equal(credit.videoUrl, 'https://www.youtube.com/watch?v=iXyWWqCMHE4');
+  assert.match(credit.videoDescription, /37 questões de Matemática Financeira/i);
+
+  const banking = getLesson('Matemática Financeira', {
+    title: 'Matemática financeira aplicada ao mercado financeiro e bancário',
+  });
+  assert.equal(banking.videoUrl, 'https://www.youtube.com/watch?v=iXyWWqCMHE4');
+});
+
 test('uses the CVM Educacional video for capital-market structure', () => {
   const currentAffairs = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
