@@ -36,8 +36,8 @@ const cases = [
   {
     subject: 'Matemática Financeira',
     title: 'Cálculo financeiro aplicado a crédito e investimentos',
-    url: 'https://eaulas.usp.br/portal/home.action/video?idItem=14040',
-    label: 'USP: análise de investimentos — VPL e TIR',
+    url: 'https://www.youtube.com/watch?v=KpQd0dsn-SM',
+    label: 'Nead Unicentro: análise de investimentos — VPL e TIR',
   },
   {
     subject: 'Vendas, Negociação e Atendimento',
