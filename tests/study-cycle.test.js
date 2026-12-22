@@ -128,3 +128,10 @@ test('rotates local questions that do not have explicit ids using their stable b
   const attempts = [{ topic_id: 'g1', question_id: '0', attempted_at: '2026-12-13T12:00:00.000Z' }];
   assert.deepEqual(selectReviewQuestions(bank, attempts, 'g1', 2).map((item) => item.text), ['B', 'A']);
 });
+
+test('counts an identical local and persisted answer once in topic performance', () => {
+  const attempt = { user_id: 'student-1', topic_id: 'g1', question_id: 'q1', selected_option: 'A', is_correct: false, attempted_at: '2026-12-13T10:00:00.000Z' };
+  const result = buildStudyCycle({ topics, subjects, questions, attempts: [attempt, { ...attempt, source: 'review-offline' }], now });
+  assert.equal(result.performanceByTopic.g1.total, 1);
+  assert.equal(result.performanceByTopic.g1.accuracy, 0);
+});
