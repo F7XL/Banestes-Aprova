@@ -4,14 +4,13 @@ import { readFileSync } from 'node:fs';
 
 const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
 
-test('renders the topic diagnostic quiz before the lesson theory', () => {
-  const diagnosticIndex = app.indexOf('<div className="lesson-quiz">');
-  const theoryIndex = app.indexOf('<div className="lesson-kicker">MATERIAL DE ESTUDO');
-  assert.ok(diagnosticIndex >= 0);
-  assert.ok(theoryIndex > diagnosticIndex);
-  assert.match(app, /Responda sem consultar o material/);
-  assert.match(app, /stage==='diagnostic'&&practiceBlock/);
-  assert.match(app, /setTopicStage\(t\.id,'theory'\)/);
+test('opens topic theory before any practice questions', () => {
+  assert.match(app, /normalizeTopicStudyStage\(topicStages\[t\.id\]\)/);
+  assert.match(app, /stage==='diagnostic'\?'theory'/);
+  assert.match(app, /stage==='theory'&&/);
+  assert.match(app, /Concluir teoria e iniciar questões/);
+  assert.match(app, /Responda às questões para fixar os conceitos estudados/);
+  assert.doesNotMatch(app, /stage==='diagnostic'&&practiceBlock/);
 });
 
 test('keeps diagnostic answers formative and out of scored question attempts', () => {
@@ -26,7 +25,7 @@ test('keeps diagnostic answers formative and out of scored question attempts', (
   assert.ok(diagnosticReturn > diagnosticPersist);
   assert.ok(attemptRows > diagnosticReturn);
   assert.match(app, /source:'diagnostic'/);
-  assert.match(app, /não reduz sua pontuação de desempenho/);
+  assert.match(app, /normalizeTopicStudyStage/);
 });
 
 test('provides a verticalized edital tracker with topic status and question accuracy', () => {
@@ -44,11 +43,10 @@ test('runs adaptive practice and a distinct verification stage after theory', ()
   assert.match(app, /setTopicStage\(t\.id,'complete'\)/);
 });
 
-test('does not strand topics when the diagnostic leaves no practice questions', () => {
+test('does not strand topics when no practice questions are available', () => {
   assert.match(app, /quizParts\.practice\.length\?'practice':'complete'/);
   assert.match(app, /!activeQuiz\.length&&\(stage==='practice'\|\|stage==='verification'\)/);
-  assert.match(app, /O diagnóstico já utilizou as questões disponíveis/);
-  assert.match(app, /stage==='diagnostic'&&!activeQuiz\.length/);
+  assert.match(app, /Não há questões de fixação disponíveis neste tópico/);
 });
 
 test('starts a review assessment instead of allowing a manual completion marker', () => {
