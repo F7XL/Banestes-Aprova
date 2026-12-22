@@ -544,6 +544,20 @@ test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
   assert.match(profile, /integrantes do sistema de distribuição e consultores abrangidos pela norma/);
 });
 
+test('uses verified Sebrae videos for relationship marketing and post-sale', () => {
+  const relationship = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Comunicação interpessoal, relacionamento e técnicas de atendimento presencial e digital',
+  });
+  assert.equal(relationship.videoUrl, 'https://www.youtube.com/watch?v=EXc0s5vkGiY');
+  assert.match(relationship.videoDescription, /relacionamento com clientes após a venda/i);
+
+  const postSale = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Técnicas de vendas e pós-venda',
+  });
+  assert.equal(postSale.videoUrl, 'https://www.youtube.com/watch?v=dHQcRNEacvg');
+  assert.match(postSale.videoDescription, /manter contato após a venda/i);
+});
+
 test('uses a dedicated Sebrae video for client prospecting', () => {
   const lesson = getLesson('Vendas, Negociação e Atendimento', {
     title: 'Prospecção, fidelização e retenção de clientes',
