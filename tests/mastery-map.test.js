@@ -138,3 +138,14 @@ test('distinguishes started practice from enough evidence to evaluate a topic', 
   assert.equal(result.evaluatedTopics, 0);
   assert.equal(result.counts.insufficient, 4);
 });
+
+test('counts identical local and persisted answers once in the mastery map', () => {
+  const attempt = { user_id: 'student-1', question_id: 'q0', topic_id: 't1', selected_option: 'A', is_correct: false, attempted_at: '2026-12-19T10:00:00.000Z' };
+  const result = buildMasteryMap({
+    topics, subjects, questions,
+    attempts: [attempt, { ...attempt, source: 'review-offline' }],
+    now,
+  });
+  assert.equal(result.topics.find((topic) => topic.topicId === 't1').total, 1);
+  assert.equal(result.topics.find((topic) => topic.topicId === 't1').errors, 1);
+});
