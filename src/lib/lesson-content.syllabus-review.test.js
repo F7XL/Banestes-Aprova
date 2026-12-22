@@ -349,3 +349,17 @@ test('Auditoria de videoaulas: os 110 tópicos não apontam para páginas instit
   }
   assert.deepEqual(invalid, [], `Videoaulas apontam para páginas que não são vídeo: ${JSON.stringify(invalid)}`);
 });
+
+test('Revisão normativa: PGBL e VGBL refletem a Lei 14.803/2024', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Previdência complementar aberta',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(text, /Lei nº 14\.803\/2024/);
+  assert.match(text, /até o momento da obtenção do benefício ou da requisição do primeiro resgate/i);
+  assert.match(text, /irretratável/i);
+  assert.match(text, /PGBL para PGBL; VGBL para VGBL/i);
+  assert.match(text, /IR incide sobre o valor total recebido/i);
+  assert.match(text, /IR incide.*rendimentos/i);
+  assert.ok(lesson.sourceUrl?.includes('lei/l14803.htm'));
+});
