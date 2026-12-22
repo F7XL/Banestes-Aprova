@@ -365,30 +365,6 @@ test('Auditoria de videoaulas: os 110 tópicos apontam para URLs diretas de víd
     }
   }
   assert.deepEqual(invalid, [], `Links não são URLs diretas de vídeo/aula: ${JSON.stringify(invalid)}`);
-
-  const prospecting = getLesson('Vendas, Negociação e Atendimento', {
-    title: 'Prospecção, fidelização e retenção de clientes',
-  });
-  assert.equal(prospecting.videoUrl, 'https://www.youtube.com/watch?v=5dksF6_IPE8');
-  assert.match(prospecting.videoDescription, /prospecção ativa/i);
-
-  const trends = getLesson('Atualidades do Mercado Financeiro', {
-    title: 'Atualidades e tendências do mercado financeiro brasileiro',
-  });
-  assert.equal(trends.videoUrl, 'https://www.youtube.com/watch?v=RBLuoS2sJ_c');
-  assert.match(trends.videoDescription, /Febraban Tech 2026/i);
-
-  const crm = getLesson('Vendas, Negociação e Atendimento', {
-    title: 'Gestão do relacionamento com clientes (CRM)',
-  });
-  assert.equal(crm.videoUrl, 'https://www.youtube.com/watch?v=_txKUpOuBqw');
-  assert.match(crm.videoDescription, /conceito de CRM/i);
-
-  const suitability = getLesson('Vendas, Negociação e Atendimento', {
-    title: 'Produtos e serviços bancários: características, benefícios e adequação ao perfil',
-  });
-  assert.equal(suitability.videoUrl, 'https://www.youtube.com/watch?v=KqpRcof4WBk');
-  assert.match(suitability.videoDescription, /suitability/i);
 });
 
 test('Revisão normativa: PGBL e VGBL refletem a Lei 14.803/2024', () => {
@@ -504,3 +480,72 @@ test('Peso 2 — Matemática Financeira: fórmulas compostas e sistemas de amort
   const series = getLesson('Matemática Financeira', {title:'Séries de pagamentos (anuidades) e sistemas de amortização'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(series, /SAC/);
   assert.match(series, /Price/);
+});
+
+test('Peso 2 — exemplos resolvidos de Matemática Financeira e Estatística', () => {
+  const compound = getLesson('Matemática Financeira', {title:'Juros simples e compostos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(compound, /R\$ 1\.061,21/);
+  const real = getLesson('Matemática Financeira', {title:'Taxas: nominal, efetiva, proporcional, equivalente e real'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(real, /5,77%/);
+  const amortization = getLesson('Matemática Financeira', {title:'Séries de pagamentos (anuidades) e sistemas de amortização'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(amortization, /R\$ 412, R\$ 408 e R\$ 404/);
+  const central = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de tendência central: média, mediana e moda'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(central, /média é 5, a mediana é 4 e a moda é 4/);
+  const variance = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(variance, /σ²=.*8\/3/);
+  assert.match(variance, /s²=.*4/);
+  const bayes = getLesson('Noções de Probabilidade e Estatística', {title:'Probabilidade condicional e independência de eventos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(bayes, /15,4%/);
+});
+
+test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
+  const pld = getLesson('Conhecimentos Bancários/Securitários', {title:'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(pld, /Circular BCB nº 3\.978\/2020/);
+  assert.match(pld, /Lei nº 13\.810\/2019/);
+  assert.match(pld, /não é denúncia nem prova de crime/);
+  const pldHeadings = getLesson('Conhecimentos Bancários/Securitários', {title:'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF'}).sections.map(([heading]) => heading).filter(heading => /^\d+\./.test(heading));
+  assert.equal(new Set(pldHeadings).size, pldHeadings.length, 'Numeração de seções PLD/FT duplicada');
+  const insurance = getLesson('Conhecimentos Bancários/Securitários', {title:'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(insurance, /art\. 86 da Lei nº 15\.040\/2024/);
+  assert.match(insurance, /no máximo duas vezes/);
+  const security = getLesson('Informática e Comportamentos Digitais', {title:'Segurança da informação: senhas, autenticação, vírus, malware, phishing, engenharia social, privacidade e boas práticas corporativas'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(security, /hash permite verificar integridade, mas não prova sozinho autoria/);
+  assert.match(security, /preservar evidências/);
+  const negotiation = getLesson('Vendas, Negociação e Atendimento', {title:'Negociação: conceitos, etapas, estratégias e técnicas'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(negotiation, /BATNA/);
+  assert.match(negotiation, /ZOPA/);
+  const profile = getLesson('Vendas, Negociação e Atendimento', {title:'Perfil, necessidades e comportamento do consumidor de produtos financeiros'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(profile, /participantes abrangidos pela norma/);
+});
+
+test('uses a dedicated Sebrae video for client prospecting', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Prospecção, fidelização e retenção de clientes',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=5dksF6_IPE8');
+  assert.match(lesson.videoDescription, /prospecção ativa/i);
+});
+
+test('uses the Febraban Tech 2026 video for current financial trends', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Atualidades e tendências do mercado financeiro brasileiro',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=RBLuoS2sJ_c');
+  assert.match(lesson.videoDescription, /Febraban Tech 2026/i);
+});
+
+test('uses a dedicated CRM lesson video', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Gestão do relacionamento com clientes (CRM)',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=_txKUpOuBqw');
+  assert.match(lesson.videoDescription, /conceito de CRM/i);
+});
+
+test('uses an ANBIMA video for suitability of banking products', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Produtos e serviços bancários: características, benefícios e adequação ao perfil',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=KqpRcof4WBk');
+  assert.match(lesson.videoDescription, /suitability/i);
+});
