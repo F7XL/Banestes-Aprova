@@ -185,9 +185,10 @@ test('Revisão normativa: a Resolução CMN 4.966 considera a alteração de 202
   });
   const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
   assert.match(text, /Resolução CMN nº 5\.346\/2026/);
-  assert.match(text, /31\/12\/2027/);
-  assert.match(text, /30\/06\/2027/);
-  assert.match(text, /1º\/01\/2028/);
+  assert.match(text, /1º\/01\/2027/);
+  assert.match(text, /instrumentos financeiros reestruturados/i);
+  assert.match(text, /taxa efetiva originalmente contratada/i);
+  assert.doesNotMatch(text, /Capítulo V foi postergada para 1º\/01\/2028/i);
 });
 
 test('Revisão aprofundada: Google Workspace cobre os nove aplicativos do edital', () => {
