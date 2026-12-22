@@ -145,6 +145,7 @@ test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', (
       assert.ok(lesson.sections.every(section => Array.isArray(section) && section.length === 2 && section[0] && section[1]), `Seção malformada: ${subject} — ${title}`);
       assert.ok(lesson.example, `Exemplo ausente: ${subject} — ${title}`);
       assert.ok(lesson.videoUrl, `Videoaula ausente: ${subject} — ${title}`);
+      assert.ok(!lesson.videoUrl.includes('youtube.com/results?search_query='), `Videoaula genérica de busca: ${subject} — ${title}`);
       checked++;
     }
   }
