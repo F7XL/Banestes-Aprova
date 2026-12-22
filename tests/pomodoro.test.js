@@ -98,6 +98,46 @@ test('selects only unfinished local Pomodoro sessions for retry', async () => {
   assert.deepEqual(getPendingPomodoroSessions([pending, synced, invalid]), [pending]);
 });
 
+test('adds an offline focus block to live study metrics and replaces it after sync', async () => {
+  const { mergeStudySessionRows } = await import('../src/lib/pomodoro.js');
+  const pending = {
+    id: 'local-focus-1',
+    session_type: 'study',
+    started_at: '2026-12-22T10:00:00.000Z',
+    duration_seconds: 1500,
+    local_pending: true,
+  };
+  const withPending = mergeStudySessionRows([], pending);
+  assert.equal(withPending.length, 1);
+  assert.equal(withPending[0].local_pending, true);
+
+  const persisted = {
+    id: 'remote-focus-1',
+    client_session_id: 'local-focus-1',
+    session_type: 'study',
+    started_at: pending.started_at,
+    duration_seconds: 1500,
+  };
+  const withPersisted = mergeStudySessionRows(withPending, persisted);
+  assert.equal(withPersisted.length, 1);
+  assert.equal(withPersisted[0].id, 'remote-focus-1');
+  assert.equal(withPersisted[0].local_pending, undefined);
+});
+
+test('does not duplicate a focus session when its sync callback is repeated', async () => {
+  const { mergeStudySessionRows } = await import('../src/lib/pomodoro.js');
+  const persisted = {
+    id: 'remote-focus-1',
+    client_session_id: 'local-focus-1',
+    session_type: 'study',
+    duration_seconds: 1500,
+  };
+  const once = mergeStudySessionRows([], persisted);
+  const twice = mergeStudySessionRows(once, persisted);
+  assert.equal(twice.length, 1);
+  assert.equal(twice[0].id, 'remote-focus-1');
+});
+
 test('recovers valid Pomodoro timestamps and migrates older entries without start times', async () => {
   const { getPomodoroSessionTimes } = await import('../src/lib/pomodoro.js');
   assert.deepEqual(getPomodoroSessionTimes({ startedAt: '2026-12-14T12:00:00.000Z', endedAt: '2026-12-14T12:25:00.000Z' }), {
