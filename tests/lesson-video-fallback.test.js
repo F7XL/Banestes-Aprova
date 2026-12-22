@@ -6,8 +6,8 @@ const cases = [
   {
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Atualidades e tendências do mercado financeiro brasileiro",
-    "url": "https://www.youtube.com/watch?v=iW2A_l4PbEY",
-    "label": "B3: mercado de capitais e ofertas públicas — aula complementar"
+    "url": "https://www.youtube.com/watch?v=RBLuoS2sJ_c",
+    "label": "Febraban Tech 2026: tecnologias emergentes e futuro do setor bancário"
   },
   {
     "subject": "Atualidades do Mercado Financeiro",
@@ -108,8 +108,8 @@ const cases = [
   {
     "subject": "Vendas, Negociação e Atendimento",
     "title": "Produtos e serviços bancários: características, benefícios e adequação ao perfil",
-    "url": "https://www.youtube.com/watch?v=NSHPVPk7xcE",
-    "label": "VAR Financeiro: produtos e serviços bancários — conceitos e categorias"
+    "url": "https://www.youtube.com/watch?v=KqpRcof4WBk",
+    "label": "ANBIMA Summit: oferta de produtos e suitability"
   },
   {
     "subject": "Atualidades do Mercado Financeiro",
