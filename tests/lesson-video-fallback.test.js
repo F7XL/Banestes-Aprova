@@ -119,6 +119,6 @@ for (const item of cases) {
     assert.equal(lesson.videoUrl, item.url);
     assert.equal(lesson.videoLabel, item.label);
     assert.ok(lesson.videoDescription?.trim());
-    assert.doesNotMatch(lesson.videoUrl, /youtube\\.com\\/results\\?search_query=/);
+    assert.ok(!lesson.videoUrl.includes('youtube.com/results?search_query='));
   });
 }
