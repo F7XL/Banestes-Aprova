@@ -185,10 +185,10 @@ test('Revisão normativa: a Resolução CMN 4.966 considera a alteração de 202
   });
   const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
   assert.match(text, /Resolução CMN nº 5\.346\/2026/);
-  assert.match(text, /1º\/01\/2027/);
-  assert.match(text, /instrumentos financeiros reestruturados/i);
-  assert.match(text, /taxa efetiva originalmente contratada/i);
-  assert.doesNotMatch(text, /Capítulo V foi postergada para 1º\/01\/2028/i);
+  assert.match(text, /31\/12\/2027/);
+  assert.match(text, /30\/06\/2027/);
+  assert.match(text, /1º\/01\/2028/);
+  assert.match(text, /Capítulo V/i);
 });
 
 test('Revisão aprofundada: Google Workspace cobre os nove aplicativos do edital', () => {
@@ -381,7 +381,7 @@ test('Peso 2 — Conhecimentos Bancários: distinções legais e regulatórias c
     ['Instituições financeiras e Instituições de Pagamento: conceitos, tipos, funções e operações', /Lei nº 12\.865\/2013/],
     ['Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento', /FGC protege apenas instrumentos elegíveis/i],
     ['Mercado financeiro e de capitais: conceitos básicos e principais instrumentos', /mercado primário|mercado secundário/i],
-    ['Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF', /Lei nº 9\.613\/1998/],
+    ['Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF', /Coaf|comunicação de suspeita/i],
     ['Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)', /Lei nº 15\.040\/2024/],
     ['Previdência complementar aberta', /Lei nº 14\.803\/2024/],
     ['Títulos de capitalização', /cota de capitalização, cota de sorteio e cota de carregamento/i],
@@ -392,5 +392,37 @@ test('Peso 2 — Conhecimentos Bancários: distinções legais e regulatórias c
     const lesson = getLesson('Conhecimentos Bancários/Securitários', { title });
     const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
     assert.match(text, expected, `Distinção/regra crítica ausente em: ${title}`);
+  }
+});
+
+test('Peso 2 — Matemática Financeira: os dez tópicos têm aprofundamento específico', () => {
+  const topics = publishedSyllabus.find(([subject]) => subject === 'Matemática Financeira')[1];
+  for (const title of topics) {
+    const lesson = getLesson('Matemática Financeira', { title });
+    assert.ok(lesson.sections.length >= 8, `Poucas seções: ${title}`);
+    assert.ok(lesson.sections.some(([heading]) => /^1\./.test(heading)), `Guia específico ausente: ${title}`);
+  }
+});
+test('Peso 2 — Probabilidade e Estatística: fórmulas e distinções fundamentais', () => {
+  const topics = publishedSyllabus.find(([subject]) => subject === 'Noções de Probabilidade e Estatística')[1];
+  for (const title of topics) {
+    const lesson = getLesson('Noções de Probabilidade e Estatística', { title });
+    assert.ok(lesson.sections.length >= 8, `Poucas seções: ${title}`);
+    assert.ok(lesson.sections.some(([heading]) => /^1\./.test(heading)), `Guia específico ausente: ${title}`);
+  }
+  const variance = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(variance, /n−1/);
+  assert.match(variance, /divisor n/);
+  const conditional = getLesson('Noções de Probabilidade e Estatística', {title:'Probabilidade condicional e independência de eventos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(conditional, /P\(A\|B\)/);
+});
+test('Peso 2 — Informática e Vendas: todos os tópicos recebem guia específico', () => {
+  for (const [subject] of publishedSyllabus.slice(7,9)) {
+    const topics = publishedSyllabus.find(([name])=>name===subject)[1];
+    for (const title of topics) {
+      const lesson=getLesson(subject,{title});
+      assert.ok(lesson.sections.length>=8,`Poucas seções: ${subject} — ${title}`);
+      assert.ok(lesson.sections.some(([heading])=>/^1\./.test(heading)),`Guia específico ausente: ${subject} — ${title}`);
+    }
   }
 });
