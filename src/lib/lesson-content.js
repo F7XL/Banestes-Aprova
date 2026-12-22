@@ -667,7 +667,7 @@ const m05TopicDeepening = [
 ['4. Coaf e comunicação','Coaf é unidade de inteligência financeira que recebe, analisa e dissemina informações de inteligência financeira às autoridades competentes. A instituição obrigada comunica operações nos prazos e hipóteses legais/regulatórias, preservando sigilo; não informa o cliente sobre comunicação de suspeita (proibição de tipping off).'],
 ['5. Etapas e distinções','Colocação introduz recursos ilícitos no sistema; ocultação dissimula origem e trilha; integração busca conferir aparência lícita. As etapas são modelo didático, podem se sobrepor e não precisam ocorrer em sequência rígida.']
 ]]
-];
+
 [/^Educação financeira e proteção do consumidor/i,[
 ['1. Educação financeira','Educação financeira desenvolve conhecimentos, atitudes e comportamentos para administrar orçamento, poupar, comparar crédito, planejar objetivos e compreender riscos. Não se resume a oferecer produtos ou recomendar investimentos.'],
 ['2. Crédito responsável e CET','Antes da contratação, compare Custo Efetivo Total, taxa, prazo, tarifas, tributos, seguros e encargos. A parcela cabe no orçamento? Considere renda líquida, despesas essenciais e capacidade de pagamento, não apenas o limite aprovado.'],
@@ -739,6 +739,8 @@ const m05TopicDeepening = [
 ['4. Estágios de risco','Em linhas gerais, aumento significativo do risco de crédito desde o reconhecimento inicial conduz ao reconhecimento de perdas esperadas para a vida toda; ativos sem aumento significativo permanecem com horizonte de 12 meses; ativos com problema de recuperação exigem tratamento específico.'],
 ['5. Atualizações e transição','A resolução recebeu alterações posteriores, inclusive a Resolução CMN nº 5.346/2026. Para prova, utilize o texto consolidado e observe datas de vigência e regras de transição de cada dispositivo; não extrapole prazo de uma alteração para todo o normativo.']
 ]],
+
+];
 const m05Specific = /conhecimentos bancários|securitários/i.test(subject) ? (m05TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
 const m04TopicDeepening = [
 [/^Ética e moral: conceitos/i,[
