@@ -473,6 +473,8 @@ test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
   assert.match(pld, /Circular BCB nº 3\.978\/2020/);
   assert.match(pld, /Lei nº 13\.810\/2019/);
   assert.match(pld, /não é denúncia nem prova de crime/);
+  const pldHeadings = getLesson('Conhecimentos Bancários/Securitários', {title:'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF'}).sections.map(([heading]) => heading).filter(heading => /^\\d+\\./.test(heading));
+  assert.equal(new Set(pldHeadings).size, pldHeadings.length, 'Numeração de seções PLD/FT duplicada');
   const insurance = getLesson('Conhecimentos Bancários/Securitários', {title:'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(insurance, /art\. 86 da Lei nº 15\.040\/2024/);
   assert.match(insurance, /no máximo duas vezes/);
