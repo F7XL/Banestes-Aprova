@@ -6,8 +6,8 @@ const cases = [
   {
     subject: 'Ética, Compliance e ESG',
     title: 'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
-    url: 'https://www.youtube.com/watch?v=bdkDcMixHrU',
-    label: 'Masterclass: Ética, Compliance e ESG — Banestes',
+    url: 'https://www.youtube.com/watch?v=SKMrISMpiok',
+    label: 'Faith, Focus, and Results: Ética, Compliance e ESG no Banestes',
   },
   {
     subject: 'Língua Portuguesa',
