@@ -416,13 +416,8 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
   const breakdown=calculateSubjectBreakdown(mockQuestions,mockAnswers);
   const durationSeconds=Math.max(0,Math.min(EXAM_DURATION_SECONDS,Math.floor((Date.parse(date)-Date.parse(mockStartedAt||date))/1000)));
   const answered=mockQuestions.reduce((count,_,index)=>count+(Number.isInteger(mockAnswers[index])?1:0),0);const result={id:crypto.randomUUID(),date,correct:score.correct,total:score.total,answered,incorrect:answered-score.correct,unanswered:score.total-answered,weighted:score.score,earnedWeight:score.earnedWeight,maxWeight:score.maxWeight,durationSeconds,subjectBreakdown:breakdown,topicBreakdown:calculateTopicBreakdown(mockQuestions,mockAnswers)};const timingResult=finalizeQuestionTimings(mockQuestionTimingRef.current,performance.now(),mockQuestions,mockAnswers);mockQuestionTimingRef.current=timingResult.state;setMockQuestionTimings({...timingResult.state.elapsedMsByIndex});result.questionTimings=timingResult.questionTimings;result.averageSecondsPerQuestion=timingResult.averageSecondsPerQuestion;result.timedQuestionCount=timingResult.timedQuestionCount;
-  const history=[result,...mockHistory].slice(0,20);
-  setMockHistory(history);
-  writeStoredJson(localStorage,'banestes-mock-history-'+session.user.id,history);
   const wrong=buildMockErrorEntries(mockQuestions,mockAnswers,date);
   const errors=[...wrong,...mockErrors].slice(0,200);
-  setMockErrors(errors);
-  writeStoredJson(localStorage,'banestes-mock-errors-'+session.user.id,errors);
   const attempts=buildQuestionAttemptRows(mockQuestions,mockAnswers,session.user.id,date,timingResult.questionTimings);
   let record;
   try{
@@ -439,6 +434,14 @@ setMockHistory(mergedHistory);setMockErrors(readStoredJson(localStorage,'baneste
    return;
   }
   if(activeUserIdRef.current!==session.user.id)return;
+  // Publish the local history and error notebook only after the complete sync
+  // record is safely in the outbox. A storage failure must not leave a
+  // half-finalized exam that can be submitted again as a second result.
+  const history=[result,...mockHistory].slice(0,20);
+  setMockHistory(history);
+  writeStoredJson(localStorage,'banestes-mock-history-'+session.user.id,history);
+  setMockErrors(errors);
+  writeStoredJson(localStorage,'banestes-mock-errors-'+session.user.id,errors);
   const offlinePerformanceRows=attempts.map(row=>({...row,source:'mock-offline'}));
   setPerformanceAttempts(previous=>dedupePerformanceAttempts([...offlinePerformanceRows,...previous],session.user.id).sort((a,b)=>Date.parse(b.attempted_at)-Date.parse(a.attempted_at)).slice(0,1000));
   try{localStorage.removeItem('banestes-mock-draft-'+session.user.id);}catch{}

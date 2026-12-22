@@ -201,3 +201,30 @@ test('persists question timings in session notes and validates them during idemp
   await syncMockExamRecord({ supabase, record });
   assert.equal(supabase.state.attempts.length, 1);
 });
+
+test('detects conflicting duplicate persisted rows instead of silently choosing one', async () => {
+  const supabase = fakeSupabase();
+  const record = makeRecord();
+  supabase.state.attempts.push(
+    { ...record.attempts[0] },
+    { ...record.attempts[0], selected_option: 'B', is_correct: false },
+  );
+  await assert.rejects(
+    syncMockExamRecord({ supabase, record }),
+    /dados diferentes/,
+  );
+  assert.equal(supabase.state.attempts.length, 2);
+});
+
+test('retains the complete result breakdown and timing metadata in the session record', async () => {
+  const record = makeRecord();
+  record.result.topicBreakdown = [{ subject: 'Português', topic: 'Crase', total: 1, answered: 1, correct: 1, incorrect: 0, unanswered: 0, accuracy: 100 }];
+  record.notes.topicBreakdown = record.result.topicBreakdown;
+  const supabase = fakeSupabase();
+  const synced = await syncMockExamRecord({ supabase, record });
+  const notes = JSON.parse(synced.sessionRow.notes);
+  assert.deepEqual(notes.topicBreakdown, record.result.topicBreakdown);
+  assert.deepEqual(notes.questionTimings, record.result.questionTimings);
+  assert.equal(notes.averageSecondsPerQuestion, 18);
+  assert.equal(notes.timedQuestionCount, 1);
+});
