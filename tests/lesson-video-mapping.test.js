@@ -94,6 +94,12 @@ const cases = [
     label: 'Matemática com Gui Marques: sistemas de amortização SAC e Price',
   },
   {
+    subject: 'Matemática Financeira',
+    title: 'Capitalização e desconto simples e composto',
+    url: 'https://www.youtube.com/watch?v=rFdJD00EADc',
+    label: 'Felippe Loureiro: descontos simples e compostos para concursos bancários',
+  },
+  {
     subject: 'Atualidades do Mercado Financeiro',
     title: 'Fintechs, bancos digitais, instituições de pagamento e novos modelos de negócio',
     url: 'https://www.youtube.com/watch?v=-EaPfw3dWi0',
