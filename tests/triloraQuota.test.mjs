@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeTriloraQuota, getTriloraQuotaPercent } from '../src/lib/trilora-quota.js';
+import { normalizeTriloraQuota, getTriloraQuotaPercent, formatTriloraQuotaReset } from '../src/lib/trilora-quota.js';
 
 test('new account starts with five requests available', () => {
   assert.deepEqual(normalizeTriloraQuota({ used: 0, daily_limit: 5 }), {
@@ -24,7 +24,7 @@ test('quota display clamps invalid or over-limit values', () => {
 test('quota reset timestamp is displayed in UTC, matching its label', () => {
   assert.equal(normalizeTriloraQuota({}).timezone, 'UTC');
   assert.equal(
-    (await import('../src/lib/trilora-quota.js')).formatTriloraQuotaReset('2026-12-22T12:00:00.000Z'),
+    formatTriloraQuotaReset('2026-12-22T12:00:00.000Z'),
     new Date('2026-12-22T12:00:00.000Z').toLocaleString('pt-BR', {
       dateStyle: 'short',
       timeStyle: 'short',
