@@ -336,3 +336,16 @@ test('Revisão aprofundada: Vendas e Atendimento cobre CRM, negociação e pós-
   assert.match(negotiationText, /interesses/i);
   assert.match(negotiationText, /formalize condições/i);
 });
+
+test('Auditoria de videoaulas: os 110 tópicos não apontam para páginas institucionais ou documentos', () => {
+  const invalid = [];
+  const nonVideoHosts = /(^|\.)((gov\.br)|(bcb\.gov\.br)|(cvm\.gov\.br)|(banestes\.com\.br)|(ri\.banestes\.com\.br)|(google\.com)|(cert\.br)|(brasil\.un\.org)$/i;
+  for (const [subject, topics] of publishedSyllabus) {
+    for (const title of topics) {
+      const lesson = getLesson(subject, { title });
+      const host = (lesson.videoUrl.match(/^https?:\/\/([^/]+)/i) || [])[1] || '';
+      if (nonVideoHosts.test(host)) invalid.push({ subject, title, url: lesson.videoUrl });
+    }
+  }
+  assert.deepEqual(invalid, [], `Videoaulas apontam para páginas que não são vídeo: ${JSON.stringify(invalid)}`);
+});
