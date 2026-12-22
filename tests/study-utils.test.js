@@ -6,6 +6,7 @@ import {
   calculateWeightedScore,
   buildMockErrorEntries,
   isValidMockDraft,
+  getMockDraftCurrentIndex,
 } from '../src/lib/study-utils.js';
 
 function memoryStorage(initial = {}) {
@@ -66,10 +67,15 @@ test('builds error entries only for answered questions marked incorrect', () => 
   assert.equal(answeredWrong[0].chosenAnswer, 'a');
 });
 
-test('accepts only a 70-question draft with an answer map', () => {
-  assert.equal(isValidMockDraft({ questions: Array(70).fill({}), answers: {} }), true);
+test('accepts a 70-question draft and normalizes its restored position', () => {
+  const questions = Array(70).fill({});
+  assert.equal(isValidMockDraft({ questions, answers: {}, currentIndex: 34 }), true);
+  assert.equal(getMockDraftCurrentIndex({ questions, currentIndex: 34 }), 34);
+  assert.equal(getMockDraftCurrentIndex({ questions, currentIndex: -1 }), 0);
+  assert.equal(getMockDraftCurrentIndex({ questions, currentIndex: 70 }), 0);
+  assert.equal(getMockDraftCurrentIndex({ questions }), 0);
   assert.equal(isValidMockDraft({ questions: [], answers: {} }), false);
-  assert.equal(isValidMockDraft({ questions: Array(70).fill({}), answers: [] }), false);
+  assert.equal(isValidMockDraft({ questions, answers: [] }), false);
 });
 
 test('queues valid offline practice and review attempts belonging to the active user', async () => {

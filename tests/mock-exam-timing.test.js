@@ -55,3 +55,13 @@ test('does not invent an average when no question was observed', () => {
   assert.equal(result.timedQuestionCount, 0);
   assert.equal(result.questionTimings[0].answered, false);
 });
+
+test('does not restart question timers during hidden-tab checkpoints', () => {
+  let state = createQuestionTimingState();
+  state = updateQuestionVisibility(state, 3, true, 100);
+  state = pauseQuestionTimers(state, 500);
+  state = resumeQuestionTimers(state, new Set(), 5000);
+  state = pauseQuestionTimers(state, 9000);
+  assert.deepEqual(state.elapsedMsByIndex, { 3: 400 });
+  assert.deepEqual(state.activeSinceByIndex, {});
+});
