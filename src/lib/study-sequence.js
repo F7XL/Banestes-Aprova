@@ -7,7 +7,7 @@ export function splitTopicQuiz(questions) {
   // or, when possible, a separate verification round.
   if (items.length === 1) return { diagnostic: [], practice: items, verification: [] };
 
-  const practiceCount = Math.ceil(items.length * 0.7);
+  const practiceCount = Math.min(items.length - 1, Math.ceil(items.length * 0.7));
   return {
     diagnostic: [],
     practice: items.slice(0, practiceCount),
