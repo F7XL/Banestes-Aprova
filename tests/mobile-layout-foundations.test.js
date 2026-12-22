@@ -21,5 +21,6 @@ test('mobile sidebar remains scrollable on short screens and respects safe areas
 test('sidebar and mock-exam question controls meet minimum mobile touch target sizing', () => {
   const css = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
   assert.match(css, /\.sidebar \.nav\s*\{[^}]*min-height:\s*44px;/s);
-  assert.match(css, /\.sidebar \.mobile-close\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/s);\n  assert.match(css, /\.mock-exam-question-jump\s*\{[^}]*min-height:\s*44px;/s);
+  assert.match(css, /\.sidebar \.mobile-close\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/s);
+  assert.match(css, /\.mock-exam-question-jump\s*\{[^}]*min-height:\s*44px;/s);
 });
