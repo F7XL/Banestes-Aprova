@@ -24,8 +24,8 @@ const cases = [
   {
     subject: 'Atualidades do Mercado Financeiro',
     title: 'Atualidades e tendências do mercado financeiro brasileiro',
-    url: 'https://www.youtube.com/watch?v=iW2A_l4PbEY',
-    label: 'B3: mercado de capitais e ofertas públicas — aula complementar',
+    url: 'https://www.youtube.com/watch?v=RBLuoS2sJ_c',
+    label: 'Febraban Tech 2026: tecnologias emergentes e futuro do setor bancário',
   },
   {
     subject: 'Atualidades do Mercado Financeiro',
