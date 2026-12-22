@@ -66,7 +66,10 @@ test('builds error entries only for answered questions marked incorrect', () => 
   assert.equal(answeredWrong[0].chosenAnswer, 'a');
 });
 
-test('accepts only a 70-question draft with an answer map', () => {
+test('accepts a 70-question draft and safely validates its restored position', () => {
+  assert.equal(isValidMockDraft({ questions: Array(70).fill({}), answers: {}, currentIndex: 34 }), true);
+  assert.equal(isValidMockDraft({ questions: Array(70).fill({}), answers: {}, currentIndex: -1 }), false);
+  assert.equal(isValidMockDraft({ questions: Array(70).fill({}), answers: {}, currentIndex: 70 }), false);
   assert.equal(isValidMockDraft({ questions: Array(70).fill({}), answers: {} }), true);
   assert.equal(isValidMockDraft({ questions: [], answers: {} }), false);
   assert.equal(isValidMockDraft({ questions: Array(70).fill({}), answers: [] }), false);
