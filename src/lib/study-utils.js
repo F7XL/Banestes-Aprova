@@ -58,7 +58,8 @@ export function isValidMockDraft(value) {
     value.questions.length === 70 &&
     value.answers &&
     typeof value.answers === 'object' &&
-    !Array.isArray(value.answers),
+    !Array.isArray(value.answers) &&
+    (value.currentIndex == null || (Number.isInteger(value.currentIndex) && value.currentIndex >= 0 && value.currentIndex < value.questions.length)),
   );
 }
 
