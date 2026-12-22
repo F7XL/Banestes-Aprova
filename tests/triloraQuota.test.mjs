@@ -20,3 +20,15 @@ test('quota display clamps invalid or over-limit values', () => {
   assert.equal(getTriloraQuotaPercent(2), 40);
   assert.equal(getTriloraQuotaPercent(99), 100);
 });
+
+test('quota reset timestamp is displayed in UTC, matching its label', () => {
+  assert.equal(normalizeTriloraQuota({}).timezone, 'UTC');
+  assert.equal(
+    (await import('../src/lib/trilora-quota.js')).formatTriloraQuotaReset('2026-12-22T12:00:00.000Z'),
+    new Date('2026-12-22T12:00:00.000Z').toLocaleString('pt-BR', {
+      dateStyle: 'short',
+      timeStyle: 'short',
+      timeZone: 'UTC',
+    }),
+  );
+});
