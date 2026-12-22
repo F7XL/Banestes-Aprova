@@ -544,6 +544,15 @@ test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
   assert.match(profile, /integrantes do sistema de distribuição e consultores abrangidos pela norma/);
 });
 
+test('flags the older CMN 4966 webinar as a supplement to the 2026 update', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Resolução CMN nº 4.966/2021',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=raPmAwixHCU');
+  assert.match(lesson.videoDescription, /Publicado em 2024/i);
+  assert.match(lesson.videoDescription, /Resolução CMN nº 5\.346\/2026/i);
+});
+
 test('uses verified videos for interest and broader financial-math applications', () => {
   const interest = getLesson('Matemática Financeira', {
     title: 'Juros simples e compostos',
