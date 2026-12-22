@@ -99,7 +99,8 @@ test('groups offline question attempts by timestamp for safe idempotent retries'
   const groups = groupTopicAttemptRowsByTimestamp([a, b, c]);
   assert.equal(groups.size, 2);
   assert.deepEqual(groups.get(a.attempted_at), [a, b]);
-  assert.equal(getTopicAttemptKey(a), 'q1|2026-12-14T12:00:00.000Z');
+  assert.equal(getTopicAttemptKey(a), 'q1|2026-12-14T12:00:00.000Z|');
+  assert.notEqual(getTopicAttemptKey({ ...a, selected_option: 'A' }), getTopicAttemptKey({ ...a, selected_option: 'B' }));
 });
 
 test('removes only synchronized offline rows and preserves pending and local-only history', async () => {
