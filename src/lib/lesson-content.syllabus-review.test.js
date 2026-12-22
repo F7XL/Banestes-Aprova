@@ -340,7 +340,7 @@ test('Revisão aprofundada: Vendas e Atendimento cobre CRM, negociação e pós-
 
 test('Auditoria de videoaulas: os 110 tópicos apontam para URLs diretas de vídeo/aula', () => {
   const invalid = [];
-  const directVideoUrl = /^(?:https?:\\/\\/)?(?:www\\.)?(?:youtube\\.com\\/(?:watch\\?v=|live\\/)|youtu\\.be\\/)|^https:\\/\\/eaulas\\.usp\\.br\\/portal\\/(?:home\\.action\\/)?video(?:\\.action)?\\?/i;
+  const directVideoUrl = /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)|^https:\/\/eaulas\.usp\.br\/portal\/(?:home\.action\/)?video(?:\.action)?\?/i;
   for (const [subject, topics] of publishedSyllabus) {
     for (const title of topics) {
       const lesson = getLesson(subject, { title });
@@ -473,7 +473,7 @@ test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
   assert.match(pld, /Circular BCB nº 3\.978\/2020/);
   assert.match(pld, /Lei nº 13\.810\/2019/);
   assert.match(pld, /não é denúncia nem prova de crime/);
-  const pldHeadings = getLesson('Conhecimentos Bancários/Securitários', {title:'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF'}).sections.map(([heading]) => heading).filter(heading => /^\\d+\\./.test(heading));
+  const pldHeadings = getLesson('Conhecimentos Bancários/Securitários', {title:'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF'}).sections.map(([heading]) => heading).filter(heading => /^\d+\./.test(heading));
   assert.equal(new Set(pldHeadings).size, pldHeadings.length, 'Numeração de seções PLD/FT duplicada');
   const insurance = getLesson('Conhecimentos Bancários/Securitários', {title:'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(insurance, /art\. 86 da Lei nº 15\.040\/2024/);
