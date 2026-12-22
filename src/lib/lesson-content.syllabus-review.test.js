@@ -402,6 +402,7 @@ test('Revisão normativa: PGBL e VGBL refletem a Lei 14.803/2024', () => {
   assert.match(text, /IN Conjunta RFB\/PREVIC\/SUSEP nº 01\/2025/);
   assert.match(text, /Solução de Consulta Cosit nº 172\/2026/);
   assert.match(text, /idAto=142884/);
+  assert.match(text, /153372/);
 });
 
 test('Peso 2 — Conhecimentos Bancários: os 18 tópicos recebem aprofundamento específico', () => {
