@@ -135,3 +135,31 @@ test('counts an identical local and persisted answer once in topic performance',
   assert.equal(result.performanceByTopic.g1.total, 1);
   assert.equal(result.performanceByTopic.g1.accuracy, 0);
 });
+
+test('uses the same 180-day evidence window as the mastery map for unscheduled reviews', () => {
+  const staleWrong = {
+    topic_id: 'g1', question_id: 'q1', selected_option: 'A', is_correct: false,
+    attempted_at: new Date(now - 200 * 86400000).toISOString(),
+  };
+  const recentCorrect = {
+    topic_id: 'g1', question_id: 'q1', selected_option: 'B', is_correct: true,
+    attempted_at: new Date(now - 86400000).toISOString(),
+  };
+  const result = buildStudyCycle({ topics, subjects, questions, attempts: [staleWrong, recentCorrect], now });
+  assert.equal(result.performanceByTopic.g1.total, 1);
+  assert.equal(result.performanceByTopic.g1.accuracy, 100);
+  assert.equal(result.dueReviews.some((item) => item.topicId === 'g1'), false);
+});
+
+test('allows an explicit review evidence window and excludes attempts outside it', () => {
+  const result = buildStudyCycle({
+    topics, subjects, questions,
+    attempts: [
+      { topic_id: 'g1', question_id: 'q1', selected_option: 'A', is_correct: false, attempted_at: '2026-12-13T10:00:00.000Z' },
+      { topic_id: 'g1', question_id: 'q1', selected_option: 'B', is_correct: true, attempted_at: '2026-12-01T10:00:00.000Z' },
+    ],
+    now, windowDays: 7,
+  });
+  assert.equal(result.performanceByTopic.g1.total, 1);
+  assert.equal(result.performanceByTopic.g1.accuracy, 0);
+});
