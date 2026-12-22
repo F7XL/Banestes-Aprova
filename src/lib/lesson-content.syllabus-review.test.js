@@ -575,6 +575,7 @@ test('tracks the phased effective dates of CMN Resolution 5.346/2026', () => {
   assert.match(text, /ativos e passivos financeiros não derivativos classificados a valor justo no resultado/);
   assert.match(text, /novo art\. 6º-A/);
   assert.match(text, /perdas excluídas do lucro líquido/);
+  assert.match(text, /numero=5346/);
 });
 
 test('uses a verified comprehensive LGPD video in both relevant subjects', () => {
