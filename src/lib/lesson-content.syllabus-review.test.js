@@ -468,6 +468,8 @@ test('Peso 2 — atualizações normativas: LGPD, Gemini Workspace e CET', () =>
   assert.match(finance, /pessoas naturais \(inclusive empresários individuais\)/);
   assert.match(finance, /microempresas e empresas de pequeno porte/);
   assert.match(finance, /não se aplica a operações de repasse de recursos externos nem a crédito rural/i);
+  assert.match(finance, /publicidade que apresente taxas de juros/i);
+  assert.match(finance, /inserido em destaque no contrato/i);
 });
 test('Peso 2 — Matemática Financeira: fórmulas compostas e sistemas de amortização', () => {
   const interest = getLesson('Matemática Financeira', {title:'Juros simples e compostos'}).sections.map(x=>x.join(' ')).join(' ');
