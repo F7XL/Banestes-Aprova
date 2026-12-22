@@ -15,15 +15,16 @@ export function summarizeTopicPerformance({ topics, subjects, questions, attempt
     if (!topicId) continue;
     const timestamp = Date.parse(attempt.attempted_at);
     if (!Number.isFinite(timestamp) || timestamp < cutoff || timestamp > now) continue;
-    const current = byTopic.get(topicId) || { total: 0, correct: 0, lastAttemptAt: null };
+    const current = byTopic.get(topicId) || { total: 0, correct: 0, uniqueQuestions: new Set(), lastAttemptAt: null };
     current.total += 1;
+    if (attempt.question_id != null) current.uniqueQuestions.add(String(attempt.question_id));
     if (attempt.is_correct === true) current.correct += 1;
     if (!current.lastAttemptAt || timestamp > Date.parse(current.lastAttemptAt)) current.lastAttemptAt = attempt.attempted_at;
     byTopic.set(topicId, current);
   }
 
   const ranked = topics.map((topic) => {
-    const performance = byTopic.get(topic.id) || { total: 0, correct: 0, lastAttemptAt: null };
+    const performance = byTopic.get(topic.id) || { total: 0, correct: 0, uniqueQuestions: new Set(), lastAttemptAt: null };
     const subject = subjectById.get(topic.subject_id);
     const accuracy = performance.total ? Math.round((performance.correct / performance.total) * 100) : null;
     const weight = Number(subject?.weight) === 2 ? 2 : 1;
@@ -32,7 +33,7 @@ export function summarizeTopicPerformance({ topics, subjects, questions, attempt
     let priority;
     let reason;
 
-    if (performance.total >= 2 && accuracy < 70) {
+    if (performance.total >= 3 && performance.uniqueQuestions.size >= 2 && accuracy < 70) {
       category = 'weak';
       priority = 100 - accuracy + Math.min(performance.total, 10) * 1.5 + weight * 3;
       reason = `Aproveitamento de ${accuracy}% em ${performance.total} tentativas recentes.`;
@@ -62,6 +63,7 @@ export function summarizeTopicPerformance({ topics, subjects, questions, attempt
       examBlock: subject?.exam_block || 'general',
       weight,
       total: performance.total,
+      uniqueQuestions: performance.uniqueQuestions.size,
       correct: performance.correct,
       accuracy,
       category,
