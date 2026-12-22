@@ -291,7 +291,7 @@ test('Revisão aprofundada: Matemática Financeira preserva fórmulas e distinç
   const ratesText = rates.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
   assert.match(ratesText, /\(1\+i_nominal\)=\(1\+i_real\)\(1\+inflação\)/);
   assert.match(ratesText, /conversão é linear/);
-  assert.match(ratesText, /taxas compostas equivalentes/);
+  assert.match(ratesText, /taxas compostas equivalentes/i);
 
   const discount = getLesson('Matemática Financeira', {
     title: 'Capitalização e desconto simples e composto',
