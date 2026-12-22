@@ -123,6 +123,12 @@ const cases = [
     url: 'https://www.youtube.com/watch?v=qrGscT-Msjo',
     label: 'Prof. Edu Tavares: frações para concursos — matemática do zero',
   },
+  {
+    subject: 'Matemática/Raciocínio Lógico e Quantitativo',
+    title: 'Estrutura lógica de relações arbitrárias (pessoas, lugares, objetos ou eventos fictícios); deduzir novas informações e avaliar as condições',
+    url: 'https://www.youtube.com/watch?v=lMDPcFOpG10',
+    label: 'Felippe Loureiro: associação lógica para concursos',
+  },
 ];
 
 for (const item of cases) {
