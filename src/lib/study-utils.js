@@ -51,6 +51,11 @@ export function buildMockErrorEntries(questions, answers, date = new Date().toIS
   });
 }
 
+export function getMockDraftCurrentIndex(value) {
+  const index = value?.currentIndex;
+  return Number.isInteger(index) && index >= 0 && index < (value?.questions?.length || 0) ? index : 0;
+}
+
 export function isValidMockDraft(value) {
   return Boolean(
     value &&
@@ -58,8 +63,7 @@ export function isValidMockDraft(value) {
     value.questions.length === 70 &&
     value.answers &&
     typeof value.answers === 'object' &&
-    !Array.isArray(value.answers) &&
-    (value.currentIndex == null || (Number.isInteger(value.currentIndex) && value.currentIndex >= 0 && value.currentIndex < value.questions.length)),
+    !Array.isArray(value.answers),
   );
 }
 
