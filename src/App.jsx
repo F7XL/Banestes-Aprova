@@ -15,7 +15,7 @@ import { formatBriefingDate, renderBriefingInline, renderBriefingContent } from 
 import { useAuth } from './hooks/useAuth.js';
 import Pomodoro from './components/Pomodoro.jsx';
 const SettingsPanel = React.lazy(() => import('./components/SettingsPanel.jsx'));
-import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getMockDraftCurrentIndex,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,buildTopicAttemptInsertRows,removeSyncedTopicAttemptRows,toggleProgressState} from './lib/study-utils.js';
+import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getMockDraftCurrentIndex,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,buildTopicAttemptInsertRows,reconcileTopicAttemptRows,removeSyncedTopicAttemptRows,toggleProgressState} from './lib/study-utils.js';
 import {buildMockExam,calculateSubjectBreakdown,calculateTopicBreakdown,formatExamTime,remainingExamSeconds,buildQuestionAttemptRows,EXAM_DURATION_SECONDS,EXAM_BLUEPRINT} from './lib/mock-exam.js';
 import { mergePerformanceAttempts, dedupePerformanceAttempts } from './lib/performance-data.js';
 import {createQuestionTimingState,updateQuestionVisibility,pauseQuestionTimers,resumeQuestionTimers,finalizeQuestionTimings} from './lib/mock-exam-timing.js';
@@ -179,17 +179,16 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
    for(const [attemptedAt,rows] of groupTopicAttemptRowsByTimestamp(pending)){
     if(activeUserIdRef.current!==userId)throw new Error('A sessão mudou durante a sincronização.');
     const ids=[...new Set(rows.map(row=>row.question_id))];
-    const existing=await supabase.from('question_attempts').select('question_id,attempted_at,selected_option').eq('user_id',userId).eq('attempted_at',attemptedAt).in('question_id',ids);
+    const existing=await supabase.from('question_attempts').select('question_id,attempted_at,selected_option,is_correct').eq('user_id',userId).eq('attempted_at',attemptedAt).in('question_id',ids);
     if(existing.error)throw existing.error;
     if(activeUserIdRef.current!==userId)throw new Error('A sessão mudou durante a sincronização.');
-    const existingKeys=new Set((existing.data||[]).map(getTopicAttemptKey));
-    const missing=rows.filter(row=>!existingKeys.has(getTopicAttemptKey(row)));
-    if(missing.length){
-     const payload=buildTopicAttemptInsertRows(missing,userId);
+    const reconciliation=reconcileTopicAttemptRows(rows,existing.data||[]);
+    if(reconciliation.missingRows.length){
+     const payload=buildTopicAttemptInsertRows(reconciliation.missingRows,userId);
      const inserted=await supabase.from('question_attempts').insert(payload);
      if(inserted.error)throw inserted.error;
     }
-    rows.forEach(row=>syncedKeys.add(getTopicAttemptKey(row)));
+    reconciliation.syncedKeys.forEach(key=>syncedKeys.add(key));
    }
    const reconciled=await mutateUserQueue(localStorage,key,userId,(latest)=>removeSyncedTopicAttemptRows(latest,syncedKeys),{ownerField:'user_id'});
    if(!reconciled.ok)throw new Error('Não foi possível atualizar a fila local após a sincronização.');
