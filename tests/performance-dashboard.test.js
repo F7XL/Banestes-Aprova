@@ -165,3 +165,10 @@ test('preserves local-only attempts and filters rows from other users', () => {
     [persisted, localOnly],
   );
 });
+
+test('counts an identical attempt only once across duplicate local and remote records', () => {
+  const duplicate = { user_id: 'student-1', question_id: 'q1', selected_option: 'A', is_correct: true, attempted_at: '2026-12-14T10:00:00.000Z' };
+  const result = buildPerformanceDashboard({ subjects, topics, questions, attempts: [duplicate, { ...duplicate, source: 'mock-offline' }], now });
+  assert.equal(result.overall.total, 1);
+  assert.equal(result.overall.correct, 1);
+});
