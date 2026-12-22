@@ -741,6 +741,152 @@ const m05TopicDeepening = [
 ]],
 
 ];
+const m06TopicDeepening = [
+[/^Razão, proporção/i,[
+['1. Razão e grandezas','Razão compara duas grandezas por quociente. Antes de dividir, confira se as unidades são compatíveis; converta minutos em horas, meses em anos e percentuais em números decimais quando necessário. A ordem importa: a razão de A para B é A/B, não B/A.'],
+['2. Proporção e propriedade','Proporção é igualdade entre razões: a/b=c/d, com b e d diferentes de zero. Na proporção, o produto dos extremos é igual ao produto dos meios: a·d=b·c. Essa propriedade fundamenta regra de três e divisão proporcional.'],
+['3. Percentual e base de cálculo','x% de V é (x/100)·V. Identifique sempre a base: aumento de 20% sobre 100 resulta em 120; desconto de 20% sobre 120 resulta em 96, não em 100. Percentuais sucessivos incidem sobre bases sucessivamente alteradas.'],
+['4. Variação relativa','Variação percentual=(valor final−valor inicial)/valor inicial ×100%. O denominador é o valor inicial. Para comparar variações em períodos, mantenha a mesma base e diferencie pontos percentuais de variação percentual.'],
+['5. Divisão proporcional e regra de três','Na divisão diretamente proporcional, distribua o total na razão indicada; na inversa, use os inversos dos fatores. Na regra de três, defina as grandezas e analise se crescem juntas ou em sentidos opostos antes de montar a proporção.']
+]],
+[/^Juros simples/i,[
+['1. Modelo e fórmula','Juros simples incidem sempre sobre o capital inicial: J=C·i·n. Montante M=C+J=C(1+i·n). C é capital, i é taxa por período e n é número de períodos; taxa e prazo precisam estar na mesma unidade temporal.'],
+['2. Interpretação da taxa','Taxa de 2% ao mês corresponde a 0,02 por mês. Em juros simples, 2% ao mês por 6 meses gera juros de 12% do capital inicial. A proporcionalidade temporal não significa equivalência financeira entre taxas de regimes diferentes.'],
+['3. Juros compostos','Nos compostos, cada período incide sobre o montante anterior: M=C(1+i)^n e J=M−C. Não aplique a fórmula simples em regime composto. A diferença cresce com taxa e prazo, pois há juros sobre juros.'],
+['4. Comparação dos regimes','Para C e i positivos, os montantes simples e compostos coincidem em n=0 e n=1; para períodos inteiros maiores que um, compostos superam simples. Compare sempre o mesmo capital, taxa, prazo e convenção.'],
+['5. Taxas e prazos fracionários','Não misture taxa mensal com prazo anual sem conversão. Em compostos, taxa equivalente usa potência; em simples, taxas proporcionais são lineares. Prazo fracionário exige observar a convenção contratual e o regime indicado.']
+]],
+[/^Taxas: nominal/i,[
+['1. Taxa nominal','Taxa nominal anual é cotada para um ano, mas pode ser convertida em taxa periódica proporcional quando há capitalização subperiódica. Informe a frequência de capitalização; a taxa nominal, isoladamente, não revela o rendimento efetivo.'],
+['2. Taxa efetiva','Taxa efetiva representa a variação financeira efetiva no período de referência, considerando capitalização. Se taxa nominal anual j capitaliza m vezes ao ano, a taxa periódica proporcional é j/m e a efetiva anual é (1+j/m)^m−1.'],
+['3. Taxas proporcionais','Taxas proporcionais mantêm razão linear com o tempo: em regime simples, 12% ao ano corresponde a 1% ao mês. Essa relação não deve ser usada como equivalência composta.'],
+['4. Taxas equivalentes','Taxas equivalentes produzem o mesmo fator de capitalização em horizontes iguais. Para compostos: (1+i_a)=(1+i_m)^12. Exemplo: converter taxa mensal para anual exige elevar o fator a 12, não multiplicar a taxa por 12.'],
+['5. Taxa real e inflação','Taxa real desconta a inflação. Relação exata de Fisher: 1+i_nominal=(1+i_real)(1+π). Logo i_real=(1+i_nominal)/(1+π)−1. A subtração i_nominal−π é aproximação para taxas pequenas.']
+]],
+[/^Capitalização e desconto/i,[
+['1. Capitalização simples e composta','Capitalização transforma capital presente em montante futuro. Simples: M=C(1+in). Composta: M=C(1+i)^n. A escolha depende do regime contratual e do enunciado; não são fórmulas intercambiáveis.'],
+['2. Desconto racional simples','Desconto racional simples é calculado sobre o valor atual: A=N/(1+in), D=N−A. O desconto é “por dentro”, pois a taxa incide sobre o valor atual, e não diretamente sobre o nominal.'],
+['3. Desconto comercial simples','Desconto comercial simples incide sobre o valor nominal: D=N·i·n e A=N(1−in). É desconto “por fora”. Para mesmas condições, tende a produzir valor atual menor que o desconto racional simples.'],
+['4. Desconto composto racional','No desconto racional composto, valor atual A=N/(1+i)^n. O desconto é N−A. É a operação inversa da capitalização composta e preserva equivalência financeira na mesma taxa e prazo.'],
+['5. Desconto comercial composto','No desconto comercial composto, A=N(1−i)^n, conforme convenção do modelo. Não confunda com o racional composto. Confira se o enunciado usa desconto bancário/comercial ou racional e identifique a base da taxa.']
+]],
+[/^Valor presente/i,[
+['1. Valor presente e futuro','Valor futuro capitaliza o valor presente: VF=VP(1+i)^n. Valor presente desconta fluxo futuro: VP=VF/(1+i)^n. A taxa deve corresponder ao período entre datas e o fluxo deve ser posicionado no tempo correto.'],
+['2. Equivalência de capitais','Capitais em datas diferentes só podem ser comparados após deslocamento para uma mesma data focal por capitalização ou desconto. A escolha da data focal não altera a equivalência se taxa e convenções forem consistentes.'],
+['3. Fluxos múltiplos','Para fluxos distintos, some os valores presentes de cada fluxo: VP=Σ CF_t/(1+i)^t. Entradas e saídas devem conservar sinais; o instante zero não é descontado.'],
+['4. Taxa e prazo','Use taxa efetiva compatível com o intervalo entre períodos. Se fluxos mensais e taxa anual, converta a taxa para mês ou períodos para ano conforme regime. Em compostos, equivalência requer fator de potência.'],
+['5. Aplicação bancária','Em crédito, valor liberado pode diferir do valor nominal financiado por tarifas, tributos e seguros. Para avaliar custo, considere fluxo de caixa efetivo e CET, não apenas taxa anunciada.']
+]],
+[/^Séries de pagamentos/i,[
+['1. Anuidade e periodicidade','Série uniforme possui pagamentos iguais em intervalos regulares. Identifique número de parcelas, valor, taxa por período e momento do primeiro pagamento. Anuidade postecipada paga ao final de cada período; antecipada, no início.'],
+['2. Valor presente postecipado','Para n pagamentos R ao fim de cada período, VP=R[1−(1+i)^−n]/i. A fórmula supõe taxa constante, pagamentos uniformes e primeiro fluxo em t=1.'],
+['3. Valor futuro da série','VF=R[(1+i)^n−1]/i para pagamentos postecipados. Para série antecipada, multiplique o valor da série postecipada por (1+i), pois cada parcela é deslocada um período para antes.'],
+['4. Sistemas de amortização','No SAC, amortização é constante e prestação tende a cair com juros decrescentes. Na Tabela Price, prestação é constante sob taxa e periodicidade constantes; juros caem e amortização cresce.'],
+['5. Componentes e saldo','Prestação=amortização+juros+encargos, conforme contrato. Saldo devedor evolui subtraindo amortização; no período seguinte, juros incidem sobre saldo atualizado segundo convenção. Não confunda amortização com prestação.']
+]],
+[/^Fluxo de caixa/i,[
+['1. Linha do tempo','Represente cada entrada e saída com data e sinal. A data zero é a data focal inicial; recebimentos são positivos e pagamentos negativos sob convenção usual, mas mantenha consistência.'],
+['2. Equivalência financeira','Dois fluxos são equivalentes se, descontados/capitalizados à mesma taxa e para a mesma data focal, resultarem no mesmo valor. Igualdade nominal em datas distintas não significa equivalência.'],
+['3. Valor presente líquido','VPL é soma dos fluxos descontados, incluindo investimento inicial: VPL=Σ CF_t/(1+i)^t. VPL positivo indica valor presente dos benefícios superior ao custo, sob taxa e estimativas adotadas.'],
+['4. Taxa interna de retorno','TIR é taxa que zera o VPL. Pode haver múltiplas TIR ou nenhuma TIR economicamente interpretável em fluxos com mais de uma mudança de sinal; não trate a TIR como resposta universal.'],
+['5. Comparação de alternativas','Compare alternativas com mesmo horizonte e premissas. Considere datas, risco, tributos, custos, valor residual e taxa mínima de atratividade. Evite comparar taxa nominal de um produto com retorno efetivo de outro.']
+]],
+[/^Cálculo financeiro aplicado/i,[
+['1. Custo efetivo total','CET consolida custos e encargos da operação de crédito conforme regulamentação, permitindo comparar propostas em bases mais completas que a taxa de juros isolada. Observe periodicidade, valor liberado e fluxo de pagamentos.'],
+['2. Crédito e saldo','Em empréstimos, separe valor contratado, valor líquido recebido, saldo devedor, juros, amortização e encargos. Antecipação de pagamento pode reduzir juros futuros conforme regras legais e contratuais.'],
+['3. Investimentos','Compare rentabilidade bruta e líquida, tributação, taxas, prazo, liquidez, risco de crédito e garantias. Rentabilidade passada não garante futura; produtos com indexadores diferentes exigem horizonte e base comparáveis.'],
+['4. Inflação e poder de compra','Retorno nominal mede variação monetária; retorno real considera inflação. Um ganho nominal positivo pode representar perda real se ficar abaixo da inflação no período.'],
+['5. Conferência de cálculo','Verifique unidade da taxa, número de períodos, arredondamento, sinal dos fluxos e coerência do resultado. Faça estimativa de ordem de grandeza antes de aceitar resultado de calculadora.']
+]],
+[/^Análise de financiamentos/i,[
+['1. Estrutura da operação','Identifique preço à vista, entrada, valor financiado, número de parcelas, taxa, sistema de amortização, periodicidade e despesas. O valor financiado pode incluir encargos quando contratualmente permitidos.'],
+['2. SAC','Amortização constante A=PV/n. Juros do período são taxa multiplicada pelo saldo inicial do período; prestação é amortização mais juros. Com taxa fixa, prestações decrescem ao longo do tempo.'],
+['3. Price','Prestação uniforme R=PV·i/[1−(1+i)^−n]. Juros são calculados sobre saldo devedor; amortização é a diferença entre prestação e juros. No início, parcela maior da prestação costuma ser juros.'],
+['4. Comparação e custo','Compare custo total, CET, saldo ao longo do tempo, seguros e tarifas, e não apenas a parcela inicial. Uma parcela menor pode decorrer de prazo maior e elevar custo total.'],
+['5. Liquidação antecipada','A liquidação antecipada total ou parcial deve observar redução proporcional de juros e demais acréscimos, nos termos do CDC e da regulamentação. Diferencie amortização extraordinária de quitação integral.']
+]],
+[/^Matemática financeira aplicada/i,[
+['1. Produtos e indexadores','Identifique se a remuneração é prefixada, pós-fixada ou híbrida. CDI, Selic, TR, IPCA e outros indexadores têm natureza e periodicidade próprias; não some taxas sem verificar a fórmula contratual.'],
+['2. Rentabilidade líquida','Desconte IR, IOF quando aplicável, taxas e custos para comparar retorno líquido. Em produtos tributados, prazo pode alterar alíquota; não aplique tabela tributária sem identificar produto e regime.'],
+['3. Risco e garantia','FGC cobre apenas produtos elegíveis, dentro de limites e condições; fundos de investimento, ações e debêntures não têm cobertura do FGC. Garantia não elimina risco de liquidez ou de mercado.'],
+['4. Comparação de taxas','Converta taxas para mesma base temporal e regime. Uma taxa anual efetiva deve ser comparada a outra anual efetiva; percentual do CDI não é taxa prefixada.'],
+['5. Decisão financeira','A escolha depende de objetivo, prazo, liquidez, risco, tributação e custos. O maior retorno anunciado não é necessariamente o maior retorno líquido nem o mais adequado.']
+]]
+];
+const m07TopicDeepening = [
+[/^Conceitos básicos de estatística/i,[
+['1. Estatística descritiva e inferencial','Descritiva organiza, resume e apresenta dados observados. Inferencial usa amostras para estimar características da população e testar hipóteses, sujeita a incerteza e desenho amostral.'],
+['2. Unidade, variável e dado','Unidade estatística é elemento observado; variável é característica medida. Variáveis qualitativas classificam categorias; quantitativas discretas contam e contínuas medem. Identifique unidade de análise e escala antes de calcular.'],
+['3. Escalas de mensuração','Nominal classifica sem ordem; ordinal possui ordem sem distâncias necessariamente iguais; intervalar tem diferenças comparáveis e zero arbitrário; razão possui zero absoluto. A escala condiciona operações e estatísticas válidas.'],
+['4. Parâmetro e estatística','Parâmetro descreve população (μ, σ²); estatística é calculada na amostra (x̄, s²). Não use símbolos ou fórmulas amostrais como se descrevessem automaticamente toda a população.'],
+['5. Qualidade e viés','Erros de cobertura, não resposta, seleção e mensuração comprometem conclusões. Grande amostra não corrige automaticamente viés sistemático. Verifique origem, período, definição e completude dos dados.']
+]],
+[/^População, amostra/i,[
+['1. População e amostra','População é conjunto de unidades de interesse; amostra é subconjunto observado. Censo tenta observar toda a população; amostragem coleta parte dela para inferência.'],
+['2. Amostragem aleatória simples','Cada unidade tem probabilidade conhecida e igual de seleção em desenho equiprovável. Exige cadastro adequado da população; sorteio de conveniência não é aleatório simples.'],
+['3. Estratificada e por conglomerados','Estratificada divide a população em estratos e seleciona unidades em cada estrato, buscando representação/precisão. Conglomerados seleciona grupos naturais e observa unidades dentro deles; pode reduzir custo, mas aumentar variância.'],
+['4. Sistemática e conveniência','Sistemática seleciona unidades a intervalos regulares após início aleatório; periodicidade da lista pode introduzir viés. Conveniência escolhe unidades acessíveis e não sustenta inferência probabilística sem fortes ressalvas.'],
+['5. Erro amostral e não amostral','Erro amostral decorre de observar amostra em vez do censo. Erros não amostrais incluem cobertura, resposta, medição e processamento e podem ocorrer até em censos.']
+]],
+[/^Organização, representação/i,[
+['1. Tabela de frequências','Frequência absoluta conta ocorrências; relativa divide pela quantidade total; acumulada soma até determinada classe/categoria. Frequências relativas devem somar 1 ou 100%, salvo arredondamento.'],
+['2. Classes e intervalos','Em dados contínuos agrupados, classes devem ser mutuamente exclusivas e cobrir os dados. Declare limites e convenção de inclusão para evitar dupla contagem em fronteiras.'],
+['3. Gráficos adequados','Barras comparam categorias; setores mostram composição de um todo; histograma representa distribuição quantitativa contínua por classes; linha mostra evolução temporal. Não confunda histograma com gráfico de barras.'],
+['4. Eixos e escalas','Observe origem, intervalos, unidade, escala linear/logarítmica e recorte dos eixos. Eixo truncado pode exagerar diferenças; áreas e volumes em gráficos podem distorcer percepção.'],
+['5. Leitura crítica','Verifique fonte, período, população, denominador, unidade e se o gráfico apresenta valores absolutos ou relativos. Correlação visual não demonstra causalidade.']
+]],
+[/^Medidas de tendência central/i,[
+['1. Média aritmética','Média simples x̄=Σxᵢ/n. É sensível a valores extremos e usa todas as observações. Se os dados forem agrupados, usa-se aproximação por pontos médios das classes.'],
+['2. Média ponderada','Média ponderada = Σ(wᵢxᵢ)/Σwᵢ. Pesos representam importância, frequência ou participação. Não divida pela quantidade de observações se a soma dos pesos for outra.'],
+['3. Mediana','Ordene os dados. Para n ímpar, é o termo central; para n par, média dos dois centrais. É resistente a extremos e adequada para distribuições assimétricas.'],
+['4. Moda','Moda é valor ou categoria mais frequente. Pode haver uma moda, várias modas ou nenhuma moda única. Em dados agrupados, classe modal é a de maior frequência.'],
+['5. Escolha da medida','Média é útil para equilíbrio aritmético; mediana para centro robusto; moda para valor/categoria mais comum. Não existe medida universalmente melhor: depende da escala e distribuição.']
+]],
+[/^Medidas de dispersão/i,[
+['1. Amplitude','Amplitude total = máximo−mínimo. É simples, mas depende apenas dos extremos e é sensível a valores atípicos.'],
+['2. Variância populacional','Para população: σ²=Σ(xᵢ−μ)²/N. Usa N e mede dispersão quadrática em unidades ao quadrado. Desvio padrão populacional é raiz quadrada da variância.'],
+['3. Variância amostral','Para amostra: s²=Σ(xᵢ−x̄)²/(n−1), no estimador usual não viesado da variância populacional sob amostragem aleatória. O divisor n−1 é a correção de Bessel; não confundir com variância descritiva da amostra dividida por n.'],
+['4. Desvio padrão e coeficiente de variação','Desvio padrão tem a mesma unidade dos dados. CV=s/x̄×100% (ou σ/μ para população) compara dispersão relativa e é interpretável sobretudo com média positiva e escala de razão; próximo de zero torna CV instável.'],
+['5. Interpretação','Maior variância/desvio padrão indica maior dispersão absoluta em relação à média. Compare CV quando escalas/médias diferem e condições permitem. Dispersão zero significa observações iguais.']
+]],
+[/^Probabilidade: conceitos/i,[
+['1. Experimento e espaço amostral','Experimento aleatório tem resultado incerto; espaço amostral Ω reúne resultados possíveis; evento é subconjunto de Ω. Evento certo é Ω e impossível é conjunto vazio.'],
+['2. Probabilidade clássica','Quando resultados elementares são equiprováveis, P(A)=n(A)/n(Ω). Não use contagem simples quando resultados não têm a mesma probabilidade.'],
+['3. Axiomas e complemento','0≤P(A)≤1; P(Ω)=1; para eventos disjuntos P(A∪B)=P(A)+P(B). Complemento: P(Aᶜ)=1−P(A).'],
+['4. União e interseção','P(A∪B)=P(A)+P(B)−P(A∩B). Se A e B são mutuamente exclusivos, interseção é vazia. Se independentes, P(A∩B)=P(A)P(B); exclusão mútua não é sinônimo de independência.'],
+['5. Contagem aplicada','Princípio multiplicativo conta escolhas em etapas; princípio aditivo soma casos disjuntos. Permutação considera ordem; combinação não considera ordem. Defina o espaço amostral antes de aplicar fórmula.']
+]],
+[/^Probabilidade condicional/i,[
+['1. Definição','P(A|B)=P(A∩B)/P(B), para P(B)>0. A informação de que B ocorreu altera o espaço de referência; o denominador é P(B), não P(A).'],
+['2. Regra do produto','P(A∩B)=P(A|B)P(B)=P(B|A)P(A). É útil para árvores de probabilidade e eventos em sequência.'],
+['3. Independência','A e B são independentes quando P(A|B)=P(A), equivalentemente P(A∩B)=P(A)P(B), se probabilidades condicionais estiverem definidas. Independência é relação probabilística, não ausência de relação causal.'],
+['4. Teorema da probabilidade total','Se B₁,...,Bₙ formam partição, P(A)=ΣP(A|Bᵢ)P(Bᵢ). A partição deve ser exaustiva e mutuamente exclusiva.'],
+['5. Bayes','P(Bⱼ|A)=P(A|Bⱼ)P(Bⱼ)/ΣP(A|Bᵢ)P(Bᵢ). Atualiza probabilidade a priori após observar evidência. Atenção à taxa-base e à diferença entre falso positivo e probabilidade de doença/condição após teste.']
+]],
+[/^Distribuições de frequência/i,[
+['1. Distribuição discreta e contínua','Variável discreta assume valores contáveis; contínua pode assumir qualquer valor em intervalo. Em variável contínua, probabilidade de valor pontual é zero em modelos contínuos; calculam-se intervalos.'],
+['2. Distribuição normal','Normal é contínua, simétrica e unimodal, definida por média μ e desvio padrão σ. Média, mediana e moda coincidem; área total sob a curva é 1.'],
+['3. Padronização','Escore z=(x−μ)/σ transforma observação em número de desvios padrão em relação à média. Use tabela/função acumulada conforme a questão; P(X≤x) é área à esquerda.'],
+['4. Regra empírica','Na normal, aproximadamente 68% dos valores ficam em μ±1σ, 95% em μ±2σ e 99,7% em μ±3σ. São aproximações, não percentuais exatos universais.'],
+['5. Frequência e normalidade','Histograma pode sugerir simetria e forma, mas não prova normalidade. Avalie assimetria, valores extremos, tamanho da amostra e contexto antes de aplicar modelo normal.']
+]],
+[/^Análise e interpretação de indicadores/i,[
+['1. Indicador e denominador','Leia definição, numerador, denominador, população, período e unidade. Taxas e índices podem mudar drasticamente conforme a base; compare conceitos idênticos.'],
+['2. Variação absoluta e relativa','Variação absoluta é diferença entre valores; relativa divide a diferença pelo valor inicial. Em séries temporais, distinga variação mensal, acumulada no ano e em 12 meses.'],
+['3. Índices e números-índice','Índice compara grandeza com período-base, frequentemente igual a 100. Mudança da base não altera variações econômicas se reencadeamento correto for feito, mas altera níveis apresentados.'],
+['4. Correlação e causalidade','Correlação mede associação, não prova que uma variável causa outra. Confundimento, causalidade reversa e tendências comuns podem explicar associação.'],
+['5. Comunicação responsável','Não omita incerteza, revisão, sazonalidade ou limitações metodológicas. Gráficos e indicadores devem apoiar, não substituir, análise do contexto.']
+]],
+[/^Aplicações em contextos financeiros/i,[
+['1. Indicadores bancários','Índices de inadimplência, custo de crédito, liquidez e rentabilidade dependem de definições e bases específicas. Não compare indicadores de instituições sem conferir metodologia.'],
+['2. Risco e probabilidade','Probabilidade de inadimplência é estimativa condicionada a dados e modelo, não certeza sobre um cliente. Taxa-base e qualidade dos dados influenciam resultados.'],
+['3. Séries e inflação','Valores nominais não são diretamente comparáveis em períodos longos sem considerar inflação. Use valores reais quando a questão exigir poder de compra constante.'],
+['4. Amostragem e pesquisa','Pesquisas com clientes precisam de amostra e questionário adequados. Amostra autoselecionada pode super-representar clientes mais engajados ou insatisfeitos.'],
+['5. Decisão e limites','Indicadores resumem fenômenos e podem esconder heterogeneidade. Combine medidas centrais, dispersão, distribuição e contexto; não tire conclusão causal de correlação isolada.']
+]]
+];
+const m06Specific = /matemática financeira/i.test(subject) ? (m06TopicDeepening.find(entry => entry && entry[0] instanceof RegExp && entry[0].test(title))?.[1] || null) : null;
+const m07Specific = /probabilidade e estatística/i.test(subject) ? (m07TopicDeepening.find(entry => entry && entry[0] instanceof RegExp && entry[0].test(title))?.[1] || null) : null;
 const m05Specific = /conhecimentos bancários|securitários/i.test(subject) ? (m05TopicDeepening.find(entry => entry && entry[0] instanceof RegExp && entry[0].test(title))?.[1] || null) : null;
 const m04TopicDeepening = [
 [/^Ética e moral: conceitos/i,[
@@ -819,7 +965,7 @@ const m04TopicDeepening = [
 const m04Specific = /ética, compliance/i.test(subject) ? (m04TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
 const attachVideo=lesson=>{
 const sections=lesson.sections||[];
-const deepening=m01Specific||m03Specific||m04Specific||m05Specific||(subjectDeepening&&sections.length<12?subjectDeepening:[]);
+const deepening=m01Specific||m03Specific||m04Specific||m05Specific||m06Specific||m07Specific||(subjectDeepening&&sections.length<12?subjectDeepening:[]);
 return {...lesson,sections:[...sections,...deepening],...(selectedVideo?{videoUrl:selectedVideo.url,videoLabel:selectedVideo.label,videoDescription:selectedVideo.description}:{})};
 };
 topicGuides.push(
