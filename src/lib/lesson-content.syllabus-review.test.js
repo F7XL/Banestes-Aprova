@@ -339,7 +339,7 @@ test('Revisão aprofundada: Vendas e Atendimento cobre CRM, negociação e pós-
 
 test('Auditoria de videoaulas: os 110 tópicos não apontam para páginas institucionais ou documentos', () => {
   const invalid = [];
-  const nonVideoHosts = /(^|\.)((gov\.br)|(bcb\.gov\.br)|(cvm\.gov\.br)|(banestes\.com\.br)|(ri\.banestes\.com\.br)|(google\.com)|(cert\.br)|(brasil\.un\.org)$/i;
+  const nonVideoHosts = /(^|\.)(gov\.br|bcb\.gov\.br|cvm\.gov\.br|banestes\.com\.br|ri\.banestes\.com\.br|google\.com|cert\.br|brasil\.un\.org)$/i;
   for (const [subject, topics] of publishedSyllabus) {
     for (const title of topics) {
       const lesson = getLesson(subject, { title });
