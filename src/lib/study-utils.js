@@ -63,10 +63,11 @@ export function isValidMockDraft(value) {
 }
 
 const DATABASE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const OFFLINE_ATTEMPT_SOURCES = new Set(['local-practice-offline', 'review-offline']);
 
 export function getPendingTopicAttemptRows(rows, userId) {
   return (Array.isArray(rows) ? rows : []).filter((row) =>
-    row?.source === 'local-practice-offline' &&
+    OFFLINE_ATTEMPT_SOURCES.has(row?.source) &&
     row.user_id === userId &&
     DATABASE_UUID.test(String(row.question_id || '')) &&
     typeof row.attempted_at === 'string' &&
@@ -90,10 +91,9 @@ export function getTopicAttemptKey(row) {
 
 export function removeSyncedTopicAttemptRows(rows, syncedKeys) {
   return (Array.isArray(rows) ? rows : []).filter((row) =>
-    row?.source !== 'local-practice-offline' || !syncedKeys.has(getTopicAttemptKey(row)),
+    !OFFLINE_ATTEMPT_SOURCES.has(row?.source) || !syncedKeys.has(getTopicAttemptKey(row)),
   );
 }
-
 
 /** Applies a topic toggle to the latest supplied state snapshot. */
 export function toggleProgressState(current = {}, topicId) {
