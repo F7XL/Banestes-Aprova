@@ -637,6 +637,9 @@ test('updates PGBL/VGBL portability and tax-regime timing under Law 14.803/2024'
   assert.match(text, /Em 2026, a tabela mensal básica/);
   assert.match(text, /Lei nº 15\.270\/2025/);
   assert.match(text, /rendimentos tributáveis de até R\$ 5\.000/);
+  assert.match(text, /rendimentos tributáveis de até R\$ 60\.000/);
+  assert.match(text, /R\$ 88\.200/);
+  assert.match(text, /múltiplas fontes de renda podem gerar imposto complementar/);
   assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=N5GRatfWrcA');
   assert.ok(lesson.sourceUrl.includes('gov.br/susep'));
 });
