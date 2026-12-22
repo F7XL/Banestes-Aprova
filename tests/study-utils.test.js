@@ -130,6 +130,20 @@ test('reconciles offline attempts and rejects conflicting persisted answers', as
   );
 });
 
+test('removes newly inserted offline attempts after successful reconciliation', async () => {
+  const { reconcileTopicAttemptRows, getTopicAttemptKey, removeSyncedTopicAttemptRows } = await import('../src/lib/study-utils.js');
+  const pending = [
+    { source: 'local-practice-offline', question_id: 'q1', attempted_at: '2026-12-14T12:00:00.000Z', selected_option: 'A', is_correct: true },
+    { source: 'review-offline', question_id: 'q2', attempted_at: '2026-12-14T12:00:00.000Z', selected_option: 'C', is_correct: false },
+  ];
+  const reconciliation = reconcileTopicAttemptRows(pending, []);
+  assert.deepEqual(reconciliation.missingRows, pending);
+  const syncedKeys = new Set(reconciliation.syncedKeys);
+  // The caller adds these keys only after the database insert succeeds.
+  reconciliation.missingRows.forEach((row) => syncedKeys.add(getTopicAttemptKey(row)));
+  assert.deepEqual(removeSyncedTopicAttemptRows(pending, syncedKeys), []);
+});
+
 test('removes only synchronized offline rows and preserves pending and local-only history', async () => {
   const { removeSyncedTopicAttemptRows, getTopicAttemptKey } = await import('../src/lib/study-utils.js');
   const synced = { source: 'local-practice-offline', question_id: 'q1', attempted_at: '2026-12-14T12:00:00.000Z' };
