@@ -1,4 +1,5 @@
 import { hasSelectedOption } from './attempt-utils.js';
+import { dedupePerformanceAttempts } from './performance-data.js';
 import { EXAM_BLUEPRINT } from './mock-exam.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -69,6 +70,7 @@ export function buildStudyCycle({
 }) {
   const validTopics = topics.filter((topic) => !HEADING_PATTERN.test(topic.title || ''));
   const questionTopicById = new Map(questions.map((question) => [question.id, question.topic_id]));
+  attempts = dedupePerformanceAttempts(attempts);
   const performanceByTopic = new Map();
 
   for (const attempt of attempts) {

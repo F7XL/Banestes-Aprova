@@ -1,4 +1,5 @@
 import { hasSelectedOption } from './attempt-utils.js';
+import { dedupePerformanceAttempts } from './performance-data.js';
 import { getLocalDateKey } from './local-date.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -14,7 +15,7 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
   subjects = Array.isArray(subjects) ? subjects : [];
   topics = Array.isArray(topics) ? topics : [];
   questions = Array.isArray(questions) ? questions : [];
-  attempts = Array.isArray(attempts) ? attempts : [];
+  attempts = dedupePerformanceAttempts(attempts);
   mockHistory = Array.isArray(mockHistory) ? mockHistory : [];
   sessions = Array.isArray(sessions) ? sessions : [];
   const questionById = new Map(questions.map((question) => [question.id, question]));

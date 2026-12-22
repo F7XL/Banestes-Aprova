@@ -88,3 +88,11 @@ test('uses topic-scoped local practice attempts when question IDs are not in the
   assert.equal(result.find((item) => item.topicId === 't1').accuracy, 0);
   assert.equal(result.find((item) => item.topicId === 't1').category, 'weak');
 });
+
+test('does not inflate adaptive recommendations with identical offline and remote rows', () => {
+  const attempt = { user_id: 'student-1', question_id: 'q1', is_correct: false, selected_option: 'A', attempted_at: '2026-12-13T10:00:00.000Z' };
+  const result = summarizeTopicPerformance({ topics, subjects, questions, attempts: [attempt, { ...attempt, source: 'local-practice-offline' }], now });
+  const crase = result.find((item) => item.topicId === 't1');
+  assert.equal(crase.total, 1);
+  assert.equal(crase.category, 'reinforce');
+});
