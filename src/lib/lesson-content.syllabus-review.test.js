@@ -577,3 +577,25 @@ test('uses a verified comprehensive LGPD video in both relevant subjects', () =>
   assert.equal(digital.videoUrl, 'https://www.youtube.com/watch?v=y0RaBfcvOrQ');
   assert.match(digital.videoDescription, /direitos dos titulares/i);
 });
+
+test('covers ANPD incident criteria, deadlines, small-agent extension and records', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /dados financeiros/);
+  assert.match(text, /três dias úteis/);
+  assert.match(text, /vinte dias úteis após a comunicação inicial/);
+  assert.match(text, /contados em dobro/);
+  assert.match(text, /pelo menos cinco anos/);
+});
+
+test('covers CVM suitability factors and the five-year profile update limit', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Perfil, necessidades e comportamento do consumidor',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /custos diretos e indiretos/);
+  assert.match(text, /intervalo máximo de cinco anos/);
+  assert.match(text, /declaração expressa de ciência/);
+});
