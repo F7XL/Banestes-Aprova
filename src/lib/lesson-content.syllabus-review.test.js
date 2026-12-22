@@ -270,3 +270,16 @@ test('Revisão aprofundada: Ética, Compliance e ESG recebe complementos especí
     assert.doesNotMatch(text, /leitura global e arquitetura textual/i);
   }
 });
+
+test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(text, /Lei nº 15\.040\/2024/);
+  assert.match(text, /11\/12\/2025/);
+  assert.match(text, /30 dias/);
+  assert.match(text, /documentos complementares/i);
+  assert.match(text, /não confunda prazo de análise com prazo de pagamento/i);
+  assert.ok(lesson.sourceUrl?.includes('gov.br/susep'));
+});
