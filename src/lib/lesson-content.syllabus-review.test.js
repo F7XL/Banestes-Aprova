@@ -464,3 +464,21 @@ test('Peso 2 — exemplos resolvidos de Matemática Financeira e Estatística', 
   const bayes = getLesson('Noções de Probabilidade e Estatística', {title:'Probabilidade condicional e independência de eventos'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(bayes, /15,4%/);
 });
+
+test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
+  const pld = getLesson('Conhecimentos Bancários/Securitários', {title:'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(pld, /Circular BCB nº 3\.978\/2020/);
+  assert.match(pld, /Lei nº 13\.810\/2019/);
+  assert.match(pld, /não é denúncia nem prova de crime/);
+  const insurance = getLesson('Conhecimentos Bancários/Securitários', {title:'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(insurance, /art\. 86 da Lei nº 15\.040\/2024/);
+  assert.match(insurance, /no máximo duas vezes/);
+  const security = getLesson('Informática e Comportamentos Digitais', {title:'Segurança da informação: senhas, autenticação, vírus, malware, phishing, engenharia social, privacidade e boas práticas corporativas'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(security, /hash permite verificar integridade, mas não prova sozinho autoria/);
+  assert.match(security, /preservar evidências/);
+  const negotiation = getLesson('Vendas, Negociação e Atendimento', {title:'Negociação: conceitos, etapas, estratégias e técnicas'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(negotiation, /BATNA/);
+  assert.match(negotiation, /ZOPA/);
+  const profile = getLesson('Vendas, Negociação e Atendimento', {title:'Perfil, necessidades e comportamento do consumidor de produtos financeiros'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(profile, /participantes abrangidos pela norma/);
+});
