@@ -227,3 +227,23 @@ test('Revisão aprofundada: os tópicos de Português recebem complementos espec
   assert.match(connectorText, /condição, finalidade e tempo/i);
   assert.doesNotMatch(connectorText, /leitura global e arquitetura textual/i);
 });
+
+test('Revisão aprofundada: Atualidades do Mercado Financeiro tem complementos específicos por tópico', () => {
+  const cases = [
+    ['Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores', /órgãos normativos e supervisores|operadores e autorizações/i],
+    ['Política monetária, Copom, Selic, inflação e taxas de juros, com seus impactos na economia', /meta Selic e taxa efetiva|juros nominais e reais/i],
+    ['Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores', /mercado primário e secundário|produtos e riscos/i],
+    ['Open Finance, Pix, moedas digitais, inovação e transformação digital', /Open Finance não é Pix|MED e limites da devolução|Drex e CBDC/i],
+    ['Fintechs, bancos digitais, instituições de pagamento e tendências do setor bancário', /instituição de pagamento x banco|fintech não é categoria regulatória/i],
+    ['Educação financeira, inclusão financeira e proteção do consumidor financeiro', /acesso, uso e qualidade|superendividamento e proteção/i],
+    ['Finanças sustentáveis e ESG no mercado financeiro', /materialidade e riscos|greenwashing e evidência/i],
+    ['Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro', /commodities e cadeias produtivas|câmbio e fluxo de capitais/i],
+    ['Atualidades e tendências do mercado financeiro brasileiro', /digitalização e novos serviços|ativos digitais e tokenização/i],
+  ];
+  for (const [title, expected] of cases) {
+    const lesson = getLesson('Atualidades do Mercado Financeiro', { title });
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Aprofundamento específico ausente: ${title}`);
+    assert.doesNotMatch(text, /arquitetura institucional e competências/i);
+  }
+});
