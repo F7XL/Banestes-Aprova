@@ -198,7 +198,7 @@ test('Revisão aprofundada: Google Workspace cobre os nove aplicativos do edital
   for (const app of ['gmail', 'drive', 'docs', 'sheets', 'slides', 'forms', 'calendar', 'meet', 'chat']) {
     assert.ok(text.includes(app), `Aplicativo do Workspace sem explicação: ${app}`);
   }
-  assert.match(text, /leitor, comentarista e editor/);
+  assert.match(text, /leitor visualiza, comentarista pode comentar e editor altera/);
   assert.match(text, /referências relativas/);
   assert.match(text, /autenticação multifator/);
 });
@@ -212,4 +212,18 @@ test('Revisão aprofundada: IA distingue modalidades, aplicações e riscos do e
     assert.ok(text.includes(concept), `Conceito de IA ausente: ${concept}`);
   }
   assert.match(text, /art\. 20/);
+});
+
+test('Revisão aprofundada: os tópicos de Português recebem complementos específicos, não blocos genéricos', () => {
+  const crase = getLesson('Língua Portuguesa', { title: 'Emprego do sinal indicativo de crase' });
+  const craseText = crase.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(craseText, /regência como ponto de partida/i);
+  assert.match(craseText, /crase facultativa/i);
+  assert.doesNotMatch(craseText, /leitura global e arquitetura textual/i);
+
+  const connectors = getLesson('Língua Portuguesa', { title: 'Conectivos' });
+  const connectorText = connectors.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(connectorText, /causa, explicação e consequência/i);
+  assert.match(connectorText, /condição, finalidade e tempo/i);
+  assert.doesNotMatch(connectorText, /leitura global e arquitetura textual/i);
 });
