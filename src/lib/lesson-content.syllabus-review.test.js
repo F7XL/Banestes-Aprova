@@ -247,3 +247,26 @@ test('Revisão aprofundada: Atualidades do Mercado Financeiro tem complementos e
     assert.doesNotMatch(text, /arquitetura institucional e competências/i);
   }
 });
+
+test('Revisão aprofundada: Ética, Compliance e ESG recebe complementos específicos em todos os tópicos', () => {
+  const cases = [
+    ['Ética e moral: conceitos, princípios e aplicação no ambiente organizacional', /juízo ético e decisão|princípios em tensão/i],
+    ['Ética no serviço público e nas instituições financeiras', /princípios constitucionais|deveres no atendimento/i],
+    ['Integridade, transparência, responsabilidade e conflitos de interesse', /conflito real, potencial e aparente|tratamento do conflito/i],
+    ['Governança corporativa: conceitos, princípios e boas práticas', /conselho e diretoria|três linhas/i],
+    ['Compliance: conceito, objetivos, controles internos, gestão de riscos, canais de denúncia e programas de integridade', /ciclo de gestão de riscos|programa de integridade/i],
+    ['Prevenção e combate à corrupção, fraudes e lavagem de dinheiro', /lei anticorrupção|lavagem de dinheiro|deveres de prevenção/i],
+    ['Proteção de dados pessoais e privacidade; noções da LGPD', /agentes de tratamento|bases legais e dados sensíveis/i],
+    ['ESG: conceitos, fundamentos e aplicação nas organizações', /materialidade|greenwashing e evidência/i],
+    ['Sustentabilidade e responsabilidade socioambiental corporativa', /externalidades e impactos|risco climático/i],
+    ['ESG aplicado ao setor financeiro', /risco socioambiental e climático|produtos sustentáveis/i],
+    ['Desenvolvimento sustentável, Agenda 2030 e ODS', /os 17 ODS|interdependência/i],
+    ['Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)', /aplicação dos princípios|conflitos e relações/i],
+  ];
+  for (const [title, expected] of cases) {
+    const lesson = getLesson('Ética, Compliance e ESG', { title });
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Aprofundamento específico ausente: ${title}`);
+    assert.doesNotMatch(text, /leitura global e arquitetura textual/i);
+  }
+});
