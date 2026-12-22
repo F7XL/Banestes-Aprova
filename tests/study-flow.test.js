@@ -39,7 +39,7 @@ test('runs adaptive practice and a distinct verification stage after theory', ()
   assert.match(app, /buildAdaptiveLearningPlan/);
   assert.match(app, /selectAdaptiveQuestions\(quizParts\.practice/);
   assert.match(app, /selectAdaptiveQuestions\(quizParts\.verification/);
-  assert.match(app, /setTopicStage\(t\.id,'practice'\)/);
+  assert.match(app, /quizParts\.practice\.length\?'practice':'complete'/);
   assert.match(app, /setTopicStage\(t\.id,'verification'\)/);
   assert.match(app, /setTopicStage\(t\.id,'complete'\)/);
 });
