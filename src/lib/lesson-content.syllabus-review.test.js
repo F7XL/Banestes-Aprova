@@ -296,6 +296,12 @@ test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () =
   assert.match(text, /multa de 2%/);
   assert.match(text, /art\. 88/);
   assert.ok(lesson.sourceUrl?.includes('gov.br/susep'));
+  assert.match(text, /até 12% dos rendimentos computados na base de cálculo anual/);
+  assert.match(text, /contribuição também ao RGPS ou RPPS/);
+  assert.match(text, /salvo exceção para aposentados e pensionistas/);
+  assert.match(text, /IN Conjunta RFB\/PREVIC\/SUSEP nº 01\/2025/);
+  assert.match(text, /Solução de Consulta Cosit nº 172\/2026/);
+  assert.match(text, /idAto=142884/);
 });
 
 test('Revisão aprofundada: Matemática Financeira preserva fórmulas e distinções de regime', () => {
