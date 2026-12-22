@@ -92,3 +92,17 @@ test('keeps distinct answers to the same question even when timestamps match', (
   assert.equal(entries[0].recurrence, 2);
   assert.equal(entries[1].recurrence, 2);
 });
+
+test('keeps distinct answers to the same question even when timestamps match', () => {
+  const timestamp = '2026-12-05T10:00:00.000Z';
+  const entries = buildErrorNotebookEntries({
+    userId, questions, topics, subjects,
+    attempts: [
+      { user_id: userId, question_id: 'q1', selected_option: 'A', is_correct: false, attempted_at: timestamp },
+      { user_id: userId, question_id: 'q1', selected_option: 'C', is_correct: false, attempted_at: timestamp },
+    ],
+  });
+  assert.equal(entries.length, 2);
+  assert.equal(entries[0].recurrence, 2);
+  assert.equal(entries[1].recurrence, 2);
+});
