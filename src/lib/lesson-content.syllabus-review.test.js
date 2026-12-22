@@ -604,3 +604,15 @@ test('covers CVM suitability factors and the five-year profile update limit', ()
   assert.match(text, /intervalo máximo de cinco anos/);
   assert.match(text, /declaração expressa de ciência/);
 });
+
+test('distinguishes the 22-principle institutional summary from the 27-principle full Banestes guide', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Guia de Conduta Ética do Banestes',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /página institucional atual enumera 22 princípios/);
+  assert.match(text, /íntegra do Guia em PDF e a Carta Anual de Governança de 2025 apresentam 27 princípios/);
+  assert.match(text, /integridade, equidade, confiança, excelência e sustentabilidade/);
+  assert.match(text, /Títulos II e III/);
+  assert.ok(lesson.sourceUrl.includes('ri.banestes.com.br/docs/banestes-2020'));
+});
