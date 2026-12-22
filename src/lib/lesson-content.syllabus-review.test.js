@@ -282,6 +282,7 @@ test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () =
   assert.match(text, /30 dias/);
   assert.match(text, /documentos complementares/i);
   assert.match(text, /art\. 86, § 4º/);
+  assert.match(text, /não pode inovar posteriormente o fundamento/i);
   assert.match(text, /suspensão só pode ocorrer uma vez nos sinistros de seguros de veículos automotores/i);
   assert.match(text, /não inclua seguro de vida e integridade física nessa exceção do art\. 86/i);
   assert.match(text, /500 vezes o salário mínimo vigente/i);
