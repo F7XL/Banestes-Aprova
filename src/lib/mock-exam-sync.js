@@ -115,11 +115,20 @@ export async function syncMockExamRecord({ supabase, record, onSessionPersisted 
       .in('question_id', questionIds);
     if (error) throw error;
 
-    const existingByQuestion = new Map((data || []).map((row) => [row.question_id, row]));
-    const conflicts = record.attempts.filter((row) => {
-      const existing = existingByQuestion.get(row.question_id);
-      return existing && (existing.attempted_at !== row.attempted_at || (existing.selected_option ?? null) !== (row.selected_option ?? null) || Boolean(existing.is_correct) !== Boolean(row.is_correct) || Number(existing.time_spent_seconds || 0) !== Number(row.time_spent_seconds || 0));
-    });
+    const existingByQuestion = new Map();
+    for (const row of data || []) {
+      const rows = existingByQuestion.get(row.question_id) || [];
+      rows.push(row);
+      existingByQuestion.set(row.question_id, rows);
+    }
+    const sameAttempt = (existing, incoming) =>
+      existing.attempted_at === incoming.attempted_at &&
+      (existing.selected_option ?? null) === (incoming.selected_option ?? null) &&
+      Boolean(existing.is_correct) === Boolean(incoming.is_correct) &&
+      Number(existing.time_spent_seconds || 0) === Number(incoming.time_spent_seconds || 0);
+    const conflicts = record.attempts.filter((row) =>
+      (existingByQuestion.get(row.question_id) || []).some((existing) => !sameAttempt(existing, row))
+    );
     if (conflicts.length) throw new Error('Já existe uma tentativa para esta questão e horário com dados diferentes. A fila foi preservada para revisão.');
     const missingAttempts = record.attempts.filter((row) => !existingByQuestion.has(row.question_id));
     if (missingAttempts.length) {
