@@ -663,6 +663,9 @@ test('covers the three expected-credit-loss stages and their key triggers', () =
   assert.match(text, /próximos 12 meses/);
   assert.match(text, /todo o prazo esperado do instrumento/);
   assert.match(text, /não significa provisão automática de 100%/);
+  assert.match(text, /art\. 49, § 2º, II/);
+  assert.match(text, /provisão de 100%/);
+  assert.match(text, /amortização significativa ou melhora comprovada/);
   assert.match(text, /recebimento efetivo/);
   assert.match(text, /5% do patrimônio líquido/);
 });
