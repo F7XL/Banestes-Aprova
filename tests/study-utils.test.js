@@ -79,6 +79,18 @@ test('queues valid offline practice and review attempts belonging to the active 
   assert.deepEqual(getPendingTopicAttemptRows([valid, review, { ...valid, user_id: 'user-b' }, { ...valid, source: 'local-practice' }, { ...valid, question_id: 'not-a-uuid' }, { ...valid, attempted_at: 'invalid' }], 'user-a'), [valid, review]);
 });
 
+test('builds offline sync payloads without local-only topic metadata', async () => {
+  const { buildTopicAttemptInsertRows } = await import('../src/lib/study-utils.js');
+  const row = {
+    user_id: 'user-a', topic_id: 'topic-a', question_id: '123e4567-e89b-42d3-a456-426614174000',
+    selected_option: 'C', is_correct: true, attempted_at: '2026-12-14T12:00:00.000Z', source: 'review-offline',
+  };
+  assert.deepEqual(buildTopicAttemptInsertRows([row, { ...row, user_id: 'user-b' }], 'user-a'), [{
+    user_id: 'user-a', question_id: row.question_id, selected_option: 'C', is_correct: true, attempted_at: row.attempted_at,
+  }]);
+  assert.equal(Object.hasOwn(buildTopicAttemptInsertRows([row], 'user-a')[0], 'topic_id'), false);
+});
+
 test('groups offline question attempts by timestamp for safe idempotent retries', async () => {
   const { groupTopicAttemptRowsByTimestamp, getTopicAttemptKey } = await import('../src/lib/study-utils.js');
   const a = { question_id: 'q1', attempted_at: '2026-12-14T12:00:00.000Z' };
