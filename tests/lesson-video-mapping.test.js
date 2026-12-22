@@ -111,6 +111,18 @@ const cases = [
     url: 'https://www.youtube.com/watch?v=op-tZ7HkAXU',
     label: 'Kultivi Concursos: discurso direto, indireto e indireto livre',
   },
+  {
+    subject: 'Matemática/Raciocínio Lógico e Quantitativo',
+    title: 'Números inteiros e racionais: operações, expressões numéricas, múltiplos e divisores, problemas',
+    url: 'https://www.youtube.com/watch?v=3ORgI6oz6JY',
+    label: 'Matemática para concursos: operações com números reais, inteiros e racionais',
+  },
+  {
+    subject: 'Matemática/Raciocínio Lógico e Quantitativo',
+    title: 'Frações e operações com frações',
+    url: 'https://www.youtube.com/watch?v=qrGscT-Msjo',
+    label: 'Prof. Edu Tavares: frações para concursos — matemática do zero',
+  },
 ];
 
 for (const item of cases) {
