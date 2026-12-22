@@ -599,6 +599,9 @@ test('covers ANPD incident criteria, deadlines, small-agent extension and record
   assert.match(text, /vinte dias úteis após a comunicação inicial/);
   assert.match(text, /contados em dobro/);
   assert.match(text, /pelo menos cinco anos/);
+  assert.match(text, /Lei nº 15\.352\/2026/);
+  assert.match(text, /comunicado-de-incidente-de-seguranca-cis/);
+  assert.match(text, /l13709compilado\.htm/);
 });
 
 test('covers CVM suitability factors and the five-year profile update limit', () => {
@@ -609,6 +612,7 @@ test('covers CVM suitability factors and the five-year profile update limit', ()
   assert.match(text, /custos diretos e indiretos/);
   assert.match(text, /intervalo máximo de cinco anos/);
   assert.match(text, /declaração expressa de ciência/);
+  assert.match(text, /resol030consolid\.pdf/);
 });
 
 test('distinguishes the 22-principle institutional summary from the 27-principle full Banestes guide', () => {
