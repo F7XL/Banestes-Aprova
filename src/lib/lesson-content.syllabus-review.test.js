@@ -465,6 +465,9 @@ test('Peso 2 — atualizações normativas: LGPD, Gemini Workspace e CET', () =>
   const finance = getLesson('Matemática Financeira', {title:'Cálculo financeiro aplicado a crédito e investimentos'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(finance, /Resolução CMN nº 4\.881\/2020/);
   assert.match(finance, /tarifas, tributos, seguros/);
+  assert.match(finance, /pessoas naturais \(inclusive empresários individuais\)/);
+  assert.match(finance, /microempresas e empresas de pequeno porte/);
+  assert.match(finance, /não se aplica a operações de repasse de recursos externos nem a crédito rural/i);
 });
 test('Peso 2 — Matemática Financeira: fórmulas compostas e sistemas de amortização', () => {
   const interest = getLesson('Matemática Financeira', {title:'Juros simples e compostos'}).sections.map(x=>x.join(' ')).join(' ');
