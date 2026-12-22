@@ -24,8 +24,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "ESG aplicado ao setor financeiro",
-    "url": "https://www.youtube.com/live/z8oqX2phfTA",
-    "label": "Instituto Clima e Sociedade: financiamento da transição verde"
+    "url": "https://www.youtube.com/watch?v=brWxWhuSMw4",
+    "label": "Insper: financiamento da transição para a economia verde"
   },
   {
     "subject": "Ética, Compliance e ESG",
@@ -138,8 +138,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "ESG aplicado ao setor financeiro",
-    "url": "https://www.youtube.com/live/z8oqX2phfTA",
-    "label": "Instituto Clima e Sociedade: financiamento da transição verde"
+    "url": "https://www.youtube.com/watch?v=brWxWhuSMw4",
+    "label": "Insper: financiamento da transição para a economia verde"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",
