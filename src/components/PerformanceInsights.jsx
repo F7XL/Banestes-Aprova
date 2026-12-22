@@ -14,8 +14,8 @@ export default function PerformanceInsights({ dashboard, masteryMap, onOpenTopic
   return <div style={{ display: 'grid', gap: 18, marginBottom: 18 }}>
     <section className="resource-card">
       <div className="section-head"><div><p className="eyebrow">LEITURA INTEGRADA DO DESEMPENHO</p><h2>Índice de preparação</h2></div><span className="pill">Confiança {readiness.confidence.label}</span></div>
-      {readiness.score === null ? <p className="muted">Ainda não há dados suficientes para calcular o indicador. Faça práticas e simulados para iniciar o acompanhamento.</p> : <div style={{ display: 'grid', gridTemplateColumns: 'minmax(110px,160px) minmax(0,1fr)', gap: 18, alignItems: 'center' }}>
-        <div style={{ display: 'grid', placeItems: 'center', minHeight: 118, borderRadius: 14, background: '#f1f5f9' }}><b style={{ fontSize: 38, lineHeight: 1 }}>{readiness.score}</b><small className="muted">de 100</small></div>
+      {readiness.score === null ? <p className="muted">Ainda não há dados suficientes para calcular o indicador. Faça práticas e simulados para iniciar o acompanhamento.</p> : <div className="readiness-overview">
+        <div className="readiness-score"><b style={{ fontSize: 38, lineHeight: 1 }}>{readiness.score}</b><small className="muted">de 100</small></div>
         <div><h3 style={{ margin: '0 0 8px' }}>{readiness.label}</h3><div style={{ display: 'grid', gap: 9 }}>{readiness.components.map((item) => <div key={item.key}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><b>{item.label}</b><small>{item.score}% · {item.evidence}</small></div><div className="progress-line" role="progressbar" aria-label={item.label + ': ' + item.evidence} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score}><i style={{ width: item.score + '%' }} /></div></div>)}</div></div>
       </div>}
       <p className="hint" style={{ marginTop: 12 }}>{readiness.disclaimer} A confiança aumenta conforme a quantidade de respostas, simulados e tópicos avaliados.</p>
@@ -26,7 +26,7 @@ export default function PerformanceInsights({ dashboard, masteryMap, onOpenTopic
         <div className="stat"><span>Variação de acertos</span><b>{dashboard?.comparison?.accuracyDelta == null ? '—' : (dashboard.comparison.accuracyDelta > 0 ? '+' : '') + dashboard.comparison.accuracyDelta + ' p.p.'}</b><small>comparação entre períodos equivalentes</small></div>
         <div className="stat"><span>Variação de prática</span><b>{dashboard?.comparison?.attemptsDelta == null ? '—' : (dashboard.comparison.attemptsDelta > 0 ? '+' : '') + dashboard.comparison.attemptsDelta}</b><small>questões respondidas</small></div>
         <div className="stat"><span>Tempo de estudo</span><b>{dashboard?.comparison?.studyMinutesDelta == null ? '—' : (dashboard.comparison.studyMinutesDelta > 0 ? '+' : '') + dashboard.comparison.studyMinutesDelta + ' min'}</b><small>em relação aos 42 dias anteriores</small></div>
-        <div className="stat"><span>Cobertura de tópicos</span><b>{insights.summary.coverage}%</b><small>{insights.summary.evaluatedTopics}/{insights.summary.totalTopics} com respostas</small></div>
+        <div className="stat"><span>Cobertura de tópicos</span><b>{insights.summary.coverage}%</b><small>{insights.summary.evaluatedTopics}/{insights.summary.totalTopics} com amostra mínima</small></div>
       </div>
       {insights.signals.length ? <div style={{ display: 'grid', gap: 9 }}>{insights.signals.map((signal, index) => <article key={signal.title + index} style={{ padding: 12, borderRadius: 10, background: signalStyles[signal.type].background, color: signalStyles[signal.type].color }}><b>{signal.title}</b><p style={{ margin: '4px 0 0', color: 'inherit' }}>{signal.detail}</p></article>)}</div> : <p className="muted">Continue registrando atividades para identificar padrões de evolução.</p>}
     </section>
