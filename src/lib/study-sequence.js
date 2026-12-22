@@ -17,3 +17,16 @@ export function splitTopicQuiz(questions) {
     verification: items.slice(diagnosticCount + practiceCount),
   };
 }
+
+
+const TOPIC_STAGES = new Set(['theory', 'practice', 'verification', 'review', 'complete']);
+
+/**
+ * Normalizes saved topic stages after the learning flow changed to theory first.
+ * Legacy diagnostic screens now open the theory; legacy final stages map to practice.
+ */
+export function normalizeTopicStudyStage(stage) {
+  if (stage === 'diagnostic' || stage == null || stage === '') return 'theory';
+  if (stage === 'final') return 'practice';
+  return TOPIC_STAGES.has(stage) ? stage : 'theory';
+}
