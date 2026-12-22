@@ -105,6 +105,12 @@ const cases = [
     url: 'https://www.youtube.com/watch?v=-EaPfw3dWi0',
     label: 'BextPlay: fintechs e bancos digitais — diferenças e funcionamento',
   },
+  {
+    subject: 'Língua Portuguesa',
+    title: 'Discurso direto, indireto e indireto livre',
+    url: 'https://www.youtube.com/watch?v=op-tZ7HkAXU',
+    label: 'Kultivi Concursos: discurso direto, indireto e indireto livre',
+  },
 ];
 
 for (const item of cases) {
