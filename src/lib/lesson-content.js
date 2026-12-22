@@ -540,9 +540,66 @@ const m01TopicDeepening = [
 ]]
 ];
 const m01Specific = /portugu/i.test(subject) ? (m01TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
+const m03TopicDeepening = [
+[/^Sistema Financeiro Nacional: estrutura/i,[
+['4. Órgãos normativos e supervisores','CMN formula diretrizes gerais; Banco Central executa a política monetária e supervisiona instituições sob sua competência; CVM regula e fiscaliza o mercado de valores mobiliários. CNSP e CNPC atuam nos segmentos de seguros e previdência complementar fechada.'],
+['5. Seguros e previdência','Susep supervisiona seguros, capitalização e previdência aberta; Previc supervisiona entidades fechadas de previdência complementar. Não confunda CNSP/CNPC, que são normativos, com Susep/Previc, que são supervisores.'],
+['6. Operadores e autorizações','Bancos, cooperativas, corretoras, distribuidoras, seguradoras e instituições de pagamento executam atividades conforme autorização e limites regulatórios. Uma marca ou aplicativo não define, por si só, a natureza jurídica da instituição.'],
+['7. Como classificar em prova','Pergunte se a entidade estabelece diretrizes, fiscaliza/supervisiona ou presta serviços. A mesma operação pode envolver mais de um participante, mas cada um mantém competência própria.']
+]],
+[/^Política monetária, Copom, Selic/i,[
+['4. Meta Selic e taxa efetiva','A meta é definida pelo Copom; a taxa Selic efetiva resulta das operações compromissadas lastreadas em títulos públicos e pode apresentar pequenas diferenças. O Banco Central atua para manter a taxa efetiva próxima da meta.'],
+['5. Juros nominais e reais','Juro nominal é expresso em moeda corrente; juro real desconta a inflação. Relação exata: (1+i_nominal)=(1+i_real)(1+inflação). Juros reais positivos indicam remuneração acima da variação geral dos preços no período.'],
+['6. Canais de transmissão','A Selic afeta custo de captação, taxas de crédito, consumo, investimento, câmbio, preços de ativos e expectativas. Os efeitos são graduais e variam por setor, prazo, endividamento e credibilidade da política.'],
+['7. Regime de metas e leitura de decisão','O Copom avalia projeções, expectativas, atividade, câmbio e riscos. Diferencie meta de inflação, intervalo de tolerância, inflação observada e projeção; uma decisão de juros não produz queda instantânea dos preços.']
+]],
+[/^Mercado financeiro e de capitais: conceitos/i,[
+['4. Segmentos e funções','Mercado monetário administra liquidez de curto prazo; crédito conecta poupadores e tomadores por empréstimos; câmbio negocia moedas; capitais financia emissores por valores mobiliários. Os segmentos se relacionam, mas têm instrumentos e riscos distintos.'],
+['5. Mercado primário e secundário','No primário, recursos captados na emissão vão para o emissor; no secundário, investidores negociam títulos entre si. A negociação secundária fornece liquidez e formação de preços, mas não representa nova captação direta pelo emissor.'],
+['6. Produtos e riscos','Ações representam participação societária; debêntures são títulos de dívida; fundos reúnem recursos sob política de investimento; títulos públicos representam dívida soberana. Compare risco de crédito, mercado, liquidez, prazo e garantias.'],
+['7. Indicadores e interpretação','Selic, CDI, índices de preços, câmbio, Ibovespa e indicadores de crédito medem fenômenos diferentes. Leia metodologia, período, unidade e base de comparação antes de interpretar variações.']
+]],
+[/^Open Finance, Pix, moedas digitais/i,[
+['4. Open Finance não é Pix','Open Finance organiza compartilhamento autorizado de dados e serviços; Pix é arranjo de pagamentos instantâneos. Iniciação de pagamento pode integrar fluxos do Open Finance, mas consentir com dados não equivale a autorizar uma transferência.'],
+['5. MED e limites da devolução','O MED pode ser acionado em situações de fraude, golpe ou crime e em falhas operacionais previstas. Não cobre simples arrependimento, erro do pagador ao escolher destinatário ou desacordo comercial sem fraude. A devolução depende de análise e de recursos recuperáveis.'],
+['6. Drex e CBDC','Drex é a iniciativa brasileira de moeda digital de banco central e infraestrutura para operações com ativos digitais tokenizados. Diferencie CBDC de criptoativo privado, stablecoin e saldo de conta; piloto não equivale a lançamento comercial amplo.'],
+['7. Consentimento e segurança','No Open Finance, o cliente controla o compartilhamento, que exige etapas de consentimento, autenticação e confirmação e pode ser revogado. Proteção de dados, finalidade, sigilo e controles de fraude continuam aplicáveis.']
+]],
+[/^Fintechs, bancos digitais/i,[
+['4. Fintech não é categoria regulatória única','Fintech descreve uso de tecnologia em serviços financeiros. A empresa pode atuar como instituição financeira, instituição de pagamento, correspondente, plataforma tecnológica ou prestadora de serviço, conforme a atividade e o enquadramento.'],
+['5. Instituição de pagamento x banco','Instituição de pagamento executa serviços como gerir conta de pagamento, emitir instrumento, credenciar ou iniciar pagamentos nos limites autorizados. Não pode ser automaticamente tratada como banco nem exercer toda atividade privativa de instituição financeira.'],
+['6. Modelos e riscos','Crédito digital, carteiras, pagamentos, investimentos e seguros podem melhorar conveniência e competição, mas envolvem riscos de fraude, cibersegurança, concentração tecnológica, terceiros, dados e continuidade operacional.'],
+['7. Avaliação crítica','Identifique quem mantém os recursos, quem concede crédito, quem assume o risco e qual entidade é autorizada e supervisionada. O nome comercial “digital” não substitui a análise da licença e da função.']
+]],
+[/^Educação financeira, inclusão financeira/i,[
+['4. Acesso, uso e qualidade','Inclusão financeira não é apenas possuir conta: envolve acesso, uso regular, adequação, segurança, acessibilidade e qualidade. Barreiras podem ser geográficas, econômicas, tecnológicas, informacionais ou relacionadas à confiança.'],
+['5. Capacidade financeira','Educação financeira combina conhecimento, atitudes e comportamento para planejar orçamento, poupar, comparar crédito, compreender riscos e tomar decisões coerentes com objetivos e recursos.'],
+['6. Superendividamento e proteção','Crédito responsável considera capacidade de pagamento e preservação do mínimo existencial. Informação clara, prevenção de assédio, comparação do CET e canais de renegociação protegem o consumidor.'],
+['7. Inclusão digital segura','A expansão de canais digitais precisa considerar acessibilidade, letramento digital, prevenção a golpes, atendimento assistido e alternativas para quem enfrenta barreiras de conectividade.']
+]],
+[/^Finanças sustentáveis e ESG no mercado financeiro/i,[
+['4. Materialidade e riscos','Materialidade identifica fatores ambientais, sociais e de governança relevantes para a organização e suas partes interessadas. Riscos físicos e de transição podem afetar ativos, crédito, seguros, cadeia de fornecedores e continuidade.'],
+['5. Finanças sustentáveis','Crédito, investimento, seguros e gestão de ativos podem incorporar critérios ESG, metas, métricas e avaliação de impactos. O rótulo sustentável deve corresponder a critérios verificáveis e divulgação transparente.'],
+['6. Greenwashing e evidência','Greenwashing ocorre quando alegações ambientais ou sociais são enganosas, exageradas ou sem comprovação. Verifique metodologia, escopo, indicadores, metas, auditoria e consistência entre discurso e prática.'],
+['7. Integração à gestão','ESG não substitui análise de risco e retorno; complementa a avaliação de longo prazo, governança, impactos e resiliência. Evite confundir filantropia ou campanha publicitária com gestão sustentável.']
+]],
+[/^Cenários econômico e geopolítico/i,[
+['4. Commodities e cadeias produtivas','Choques em petróleo, gás, alimentos e minerais afetam custos, inflação e termos de troca. Tarifas, sanções, guerras e interrupções logísticas podem alterar oferta, rotas comerciais e disponibilidade de insumos.'],
+['5. Câmbio e fluxo de capitais','Risco global, diferencial de juros, confiança e fluxo de investimento influenciam a taxa de câmbio. Depreciação pode encarecer importados e insumos, mas o repasse aos preços depende de concorrência, margens e política econômica.'],
+['6. Política monetária e fiscal','Decisões fiscais, expectativas e prêmio de risco podem afetar juros longos, câmbio e condições financeiras. Diferencie decisão do Banco Central, medida fiscal do governo e choque externo.'],
+['7. Leitura de cenários','Separe fato observado, hipótese, projeção e risco. Uma notícia pode indicar canal de transmissão possível, não resultado certo; procure fonte, data, horizonte e variável afetada.']
+]],
+[/^Atualidades e tendências do mercado financeiro brasileiro/i,[
+['4. Digitalização e novos serviços','Pagamentos instantâneos, Open Finance, automação, identidade digital e plataformas ampliam conveniência e competição. Também aumentam dependência tecnológica, exposição a fraude e necessidade de governança de terceiros.'],
+['5. Dados, IA e segurança','Modelos de IA podem apoiar atendimento, crédito e detecção de fraude, mas exigem qualidade de dados, monitoramento de viés, explicabilidade proporcional, supervisão e proteção de informações.'],
+['6. Ativos digitais e tokenização','Diferencie tokenização de ativos, criptoativos privados, stablecoins e moeda digital de banco central. Analise emissor, lastro, direitos, custódia, liquidação e enquadramento regulatório; não presuma que todo token seja valor mobiliário ou moeda.'],
+['7. Como estudar atualidades','Acompanhe fontes oficiais do BCB, CVM, Susep, Previc e órgãos econômicos. Registre data, decisão, autoridade, instrumento, efeito esperado e estágio de implementação; diferencie norma publicada de norma já vigente.']
+]]
+];
+const m03Specific = /atualidades do mercado financeiro/i.test(subject) ? (m03TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
 const attachVideo=lesson=>{
 const sections=lesson.sections||[];
-const deepening=m01Specific|| (subjectDeepening&&sections.length<12?subjectDeepening:[]);
+const deepening=m01Specific||m03Specific||(subjectDeepening&&sections.length<12?subjectDeepening:[]);
 return {...lesson,sections:[...sections,...deepening],...(selectedVideo?{videoUrl:selectedVideo.url,videoLabel:selectedVideo.label,videoDescription:selectedVideo.description}:{})};
 };
 topicGuides.push(
