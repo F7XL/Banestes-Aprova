@@ -37,7 +37,7 @@ const cases = [
     subject: 'Matemática Financeira',
     title: 'Cálculo financeiro aplicado a crédito e investimentos',
     url: 'https://www.youtube.com/watch?v=iXyWWqCMHE4',
-    label: 'Nead Unicentro: análise de investimentos — VPL e TIR',
+    label: 'Acerte as Contas: curso completo de Matemática Financeira — revisão por questões',
   },
   {
     subject: 'Vendas, Negociação e Atendimento',
@@ -91,7 +91,7 @@ const cases = [
     subject: 'Matemática Financeira',
     title: 'Análise de financiamentos e empréstimos',
     url: 'https://www.youtube.com/watch?v=7bizgXhbUrY',
-    label: 'Matemática com Gui Marques: sistemas de amortização SAC e Price',
+    label: 'O Primo Concursado: sistemas SAC e Price sem enrolação',
   },
   {
     subject: 'Matemática Financeira',
