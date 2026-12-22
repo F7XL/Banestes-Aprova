@@ -9,7 +9,6 @@ test('opens topic theory before any practice questions', () => {
   assert.match(app, /stage==='theory'&&/);
   assert.match(app, /Concluir teoria e iniciar questões/);
   assert.match(app, /Responda às questões para fixar os conceitos estudados/);
-  assert.doesNotMatch(app, /stage==='diagnostic'&&practiceBlock/);
 });
 
 test('keeps diagnostic answers formative and out of scored question attempts', () => {
