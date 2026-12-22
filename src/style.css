@@ -936,3 +936,28 @@ body {
     scroll-behavior: auto;
   }
 }
+
+
+/* Bloco 9 — o resumo do índice de preparação deve caber em telas estreitas. */
+.readiness-overview {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.readiness-score {
+  display: grid;
+  place-items: center;
+  min-height: 118px;
+  border-radius: 14px;
+  background: var(--surface-2, #f1f5f9);
+}
+@media (max-width: 600px) {
+  .readiness-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .readiness-score {
+    min-height: 88px;
+  }
+}
