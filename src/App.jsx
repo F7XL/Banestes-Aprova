@@ -15,7 +15,7 @@ import { formatBriefingDate, renderBriefingInline, renderBriefingContent } from 
 import { useAuth } from './hooks/useAuth.js';
 import Pomodoro from './components/Pomodoro.jsx';
 import { mergeStudySessionRows } from './lib/pomodoro.js';
-import { fetchAllStudySessions } from './lib/study-session-query.js';
+import { fetchAllStudySessions, upsertStudySession } from './lib/study-session-query.js';
 import { fetchAllQuestionAttempts } from './lib/question-attempt-query.js';
 const SettingsPanel = React.lazy(() => import('./components/SettingsPanel.jsx'));
 import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getMockDraftCurrentIndex,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,buildTopicAttemptInsertRows,reconcileTopicAttemptRows,removeSyncedTopicAttemptRows,toggleProgressState} from './lib/study-utils.js';
@@ -157,7 +157,7 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
      writeStoredJson(localStorage,'banestes-mock-history-'+userId,updated);
      if(activeUserIdRef.current===userId){
       setMockHistory(updated);
-      setStudySessions(previous=>[sessionRow,...previous.filter(row=>row.id!==sessionRow.id)].slice(0,200));
+      setStudySessions(previous=>upsertStudySession(previous,sessionRow));
       setPerformanceAttempts(previous=>mergePerformanceAttempts(previous,record.attempts,userId).sort((a,b)=>Date.parse(b.attempted_at)-Date.parse(a.attempted_at)));
      }
     }catch(e){
