@@ -135,6 +135,30 @@ const cases = [
     "url": "https://www.youtube.com/watch?v=4LVbsP4v13c",
     "label": "Português com Letícia: pronomes"
   },
+  {
+    "subject": "Ética, Compliance e ESG",
+    "title": "ESG aplicado ao setor financeiro",
+    "url": "https://www.youtube.com/watch?v=oUEid4biNgo",
+    "label": "ANBIMA: sustentabilidade e investimentos ESG"
+  },
+  {
+    "subject": "Conhecimentos Bancários/Securitários",
+    "title": "Consórcio",
+    "url": "https://www.youtube.com/watch?v=YAsBZMmwu3c",
+    "label": "Banco Central: como funciona um consórcio"
+  },
+  {
+    "subject": "Atualidades do Mercado Financeiro",
+    "title": "Open Finance, Pix, moedas digitais, inovação e transformação digital",
+    "url": "https://www.youtube.com/watch?v=DJOcTvZC3zc",
+    "label": "Banco Central: diferença entre Drex e Pix"
+  },
+  {
+    "subject": "Conhecimentos Bancários/Securitários",
+    "title": "Open Finance, Pix, meios eletrônicos de pagamento e inovação",
+    "url": "https://www.youtube.com/watch?v=XE9Qo9_0P24",
+    "label": "Banco Central: como funciona o Open Finance"
+  },
 ]; 
 
 for (const item of cases) {
