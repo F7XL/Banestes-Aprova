@@ -544,6 +544,14 @@ test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
   assert.match(profile, /integrantes do sistema de distribuição e consultores abrangidos pela norma/);
 });
 
+test('uses a verified Estratégia lesson for public-service ethics', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Ética no serviço público e nas instituições financeiras',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=lfwsj-o8j5s');
+  assert.match(lesson.videoDescription, /princípios, deveres e conduta profissional/i);
+});
+
 test('uses verified Sebrae videos for relationship marketing and post-sale', () => {
   const relationship = getLesson('Vendas, Negociação e Atendimento', {
     title: 'Comunicação interpessoal, relacionamento e técnicas de atendimento presencial e digital',
