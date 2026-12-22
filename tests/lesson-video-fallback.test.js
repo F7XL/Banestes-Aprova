@@ -24,8 +24,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "ESG aplicado ao setor financeiro",
-    "url": "https://www.youtube.com/watch?v=FfSrmw7qV9s",
-    "label": "Sebrae: ESG nas empresas"
+    "url": "https://www.youtube.com/watch?v=oUEid4biNgo",
+    "label": "ANBIMA: sustentabilidade e investimentos ESG"
   },
   {
     "subject": "Ética, Compliance e ESG",
