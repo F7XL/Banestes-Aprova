@@ -46,7 +46,7 @@ export function buildErrorNotebookEntries({
     if (!attempt || !hasSelectedOption(attempt) || (userId && attempt.user_id !== userId)) continue;
     const questionId = String(attempt.question_id || '');
     const timestamp = attempt.attempted_at || '';
-    const key = [attempt.user_id || userId || '', questionId, timestamp].join('|');
+    const key = [attempt.user_id || userId || '', questionId, timestamp, attempt.selected_option ?? ''].join('|');
     const previous = uniqueAttempts.get(key);
     const priority = (row) => row?.source === 'review' || row?.source === 'diagnostic' || row?.source === 'mock' ? 3 : row?.source === 'local-practice-offline' ? 1 : 2;
     if (!previous || priority(attempt) > priority(previous)) uniqueAttempts.set(key, attempt);
