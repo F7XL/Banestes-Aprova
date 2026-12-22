@@ -89,6 +89,20 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  },[history,cloudSessions,subjects]);
 
  useEffect(()=>{setCloudSessions(sessions);},[sessions]);
+ useEffect(()=>{
+  for(const row of getPendingPomodoroSessions(history)){
+   const times=getPomodoroSessionTimes(row);
+   if(!times)continue;
+   const subjectName=row.subject||'Estudo geral';
+   onSessionSaved?.({
+    id:row.id,user_id:userId,subject_id:row.subjectId||null,
+    started_at:times.startedAt,ended_at:times.endedAt,duration_seconds:1500,
+    session_type:'study',
+    notes:JSON.stringify({source:'pomodoro',subjectName,focusMinutes:25}),
+    local_pending:true,
+   });
+  }
+ },[history,userId]);
  useEffect(()=>{void retryPendingFocusSessions();const retry=()=>void retryPendingFocusSessions();window.addEventListener('online',retry);return()=>window.removeEventListener('online',retry);},[history,supabase,userId]);
  useEffect(()=>{let active=true;if(!supabase||!userId)return;supabase.from('study_sessions').select('*').eq('user_id',userId).in('session_type',POMODORO_SESSION_TYPES).order('started_at',{ascending:false}).limit(100).then(({data,error})=>{if(active&&!error&&Array.isArray(data))setCloudSessions(data.filter(isPomodoroSession));});return()=>{active=false;};},[supabase,userId]);
  useEffect(()=>{try{localStorage.setItem(stateKey,JSON.stringify(timer));}catch{}},[stateKey,timer]);
