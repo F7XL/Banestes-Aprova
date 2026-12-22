@@ -281,10 +281,14 @@ test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () =
   assert.match(text, /11\/12\/2025/);
   assert.match(text, /30 dias/);
   assert.match(text, /documentos complementares/i);
-  assert.match(text, /suspensão só pode ocorrer uma vez/i);
+  assert.match(text, /art\. 86, § 4º/);
+  assert.match(text, /suspensão só pode ocorrer uma vez nos sinistros de seguros de veículos automotores/i);
+  assert.match(text, /não inclua seguro de vida e integridade física nessa exceção do art\. 86/i);
   assert.match(text, /500 vezes o salário mínimo vigente/i);
+  assert.match(text, /art\. 87, a seguradora tem até 30 dias para pagar/i);
+  assert.match(text, /seguros de vida e integridade física e os demais seguros com importância segurada/i);
   assert.match(text, /120 dias/i);
-  assert.match(text, /manifestação sobre cobertura, não para pagamento/i);
+  assert.match(text, /não são idênticos nos arts\. 86 e 87/i);
   assert.ok(lesson.sourceUrl?.includes('gov.br/susep'));
 });
 
