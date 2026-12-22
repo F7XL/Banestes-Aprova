@@ -120,7 +120,7 @@ const cases = [
   {
     subject: 'Matemática/Raciocínio Lógico e Quantitativo',
     title: 'Frações e operações com frações',
-    url: 'https://www.youtube.com/watch?v=qrGscT-Msjo',
+    url: 'https://www.youtube.com/watch?v=qrGscT-mSjo',
     label: 'Prof. Edu Tavares: frações para concursos — matemática do zero',
   },
   {
