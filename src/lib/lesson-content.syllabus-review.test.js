@@ -565,7 +565,7 @@ test('tracks the phased effective dates of CMN Resolution 5.346/2026', () => {
   assert.match(text, /1º\/01\/2028/);
   assert.match(text, /regra geral da Res\. 4\.966 entrou em vigor em 1º\/01\/2025/);
   assert.match(text, /taxa efetiva originalmente contratada gerar inconsistência/);
-  assert.match(text, /taxas de mercado para operações semelhantes/);
+  assert.match(text, /taxas praticadas no mercado para operações com características semelhantes/);
   assert.match(text, /ativos e passivos financeiros não derivativos classificados a valor justo no resultado/);
   assert.match(text, /novo art\. 6º-A/);
   assert.match(text, /perdas excluídas do lucro líquido/);
