@@ -417,9 +417,132 @@ const guides = [
 const match=guides.find(([re])=>re.test(subject));
 return match?match[1]:null;
 })();
+const m01TopicDeepening = [
+[/Ortografia e acentuação/i,[
+['4. Hífen e prefixação','Use hífen quando o prefixo termina na mesma vogal que inicia o segundo elemento (micro-ondas) ou diante de h (anti-higiênico). Em regra, não se usa hífen quando as vogais são diferentes (autoescola) ou quando há consoantes distintas, observadas as exceções e os casos de duplicação de r/s.'],
+['5. Acentuação: regras de posição','Oxítonas são acentuadas nas terminações previstas; paroxítonas seguem o conjunto de terminações específicas; proparoxítonas são sempre acentuadas. Monossílabos tônicos têm regra própria. Classifique a sílaba tônica antes de aplicar a regra.'],
+['6. Hiatos e acentos diferenciais','I e u tônicos em hiato podem ser acentuados quando ficam sozinhos na sílaba ou acompanhados de s, com exceções como antes de nh e após ditongo em paroxítonas. Diferencie pôde/pode e pôr/por; não use acento diferencial em formas abolidas pelo Acordo.'],
+['7. Grafias que confundem','Diferencie por que/porque/por quê/porquê, há/a, onde/aonde, mal/mau, mas/mais e sessão/seção/cessão pelo papel sintático e pelo sentido. Em questões, substitua a forma por uma expressão equivalente para testar a escolha.']
+]],
+[/Emprego do sinal indicativo de crase|^Crase$/i,[
+['4. Regência como ponto de partida','Crase depende de preposição a exigida pelo termo regente e de artigo ou pronome que admita a fusão. Em “referiu-se à norma”, o verbo rege a e o nome feminino admite artigo. Sem preposição ou sem artigo, não há crase.'],
+['5. Casos com demonstrativos e relativos','Pode ocorrer em “àquele”, “àquela” e “àquilo” quando o termo anterior exige preposição a. Em “a qual/as quais”, use o teste da substituição por ao qual/aos quais. A presença de palavra feminina, isoladamente, não basta.'],
+['6. Crase facultativa e locuções','É facultativa antes de pronome possessivo feminino singular e de nome próprio feminino quando o artigo também é facultativo. É obrigatória em locuções adverbiais, prepositivas e conjuntivas femininas usuais, como à tarde, às pressas e à medida que.'],
+['7. Crase proibida e armadilhas','Não ocorre antes de verbo, palavra masculina, pronomes pessoais e, em regra, artigo indefinido. Em expressões com casa, terra e distância, avalie se há determinação. Em indicação de horas, use crase em horário determinado, mas não em duração ou hora indeterminada.']
+]],
+[/Compreensão e interpretação de textos/i,[
+['4. Tese, tema e argumento','Tema é o assunto; tese é a posição defendida; argumento é a razão que sustenta a tese. Identifique a conclusão do autor e diferencie-a de exemplos, dados, concessões e opiniões atribuídas a terceiros.'],
+['5. Inferência e pressuposição','Inferência deve decorrer de pistas textuais. Pressupostos são conteúdos sugeridos por marcas linguísticas e tendem a sobreviver à negação; subentendidos dependem mais do contexto. Evite extrapolar com conhecimento externo não autorizado.'],
+['6. Organização argumentativa','Observe tese, justificativas, exemplos, dados, contra-argumentos, concessões e conclusão. Conectivos revelam relações lógicas, mas seu valor depende do contexto e da posição no período.'],
+['7. Alternativas no padrão FCC','Elimine opções que generalizam, restringem indevidamente, invertem causa e consequência, atribuem opinião de personagem ao autor ou trocam possibilidade por certeza. A paráfrase correta preserva o alcance e as ressalvas do texto.']
+]],
+[/Relação do texto com seu contexto histórico/i,[
+['4. Autor, época e circulação','Considere autoria, data, público, suporte, gênero, finalidade e circunstâncias de produção. Esses elementos ajudam a explicar referências, escolhas lexicais e posicionamentos, mas não substituem as evidências do texto.'],
+['5. Contexto sem extrapolação','Diferencie dado histórico comprovável, informação contextual fornecida no enunciado e inferência do leitor. Não atribua ao autor intenção ou opinião apenas porque seria comum naquela época.'],
+['6. Marcas históricas e sociais','Observe instituições, tecnologias, papéis sociais, vocabulário, valores e acontecimentos mencionados. Uma palavra pode adquirir sentidos distintos em épocas diferentes; a interpretação precisa considerar o uso contextual.'],
+['7. Relação entre contexto e gênero','Uma notícia, carta, discurso político ou crônica pode responder a circunstâncias distintas. Identifique a função do gênero e o efeito que o contexto exerce sobre a seleção e a organização das informações.']
+]],
+[/Denotação e conotação/i,[
+['4. Sentido literal e figurado','Denotação corresponde ao sentido mais literal e convencional; conotação envolve associação, avaliação ou efeito figurado. A mesma palavra pode assumir ambos conforme a frase e o gênero.'],
+['5. Polissemia e contexto','Polissemia é a possibilidade de uma forma lexical apresentar sentidos relacionados. Selecione o significado compatível com os termos próximos, o assunto e a intenção comunicativa, não apenas o primeiro sentido do dicionário.'],
+['6. Ambiguidade lexical','Uma palavra polissêmica pode produzir duplo sentido, intencional ou não. Distinga ambiguidade lexical de ambiguidade sintática, que decorre de mais de uma organização possível dos termos.'],
+['7. Efeito de sentido','Conotação pode criar humor, ironia, crítica, afetividade ou persuasão. Em prova, explique o efeito produzido no contexto e evite classificar uma expressão como figurada sem justificar.']
+]],
+[/Discurso direto, indireto e indireto livre/i,[
+['4. Discurso direto','Reproduz a fala da personagem com marcas próprias, como travessão, aspas e verbos de elocução. A pontuação organiza a fala e a intervenção do narrador.'],
+['5. Discurso indireto','O narrador incorpora a fala à sua própria estrutura, normalmente com oração subordinada. Pronomes, tempos verbais e advérbios podem mudar conforme o ponto de vista narrativo.'],
+['6. Discurso indireto livre','Mistura a voz do narrador e a perspectiva da personagem sem introdutor explícito. Pode preservar expressividade, interrogações e exclamações da personagem dentro da narração.'],
+['7. Conversão e preservação','Ao transformar discurso direto em indireto, ajuste pessoa, tempo, demonstrativos e referências de lugar/tempo conforme o contexto. Preserve o conteúdo proposicional e a intenção da fala, não apenas as palavras.']
+]],
+[/Intertextualidade/i,[
+['4. Intertextualidade explícita e implícita','Explícita identifica a fonte por citação, referência ou menção; implícita depende do reconhecimento de alusões, ecos ou estruturas retomadas. A ausência de aspas não elimina a relação intertextual.'],
+['5. Citação, paráfrase e paródia','Citação reproduz trecho; paráfrase reformula mantendo ideia central; paródia retoma e transforma com efeito crítico, humorístico ou contestador. Plágio não é sinônimo de intertextualidade legítima.'],
+['6. Relação entre textos','Compare tema, forma, posicionamento, contexto, gênero e finalidade. O texto posterior pode confirmar, atualizar, contestar ou ironizar o anterior.'],
+['7. Leitura de alusões','Reconheça expressões, personagens, episódios, slogans ou estruturas culturalmente conhecidos. A interpretação deve ser apoiada por pistas do texto, não por associação arbitrária.']
+]],
+[/Figuras de linguagem/i,[
+['4. Figuras de palavra','Metáfora transfere sentido por semelhança implícita; comparação explicita o nexo; metonímia substitui por relação de contiguidade; catacrese usa termo por falta de denominação específica; sinestesia mistura sensações.'],
+['5. Figuras de pensamento','Antítese aproxima ideias opostas; paradoxo reúne termos aparentemente incompatíveis; hipérbole exagera; eufemismo suaviza; ironia comunica sentido distinto ou contrário ao literal; personificação atribui traços humanos.'],
+['6. Figuras de construção','Elipse omite termo recuperável; zeugma omite termo já expresso; anáfora repete no início; pleonasmo reforça ou pode ser vicioso; hipérbato altera ordem; polissíndeto repete conjunções.'],
+['7. Efeito no texto','A figura deve ser identificada pelo efeito contextual: intensificar, contrastar, suavizar, criar humor, ritmo ou imagem. Não confunda figura de linguagem com simples escolha vocabular.']
+]],
+[/Elementos estruturais e processos de formação de palavras/i,[
+['4. Estrutura mórfica','Radical concentra o núcleo lexical; afixos são prefixos ou sufixos; vogal temática liga radical e desinências; desinências indicam flexões nominais ou verbais. Nem toda sequência inicial ou final é afixo.'],
+['5. Derivação','Prefixal acrescenta prefixo; sufixal acrescenta sufixo; prefixal e sufixal usa ambos de modo independente; parassintética exige prefixo e sufixo simultaneamente; regressiva reduz forma; imprópria muda classe sem alteração formal.'],
+['6. Composição','Justaposição une elementos sem perda fonética relevante; aglutinação combina com alteração ou perda de sons. Identifique os radicais e observe a forma resultante.'],
+['7. Outros processos','Abreviação, sigla, acronímia, onomatopeia e neologismo também ampliam o léxico. Diferencie formação de palavra de flexão: derivação/composição criam unidade lexical; flexão adapta a forma gramatical.']
+]],
+[/Sinonímia e antonímia/i,[
+['4. Sinonímia contextual','Sinônimos compartilham sentido em determinado contexto, mas raramente são intercambiáveis em todos os usos. Considere regência, intensidade, formalidade, conotação e colocação lexical.'],
+['5. Tipos de oposição','Antônimos podem ser graduáveis (quente/frio), complementares (vivo/morto, em certos contextos) ou relacionais/conversos (comprar/vender). A oposição depende da relação semântica, não apenas de palavras diferentes.'],
+['6. Hiperonímia e hiponímia','Hiperônimo designa categoria mais ampla; hipônimo, elemento específico dessa categoria. A substituição por hiperônimo pode generalizar o sentido; por hipônimo pode restringi-lo.'],
+['7. Substituição em reescrita','Ao trocar palavra por sinônimo, confira se permanecem intensidade, polaridade, referente, regência e adequação ao gênero. Uma troca aproximada pode alterar o argumento ou a avaliação do autor.']
+]],
+[/Pontuação/i,[
+['4. Vírgula e estrutura sintática','Não separe sujeito e predicado, verbo e complemento, nome e complemento por vírgula. Use vírgula para enumeração, vocativo, aposto explicativo, adjunto deslocado e oração adverbial anteposta, conforme a estrutura.'],
+['5. Orações adjetivas','Restritiva delimita o antecedente e não fica isolada por vírgulas; explicativa acrescenta informação e é isolada. A pontuação pode alterar o conjunto de referentes e, portanto, o sentido.'],
+['6. Dois-pontos, ponto e vírgula e travessão','Dois-pontos introduzem explicação, enumeração, citação ou consequência anunciada. Ponto e vírgula separa partes coordenadas extensas ou itens complexos. Travessão pode marcar fala, intercalação ou destaque.'],
+['7. Pontuação e reescrita','Ao retirar ou deslocar pontuação, verifique mudança de escopo, explicação, enumeração e relação entre orações. Pontuação não é pausa respiratória: decorre da estrutura e do sentido.']
+]],
+[/^Pronomes$/i,[
+['4. Pronomes pessoais e colocação','Retos exercem tipicamente função de sujeito; oblíquos átonos atuam como complementos. Próclise ocorre com fatores atrativos, como negação e certos pronomes/conjunções; ênclise e mesóclise seguem condições da norma-padrão.'],
+['5. Demonstrativos e referência','Este/esta pode retomar elemento próximo ou anunciar o que será dito; esse/essa pode retomar o que já foi mencionado ou algo próximo do interlocutor; aquele/aquela indica afastamento. O uso real depende do contexto e da variedade.'],
+['6. Relativos e regência','Que, quem, o qual, cujo e onde retomam antecedentes e introduzem orações. Cujo indica relação de posse e não admite artigo depois; onde retoma lugar; a preposição exigida pelo verbo deve anteceder o relativo quando necessária.'],
+['7. Indefinidos, interrogativos e tratamento','Algum, nenhum, todo, cada, certo e qualquer têm valores próprios de quantidade e distribuição. Pronomes de tratamento exigem concordância na terceira pessoa, ainda que se refiram ao interlocutor.']
+]],
+[/Concordância nominal e verbal/i,[
+['4. Sujeito composto e posição','Com sujeito composto anteposto, o verbo normalmente vai ao plural. Com sujeito composto posposto, pode haver concordância atrativa em certas construções; observe a norma e a estrutura exigida.'],
+['5. Expressões partitivas e percentuais','Em expressões como a maioria de, parte de e grande número de, a concordância pode ocorrer com o núcleo singular ou com o complemento plural, conforme construção. Com porcentagens, observe o numeral e o termo especificador.'],
+['6. Verbos impessoais e partícula se','Haver no sentido de existir e fazer indicando tempo são impessoais e ficam na terceira pessoa do singular. Com índice de indeterminação do sujeito, o verbo fica no singular; com partícula apassivadora, concorda com o sujeito paciente.'],
+['7. Concordância nominal','Artigos, adjetivos, numerais e pronomes concordam com o substantivo, observadas regras de predicativo, expressões invariáveis e adjetivo posposto a mais de um nome. Identifique o núcleo antes de flexionar.']
+]],
+[/Flexão nominal e verbal/i,[
+['4. Gênero e número dos nomes','Há substantivos biformes e comuns de dois gêneros; alguns mudam de sentido com a flexão. Plurais de compostos dependem da classe e da relação entre os elementos; não aplique uma regra única a todos.'],
+['5. Grau e valor semântico','Aumentativo e diminutivo podem indicar tamanho, intensidade, afetividade ou ironia. Grau analítico usa advérbio/adjetivo; sintético usa sufixo. O contexto determina o efeito.'],
+['6. Tempos, modos e pessoas','Indicativo apresenta fatos como certos no contexto; subjuntivo expressa hipótese, desejo, dúvida ou condição; imperativo expressa ordem, pedido ou orientação. Tempo verbal deve ser lido em relação ao momento de fala e aos demais verbos.'],
+['7. Formas nominais e irregularidades','Infinitivo, gerúndio e particípio têm usos próprios. Verbos irregulares alteram radical ou desinência; particípios abundantes podem ter formas regulares e irregulares, com preferências de uso.']
+]],
+[/Vozes do verbo/i,[
+['4. Passiva sintética e concordância','Na passiva sintética, o se acompanha verbo transitivo direto ou direto e indireto e o verbo concorda com o sujeito paciente: “Vendem-se casas”. Não confunda com índice de indeterminação do sujeito.'],
+['5. Índice de indeterminação do sujeito','Com verbo intransitivo, transitivo indireto ou de ligação, o se pode indeterminar o sujeito; o verbo fica na terceira pessoa do singular: “Precisa-se de analistas”. A preposição e a transitividade ajudam a distinguir.'],
+['6. Agente da passiva e transformação','Na passiva analítica, o agente pode ser introduzido por por ou de. O objeto direto da ativa vira sujeito paciente; o tempo e o aspecto devem ser preservados.'],
+['7. Voz reflexiva e recíproca','Na reflexiva, o sujeito pratica e recebe a ação; na recíproca, dois ou mais sujeitos praticam a ação uns sobre os outros. O pronome se pode ter funções diferentes, não sendo sempre marca de voz passiva.']
+]],
+[/Correlação de tempos e modos verbais/i,[
+['4. Condições reais e hipotéticas','Condição provável pode combinar futuro do subjuntivo com futuro do presente: “Se ocorrer, adotaremos”. Hipótese remota ou irreal pode combinar imperfeito do subjuntivo com futuro do pretérito.'],
+['5. Anterioridade e sequência','Mais-que-perfeito indica fato anterior a outro passado; pretérito perfeito apresenta fato concluído; imperfeito pode indicar duração, hábito ou pano de fundo. A correlação deve respeitar a ordem dos acontecimentos.'],
+['6. Subjuntivo e conectivos','Conjunções como embora, caso, para que e antes que frequentemente exigem subjuntivo, conforme sentido e estrutura. Não escolha modo verbal apenas pelo conectivo isolado: examine a relação semântica.'],
+['7. Reescrita e valor temporal','Trocar tempo ou modo pode alterar certeza, hipótese, habitualidade, anterioridade ou simultaneidade. Em equivalência, preserve a relação temporal entre as orações, não apenas a conjugação superficial.']
+]],
+[/Regência nominal e verbal/i,[
+['4. Regências verbais recorrentes','Assistir no sentido de ver rege a; obedecer e desobedecer regem a; preferir rege preferencialmente a estrutura preferir X a Y; aspirar no sentido de desejar rege a; visar no sentido de objetivar rege a, conforme norma-padrão.'],
+['5. Regência nominal','Substantivos, adjetivos e advérbios podem exigir preposições: favorável a, compatível com, necessidade de, respeito a/por, apto a/para. Consulte a construção completa e o sentido.'],
+['6. Regência e pronomes relativos','A preposição exigida pelo verbo deve permanecer antes do relativo: “o assunto de que tratei”, “a pessoa a quem me dirigi”. O apagamento da preposição pode tornar a construção inadequada.'],
+['7. Regência e crase','Se o termo regente exige preposição a e o termo seguinte admite artigo feminino a/as, ocorre crase. A análise da regência deve preceder o teste do artigo; não use apenas a palavra feminina como critério.']
+]],
+[/Coordenação e subordinação/i,[
+['4. Orações subordinadas substantivas','Podem exercer função de sujeito, objeto direto/indireto, complemento nominal, predicativo ou aposto. A substituição por “isso” ajuda a reconhecer a função, mas deve ser confirmada pela relação sintática.'],
+['5. Orações subordinadas adjetivas','Restritivas delimitam o antecedente; explicativas acrescentam informação. O pronome relativo exerce função sintática na oração subordinada e pode exigir preposição.'],
+['6. Orações subordinadas adverbiais','Expressam causa, consequência, condição, concessão, finalidade, tempo, comparação, conformidade ou proporção. A conjunção é pista, mas o sentido global determina a classificação.'],
+['7. Coordenação e pontuação','Orações coordenadas podem ser assindéticas ou sindéticas: aditivas, adversativas, alternativas, conclusivas e explicativas. Pontuação e conectivo influenciam a relação lógica e o sentido do período.']
+]],
+[/Conectivos$/i,[
+['4. Relações de adição e oposição','E, nem e também podem somar ideias; mas, porém, contudo e entretanto introduzem oposição. Embora, ainda que e apesar de introduzem concessão, que não é idêntica à adversidade coordenativa.'],
+['5. Causa, explicação e consequência','Porque, já que e visto que podem introduzir causa; pois pode ter valor explicativo ou conclusivo conforme posição e contexto; portanto, logo e por conseguinte indicam conclusão. Não classifique só pela palavra.'],
+['6. Condição, finalidade e tempo','Se e caso introduzem condição; para que e a fim de que indicam finalidade; quando, enquanto e assim que localizam temporalmente. Verifique o modo verbal e a relação entre os eventos.'],
+['7. Substituição e preservação','Ao trocar conectivo, confira se a relação lógica permanece. Causa não equivale a consequência; concessão não equivale a condição; conclusão não equivale a explicação. A troca pode exigir ajuste verbal e de pontuação.']
+]],
+[/Redação: confronto e reconhecimento|^Reescrita e equivalência/i,[
+['4. Equivalência semântica','Uma reescrita equivalente preserva informação, referente, escopo, modalidade, negação e relações lógicas. Sinônimos aproximados podem alterar intensidade ou avaliação.'],
+['5. Transformações sintáticas','Voz ativa/passiva, oração reduzida/desenvolvida, coordenação/subordinação e deslocamento de termos podem manter o núcleo informativo, mas exigem ajustes de concordância, regência e pontuação.'],
+['6. Referência e conectivos','Ao substituir pronomes ou conectivos, confira antecedente, ambiguidade, causa, concessão, condição e conclusão. Uma referência trocada pode alterar quem pratica ou recebe a ação.'],
+['7. Protocolo de revisão','Compare sujeito, predicado, complementos, tempo/modo verbal, negação, quantificadores e pontuação. Elimine alternativas que acrescentem, omitam ou invertam informação, mesmo que pareçam gramaticalmente corretas.']
+]]
+];
+const m01Specific = /portugu/i.test(subject) ? (m01TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
 const attachVideo=lesson=>{
 const sections=lesson.sections||[];
-const deepening=subjectDeepening&&sections.length<12?subjectDeepening:[];
+const deepening=m01Specific|| (subjectDeepening&&sections.length<12?subjectDeepening:[]);
 return {...lesson,sections:[...sections,...deepening],...(selectedVideo?{videoUrl:selectedVideo.url,videoLabel:selectedVideo.label,videoDescription:selectedVideo.description}:{})};
 };
 topicGuides.push(
