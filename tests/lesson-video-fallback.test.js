@@ -1,0 +1,124 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getLesson } from '../src/lib/lesson-content.js';
+
+const cases = [
+  {
+    "subject": "Atualidades do Mercado Financeiro",
+    "title": "Atualidades e tendências do mercado financeiro brasileiro",
+    "url": "https://youtube.com/live/VZ_3CCQb2XE",
+    "label": "Gran: Reta Final FCC — Atualidades do Mercado Financeiro (Banestes 2026)"
+  },
+  {
+    "subject": "Atualidades do Mercado Financeiro",
+    "title": "Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores",
+    "url": "https://www.youtube.com/watch?v=iW2A_l4PbEY",
+    "label": "B3: mercado de capitais e ofertas públicas"
+  },
+  {
+    "subject": "Conhecimentos Bancários/Securitários",
+    "title": "Resolução CMN nº 4.966/2021",
+    "url": "https://www.youtube.com/watch?v=VvsB4oOvZgc",
+    "label": "Resolução CMN 4.966/2021: aula para o Banestes 2026"
+  },
+  {
+    "subject": "Ética, Compliance e ESG",
+    "title": "ESG aplicado ao setor financeiro",
+    "url": "https://www.youtube.com/watch?v=FfSrmw7qV9s",
+    "label": "Sebrae: ESG nas empresas"
+  },
+  {
+    "subject": "Ética, Compliance e ESG",
+    "title": "Ética no serviço público e nas instituições financeiras",
+    "url": "https://www.youtube.com/watch?v=gt9hpRIPBl0",
+    "label": "Estratégia Concursos: ética no serviço público"
+  },
+  {
+    "subject": "Ética, Compliance e ESG",
+    "title": "Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)",
+    "url": "https://www.youtube.com/watch?v=SKMrISMpiok",
+    "label": "Aula específica: Guia de Conduta Ética do Banestes — concurso 2026"
+  },
+  {
+    "subject": "Ética, Compliance e ESG",
+    "title": "Integridade, transparência, responsabilidade e conflitos de interesse",
+    "url": "https://www.youtube.com/watch?v=x2n7B-b4wxA",
+    "label": "Escola da Câmara: integridade e controles internos"
+  },
+  {
+    "subject": "Ética, Compliance e ESG",
+    "title": "Prevenção e combate à corrupção, fraudes e lavagem de dinheiro",
+    "url": "https://www.youtube.com/watch?v=AxaiH0JxICU",
+    "label": "Prevenção à lavagem de dinheiro: Lei 9.613/98"
+  },
+  {
+    "subject": "Ética, Compliance e ESG",
+    "title": "Sustentabilidade e responsabilidade socioambiental corporativa",
+    "url": "https://www.youtube.com/watch?v=FfSrmw7qV9s",
+    "label": "Sebrae: ESG nas empresas"
+  },
+  {
+    "subject": "Língua Portuguesa",
+    "title": "Conectivos",
+    "url": "https://www.youtube.com/watch?v=C-oAYkx7FOs",
+    "label": "Prof. Wilson Rochenbach: conjunção — aula 1"
+  },
+  {
+    "subject": "Língua Portuguesa",
+    "title": "Coordenação e subordinação",
+    "url": "https://www.youtube.com/watch?v=zRYeauBptu4",
+    "label": "Prof. Álvaro Ferreira: orações coordenadas e subordinadas"
+  },
+  {
+    "subject": "Língua Portuguesa",
+    "title": "Correlação de tempos e modos verbais",
+    "url": "https://www.youtube.com/watch?v=mDKmFyMAgsw",
+    "label": "Gran Cursos: verbos, tempos, modos e correlação"
+  },
+  {
+    "subject": "Língua Portuguesa",
+    "title": "Flexão nominal e verbal",
+    "url": "https://www.youtube.com/watch?v=ltrzPijgKi4",
+    "label": "Prof. Álvaro Ferreira: morfologia e classes de palavras"
+  },
+  {
+    "subject": "Língua Portuguesa",
+    "title": "Redação: confronto e reconhecimento de frases corretas e incorretas; organização e reorganização de orações e períodos; equivalência e transformação de estruturas",
+    "url": "https://www.youtube.com/watch?v=40O0NVne4ho",
+    "label": "Aula de reescrita de frases para concursos"
+  },
+  {
+    "subject": "Língua Portuguesa",
+    "title": "Relação do texto com seu contexto histórico",
+    "url": "https://www.youtube.com/watch?v=nhuySamPOBs",
+    "label": "Kultivi: interpretação e contextualização histórica de textos"
+  },
+  {
+    "subject": "Língua Portuguesa",
+    "title": "Vozes do verbo",
+    "url": "https://www.youtube.com/watch?v=xdTy9oWHmYs",
+    "label": "Prof. Álvaro Ferreira: vozes ativa e passiva para concursos"
+  },
+  {
+    "subject": "Vendas, Negociação e Atendimento",
+    "title": "Educação financeira e orientação ao cliente",
+    "url": "https://www.youtube.com/watch?v=BAUrAG1RlJU",
+    "label": "CVM: suitability e perfil do investidor"
+  },
+  {
+    "subject": "Vendas, Negociação e Atendimento",
+    "title": "Produtos e serviços bancários: características, benefícios e adequação ao perfil",
+    "url": "https://www.youtube.com/watch?v=MNrQw0J06Ho",
+    "label": "Conhecimentos Bancários: produtos e serviços"
+  }
+];
+
+for (const item of cases) {
+  test(`applies the curated direct video to fallback lesson: ${item.title}`, () => {
+    const lesson = getLesson(item.subject, { title: item.title });
+    assert.equal(lesson.videoUrl, item.url);
+    assert.equal(lesson.videoLabel, item.label);
+    assert.ok(lesson.videoDescription?.trim());
+    assert.ok(!lesson.videoUrl.includes('youtube.com/results?search_query='));
+  });
+}
