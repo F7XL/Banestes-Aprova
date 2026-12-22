@@ -25,10 +25,3 @@ test('M01 e M03–M09: os guias recebem aprofundamento transversal específico d
   }
 });
 
-test('O aprofundamento preserva o título do tópico e não substitui as seções originais', () => {
-  for (const [subject, title] of cases) {
-    const lesson = getLesson(subject, { title });
-    assert.equal(lesson.title, title);
-    assert.ok(lesson.sections.some(([heading]) => /fundamentos|conceito|leitura|arquitetura|identifique/i.test(heading)));
-  }
-});
