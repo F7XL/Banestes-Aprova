@@ -445,6 +445,10 @@ test('Peso 2 — atualizações normativas: LGPD, Gemini Workspace e CET', () =>
   const lgpdBank = getLesson('Informática e Comportamentos Digitais', {title:'LGPD no setor bancário: cadastro, análise de crédito, prevenção à fraude, compartilhamento de dados, proteção do crédito e decisões automatizadas'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(lgpdBank, /art\. 7º, X/);
   assert.match(lgpdBank, /art\. 11, II, g/);
+  const lgpdEthics = getLesson('Ética, Compliance e ESG', {title:'Proteção de dados pessoais e privacidade; noções da LGPD'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(lgpdEthics, /Lei nº 15\.352\/2026/);
+  assert.match(lgpdEthics, /art\. 11/);
+  assert.match(lgpdEthics, /legítimo interesse.*não são bases gerais/i);
   const ai = getLesson('Informática e Comportamentos Digitais', {title:'Inteligência Artificial: conceitos básicos, aprendizado de máquina, IA generativa, automação, chatbots, PLN, Gemini no Google Workspace'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(ai, /Gemini no Google Workspace/);
   assert.match(ai, /Gmail, Docs, Sheets, Slides, Drive e Chat/);
