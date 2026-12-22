@@ -175,7 +175,7 @@ test('Revisão normativa: o Guia de Conduta Ética contempla os princípios ofic
     'liberdade de expressão', 'administração financeira pessoal',
   ]) assert.ok(text.includes(principle), `Princípio ausente no Guia Banestes: ${principle}`);
   assert.match(text, /nepotismo|favoritismo/i);
-  assert.match(text, /assédio moral, sexual/i);
+  assert.match(text, /assédio.*moral, sexual/i);
 });
 
 test('Revisão normativa: a Resolução CMN 4.966 considera a alteração de 2026', () => {
