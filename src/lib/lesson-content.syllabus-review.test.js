@@ -188,3 +188,27 @@ test('Revisão normativa: a Resolução CMN 4.966 considera a alteração de 202
   assert.match(text, /30\/06\/2027/);
   assert.match(text, /1º\/01\/2028/);
 });
+
+test('Revisão aprofundada: Google Workspace cobre os nove aplicativos do edital', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Google Workspace: Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Meet e Chat',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ').toLowerCase();
+  for (const app of ['gmail', 'drive', 'docs', 'sheets', 'slides', 'forms', 'calendar', 'meet', 'chat']) {
+    assert.ok(text.includes(app), `Aplicativo do Workspace sem explicação: ${app}`);
+  }
+  assert.match(text, /leitor, comentarista e editor/);
+  assert.match(text, /referências relativas/);
+  assert.match(text, /autenticação multifator/);
+});
+
+test('Revisão aprofundada: IA distingue modalidades, aplicações e riscos do edital', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Inteligência Artificial: conceitos básicos, aprendizado de máquina, IA generativa, automação, chatbots, PLN, Gemini no Google Workspace',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ').toLowerCase();
+  for (const concept of ['supervisionado', 'não supervisionado', 'reforço', 'pln', 'chatbots', 'gemini', 'alucinação', 'viés', 'lgpd']) {
+    assert.ok(text.includes(concept), `Conceito de IA ausente: ${concept}`);
+  }
+  assert.match(text, /art\. 20/);
+});
