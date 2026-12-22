@@ -35,3 +35,17 @@ test('trata listas vazias e um único item sem quebrar o fluxo', () => {
   const only = { id: 'only' };
   assert.deepEqual(splitTopicQuiz([only]), { diagnostic: [only], practice: [], verification: [] });
 });
+
+
+test('inicia cada tópico pela teoria e migra etapas antigas sem pular conteúdo', async () => {
+  const { normalizeTopicStudyStage } = await import('../src/lib/study-sequence.js');
+  assert.equal(normalizeTopicStudyStage(undefined), 'theory');
+  assert.equal(normalizeTopicStudyStage(null), 'theory');
+  assert.equal(normalizeTopicStudyStage('diagnostic'), 'theory');
+  assert.equal(normalizeTopicStudyStage('final'), 'practice');
+  assert.equal(normalizeTopicStudyStage('practice'), 'practice');
+  assert.equal(normalizeTopicStudyStage('verification'), 'verification');
+  assert.equal(normalizeTopicStudyStage('review'), 'review');
+  assert.equal(normalizeTopicStudyStage('complete'), 'complete');
+  assert.equal(normalizeTopicStudyStage('unknown-stage'), 'theory');
+});
