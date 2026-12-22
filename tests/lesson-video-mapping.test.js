@@ -63,6 +63,42 @@ const cases = [
     url: 'https://www.youtube.com/watch?v=lboErNcYEVA',
     label: 'BIP Brasil: 2ª reunião técnica — Resolução CMN 4.966',
   },
+  {
+    subject: 'Noções de Probabilidade e Estatística',
+    title: 'Aplicações em contextos financeiros, econômicos e organizacionais',
+    url: 'https://www.youtube.com/watch?v=sKSXLm4Qfrg',
+    label: 'UNIVESP: mensuração e avaliação de riscos financeiros',
+  },
+  {
+    subject: 'Informática e Comportamentos Digitais',
+    title: 'IA no banco: análise de crédito, prevenção à fraude, atendimento, riscos, vieses, explicabilidade, governança, segurança, LGPD e decisões automatizadas',
+    url: 'https://www.youtube.com/watch?v=lZpmULfQizs',
+    label: 'Oracle Brasil: aplicações de IA no setor financeiro',
+  },
+  {
+    subject: 'Vendas, Negociação e Atendimento',
+    title: 'Canais de atendimento e transformação digital no setor bancário',
+    url: 'https://www.youtube.com/watch?v=m2nQ4uG70_U',
+    label: 'Banco PAN: canais de atendimento digitais e telefônicos',
+  },
+  {
+    subject: 'Vendas, Negociação e Atendimento',
+    title: 'Resolução de conflitos, tratamento de reclamações e mediação',
+    url: 'https://www.youtube.com/watch?v=amWEZEl4WS8',
+    label: 'Orgânica: como lidar com reclamações e resolver problemas',
+  },
+  {
+    subject: 'Matemática Financeira',
+    title: 'Análise de financiamentos e empréstimos',
+    url: 'https://www.youtube.com/watch?v=wiXznBU6BX0',
+    label: 'Matemática com Gui Marques: sistemas de amortização SAC e Price',
+  },
+  {
+    subject: 'Atualidades do Mercado Financeiro',
+    title: 'Fintechs, bancos digitais, instituições de pagamento e novos modelos de negócio',
+    url: 'https://www.youtube.com/watch?v=-EaPfw3dWi0',
+    label: 'BextPlay: fintechs e bancos digitais — diferenças e funcionamento',
+  },
 ];
 
 for (const item of cases) {
