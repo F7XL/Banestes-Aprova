@@ -660,6 +660,9 @@ test('covers the three expected-credit-loss stages and their key triggers', () =
   assert.match(text, /atraso superior a 30 dias/i);
   assert.match(text, /até 60 dias/);
   assert.match(text, /atraso superior a 90 dias/i);
+  assert.match(text, /sem recorrer a garantias ou colaterais/);
+  assert.match(text, /prazo inferior se houver evidência/);
+  assert.match(text, /falência ou recuperação judicial\/extrajudicial/);
   assert.match(text, /próximos 12 meses/);
   assert.match(text, /todo o prazo esperado do instrumento/);
   assert.match(text, /não significa provisão automática de 100%/);
