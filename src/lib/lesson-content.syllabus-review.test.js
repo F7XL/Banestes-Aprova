@@ -549,3 +549,19 @@ test('uses an ANBIMA video for suitability of banking products', () => {
   assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=KqpRcof4WBk');
   assert.match(lesson.videoDescription, /suitability/i);
 });
+
+test('tracks the phased effective dates of CMN Resolution 5.346/2026', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Resolução CMN nº 4.966/2021',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.346, de 19\/11\/2026/);
+  assert.match(text, /DOU extra de 24\/11\/2026/);
+  assert.match(text, /demais dispositivos da Res\. 5\.346 vigoram em 1º\/01\/2027/);
+  assert.match(text, /até 31\/12\/2027/);
+  assert.match(text, /até 30\/06\/2027/);
+  assert.match(text, /submetê-lo à auditoria interna/);
+  assert.match(text, /aprovação do conselho de administração/);
+  assert.match(text, /1º\/01\/2028/);
+  assert.match(text, /regra geral da Res\. 4\.966 entrou em vigor em 1º\/01\/2025/);
+});
