@@ -601,6 +601,20 @@ test('uses the CVM Educacional video for capital-market structure', () => {
   assert.equal(banking.videoUrl, 'https://www.youtube.com/watch?v=3kkDKX6I24w');
 });
 
+test('uses targeted videos for customer profiling and BATNA/ZOPA negotiation', () => {
+  const profile = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Perfil, necessidades e comportamento do consumidor de produtos financeiros',
+  });
+  assert.equal(profile.videoUrl, 'https://www.youtube.com/watch?v=TaksB-e565Q');
+  assert.match(profile.videoDescription, /características, preferências e necessidades do cliente/i);
+
+  const negotiation = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Negociação: conceitos, etapas, estratégias e técnicas',
+  });
+  assert.equal(negotiation.videoUrl, 'https://www.youtube.com/watch?v=SicPh_SbRa4');
+  assert.match(negotiation.videoDescription, /BATNA e ZOPA/i);
+});
+
 test('uses a verified Estratégia lesson for public-service ethics', () => {
   const lesson = getLesson('Ética, Compliance e ESG', {
     title: 'Ética no serviço público e nas instituições financeiras',
