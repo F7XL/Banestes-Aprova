@@ -187,6 +187,7 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
      const payload=buildTopicAttemptInsertRows(reconciliation.missingRows,userId);
      const inserted=await supabase.from('question_attempts').insert(payload);
      if(inserted.error)throw inserted.error;
+     reconciliation.missingRows.forEach(row=>syncedKeys.add(getTopicAttemptKey(row)));
     }
     reconciliation.syncedKeys.forEach(key=>syncedKeys.add(key));
    }
