@@ -754,14 +754,14 @@ const m06TopicDeepening = [
 ['2. Interpretação da taxa','Taxa de 2% ao mês corresponde a 0,02 por mês. Em juros simples, 2% ao mês por 6 meses gera juros de 12% do capital inicial. A proporcionalidade temporal não significa equivalência financeira entre taxas de regimes diferentes.'],
 ['3. Juros compostos','Nos compostos, cada período incide sobre o montante anterior: M=C(1+i)^n e J=M−C. Não aplique a fórmula simples em regime composto. A diferença cresce com taxa e prazo, pois há juros sobre juros.'],
 ['4. Comparação dos regimes','Para C e i positivos, os montantes simples e compostos coincidem em n=0 e n=1; para períodos inteiros maiores que um, compostos superam simples. Compare sempre o mesmo capital, taxa, prazo e convenção.'],
-['5. Taxas e prazos fracionários','Não misture taxa mensal com prazo anual sem conversão. Em compostos, taxa equivalente usa potência; em simples, taxas proporcionais são lineares. Prazo fracionário exige observar a convenção contratual e o regime indicado.']
+['5. Taxas e prazos fracionários','Não misture taxa mensal com prazo anual sem conversão. Em compostos, taxa equivalente usa potência; em simples, taxas proporcionais são lineares. Prazo fracionário exige observar a convenção contratual e o regime indicado.'],['6. Exemplo resolvido','Capital de R$ 1.000 a 2% ao mês por 3 meses: em juros simples, J=1.000×0,02×3=R$ 60 e M=R$ 1.060; em compostos, M=1.000×(1,02)³=R$ 1.061,21 (aprox.). A diferença decorre da capitalização dos juros.']
 ]],
 [/^Taxas: nominal/i,[
 ['1. Taxa nominal','Taxa nominal anual é cotada para um ano, mas pode ser convertida em taxa periódica proporcional quando há capitalização subperiódica. Informe a frequência de capitalização; a taxa nominal, isoladamente, não revela o rendimento efetivo.'],
 ['2. Taxa efetiva','Taxa efetiva representa a variação financeira efetiva no período de referência, considerando capitalização. Se taxa nominal anual j capitaliza m vezes ao ano, a taxa periódica proporcional é j/m e a efetiva anual é (1+j/m)^m−1.'],
 ['3. Taxas proporcionais','Taxas proporcionais mantêm razão linear com o tempo: em regime simples, 12% ao ano corresponde a 1% ao mês. Essa relação não deve ser usada como equivalência composta.'],
 ['4. Taxas equivalentes','Taxas equivalentes produzem o mesmo fator de capitalização em horizontes iguais. Para compostos: (1+i_a)=(1+i_m)^12. Exemplo: converter taxa mensal para anual exige elevar o fator a 12, não multiplicar a taxa por 12.'],
-['5. Taxa real e inflação','Taxa real desconta a inflação. Relação exata de Fisher: 1+i_nominal=(1+i_real)(1+π). Logo i_real=(1+i_nominal)/(1+π)−1. A subtração i_nominal−π é aproximação para taxas pequenas.']
+['5. Taxa real e inflação','Taxa real desconta a inflação. Relação exata de Fisher: 1+i_nominal=(1+i_real)(1+π). Logo i_real=(1+i_nominal)/(1+π)−1. A subtração i_nominal−π é aproximação para taxas pequenas.'],['6. Exemplo resolvido','Se a taxa nominal efetiva é 10% no ano e a inflação no mesmo período é 4%, a taxa real exata é 1,10/1,04−1=0,057692..., ou aproximadamente 5,77%, e não 6% (resultado da subtração aproximada).']
 ]],
 [/^Capitalização e desconto/i,[
 ['1. Capitalização simples e composta','Capitalização transforma capital presente em montante futuro. Simples: M=C(1+in). Composta: M=C(1+i)^n. A escolha depende do regime contratual e do enunciado; não são fórmulas intercambiáveis.'],
@@ -782,7 +782,7 @@ const m06TopicDeepening = [
 ['2. Valor presente postecipado','Para n pagamentos R ao fim de cada período, VP=R[1−(1+i)^−n]/i. A fórmula supõe taxa constante, pagamentos uniformes e primeiro fluxo em t=1.'],
 ['3. Valor futuro da série','VF=R[(1+i)^n−1]/i para pagamentos postecipados. Para série antecipada, multiplique o valor da série postecipada por (1+i), pois cada parcela é deslocada um período para antes.'],
 ['4. Sistemas de amortização','No SAC, amortização é constante e prestação tende a cair com juros decrescentes. Na Tabela Price, prestação é constante sob taxa e periodicidade constantes; juros caem e amortização cresce.'],
-['5. Componentes e saldo','Prestação=amortização+juros+encargos, conforme contrato. Saldo devedor evolui subtraindo amortização; no período seguinte, juros incidem sobre saldo atualizado segundo convenção. Não confunda amortização com prestação.']
+['5. Componentes e saldo','Prestação=amortização+juros+encargos, conforme contrato. Saldo devedor evolui subtraindo amortização; no período seguinte, juros incidem sobre saldo atualizado segundo convenção. Não confunda amortização com prestação.'],['6. Exemplo comparativo','Financiamento de R$ 1.200 em 3 meses, sem entrada e à taxa de 1% ao mês: no SAC, amortização mensal é R$ 400; juros são R$ 12, R$ 8 e R$ 4, gerando prestações de R$ 412, R$ 408 e R$ 404. Na Price, a prestação constante é calculada por PV·i/[1−(1+i)⁻ⁿ], aproximadamente R$ 408,04.']
 ]],
 [/^Fluxo de caixa/i,[
 ['1. Linha do tempo','Represente cada entrada e saída com data e sinal. A data zero é a data focal inicial; recebimentos são positivos e pagamentos negativos sob convenção usual, mas mantenha consistência.'],
@@ -840,14 +840,14 @@ const m07TopicDeepening = [
 ['2. Média ponderada','Média ponderada = Σ(wᵢxᵢ)/Σwᵢ. Pesos representam importância, frequência ou participação. Não divida pela quantidade de observações se a soma dos pesos for outra.'],
 ['3. Mediana','Ordene os dados. Para n ímpar, é o termo central; para n par, média dos dois centrais. É resistente a extremos e adequada para distribuições assimétricas.'],
 ['4. Moda','Moda é valor ou categoria mais frequente. Pode haver uma moda, várias modas ou nenhuma moda única. Em dados agrupados, classe modal é a de maior frequência.'],
-['5. Escolha da medida','Média é útil para equilíbrio aritmético; mediana para centro robusto; moda para valor/categoria mais comum. Não existe medida universalmente melhor: depende da escala e distribuição.']
+['5. Escolha da medida','Média é útil para equilíbrio aritmético; mediana para centro robusto; moda para valor/categoria mais comum. Não existe medida universalmente melhor: depende da escala e distribuição.'],['6. Exemplo resolvido','Nos dados 2, 4, 4 e 10, a média é 5, a mediana é 4 e a moda é 4. O valor extremo 10 eleva a média, enquanto mediana e moda permanecem no centro mais representativo desse conjunto.']
 ]],
 [/^Medidas de dispersão/i,[
 ['1. Amplitude','Amplitude total = máximo−mínimo. É simples, mas depende apenas dos extremos e é sensível a valores atípicos.'],
 ['2. Variância populacional','Para população: σ²=Σ(xᵢ−μ)²/N. Usa N e mede dispersão quadrática em unidades ao quadrado. Desvio padrão populacional é raiz quadrada da variância.'],
 ['3. Variância amostral','Para amostra: s²=Σ(xᵢ−x̄)²/(n−1), no estimador usual não viesado da variância populacional sob amostragem aleatória. O divisor n−1 é a correção de Bessel; não confundir com variância descritiva da amostra dividida por n.'],
 ['4. Desvio padrão e coeficiente de variação','Desvio padrão tem a mesma unidade dos dados. CV=s/x̄×100% (ou σ/μ para população) compara dispersão relativa e é interpretável sobretudo com média positiva e escala de razão; próximo de zero torna CV instável.'],
-['5. Interpretação','Maior variância/desvio padrão indica maior dispersão absoluta em relação à média. Compare CV quando escalas/médias diferem e condições permitem. Dispersão zero significa observações iguais.']
+['5. Interpretação','Maior variância/desvio padrão indica maior dispersão absoluta em relação à média. Compare CV quando escalas/médias diferem e condições permitem. Dispersão zero significa observações iguais.'],['6. Exemplo resolvido','Considere a população {2, 4, 6}: μ=4 e σ²=[(2−4)²+(4−4)²+(6−4)²]/3=8/3. Se os mesmos valores forem tratados como amostra, s²=8/(3−1)=4. O conjunto é o mesmo; muda o objetivo e o divisor.']
 ]],
 [/^Probabilidade: conceitos/i,[
 ['1. Experimento e espaço amostral','Experimento aleatório tem resultado incerto; espaço amostral Ω reúne resultados possíveis; evento é subconjunto de Ω. Evento certo é Ω e impossível é conjunto vazio.'],
@@ -861,7 +861,7 @@ const m07TopicDeepening = [
 ['2. Regra do produto','P(A∩B)=P(A|B)P(B)=P(B|A)P(A). É útil para árvores de probabilidade e eventos em sequência.'],
 ['3. Independência','A e B são independentes quando P(A|B)=P(A), equivalentemente P(A∩B)=P(A)P(B), se probabilidades condicionais estiverem definidas. Independência é relação probabilística, não ausência de relação causal.'],
 ['4. Teorema da probabilidade total','Se B₁,...,Bₙ formam partição, P(A)=ΣP(A|Bᵢ)P(Bᵢ). A partição deve ser exaustiva e mutuamente exclusiva.'],
-['5. Bayes','P(Bⱼ|A)=P(A|Bⱼ)P(Bⱼ)/ΣP(A|Bᵢ)P(Bᵢ). Atualiza probabilidade a priori após observar evidência. Atenção à taxa-base e à diferença entre falso positivo e probabilidade de doença/condição após teste.']
+['5. Bayes','P(Bⱼ|A)=P(A|Bⱼ)P(Bⱼ)/ΣP(A|Bᵢ)P(Bᵢ). Atualiza probabilidade a priori após observar evidência. Atenção à taxa-base e à diferença entre falso positivo e probabilidade de doença/condição após teste.'],['6. Exemplo com taxa-base','Em 1.000 operações, suponha 1% realmente fraudulenta; um alerta detecta 90% das fraudes e gera falso positivo em 5% das operações legítimas. Esperam-se 9 alertas verdadeiros e cerca de 49,5 falsos positivos. Entre os alertas, a proporção de fraudes é 9/(9+49,5)≈15,4%, não 90%.']
 ]],
 [/^Distribuições de frequência/i,[
 ['1. Distribuição discreta e contínua','Variável discreta assume valores contáveis; contínua pode assumir qualquer valor em intervalo. Em variável contínua, probabilidade de valor pontual é zero em modelos contínuos; calculam-se intervalos.'],
