@@ -1,7 +1,12 @@
 const OFFLINE_ATTEMPT_SOURCES = new Set(['local-practice-offline', 'review-offline', 'mock-offline']);
 
-export function getPerformanceAttemptKey(attempt) {
+function getBasePerformanceAttemptKey(attempt) {
   return [attempt?.user_id || '', attempt?.question_id || '', attempt?.attempted_at || '', attempt?.selected_option ?? ''].join('|');
+}
+
+/** Local fallback question IDs may repeat across topics, so include topic_id. */
+export function getPerformanceAttemptKey(attempt) {
+  return [attempt?.user_id || '', attempt?.topic_id || '', attempt?.question_id || '', attempt?.attempted_at || '', attempt?.selected_option ?? ''].join('|');
 }
 
 function sourcePriority(attempt) {
@@ -25,7 +30,11 @@ export function dedupePerformanceAttempts(attempts, userId) {
 export function mergePerformanceAttempts(localAttempts, remoteAttempts, userId) {
   const localRows = (Array.isArray(localAttempts) ? localAttempts : []).filter((row) => !userId || row?.user_id === userId);
   const remoteRows = (Array.isArray(remoteAttempts) ? remoteAttempts : []).filter((row) => !userId || row?.user_id === userId);
-  return dedupePerformanceAttempts([...remoteRows, ...localRows], userId);
+  // Remote rows for database-backed questions have no topic_id. Match their
+  // offline copies by the database identity before topic-scoped local dedupe.
+  const persistedKeys = new Set(remoteRows.map(getBasePerformanceAttemptKey));
+  const unmatchedLocalRows = localRows.filter((row) => !persistedKeys.has(getBasePerformanceAttemptKey(row)));
+  return dedupePerformanceAttempts([...remoteRows, ...unmatchedLocalRows], userId);
 }
 
 export function scopePerformanceAttempts(attempts, userId) {
