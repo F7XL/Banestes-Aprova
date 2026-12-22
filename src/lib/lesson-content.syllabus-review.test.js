@@ -565,3 +565,15 @@ test('tracks the phased effective dates of CMN Resolution 5.346/2026', () => {
   assert.match(text, /1º\/01\/2028/);
   assert.match(text, /regra geral da Res\. 4\.966 entrou em vigor em 1º\/01\/2025/);
 });
+
+test('uses a verified comprehensive LGPD video in both relevant subjects', () => {
+  const ethics = getLesson('Ética, Compliance e ESG', {
+    title: 'Proteção de dados pessoais e privacidade; noções da LGPD',
+  });
+  const digital = getLesson('Informática e Comportamentos Digitais', {
+    title: 'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções',
+  });
+  assert.equal(ethics.videoUrl, 'https://www.youtube.com/watch?v=y0RaBfcvOrQ');
+  assert.equal(digital.videoUrl, 'https://www.youtube.com/watch?v=y0RaBfcvOrQ');
+  assert.match(digital.videoDescription, /direitos dos titulares/i);
+});
