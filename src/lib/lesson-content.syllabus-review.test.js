@@ -448,3 +448,19 @@ test('Peso 2 — Matemática Financeira: fórmulas compostas e sistemas de amort
   assert.match(series, /SAC/);
   assert.match(series, /Price/);
 });
+
+test('Peso 2 — exemplos resolvidos de Matemática Financeira e Estatística', () => {
+  const compound = getLesson('Matemática Financeira', {title:'Juros simples e compostos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(compound, /R\$ 1\.061,21/);
+  const real = getLesson('Matemática Financeira', {title:'Taxas: nominal, efetiva, proporcional, equivalente e real'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(real, /5,77%/);
+  const amortization = getLesson('Matemática Financeira', {title:'Séries de pagamentos (anuidades) e sistemas de amortização'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(amortization, /R\$ 412, R\$ 408 e R\$ 404/);
+  const central = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de tendência central: média, mediana e moda'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(central, /média é 5, a mediana é 4 e a moda é 4/);
+  const variance = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(variance, /σ²=.*8\/3/);
+  assert.match(variance, /s²=.*4/);
+  const bayes = getLesson('Noções de Probabilidade e Estatística', {title:'Probabilidade condicional e independência de eventos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(bayes, /15,4%/);
+});
