@@ -152,6 +152,23 @@ test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', (
   assert.equal(checked, 110);
 });
 
+test('tracks the Open Finance changes in Joint Resolution 21/2026', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução Conjunta nº 21\/2026/);
+  assert.match(text, /instituição integradora e entidade parceira/);
+  assert.match(text, /fluxos de aprovação desacoplados/);
+  assert.match(text, /vedou à instituição transmissora ou detentora propor ao cliente a revogação/);
+  assert.match(text, /suspeita fundada de fraude/);
+  assert.match(text, /consentimento expresso para cada entidade parceira/);
+  assert.match(text, /eliminação dos dados ao fim da finalidade/);
+  assert.match(text, /engenharia reversa/);
+  assert.match(text, /conselho de administração e diretoria/);
+  assert.match(text, /numero=21&tipo=Resolu/);
+});
+
 test('Revisão normativa: o tópico de moedas digitais informa o estágio atual do Drex', () => {
   const lesson = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
