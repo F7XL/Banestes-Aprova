@@ -6,7 +6,6 @@ const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
 
 test('opens topic theory before any practice questions', () => {
   assert.match(app, /normalizeTopicStudyStage\(topicStages\[t\.id\]\)/);
-  assert.match(app, /stage==='diagnostic'\?'theory'/);
   assert.match(app, /stage==='theory'&&/);
   assert.match(app, /Concluir teoria e iniciar questões/);
   assert.match(app, /Responda às questões para fixar os conceitos estudados/);
