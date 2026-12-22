@@ -72,7 +72,7 @@ export function mergeStudySessionRows(current = [], next) {
     row?.id !== next.id
     && row?.id !== identity
     && (!next.client_session_id || row?.client_session_id !== next.client_session_id)
-  )].slice(0, 200);
+  )];
 }
 
 export function getPomodoroSessionTimes(row) {
