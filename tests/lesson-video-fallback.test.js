@@ -18,8 +18,8 @@ const cases = [
   {
     "subject": "Conhecimentos Bancários/Securitários",
     "title": "Resolução CMN nº 4.966/2021",
-    "url": "https://www.youtube.com/watch?v=lboErNcYEVA",
-    "label": "BIP Brasil: 2ª reunião técnica — Resolução CMN 4.966"
+    "url": "https://www.youtube.com/watch?v=raPmAwixHCU",
+    "label": "KPMG Talks: Resolução CMN 4.966 — conceitos e impactos"
   },
   {
     "subject": "Ética, Compliance e ESG",
