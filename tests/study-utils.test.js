@@ -72,10 +72,11 @@ test('accepts only a 70-question draft with an answer map', () => {
   assert.equal(isValidMockDraft({ questions: Array(70).fill({}), answers: [] }), false);
 });
 
-test('queues only valid offline attempts belonging to the active user', async () => {
+test('queues valid offline practice and review attempts belonging to the active user', async () => {
   const { getPendingTopicAttemptRows } = await import('../src/lib/study-utils.js');
   const valid = { source: 'local-practice-offline', user_id: 'user-a', question_id: '123e4567-e89b-42d3-a456-426614174000', attempted_at: '2026-12-14T12:00:00.000Z' };
-  assert.deepEqual(getPendingTopicAttemptRows([valid, { ...valid, user_id: 'user-b' }, { ...valid, source: 'local-practice' }, { ...valid, question_id: 'not-a-uuid' }, { ...valid, attempted_at: 'invalid' }], 'user-a'), [valid]);
+  const review = { ...valid, source: 'review-offline', question_id: '123e4567-e89b-42d3-a456-426614174001' };
+  assert.deepEqual(getPendingTopicAttemptRows([valid, review, { ...valid, user_id: 'user-b' }, { ...valid, source: 'local-practice' }, { ...valid, question_id: 'not-a-uuid' }, { ...valid, attempted_at: 'invalid' }], 'user-a'), [valid, review]);
 });
 
 test('groups offline question attempts by timestamp for safe idempotent retries', async () => {
@@ -89,12 +90,14 @@ test('groups offline question attempts by timestamp for safe idempotent retries'
   assert.equal(getTopicAttemptKey(a), 'q1|2026-12-14T12:00:00.000Z');
 });
 
-test('removes only synchronized offline rows and preserves local-only practice history', async () => {
+test('removes only synchronized offline rows and preserves pending and local-only history', async () => {
   const { removeSyncedTopicAttemptRows, getTopicAttemptKey } = await import('../src/lib/study-utils.js');
   const synced = { source: 'local-practice-offline', question_id: 'q1', attempted_at: '2026-12-14T12:00:00.000Z' };
-  const pending = { source: 'local-practice-offline', question_id: 'q2', attempted_at: '2026-12-14T12:00:00.000Z' };
+  const pendingReview = { source: 'review-offline', question_id: 'q2', attempted_at: '2026-12-14T12:00:00.000Z' };
+  const syncedReview = { source: 'review-offline', question_id: 'q3', attempted_at: '2026-12-14T12:00:00.000Z' };
   const localOnly = { source: 'local-practice', question_id: 'local-q', attempted_at: '2026-12-14T12:00:00.000Z' };
-  assert.deepEqual(removeSyncedTopicAttemptRows([synced, pending, localOnly], new Set([getTopicAttemptKey(synced)])), [pending, localOnly]);
+  const keys = new Set([getTopicAttemptKey(synced), getTopicAttemptKey(syncedReview)]);
+  assert.deepEqual(removeSyncedTopicAttemptRows([synced, pendingReview, syncedReview, localOnly], keys), [pendingReview, localOnly]);
 });
 
 
