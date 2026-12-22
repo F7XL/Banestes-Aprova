@@ -223,7 +223,6 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
     }
    }
   }catch(error){
-   failed=true;
    if(activeUserIdRef.current===userId)setError('O progresso foi mantido neste dispositivo. A sincronização será tentada novamente quando a conexão estiver disponível: '+(error?.message||'erro inesperado'));
   }finally{
    syncingTopicProgressUsers.current.delete(userId);
