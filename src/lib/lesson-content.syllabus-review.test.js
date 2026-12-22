@@ -444,7 +444,7 @@ test('Peso 2 — atualizações normativas: LGPD, Gemini Workspace e CET', () =>
   assert.match(lgpd, /três dias úteis/);
   assert.match(lgpd, /Lei nº 15\.352\/2026/);
   assert.match(lgpd, /autarquia de natureza especial/);
-  assert.match(lgpd, /indicada pelo controlador e operador/);
+  assert.match(lgpd, /indicado pelo controlador e operador/);
   assert.match(lgpd, /legítimo interesse.*art\. 10/i);
   assert.match(lgpd, /não são bases gerais para tratar dados sensíveis/i);
   const lgpdBank = getLesson('Informática e Comportamentos Digitais', {title:'LGPD no setor bancário: cadastro, análise de crédito, prevenção à fraude, compartilhamento de dados, proteção do crédito e decisões automatizadas'}).sections.map(x=>x.join(' ')).join(' ');
