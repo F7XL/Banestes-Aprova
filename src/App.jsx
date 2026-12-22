@@ -54,6 +54,10 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
   if(!showIntelligenceSoon)return;
   const dialog=intelligenceDialogRef.current;
   const previousFocus=document.activeElement;
+  const previousBodyOverflow=document.body.style.overflow;
+  const previousRootOverflow=document.documentElement.style.overflow;
+  document.body.style.overflow='hidden';
+  document.documentElement.style.overflow='hidden';
   const getFocusable=()=>Array.from(dialog?.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')||[]);
   getFocusable()[0]?.focus();
   const handleDialogKeyDown=(event)=>{
@@ -68,6 +72,8 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
   document.addEventListener('keydown',handleDialogKeyDown);
   return()=>{
    document.removeEventListener('keydown',handleDialogKeyDown);
+   document.body.style.overflow=previousBodyOverflow;
+   document.documentElement.style.overflow=previousRootOverflow;
    if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus();
   };
  },[showIntelligenceSoon]);
