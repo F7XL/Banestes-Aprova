@@ -15,7 +15,7 @@ import { formatBriefingDate, renderBriefingInline, renderBriefingContent } from 
 import { useAuth } from './hooks/useAuth.js';
 import Pomodoro from './components/Pomodoro.jsx';
 const SettingsPanel = React.lazy(() => import('./components/SettingsPanel.jsx'));
-import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,removeSyncedTopicAttemptRows,toggleProgressState} from './lib/study-utils.js';
+import {calculateWeightedScore,readStoredJson,writeStoredJson,buildMockErrorEntries,isValidMockDraft,getPendingTopicAttemptRows,groupTopicAttemptRowsByTimestamp,getTopicAttemptKey,buildTopicAttemptInsertRows,removeSyncedTopicAttemptRows,toggleProgressState} from './lib/study-utils.js';
 import {buildMockExam,calculateSubjectBreakdown,calculateTopicBreakdown,formatExamTime,remainingExamSeconds,buildQuestionAttemptRows,EXAM_DURATION_SECONDS,EXAM_BLUEPRINT} from './lib/mock-exam.js';
 import {createQuestionTimingState,updateQuestionVisibility,pauseQuestionTimers,resumeQuestionTimers,finalizeQuestionTimings} from './lib/mock-exam-timing.js';
 import MockExamNavigator from './components/MockExamNavigator.jsx';
@@ -188,7 +188,7 @@ const finishMockExamLock=useRef(false),syncingMockExamUsers=useRef(new Set()),ac
     const existingKeys=new Set((existing.data||[]).map(getTopicAttemptKey));
     const missing=rows.filter(row=>!existingKeys.has(getTopicAttemptKey(row)));
     if(missing.length){
-     const payload=missing.map(row=>({user_id:userId,topic_id:row.topic_id,question_id:row.question_id,selected_option:row.selected_option,is_correct:row.is_correct,attempted_at:row.attempted_at}));
+     const payload=buildTopicAttemptInsertRows(missing,userId);
      const inserted=await supabase.from('question_attempts').insert(payload);
      if(inserted.error)throw inserted.error;
     }
