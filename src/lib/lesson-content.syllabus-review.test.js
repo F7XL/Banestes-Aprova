@@ -340,7 +340,7 @@ test('Revisão aprofundada: Vendas e Atendimento cobre CRM, negociação e pós-
 
 test('Auditoria de videoaulas: os 110 tópicos apontam para URLs diretas de vídeo/aula', () => {
   const invalid = [];
-  const directVideoUrl = /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)|^https:\/\/eaulas\.usp\.br\/portal\/(?:home\.action\/)?video(?:\.action)?\?/i;
+  const directVideoUrl = /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)|^https:\/\/eaulas\.usp\.br\/portal\/(?:home\.action\/)?video(?:\.action)?\?|^https:\/\/pt\.khanacademy\.org\/math\/.+\/v\/[^/?#]+(?:[?#].*)?$/i;
   for (const [subject, topics] of publishedSyllabus) {
     for (const title of topics) {
       const lesson = getLesson(subject, { title });
