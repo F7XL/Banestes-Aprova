@@ -636,3 +636,21 @@ test('updates PGBL/VGBL portability and tax-regime timing under Law 14.803/2024'
   assert.match(text, /35% até 2 anos; 30% acima de 2 até 4; 25% acima de 4 até 6; 20% acima de 6 até 8; 15% acima de 8 até 10; 10% acima de 10 anos/);
   assert.ok(lesson.sourceUrl.includes('gov.br/susep'));
 });
+
+test('covers the three expected-credit-loss stages and their key triggers', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Resolução CMN nº 4.966/2021',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Estágio 1:/);
+  assert.match(text, /Estágio 2:/);
+  assert.match(text, /Estágio 3:/);
+  assert.match(text, /atraso superior a 30 dias/i);
+  assert.match(text, /até 60 dias/);
+  assert.match(text, /atraso superior a 90 dias/i);
+  assert.match(text, /próximos 12 meses/);
+  assert.match(text, /todo o prazo esperado do instrumento/);
+  assert.match(text, /não significa provisão automática de 100%/);
+  assert.match(text, /recebimento efetivo/);
+  assert.match(text, /5% do patrimônio líquido/);
+});
