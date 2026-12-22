@@ -1,0 +1,152 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getLesson } from './lesson-content.js';
+
+// Títulos copiados da relação de tópicos publicados no Supabase em 22/12/2026.
+// Esta suíte é somente de leitura: não altera tópicos, questões ou dados.
+const publishedSyllabus = [
+['Língua Portuguesa', [
+'Ortografia e acentuação',
+'Emprego do sinal indicativo de crase',
+'Compreensão e interpretação de textos de gêneros variados',
+'Relação do texto com seu contexto histórico',
+'Denotação e conotação',
+'Discurso direto, indireto e indireto livre',
+'Intertextualidade',
+'Figuras de linguagem',
+'Morfossintaxe',
+'Elementos estruturais e processos de formação de palavras',
+'Sinonímia e antonímia',
+'Pontuação',
+'Pronomes',
+'Concordância nominal e verbal',
+'Flexão nominal e verbal',
+'Vozes do verbo',
+'Correlação de tempos e modos verbais',
+'Regência nominal e verbal',
+'Coordenação e subordinação',
+'Conectivos',
+'Redação: confronto e reconhecimento de frases corretas e incorretas; organização e reorganização de orações e períodos; equivalência e transformação de estruturas',
+]],
+['Matemática/Raciocínio Lógico e Quantitativo', [
+'Estrutura lógica de relações arbitrárias (pessoas, lugares, objetos ou eventos fictícios); deduzir novas informações e avaliar as condições',
+'Lógica das situações: raciocínio verbal, matemático e sequencial; orientação espacial e temporal; formação de conceitos; discriminação de elementos',
+'Processo lógico que, de um conjunto de hipóteses, conduz a conclusões válidas',
+'Números inteiros e racionais: operações, expressões numéricas, múltiplos e divisores, problemas',
+'Frações e operações com frações',
+'Razões e proporções; divisão em partes proporcionais; regra de três',
+'Porcentagem: acréscimos, descontos e problemas',
+'Noções de Estatística: tendência central (moda, mediana, média simples e ponderada) e dispersão (desvio médio, amplitude, variância, desvio padrão)',
+'Leitura e interpretação de gráficos (histogramas, setores, infográficos) e tabelas',
+'Contagem: princípios multiplicativo e aditivo, permutações e combinações simples',
+]],
+['Atualidades do Mercado Financeiro', [
+'Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores',
+'Política monetária, Copom, Selic, inflação e taxas de juros, com seus impactos na economia',
+'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
+'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+'Fintechs, bancos digitais, instituições de pagamento e tendências do setor bancário',
+'Educação financeira, inclusão financeira e proteção do consumidor financeiro',
+'Finanças sustentáveis e ESG no mercado financeiro',
+'Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro',
+'Atualidades e tendências do mercado financeiro brasileiro',
+]],
+['Ética, Compliance e ESG', [
+'Ética e moral: conceitos, princípios e aplicação no ambiente organizacional',
+'Ética no serviço público e nas instituições financeiras',
+'Integridade, transparência, responsabilidade e conflitos de interesse',
+'Governança corporativa: conceitos, princípios e boas práticas',
+'Compliance: conceito, objetivos, controles internos, gestão de riscos, canais de denúncia e programas de integridade',
+'Prevenção e combate à corrupção, fraudes e lavagem de dinheiro',
+'Proteção de dados pessoais e privacidade; noções da LGPD',
+'ESG: conceitos, fundamentos e aplicação nas organizações',
+'Sustentabilidade e responsabilidade socioambiental corporativa',
+'ESG aplicado ao setor financeiro',
+'Desenvolvimento sustentável, Agenda 2030 e ODS',
+'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
+]],
+['Conhecimentos Bancários/Securitários', [
+'Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores',
+'Instituições financeiras e Instituições de Pagamento: conceitos, tipos, funções e operações',
+'Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento',
+'Captação, intermediação e aplicação de recursos financeiros',
+'Mercado financeiro e de capitais: conceitos básicos e principais instrumentos',
+'Política monetária, Copom, taxas de juros, inflação e indicadores econômicos',
+'Open Finance, Pix, meios eletrônicos de pagamento e inovação',
+'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF',
+'Educação financeira e proteção do consumidor de produtos e serviços financeiros',
+'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
+'Previdência complementar aberta',
+'Títulos de capitalização',
+'Bancassurance',
+'Consórcio',
+'Regulação e supervisão dos mercados financeiro e securitário',
+'Atendimento, comercialização e adequação de produtos ao perfil do cliente',
+'Portabilidade',
+'Resolução CMN nº 4.966/2021',
+]],
+['Matemática Financeira', [
+'Razão, proporção, porcentagem e variação percentual',
+'Juros simples e compostos',
+'Taxas: nominal, efetiva, proporcional, equivalente e real',
+'Capitalização e desconto simples e composto',
+'Valor presente e valor futuro',
+'Séries de pagamentos (anuidades) e sistemas de amortização',
+'Fluxo de caixa e equivalência de capitais',
+'Cálculo financeiro aplicado a crédito e investimentos',
+'Análise de financiamentos e empréstimos',
+'Matemática financeira aplicada ao mercado financeiro e bancário',
+]],
+['Noções de Probabilidade e Estatística', [
+'Conceitos básicos de estatística e análise de dados',
+'População, amostra e técnicas de amostragem',
+'Organização, representação e interpretação de dados em tabelas e gráficos',
+'Medidas de tendência central: média, mediana e moda',
+'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação',
+'Probabilidade: conceitos fundamentais, eventos, espaço amostral e cálculo',
+'Probabilidade condicional e independência de eventos',
+'Distribuições de frequência e distribuição normal',
+'Análise e interpretação de indicadores estatísticos',
+'Aplicações em contextos financeiros, econômicos e organizacionais',
+]],
+['Informática e Comportamentos Digitais', [
+'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções',
+'LGPD no setor bancário: cadastro, análise de crédito, prevenção à fraude, compartilhamento de dados, proteção do crédito e decisões automatizadas',
+'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
+'Segurança da informação: senhas, autenticação, vírus, malware, phishing, engenharia social, privacidade e boas práticas corporativas',
+'Google Workspace: Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Meet e Chat',
+'Inteligência Artificial: conceitos básicos, aprendizado de máquina, IA generativa, automação, chatbots, PLN, Gemini no Google Workspace',
+'IA no banco: análise de crédito, prevenção à fraude, atendimento, riscos, vieses, explicabilidade, governança, segurança, LGPD e decisões automatizadas',
+]],
+['Vendas, Negociação e Atendimento', [
+'Atendimento ao cliente: conceitos, princípios, qualidade, excelência e satisfação',
+'Comunicação interpessoal, relacionamento e técnicas de atendimento presencial e digital',
+'Perfil, necessidades e comportamento do consumidor de produtos financeiros',
+'Técnicas de vendas e pós-venda',
+'Prospecção, fidelização e retenção de clientes',
+'Negociação: conceitos, etapas, estratégias e técnicas',
+'Gestão do relacionamento com clientes (CRM)',
+'Marketing de relacionamento e experiência do cliente',
+'Produtos e serviços bancários: características, benefícios e adequação ao perfil',
+'Ética, transparência e responsabilidade no atendimento e na oferta',
+'Resolução de conflitos, tratamento de reclamações e mediação',
+'Canais de atendimento e transformação digital no setor bancário',
+'Educação financeira e orientação ao cliente',
+]],
+];
+
+test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', () => {
+  let checked = 0;
+  for (const [subject, topics] of publishedSyllabus) {
+    for (const title of topics) {
+      const lesson = getLesson(subject, { title });
+      assert.ok(lesson?.intro, `Introdução ausente: ${subject} — ${title}`);
+      assert.ok(Array.isArray(lesson.sections) && lesson.sections.length >= 6, `Desenvolvimento insuficiente: ${subject} — ${title}`);
+      assert.ok(lesson.sections.every(section => Array.isArray(section) && section.length === 2 && section[0] && section[1]), `Seção malformada: ${subject} — ${title}`);
+      assert.ok(lesson.example, `Exemplo ausente: ${subject} — ${title}`);
+      assert.ok(lesson.videoUrl, `Videoaula ausente: ${subject} — ${title}`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 110);
+});
