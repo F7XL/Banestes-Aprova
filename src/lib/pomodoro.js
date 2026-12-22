@@ -64,6 +64,17 @@ export function getPendingPomodoroSessions(history = []) {
   return (Array.isArray(history) ? history : []).filter((row) => row && row.synced !== true && row.id && (row.endedAt || row.date));
 }
 
+export function mergeStudySessionRows(current = [], next) {
+  if (!next?.id) return Array.isArray(current) ? current : [];
+  const identity = next.client_session_id || next.id;
+  const existing = Array.isArray(current) ? current : [];
+  return [next, ...existing.filter((row) =>
+    row?.id !== next.id
+    && row?.id !== identity
+    && (!next.client_session_id || row?.client_session_id !== next.client_session_id)
+  )].slice(0, 200);
+}
+
 export function getPomodoroSessionTimes(row) {
   if (!row) return null;
   const endedAt = row.endedAt || row.date;
