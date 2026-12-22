@@ -110,7 +110,7 @@ const cases = [
     "title": "Produtos e serviços bancários: características, benefícios e adequação ao perfil",
     "url": "https://www.youtube.com/watch?v=MNrQw0J06Ho",
     "label": "Conhecimentos Bancários: produtos e serviços"
-  }
+  },
   {
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Educação financeira, inclusão financeira e proteção do consumidor financeiro",
