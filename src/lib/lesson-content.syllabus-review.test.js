@@ -634,6 +634,10 @@ test('updates PGBL/VGBL portability and tax-regime timing under Law 14.803/2024'
   assert.match(text, /data da portabilidade ou migração é o termo inicial/);
   assert.match(text, /Lei nº 14\.803\/2024/);
   assert.match(text, /35% até 2 anos; 30% acima de 2 até 4; 25% acima de 4 até 6; 20% acima de 6 até 8; 15% acima de 8 até 10; 10% acima de 10 anos/);
+  assert.match(text, /Em 2026, a tabela mensal básica/);
+  assert.match(text, /Lei nº 15\.270\/2025/);
+  assert.match(text, /rendimentos tributáveis de até R\$ 5\.000/);
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=N5GRatfWrcA');
   assert.ok(lesson.sourceUrl.includes('gov.br/susep'));
 });
 
