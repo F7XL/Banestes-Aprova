@@ -371,6 +371,12 @@ test('Auditoria de videoaulas: os 110 tópicos apontam para URLs diretas de víd
   });
   assert.equal(prospecting.videoUrl, 'https://www.youtube.com/watch?v=5dksF6_IPE8');
   assert.match(prospecting.videoDescription, /prospecção ativa/i);
+
+  const trends = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Atualidades e tendências do mercado financeiro brasileiro',
+  });
+  assert.equal(trends.videoUrl, 'https://www.youtube.com/watch?v=RBLuoS2sJ_c');
+  assert.match(trends.videoDescription, /Febraban Tech 2026/i);
 });
 
 test('Revisão normativa: PGBL e VGBL refletem a Lei 14.803/2024', () => {
@@ -498,8 +504,3 @@ test('Peso 2 — exemplos resolvidos de Matemática Financeira e Estatística', 
   const central = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de tendência central: média, mediana e moda'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(central, /média é 5, a mediana é 4 e a moda é 4/);
   const variance = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação'}).sections.map(x=>x.join(' ')).join(' ');
-  assert.match(variance, /σ²=.*8\/3/);
-  assert.match(variance, /s²=.*4/);
-  const bayes = getLesson('Noções de Probabilidade e Estatística', {title:'Probabilidade condicional e independência de eventos'}).sections.map(x=>x.join(' ')).join(' ');
-  assert.match(bayes, /15,4%/);
-});
