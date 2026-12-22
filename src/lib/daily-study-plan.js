@@ -25,7 +25,8 @@ function taskForTopic(topic, subject, performance, mastery, dueReview, completed
   const accuracy = validAccuracy(mastery?.weightedAccuracy ?? performance?.accuracy);
   const total = Number(performance?.total) || Number(mastery?.total) || 0;
   const errors = Math.max(0, (Number(performance?.total) || 0) - (Number(performance?.correct) || 0));
-  if (mastery?.level === 'weak' || errorCount >= 2 || (total >= 2 && accuracy !== null && accuracy < 55)) {
+  const hasEvaluableSample = Number(mastery?.total) >= 3 && Number(mastery?.uniqueQuestions) >= 2;
+  if (mastery?.level === 'weak' || (hasEvaluableSample && errorCount >= 2) || (hasEvaluableSample && total >= 3 && accuracy !== null && accuracy < 55)) {
     return {
       id: `weak:${topic.id}`, topicId: topic.id, subjectId: topic.subject_id,
       topicTitle: topic.title, subjectName: subject?.name || 'Disciplina',
