@@ -43,7 +43,7 @@ const cases = [
     subject: 'Vendas, Negociação e Atendimento',
     title: 'Negociação: conceitos, etapas, estratégias e técnicas',
     url: 'https://www.youtube.com/watch?v=SicPh_SbRa4',
-    label: 'Escola Politécnica da USP: ZOPA, BATNA e negociação',
+    label: 'Pitch de Sucesso: técnicas de negociação — BATNA e ZOPA',
   },
   {
     subject: 'Conhecimentos Bancários/Securitários',
