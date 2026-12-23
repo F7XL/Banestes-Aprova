@@ -4,6 +4,13 @@ import { getLesson } from '../src/lib/lesson-content.js';
 
 const cases = [
   {
+    subject: 'Conhecimentos Bancários/Securitários',
+    title: 'Regulação e supervisão dos mercados financeiro e securitário',
+    url: 'https://www.youtube.com/watch?v=QNNMFaqFgJM',
+    label: 'TopInvest: SUSEP e CNSP — regulação e fiscalização do mercado segurador',
+  },
+
+  {
     subject: 'Ética, Compliance e ESG',
     title: 'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
     url: 'https://www.youtube.com/watch?v=SKMrISMpiok',
