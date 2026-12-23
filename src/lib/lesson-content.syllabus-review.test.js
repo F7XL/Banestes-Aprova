@@ -225,6 +225,10 @@ test('Revisão normativa: o Guia de Conduta Ética contempla os princípios ofic
     'uso apropriado do tempo de trabalho', 'zelo', 'cooperação', 'tolerância',
     'liberdade de expressão', 'administração financeira pessoal',
   ]) assert.ok(text.includes(principle), `Princípio ausente no Guia Banestes: ${principle}`);
+  assert.match(text, /27 princípios/);
+  for (const additional of ['integridade', 'equidade', 'confiança', 'excelência', 'sustentabilidade']) {
+    assert.ok(text.includes(additional), `Princípio da íntegra do Guia ausente: ${additional}`);
+  }
   assert.match(text, /nepotismo|favoritismo/i);
   assert.match(text, /assédio.*moral, sexual/i);
 });
