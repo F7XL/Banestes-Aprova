@@ -338,6 +338,15 @@ test('Revisão aprofundada: Ética, Compliance e ESG recebe complementos especí
   }
 });
 
+test('uses a direct exam-focused video for basic IT instead of a course catalogue', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=Di-mj4o3CTY');
+  assert.match(lesson.videoDescription, /sistemas operacionais, editores de planilhas, textos e apresentações, redes, segurança da informação, hardware e software/i);
+  assert.match(lesson.videoDescription, /Publicada em 2019/i);
+});
+
 test('dates the Banestes PRSAC policy update in the financial ESG lesson', () => {
   const lesson = getLesson('Ética, Compliance e ESG', {
     title: 'ESG aplicado ao setor financeiro',
