@@ -165,7 +165,7 @@ test('updates PLD reporting thresholds under BCB Resolution 591/2026', () => {
   assert.match(text, /comunicação ao Coaf até o dia útil seguinte à decisão/);
   assert.match(text, /monitoramento e a seleção \(art\. 39, parágrafo único\) não podem exceder 45 dias/);
   assert.match(text, /análise \(art\. 43, § 1º\) não pode exceder 45 dias/);
-  assert.match(text, /conservação por pelo menos dez anos/);
+  assert.match(text, /conservados por pelo menos dez anos/);
 
   assert.match(text, /primeiro dia útil de janeiro de 2027/);
 });
