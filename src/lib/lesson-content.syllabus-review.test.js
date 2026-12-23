@@ -620,8 +620,8 @@ test('dates CMN 5350 credit restrictions after the scheduled exam', () => {
 });
 
 test('clarifies the scope of the shared descriptive-statistics video', () => {
-  const lesson = getLesson('Noções de Probabilidade e Estatística', {
-    title: 'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação',
+  const lesson = getLesson('Matemática e Raciocínio Lógico e Quantitativo', {
+    title: 'Noções de Estatística: tendência central (moda, mediana, média simples e ponderada) e dispersão (desvio médio, amplitude, variância, desvio padrão)',
   });
   assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=CG_AGULJJz8');
   assert.match(lesson.videoDescription, /média ponderada, desvio médio, amplitude e coeficiente de variação devem ser complementados pela teoria/i);
