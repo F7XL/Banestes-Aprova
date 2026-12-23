@@ -650,6 +650,20 @@ test('flags the older SUSEP and CNSP video as a conceptual supplement', () => {
   assert.match(lesson.videoDescription, /complemente com a estrutura institucional, as competências e a legislação atualizadas na teoria/i);
 });
 
+test('clarifies the scope of statistics videos for dispersion and indicators', () => {
+  const dispersion = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação',
+  });
+  assert.equal(dispersion.videoUrl, 'https://www.youtube.com/watch?v=CG_AGULJJz8');
+  assert.match(dispersion.videoDescription, /coeficiente de variação e desvio médio são complementados na teoria/i);
+
+  const indicators = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Análise e interpretação de indicadores estatísticos',
+  });
+  assert.equal(indicators.videoUrl, 'https://www.youtube.com/watch?v=CG_AGULJJz8');
+  assert.match(indicators.videoDescription, /indicadores relativos, taxas, proporções e coeficiente de variação/i);
+});
+
 test('uses the CVM Educacional video for capital-market structure', () => {
   const currentAffairs = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
