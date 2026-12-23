@@ -641,6 +641,15 @@ test('clarifies the scope of the shared descriptive-statistics video', () => {
   assert.match(lesson.videoDescription, /média ponderada, desvio médio, amplitude e coeficiente de variação devem ser complementados pela teoria/i);
 });
 
+test('flags the older SUSEP and CNSP video as a conceptual supplement', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Regulação e supervisão dos mercados financeiro e securitário',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=QNNMFaqFgJM');
+  assert.match(lesson.videoDescription, /publicada em 2019/i);
+  assert.match(lesson.videoDescription, /complemente com a estrutura institucional, as competências e a legislação atualizadas na teoria/i);
+});
+
 test('uses the CVM Educacional video for capital-market structure', () => {
   const currentAffairs = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
