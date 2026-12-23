@@ -591,6 +591,16 @@ test('flags older Open Finance and PLD videos as conceptual supplements', () => 
   assert.match(pld.videoDescription, /Circular BCB nº 3\.978\/2020/i);
 });
 
+test('dates CMN 5350 credit restrictions after the scheduled exam', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.350\/2026/);
+  assert.match(text, /vigência prevista para 1º\/07\/2027/);
+  assert.match(text, /não a trate como regra já vigente na data prevista da prova \(24\/01\/2027\)/);
+});
+
 test('uses the CVM Educacional video for capital-market structure', () => {
   const currentAffairs = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
