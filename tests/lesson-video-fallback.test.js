@@ -126,7 +126,7 @@ const cases = [
   {
     "subject": "Vendas, Negociação e Atendimento",
     "title": "Perfil, necessidades e comportamento do consumidor de produtos financeiros",
-    "url": "https://www.youtube.com/watch?v=TssjUIsyeXY",
+    "url": "https://www.youtube.com/watch?v=TaksB-e565Q",
     "label": "ANBIMA: perfil do investidor e adequação de produtos"
   },
   {
