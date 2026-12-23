@@ -152,6 +152,20 @@ test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', (
   assert.equal(checked, 110);
 });
 
+test('updates PLD reporting thresholds under BCB Resolution 591/2026', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução BCB nº 591\/2026/);
+  assert.match(text, /depósitos\/aportes ou saques em espécie de R\$ 50 mil ou mais/);
+  assert.match(text, /operações de câmbio com entrega\/recebimento de moeda estrangeira em espécie de US\$ 10 mil/);
+  assert.match(text, /transferências de ativos virtuais para ou de carteiras autocustodiadas de US\$ 10 mil/);
+  assert.match(text, /até o dia útil seguinte à operação ou ao provisionamento/);
+  assert.match(text, /comunicação deve ser feita até o dia útil seguinte à decisão/);
+  assert.match(text, /primeiro dia útil de janeiro de 2027/);
+});
+
 test('tracks the Open Finance changes in Joint Resolution 21/2026', () => {
   const lesson = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
