@@ -159,7 +159,7 @@ test('updates PLD reporting thresholds under BCB Resolution 591/2026', () => {
   const text = lesson.sections.map(([, body]) => body).join(' ');
   assert.match(text, /Resolução BCB nº 591\/2026/);
   assert.match(text, /depósitos\/aportes ou saques em espécie de R\$ 50 mil ou mais/);
-  assert.match(text, /operações de câmbio com entrega\/recebimento de moeda estrangeira em espécie de US\$ 10 mil/);
+  assert.match(text, /operações de câmbio com entrega ou recebimento de moeda estrangeira em espécie de US\$ 10 mil/);
   assert.match(text, /transferências de ativos virtuais para ou de carteiras autocustodiadas de US\$ 10 mil/);
   assert.match(text, /até o dia útil seguinte à operação ou ao provisionamento/);
   assert.match(text, /comunicação deve ser feita até o dia útil seguinte à decisão/);
