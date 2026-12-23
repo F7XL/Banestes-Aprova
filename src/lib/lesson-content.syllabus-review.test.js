@@ -162,7 +162,7 @@ test('updates PLD reporting thresholds under BCB Resolution 591/2026', () => {
   assert.match(text, /operações de câmbio com entrega ou recebimento de moeda estrangeira em espécie de US\$ 10 mil/);
   assert.match(text, /transferências de ativos virtuais para ou de carteiras autocustodiadas de US\$ 10 mil/);
   assert.match(text, /até o dia útil seguinte à operação ou ao provisionamento/);
-  assert.match(text, /comunicação deve ser feita até o dia útil seguinte à decisão/);
+  assert.match(text, /comunicação ao Coaf até o dia útil seguinte à decisão/);
   assert.match(text, /monitoramento e a seleção \(art\. 39, parágrafo único\) não podem exceder 45 dias/);
   assert.match(text, /análise \(art\. 43, § 1º\) não pode exceder 45 dias/);
   assert.match(text, /conservação por pelo menos dez anos/);
