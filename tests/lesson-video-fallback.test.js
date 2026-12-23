@@ -4,46 +4,53 @@ import { getLesson } from '../src/lib/lesson-content.js';
 
 const cases = [
   {
+    "subject": "Conhecimentos Bancários/Securitários",
+    "title": "Regulação e supervisão dos mercados financeiro e securitário",
+    "url": "https://www.youtube.com/watch?v=QNNMFaqFgJM",
+    "label": "TopInvest: SUSEP e CNSP — regulação e fiscalização do mercado segurador"
+  },
+
+  {
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Atualidades e tendências do mercado financeiro brasileiro",
-    "url": "https://youtube.com/live/VZ_3CCQb2XE",
-    "label": "Gran: Reta Final FCC — Atualidades do Mercado Financeiro (Banestes 2026)"
+    "url": "https://www.youtube.com/watch?v=RBLuoS2sJ_c",
+    "label": "Febraban Tech 2026: tecnologias emergentes e futuro do setor bancário"
   },
   {
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores",
-    "url": "https://www.youtube.com/watch?v=iW2A_l4PbEY",
-    "label": "B3: mercado de capitais e ofertas públicas"
+    "url": "https://www.youtube.com/watch?v=3kkDKX6I24w",
+    "label": "CVM Educacional: mercado de capitais — estrutura e funcionamento"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",
     "title": "Resolução CMN nº 4.966/2021",
-    "url": "https://www.youtube.com/watch?v=VvsB4oOvZgc",
-    "label": "Resolução CMN 4.966/2021: aula para o Banestes 2026"
+    "url": "https://www.youtube.com/watch?v=raPmAwixHCU",
+    "label": "KPMG Talks: Resolução CMN 4.966 — conceitos e impactos"
   },
   {
     "subject": "Ética, Compliance e ESG",
     "title": "ESG aplicado ao setor financeiro",
-    "url": "https://www.youtube.com/watch?v=oUEid4biNgo",
-    "label": "ANBIMA: sustentabilidade e investimentos ESG"
+    "url": "https://www.youtube.com/watch?v=brWxWhuSMw4",
+    "label": "Insper: financiamento da transição para a economia verde"
   },
   {
     "subject": "Ética, Compliance e ESG",
     "title": "Ética no serviço público e nas instituições financeiras",
-    "url": "https://www.youtube.com/watch?v=gt9hpRIPBl0",
-    "label": "Estratégia Concursos: ética no serviço público"
+    "url": "https://www.youtube.com/watch?v=lfwsj-o8j5s",
+    "label": "Estratégia Concursos: ética no serviço público — resumo em uma aula"
   },
   {
     "subject": "Ética, Compliance e ESG",
     "title": "Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)",
     "url": "https://www.youtube.com/watch?v=SKMrISMpiok",
-    "label": "Aula específica: Guia de Conduta Ética do Banestes — concurso 2026"
+    "label": "Faith, Focus, and Results: Ética, Compliance e ESG no Banestes"
   },
   {
     "subject": "Ética, Compliance e ESG",
     "title": "Integridade, transparência, responsabilidade e conflitos de interesse",
-    "url": "https://www.youtube.com/watch?v=x2n7B-b4wxA",
-    "label": "Escola da Câmara: integridade e controles internos"
+    "url": "https://www.youtube.com/watch?v=-mYiPVgZow8",
+    "label": "CGU: prevenção e regulação de conflitos de interesse"
   },
   {
     "subject": "Ética, Compliance e ESG",
@@ -108,8 +115,8 @@ const cases = [
   {
     "subject": "Vendas, Negociação e Atendimento",
     "title": "Produtos e serviços bancários: características, benefícios e adequação ao perfil",
-    "url": "https://www.youtube.com/watch?v=MNrQw0J06Ho",
-    "label": "Conhecimentos Bancários: produtos e serviços"
+    "url": "https://www.youtube.com/watch?v=KqpRcof4WBk",
+    "label": "ANBIMA Summit: oferta de produtos e suitability"
   },
   {
     "subject": "Atualidades do Mercado Financeiro",
@@ -126,8 +133,8 @@ const cases = [
   {
     "subject": "Vendas, Negociação e Atendimento",
     "title": "Perfil, necessidades e comportamento do consumidor de produtos financeiros",
-    "url": "https://www.youtube.com/watch?v=TssjUIsyeXY",
-    "label": "ANBIMA: perfil do investidor e adequação de produtos"
+    "url": "https://www.youtube.com/watch?v=TaksB-e565Q",
+    "label": "Sebrae SP: aprenda a definir o perfil do seu cliente"
   },
   {
     "subject": "Língua Portuguesa",
@@ -138,8 +145,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "ESG aplicado ao setor financeiro",
-    "url": "https://www.youtube.com/watch?v=oUEid4biNgo",
-    "label": "ANBIMA: sustentabilidade e investimentos ESG"
+    "url": "https://www.youtube.com/watch?v=brWxWhuSMw4",
+    "label": "Insper: financiamento da transição para a economia verde"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",
@@ -151,7 +158,7 @@ const cases = [
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Open Finance, Pix, moedas digitais, inovação e transformação digital",
     "url": "https://www.youtube.com/watch?v=DJOcTvZC3zc",
-    "label": "Banco Central: diferença entre Drex e Pix"
+    "label": "Banco Central: Drex x Pix — explicação conceitual (2023)"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",

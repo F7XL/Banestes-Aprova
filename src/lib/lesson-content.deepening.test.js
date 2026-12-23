@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getLesson } from './lesson-content.js';
+
+const cases = [
+  ['Língua Portuguesa', 'Interpretação textual, inferência e reescrita', /inferência|coesão|pontuação/i],
+  ['Atualidades do Mercado Financeiro', 'Indicadores econômicos, política monetária e inovação financeira', /Copom|Open Finance|indicadores macroeconômicos/i],
+  ['Ética, Compliance e ESG', 'Ética, integridade, governança e sustentabilidade', /conflitos de interesses|programa de integridade|greenwashing/i],
+  ['Conhecimentos Bancários e Securitários', 'Produtos bancários, crédito, seguros e regulação', /intermediação|CET|Susep/i],
+  ['Matemática Financeira', 'Juros, descontos, amortização e fluxos financeiros', /data focal|taxas equivalentes|Tabela Price/i],
+  ['Probabilidade e Estatística', 'Estatística descritiva, probabilidade e análise de dados', /variância amostral|probabilidade condicional|distribuição normal/i],
+  ['Informática e Comportamentos Digitais', 'Sistemas, redes, segurança, LGPD e inteligência artificial', /DNS|phishing|alucinar/i],
+  ['Vendas, Negociação e Atendimento', 'Atendimento, venda consultiva, negociação e CRM', /jornada|venda casada|resolução no primeiro contato/i],
+];
+
+test('M01 e M03–M09: os guias recebem aprofundamento transversal específico da disciplina', () => {
+  for (const [subject, title, expected] of cases) {
+    const lesson = getLesson(subject, { title });
+    assert.ok(lesson, `Aula ausente: ${subject}`);
+    assert.ok(lesson.sections.length >= 6, `Seções insuficientes: ${subject}`);
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Aprofundamento específico ausente: ${subject}`);
+    assert.ok(lesson.example, `Exemplo aplicado ausente: ${subject}`);
+    assert.ok(lesson.videoUrl, `Videoaula complementar ausente: ${subject}`);
+  }
+});
+
+test('M06: the annuity example rounds the Price installment correctly', () => {
+  const lesson = getLesson('Matemática Financeira', {
+    title: 'Séries de pagamentos (anuidades) e sistemas de amortização',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ') + ' ' + lesson.example;
+  assert.match(text, /aproximadamente R\$ 408,03/);
+  assert.doesNotMatch(text, /R\$ 408,04/);
+});
+
+test('M07: Bayes example respects the base rate and false-positive rate', () => {
+  const lesson = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Probabilidade condicional e independência de eventos',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ') + ' ' + lesson.example;
+  assert.match(text, /P\(Bⱼ\|A\)/);
+  assert.match(text, /1% realmente fraudulenta/);
+  assert.match(text, /9\/\(9\+49,5\)≈15,4%/);
+});

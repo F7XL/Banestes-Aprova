@@ -1,0 +1,913 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getLesson } from './lesson-content.js';
+
+// Títulos copiados da relação de tópicos publicados no Supabase em 22/12/2026.
+// Esta suíte é somente de leitura: não altera tópicos, questões ou dados.
+const publishedSyllabus = [
+['Língua Portuguesa', [
+'Ortografia e acentuação',
+'Emprego do sinal indicativo de crase',
+'Compreensão e interpretação de textos de gêneros variados',
+'Relação do texto com seu contexto histórico',
+'Denotação e conotação',
+'Discurso direto, indireto e indireto livre',
+'Intertextualidade',
+'Figuras de linguagem',
+'Morfossintaxe',
+'Elementos estruturais e processos de formação de palavras',
+'Sinonímia e antonímia',
+'Pontuação',
+'Pronomes',
+'Concordância nominal e verbal',
+'Flexão nominal e verbal',
+'Vozes do verbo',
+'Correlação de tempos e modos verbais',
+'Regência nominal e verbal',
+'Coordenação e subordinação',
+'Conectivos',
+'Redação: confronto e reconhecimento de frases corretas e incorretas; organização e reorganização de orações e períodos; equivalência e transformação de estruturas',
+]],
+['Matemática/Raciocínio Lógico e Quantitativo', [
+'Estrutura lógica de relações arbitrárias (pessoas, lugares, objetos ou eventos fictícios); deduzir novas informações e avaliar as condições',
+'Lógica das situações: raciocínio verbal, matemático e sequencial; orientação espacial e temporal; formação de conceitos; discriminação de elementos',
+'Processo lógico que, de um conjunto de hipóteses, conduz a conclusões válidas',
+'Números inteiros e racionais: operações, expressões numéricas, múltiplos e divisores, problemas',
+'Frações e operações com frações',
+'Razões e proporções; divisão em partes proporcionais; regra de três',
+'Porcentagem: acréscimos, descontos e problemas',
+'Noções de Estatística: tendência central (moda, mediana, média simples e ponderada) e dispersão (desvio médio, amplitude, variância, desvio padrão)',
+'Leitura e interpretação de gráficos (histogramas, setores, infográficos) e tabelas',
+'Contagem: princípios multiplicativo e aditivo, permutações e combinações simples',
+]],
+['Atualidades do Mercado Financeiro', [
+'Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores',
+'Política monetária, Copom, Selic, inflação e taxas de juros, com seus impactos na economia',
+'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
+'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+'Fintechs, bancos digitais, instituições de pagamento e tendências do setor bancário',
+'Educação financeira, inclusão financeira e proteção do consumidor financeiro',
+'Finanças sustentáveis e ESG no mercado financeiro',
+'Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro',
+'Atualidades e tendências do mercado financeiro brasileiro',
+]],
+['Ética, Compliance e ESG', [
+'Ética e moral: conceitos, princípios e aplicação no ambiente organizacional',
+'Ética no serviço público e nas instituições financeiras',
+'Integridade, transparência, responsabilidade e conflitos de interesse',
+'Governança corporativa: conceitos, princípios e boas práticas',
+'Compliance: conceito, objetivos, controles internos, gestão de riscos, canais de denúncia e programas de integridade',
+'Prevenção e combate à corrupção, fraudes e lavagem de dinheiro',
+'Proteção de dados pessoais e privacidade; noções da LGPD',
+'ESG: conceitos, fundamentos e aplicação nas organizações',
+'Sustentabilidade e responsabilidade socioambiental corporativa',
+'ESG aplicado ao setor financeiro',
+'Desenvolvimento sustentável, Agenda 2030 e ODS',
+'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
+]],
+['Conhecimentos Bancários/Securitários', [
+'Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores',
+'Instituições financeiras e Instituições de Pagamento: conceitos, tipos, funções e operações',
+'Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento',
+'Captação, intermediação e aplicação de recursos financeiros',
+'Mercado financeiro e de capitais: conceitos básicos e principais instrumentos',
+'Política monetária, Copom, taxas de juros, inflação e indicadores econômicos',
+'Open Finance, Pix, meios eletrônicos de pagamento e inovação',
+'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF',
+'Educação financeira e proteção do consumidor de produtos e serviços financeiros',
+'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
+'Previdência complementar aberta',
+'Títulos de capitalização',
+'Bancassurance',
+'Consórcio',
+'Regulação e supervisão dos mercados financeiro e securitário',
+'Atendimento, comercialização e adequação de produtos ao perfil do cliente',
+'Portabilidade',
+'Resolução CMN nº 4.966/2021',
+]],
+['Matemática Financeira', [
+'Razão, proporção, porcentagem e variação percentual',
+'Juros simples e compostos',
+'Taxas: nominal, efetiva, proporcional, equivalente e real',
+'Capitalização e desconto simples e composto',
+'Valor presente e valor futuro',
+'Séries de pagamentos (anuidades) e sistemas de amortização',
+'Fluxo de caixa e equivalência de capitais',
+'Cálculo financeiro aplicado a crédito e investimentos',
+'Análise de financiamentos e empréstimos',
+'Matemática financeira aplicada ao mercado financeiro e bancário',
+]],
+['Noções de Probabilidade e Estatística', [
+'Conceitos básicos de estatística e análise de dados',
+'População, amostra e técnicas de amostragem',
+'Organização, representação e interpretação de dados em tabelas e gráficos',
+'Medidas de tendência central: média, mediana e moda',
+'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação',
+'Probabilidade: conceitos fundamentais, eventos, espaço amostral e cálculo',
+'Probabilidade condicional e independência de eventos',
+'Distribuições de frequência e distribuição normal',
+'Análise e interpretação de indicadores estatísticos',
+'Aplicações em contextos financeiros, econômicos e organizacionais',
+]],
+['Informática e Comportamentos Digitais', [
+'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções',
+'LGPD no setor bancário: cadastro, análise de crédito, prevenção à fraude, compartilhamento de dados, proteção do crédito e decisões automatizadas',
+'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
+'Segurança da informação: senhas, autenticação, vírus, malware, phishing, engenharia social, privacidade e boas práticas corporativas',
+'Google Workspace: Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Meet e Chat',
+'Inteligência Artificial: conceitos básicos, aprendizado de máquina, IA generativa, automação, chatbots, PLN, Gemini no Google Workspace',
+'IA no banco: análise de crédito, prevenção à fraude, atendimento, riscos, vieses, explicabilidade, governança, segurança, LGPD e decisões automatizadas',
+]],
+['Vendas, Negociação e Atendimento', [
+'Atendimento ao cliente: conceitos, princípios, qualidade, excelência e satisfação',
+'Comunicação interpessoal, relacionamento e técnicas de atendimento presencial e digital',
+'Perfil, necessidades e comportamento do consumidor de produtos financeiros',
+'Técnicas de vendas e pós-venda',
+'Prospecção, fidelização e retenção de clientes',
+'Negociação: conceitos, etapas, estratégias e técnicas',
+'Gestão do relacionamento com clientes (CRM)',
+'Marketing de relacionamento e experiência do cliente',
+'Produtos e serviços bancários: características, benefícios e adequação ao perfil',
+'Ética, transparência e responsabilidade no atendimento e na oferta',
+'Resolução de conflitos, tratamento de reclamações e mediação',
+'Canais de atendimento e transformação digital no setor bancário',
+'Educação financeira e orientação ao cliente',
+]],
+];
+
+test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', () => {
+  let checked = 0;
+  for (const [subject, topics] of publishedSyllabus) {
+    for (const title of topics) {
+      const lesson = getLesson(subject, { title });
+      assert.ok(lesson?.intro, `Introdução ausente: ${subject} — ${title}`);
+      assert.ok(Array.isArray(lesson.sections) && lesson.sections.length >= 6, `Desenvolvimento insuficiente: ${subject} — ${title}`);
+      assert.ok(lesson.sections.every(section => Array.isArray(section) && section.length === 2 && section[0] && section[1]), `Seção malformada: ${subject} — ${title}`);
+      assert.ok(lesson.example, `Exemplo ausente: ${subject} — ${title}`);
+      assert.ok(lesson.videoUrl, `Videoaula ausente: ${subject} — ${title}`);
+      assert.ok(!lesson.videoUrl.includes('youtube.com/results?search_query='), `Videoaula genérica de busca: ${subject} — ${title}`);
+      checked++;
+    }
+  }
+  assert.equal(checked, 110);
+});
+
+test('updates PLD reporting thresholds under BCB Resolution 591/2026', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução BCB nº 591\/2026/);
+  assert.match(text, /depósitos\/aportes ou saques em espécie de R\$ 50 mil ou mais/);
+  assert.match(text, /operações de câmbio com entrega ou recebimento de moeda estrangeira em espécie de US\$ 10 mil/);
+  assert.match(text, /transferências de ativos virtuais para ou de carteiras autocustodiadas de US\$ 10 mil/);
+  assert.match(text, /até o dia útil seguinte à operação ou ao provisionamento/);
+  assert.match(text, /comunicação ao Coaf até o dia útil seguinte à decisão/);
+  assert.match(text, /monitoramento e a seleção \(art\. 39, parágrafo único\) não podem exceder 45 dias/);
+  assert.match(text, /análise \(art\. 43, § 1º\) não pode exceder 45 dias/);
+  assert.match(text, /conservados por pelo menos dez anos/);
+
+  assert.match(text, /primeiro dia útil de janeiro de 2027/);
+});
+
+test('tracks the Open Finance changes in Joint Resolution 21/2026', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução Conjunta nº 21\/2026/);
+  assert.match(text, /publicada no DOU de 26\/10\/2026 e vigente desde a publicação/);
+  assert.match(text, /relação de entidades parceiras deveria ser enviada ao BCB até 1º\/12\/2026/);
+  assert.match(text, /instituição integradora e entidade parceira/);
+  assert.match(text, /fluxos de aprovação desacoplados/);
+  assert.match(text, /consentimento do cliente de forma expressa e relativamente a cada entidade parceira/);
+  assert.match(text, /instituição transmissora de dados ou detentora de conta não pode propor ao cliente a revogação do consentimento/);
+  assert.match(text, /fundada suspeita de fraude/);
+  assert.match(text, /considerar o consentimento sem efeito/);
+  assert.match(text, /auditor independente registrado na CVM/);
+  assert.match(text, /eliminação dos dados ao término/);
+  assert.match(text, /engenharia reversa/);
+  assert.match(text, /confiabilidade, integridade, disponibilidade, segurança, desempenho e sigilo/);
+  assert.match(text, /conformidade, auditoria interna e comitê de risco/);
+  assert.match(text, /numero=21&tipo=Resolu/);
+});
+
+test('updates Pix MED deadlines and the partial-recovery window', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /em até 80 dias da transação/i);
+  assert.match(text, /avaliam as notificações em até 7 dias/i);
+  assert.match(text, /devolução ocorre em até 96 horas após o fim da avaliação/i);
+  assert.match(text, /prazo global de até 11 dias/i);
+  assert.match(text, /devoluções parciais.*por até 90 dias/i);
+});
+
+test('dates the December 2026 Selic snapshot and directs candidates to recheck it', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Política monetária, Copom, Selic, inflação e taxas de juros, com seus impactos na economia',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /13,75% ao ano desde 10\/12\/2026/);
+  assert.match(text, /Comunicado BCB nº 46\.470\/2026/);
+  assert.match(text, /confira o histórico oficial do Banco Central novamente perto da prova/i);
+});
+
+test('Revisão normativa: o tópico de moedas digitais informa o estágio atual do Drex', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(text, /Drex/i);
+  assert.match(text, /fase 2 do piloto foi encerrada/i);
+  assert.match(text, /operações do piloto são simuladas/i);
+  assert.match(text, /não confunda.*Drex com Pix/i);
+});
+
+test('Revisão normativa: o Guia de Conduta Ética contempla os princípios oficiais do Banestes', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ').toLowerCase();
+  for (const principle of [
+    'probidade', 'prudência', 'idoneidade', 'temperança', 'respeito', 'responsabilidade',
+    'lealdade', 'aptidão', 'capacitação', 'legalidade', 'transparência', 'discrição',
+    'sigilo', 'hierarquia', 'igualdade de tratamento', 'exercício adequado do cargo',
+    'uso apropriado do tempo de trabalho', 'zelo', 'cooperação', 'tolerância',
+    'liberdade de expressão', 'administração financeira pessoal',
+  ]) assert.ok(text.includes(principle), `Princípio ausente no Guia Banestes: ${principle}`);
+  assert.match(text, /27 princípios/);
+  for (const additional of ['integridade', 'equidade', 'confiança', 'excelência', 'sustentabilidade']) {
+    assert.ok(text.includes(additional), `Princípio da íntegra do Guia ausente: ${additional}`);
+  }
+  assert.match(text, /nepotismo|favoritismo/i);
+  assert.match(text, /assédio.*moral, sexual/i);
+});
+
+test('Revisão normativa: a Resolução CMN 4.966 considera a alteração de 2026', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Resolução CMN nº 4.966/2021',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.346\/2026/);
+  assert.match(text, /31\/12\/2027/);
+  assert.match(text, /30\/06\/2027/);
+  assert.match(text, /1º\/01\/2028/);
+  assert.match(text, /Capítulo V/i);
+});
+
+test('Revisão aprofundada: Google Workspace cobre os nove aplicativos do edital', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Google Workspace: Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Meet e Chat',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ').toLowerCase();
+  for (const app of ['gmail', 'drive', 'docs', 'sheets', 'slides', 'forms', 'calendar', 'meet', 'chat']) {
+    assert.ok(text.includes(app), `Aplicativo do Workspace sem explicação: ${app}`);
+  }
+  assert.match(text, /leitor visualiza, comentarista pode comentar e editor altera/);
+  assert.match(text, /referências relativas/);
+  assert.match(text, /autenticação multifator/);
+});
+
+test('Revisão aprofundada: IA distingue modalidades, aplicações e riscos do edital', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Inteligência Artificial: conceitos básicos, aprendizado de máquina, IA generativa, automação, chatbots, PLN, Gemini no Google Workspace',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ').toLowerCase();
+  for (const concept of ['supervisionado', 'não supervisionado', 'reforço', 'pln', 'chatbots', 'gemini', 'alucinação', 'viés', 'lgpd']) {
+    assert.ok(text.includes(concept), `Conceito de IA ausente: ${concept}`);
+  }
+  assert.match(text, /art\. 20/);
+});
+
+test('Revisão aprofundada: os tópicos de Português recebem complementos específicos, não blocos genéricos', () => {
+  const crase = getLesson('Língua Portuguesa', { title: 'Emprego do sinal indicativo de crase' });
+  const craseText = crase.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(craseText, /regência como ponto de partida/i);
+  assert.match(craseText, /crase facultativa/i);
+  assert.doesNotMatch(craseText, /leitura global e arquitetura textual/i);
+
+  const connectors = getLesson('Língua Portuguesa', { title: 'Conectivos' });
+  const connectorText = connectors.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(connectorText, /causa, explicação e consequência/i);
+  assert.match(connectorText, /condição, finalidade e tempo/i);
+  assert.doesNotMatch(connectorText, /leitura global e arquitetura textual/i);
+});
+
+test('Revisão aprofundada: Atualidades do Mercado Financeiro tem complementos específicos por tópico', () => {
+  const cases = [
+    ['Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores', /órgãos normativos e supervisores|operadores e autorizações/i],
+    ['Política monetária, Copom, Selic, inflação e taxas de juros, com seus impactos na economia', /meta Selic e taxa efetiva|juros nominais e reais/i],
+    ['Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores', /mercado primário e secundário|produtos e riscos/i],
+    ['Open Finance, Pix, moedas digitais, inovação e transformação digital', /Open Finance não é Pix|MED e limites da devolução|Drex e CBDC/i],
+    ['Fintechs, bancos digitais, instituições de pagamento e tendências do setor bancário', /instituição de pagamento x banco|fintech não é categoria regulatória/i],
+    ['Educação financeira, inclusão financeira e proteção do consumidor financeiro', /acesso, uso e qualidade|superendividamento e proteção/i],
+    ['Finanças sustentáveis e ESG no mercado financeiro', /materialidade e riscos|greenwashing e evidência/i],
+    ['Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro', /commodities e cadeias produtivas|câmbio e fluxo de capitais/i],
+    ['Atualidades e tendências do mercado financeiro brasileiro', /digitalização e novos serviços|ativos digitais e tokenização/i],
+  ];
+  for (const [title, expected] of cases) {
+    const lesson = getLesson('Atualidades do Mercado Financeiro', { title });
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Aprofundamento específico ausente: ${title}`);
+    assert.doesNotMatch(text, /arquitetura institucional e competências/i);
+  }
+});
+
+test('Revisão aprofundada: Ética, Compliance e ESG recebe complementos específicos em todos os tópicos', () => {
+  const cases = [
+    ['Ética e moral: conceitos, princípios e aplicação no ambiente organizacional', /juízo ético e decisão|princípios em tensão/i],
+    ['Ética no serviço público e nas instituições financeiras', /princípios constitucionais|deveres no atendimento/i],
+    ['Integridade, transparência, responsabilidade e conflitos de interesse', /conflito real, potencial e aparente|tratamento do conflito/i],
+    ['Governança corporativa: conceitos, princípios e boas práticas', /conselho e diretoria|três linhas/i],
+    ['Compliance: conceito, objetivos, controles internos, gestão de riscos, canais de denúncia e programas de integridade', /ciclo de gestão de riscos|programa de integridade/i],
+    ['Prevenção e combate à corrupção, fraudes e lavagem de dinheiro', /lei anticorrupção|lavagem de dinheiro|deveres de prevenção/i],
+    ['Proteção de dados pessoais e privacidade; noções da LGPD', /agentes de tratamento|bases legais e dados sensíveis/i],
+    ['ESG: conceitos, fundamentos e aplicação nas organizações', /materialidade|greenwashing e evidência/i],
+    ['Sustentabilidade e responsabilidade socioambiental corporativa', /externalidades e impactos|risco climático/i],
+    ['ESG aplicado ao setor financeiro', /risco socioambiental e climático|produtos sustentáveis/i],
+    ['Desenvolvimento sustentável, Agenda 2030 e ODS', /os 17 ODS|interdependência/i],
+    ['Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)', /aplicação dos princípios|conflitos e relações/i],
+  ];
+  for (const [title, expected] of cases) {
+    const lesson = getLesson('Ética, Compliance e ESG', { title });
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Aprofundamento específico ausente: ${title}`);
+    assert.doesNotMatch(text, /leitura global e arquitetura textual/i);
+  }
+});
+
+test('uses a direct exam-focused video for basic IT instead of a course catalogue', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=Di-mj4o3CTY');
+  assert.match(lesson.videoDescription, /sistemas operacionais, editores de planilhas, textos e apresentações, redes, segurança da informação, hardware e software/i);
+  assert.match(lesson.videoDescription, /Publicada em 2019/i);
+});
+
+test('dates the Banestes PRSAC policy update in the financial ESG lesson', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'ESG aplicado ao setor financeiro',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Política de Responsabilidade Social, Ambiental e Climática \(PRSAC\) foi atualizada em 25\/09\/2026/);
+  assert.match(text, /ri\.banestes\.com\.br\/governanca-corporativa\/politicas-codigos-e-estatuto-social/);
+  assert.match(text, /Resolução CMN nº 4\.945\/2021/);
+  assert.match(text, /ela exclui administradoras de consórcio, instituições de pagamento/);
+  assert.match(text, /alcança instituições dos segmentos S1 a S4/);
+
+  assert.match(text, /Resolução BCB nº 586\/2026/);
+  assert.match(text, /a partir de 1º\/01\/2027/);
+  assert.match(text, /data-base de 31 de dezembro e prazo máximo de 90 dias/);
+  assert.match(text, /IN BCB nº 772\/2026/);
+
+});
+
+test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(text, /Lei nº 15\.040\/2024/);
+  assert.match(text, /11\/12\/2025/);
+  assert.match(text, /30 dias/);
+  assert.match(text, /documentos complementares/i);
+  assert.match(text, /art\. 86, § 4º/);
+  assert.match(text, /não pode inovar posteriormente o fundamento/i);
+  assert.match(text, /suspensão só pode ocorrer uma vez nos sinistros de seguros de veículos automotores/i);
+  assert.match(text, /não inclua seguro de vida e integridade física nessa exceção do art\. 86/i);
+  assert.match(text, /500 vezes o salário mínimo vigente/i);
+  assert.match(text, /art\. 87, a seguradora tem até 30 dias para pagar/i);
+  assert.match(text, /seguros de vida e integridade física e os demais seguros com importância segurada/i);
+  assert.match(text, /120 dias/i);
+  assert.match(text, /não são idênticos nos arts\. 86 e 87/i);
+  assert.match(text, /art\. 77, parágrafo único/);
+  assert.match(text, /art\. 83/);
+  assert.match(text, /art\. 87, § 6º/);
+  assert.match(text, /multa de 2%/);
+  assert.match(text, /art\. 88/);
+  assert.ok(lesson.sourceUrl?.includes('gov.br/susep'));
+});
+
+test('Revisão aprofundada: Matemática Financeira preserva fórmulas e distinções de regime', () => {
+  const rates = getLesson('Matemática Financeira', {
+    title: 'Taxas: nominal, efetiva, proporcional, equivalente e real',
+  });
+  const ratesText = rates.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(ratesText, /\(1\+i_nominal\)=\(1\+i_real\)\(1\+inflação\)/);
+  assert.match(ratesText, /conversão é linear/);
+  assert.match(ratesText, /taxas compostas equivalentes/i);
+
+  const discount = getLesson('Matemática Financeira', {
+    title: 'Capitalização e desconto simples e composto',
+  });
+  const discountText = discount.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(discountText, /desconto racional/i);
+  assert.match(discountText, /desconto comercial/i);
+  assert.match(discountText, /A=N\/\(1\+i\)\^n/);
+});
+
+test('Revisão aprofundada: Probabilidade e Estatística distingue população, amostra e eventos', () => {
+  const dispersion = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação',
+  });
+  const dispersionText = dispersion.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(dispersionText, /σ²=Σ\(x−μ\)²\/N/);
+  assert.match(dispersionText, /s²=Σ\(x−x̄\)²\/\(n−1\)/);
+  assert.match(dispersionText, /CV=/);
+
+  const conditional = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Probabilidade condicional e independência de eventos',
+  });
+  const conditionalText = conditional.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(conditionalText, /P\(A\|B\)=P\(A∩B\)\/P\(B\)/);
+  assert.match(conditionalText, /mutuamente exclusivos/);
+});
+
+test('Revisão aprofundada: Vendas e Atendimento cobre CRM, negociação e pós-venda', () => {
+  const crm = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Gestão do relacionamento com clientes (CRM)',
+  });
+  const crmText = crm.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(crmText, /histórico de atendimento/i);
+  assert.match(crmText, /churn/i);
+  assert.match(crmText, /dados.*corretos, atualizados/i);
+
+  const negotiation = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Negociação: conceitos, etapas, estratégias e técnicas',
+  });
+  const negotiationText = negotiation.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(negotiationText, /BATNA/i);
+  assert.match(negotiationText, /interesses/i);
+  assert.match(negotiationText, /formalize condições/i);
+});
+
+test('Auditoria de videoaulas: os 110 tópicos apontam para URLs diretas de vídeo/aula', () => {
+  const invalid = [];
+  const directVideoUrl = /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)|^https:\/\/pt\.khanacademy\.org\/math\/.+\/v\/[^/?#]+(?:[?#].*)?$/i;
+  for (const [subject, topics] of publishedSyllabus) {
+    for (const title of topics) {
+      const lesson = getLesson(subject, { title });
+      if (!directVideoUrl.test(lesson.videoUrl || '')) invalid.push({ subject, title, url: lesson.videoUrl || null });
+      assert.ok(lesson.videoLabel && !/busca direcionada/i.test(lesson.videoLabel),
+        `Rótulo de videoaula ausente ou genérico: ${subject} — ${title}`);
+      assert.ok(lesson.videoDescription,
+        `Descrição da videoaula ausente: ${subject} — ${title}`);
+    }
+  }
+  assert.deepEqual(invalid, [], `Links não são URLs diretas de vídeo/aula: ${JSON.stringify(invalid)}`);
+});
+
+test('Revisão normativa: PGBL e VGBL refletem a Lei 14.803/2024', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Previdência complementar aberta',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(text, /Lei nº 14\.803\/2024/);
+  assert.match(text, /até o momento da obtenção do benefício ou da requisição do primeiro resgate/i);
+  assert.match(text, /irretratável/i);
+  assert.match(text, /PGBL para PGBL; VGBL para VGBL/i);
+  assert.match(text, /IR incide sobre o valor total recebido/i);
+  assert.match(text, /IR incide.*rendimentos/i);
+  assert.ok(lesson.sourceUrl?.includes('gov.br/susep'));
+  assert.match(text, /até 12% dos rendimentos computados na base de cálculo anual/);
+  assert.match(text, /contribuição também ao RGPS ou RPPS/);
+  assert.match(text, /salvo exceção para aposentados e pensionistas/);
+  assert.match(text, /IN Conjunta RFB\/PREVIC\/SUSEP nº 01\/2025/);
+  assert.match(text, /Solução de Consulta Cosit nº 172\/2026/);
+  assert.match(text, /idAto=142884/);
+  assert.match(text, /153372/);
+});
+
+test('Peso 2 — Conhecimentos Bancários: os 18 tópicos recebem aprofundamento específico', () => {
+  const topics = publishedSyllabus.find(([subject]) => /Conhecimentos Bancários/.test(subject))[1];
+  assert.equal(topics.length, 18);
+  for (const title of topics) {
+    const lesson = getLesson('Conhecimentos Bancários/Securitários', { title });
+    const sections = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(sections, /[1-5]\. /, `Complemento numerado ausente: ${title}`);
+    assert.ok(lesson.sections.length >= 8, `Poucas seções após aprofundamento: ${title}`);
+  }
+});
+
+test('Peso 2 — Conhecimentos Bancários: distinções legais e regulatórias críticas', () => {
+  const cases = [
+    ['Instituições financeiras e Instituições de Pagamento: conceitos, tipos, funções e operações', /Lei nº 12\.865\/2013/],
+    ['Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento', /FGC protege apenas instrumentos elegíveis/i],
+    ['Mercado financeiro e de capitais: conceitos básicos e principais instrumentos', /mercado primário|mercado secundário/i],
+    ['Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF', /Coaf|comunicação de suspeita/i],
+    ['Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)', /Lei nº 15\.040\/2024/],
+    ['Previdência complementar aberta', /Lei nº 14\.803\/2024/],
+    ['Títulos de capitalização', /cota de capitalização, cota de sorteio e cota de carregamento/i],
+    ['Consórcio', /Lei nº 11\.795\/2008/],
+    ['Resolução CMN nº 4.966/2021', /perdas esperadas/i],
+  ];
+  for (const [title, expected] of cases) {
+    const lesson = getLesson('Conhecimentos Bancários/Securitários', { title });
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Distinção/regra crítica ausente em: ${title}`);
+  }
+});
+
+test('Peso 2 — Matemática Financeira: os dez tópicos têm aprofundamento específico', () => {
+  const topics = publishedSyllabus.find(([subject]) => subject === 'Matemática Financeira')[1];
+  for (const title of topics) {
+    const lesson = getLesson('Matemática Financeira', { title });
+    assert.ok(lesson.sections.length >= 8, `Poucas seções: ${title}`);
+    assert.ok(lesson.sections.some(([heading]) => /^1\./.test(heading)), `Guia específico ausente: ${title}`);
+  }
+});
+test('Peso 2 — Probabilidade e Estatística: fórmulas e distinções fundamentais', () => {
+  const topics = publishedSyllabus.find(([subject]) => subject === 'Noções de Probabilidade e Estatística')[1];
+  for (const title of topics) {
+    const lesson = getLesson('Noções de Probabilidade e Estatística', { title });
+    assert.ok(lesson.sections.length >= 8, `Poucas seções: ${title}`);
+    assert.ok(lesson.sections.some(([heading]) => /^1\./.test(heading)), `Guia específico ausente: ${title}`);
+  }
+  const variance = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(variance, /n−1/);
+  assert.match(variance, /divisor n/);
+  const conditional = getLesson('Noções de Probabilidade e Estatística', {title:'Probabilidade condicional e independência de eventos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(conditional, /P\(A\|B\)/);
+});
+test('Peso 2 — Informática e Vendas: todos os tópicos recebem guia específico', () => {
+  for (const [subject] of publishedSyllabus.slice(7,9)) {
+    const topics = publishedSyllabus.find(([name])=>name===subject)[1];
+    for (const title of topics) {
+      const lesson=getLesson(subject,{title});
+      assert.ok(lesson.sections.length>=8,`Poucas seções: ${subject} — ${title}`);
+      assert.ok(lesson.sections.some(([heading])=>/^1\./.test(heading)),`Guia específico ausente: ${subject} — ${title}`);
+    }
+  }
+});
+
+test('Peso 2 — atualizações normativas: LGPD, Gemini Workspace e CET', () => {
+  const lgpd = getLesson('Informática e Comportamentos Digitais', {title:'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(lgpd, /Resolução CD\/ANPD nº 15\/2024/);
+  assert.match(lgpd, /três dias úteis/);
+  assert.match(lgpd, /Lei nº 15\.352\/2026/);
+  assert.match(lgpd, /autarquia de natureza especial/);
+  assert.match(lgpd, /indicado pelo controlador e operador/);
+  assert.match(lgpd, /legítimo interesse.*art\. 10/i);
+  assert.match(lgpd, /não são bases gerais para tratar dados sensíveis/i);
+  const lgpdBank = getLesson('Informática e Comportamentos Digitais', {title:'LGPD no setor bancário: cadastro, análise de crédito, prevenção à fraude, compartilhamento de dados, proteção do crédito e decisões automatizadas'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(lgpdBank, /art\. 7º, X/);
+  assert.match(lgpdBank, /art\. 11, II, g/);
+  const lgpdEthics = getLesson('Ética, Compliance e ESG', {title:'Proteção de dados pessoais e privacidade; noções da LGPD'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(lgpdEthics, /Lei nº 15\.352\/2026/);
+  assert.match(lgpdEthics, /art\. 11/);
+  assert.match(lgpdEthics, /legítimo interesse.*não são bases gerais/i);
+  const ai = getLesson('Informática e Comportamentos Digitais', {title:'Inteligência Artificial: conceitos básicos, aprendizado de máquina, IA generativa, automação, chatbots, PLN, Gemini no Google Workspace'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(ai, /Gemini no Google Workspace/);
+  assert.match(ai, /Gmail, Docs, Sheets, Slides, Drive e Chat/);
+  const finance = getLesson('Matemática Financeira', {title:'Cálculo financeiro aplicado a crédito e investimentos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(finance, /Resolução CMN nº 4\.881\/2020/);
+  assert.match(finance, /tarifas, tributos, seguros/);
+  assert.match(finance, /pessoas naturais \(inclusive empresários individuais\)/);
+  assert.match(finance, /microempresas e empresas de pequeno porte/);
+  assert.match(finance, /não se aplica a operações de repasse de recursos externos nem a crédito rural/i);
+  assert.match(finance, /publicidade que apresente taxas de juros/i);
+  assert.match(finance, /inserido em destaque no contrato/i);
+});
+test('Peso 2 — Matemática Financeira: fórmulas compostas e sistemas de amortização', () => {
+  const interest = getLesson('Matemática Financeira', {title:'Juros simples e compostos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(interest, /J=C·i·n/);
+  assert.match(interest, /M=C\(1\+i\)\^n/);
+  const rates = getLesson('Matemática Financeira', {title:'Taxas: nominal, efetiva, proporcional, equivalente e real'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(rates, /1\+i_real/);
+  const series = getLesson('Matemática Financeira', {title:'Séries de pagamentos (anuidades) e sistemas de amortização'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(series, /SAC/);
+  assert.match(series, /Price/);
+});
+
+test('Peso 2 — exemplos resolvidos de Matemática Financeira e Estatística', () => {
+  const compound = getLesson('Matemática Financeira', {title:'Juros simples e compostos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(compound, /R\$ 1\.061,21/);
+  const real = getLesson('Matemática Financeira', {title:'Taxas: nominal, efetiva, proporcional, equivalente e real'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(real, /5,77%/);
+  const amortization = getLesson('Matemática Financeira', {title:'Séries de pagamentos (anuidades) e sistemas de amortização'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(amortization, /R\$ 412, R\$ 408 e R\$ 404/);
+  const central = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de tendência central: média, mediana e moda'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(central, /média é 5, a mediana é 4 e a moda é 4/);
+  const variance = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(variance, /σ²=.*8\/3/);
+  assert.match(variance, /s²=.*4/);
+  const bayes = getLesson('Noções de Probabilidade e Estatística', {title:'Probabilidade condicional e independência de eventos'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(bayes, /15,4%/);
+});
+
+test('Peso 2 — PLD/FTP, seguros, segurança digital e negociação', () => {
+  const pld = getLesson('Conhecimentos Bancários/Securitários', {title:'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(pld, /Circular BCB nº 3\.978\/2020/);
+  assert.match(pld, /Lei nº 13\.810\/2019/);
+  assert.match(pld, /não é denúncia nem prova de crime/);
+  const pldHeadings = getLesson('Conhecimentos Bancários/Securitários', {title:'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF'}).sections.map(([heading]) => heading).filter(heading => /^\d+\./.test(heading));
+  assert.equal(new Set(pldHeadings).size, pldHeadings.length, 'Numeração de seções PLD/FT duplicada');
+  const insurance = getLesson('Conhecimentos Bancários/Securitários', {title:'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(insurance, /art\. 86 da Lei nº 15\.040\/2024/);
+  assert.match(insurance, /no máximo duas vezes/);
+  const security = getLesson('Informática e Comportamentos Digitais', {title:'Segurança da informação: senhas, autenticação, vírus, malware, phishing, engenharia social, privacidade e boas práticas corporativas'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(security, /hash permite verificar integridade, mas não prova sozinho autoria/);
+  assert.match(security, /preservar evidências/);
+  const negotiation = getLesson('Vendas, Negociação e Atendimento', {title:'Negociação: conceitos, etapas, estratégias e técnicas'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(negotiation, /BATNA/);
+  assert.match(negotiation, /ZOPA/);
+  const profile = getLesson('Vendas, Negociação e Atendimento', {title:'Perfil, necessidades e comportamento do consumidor de produtos financeiros'}).sections.map(x=>x.join(' ')).join(' ');
+  assert.match(profile, /integrantes do sistema de distribuição e consultores abrangidos pela norma/);
+});
+
+test('flags the older CMN 4966 webinar as a supplement to the 2026 update', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Resolução CMN nº 4.966/2021',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=raPmAwixHCU');
+  assert.match(lesson.videoDescription, /Publicado em 2024/i);
+  assert.match(lesson.videoDescription, /Resolução CMN nº 5\.346\/2026/i);
+});
+
+test('uses verified videos for interest and broader financial-math applications', () => {
+  const interest = getLesson('Matemática Financeira', {
+    title: 'Juros simples e compostos',
+  });
+  assert.equal(interest.videoUrl, 'https://www.youtube.com/watch?v=Qs5XLKqRC0Y');
+  assert.match(interest.videoDescription, /capitalização simples e composta/i);
+
+  const credit = getLesson('Matemática Financeira', {
+    title: 'Cálculo financeiro aplicado a crédito e investimentos',
+  });
+  assert.equal(credit.videoUrl, 'https://www.youtube.com/watch?v=iXyWWqCMHE4');
+  assert.match(credit.videoDescription, /37 questões de Matemática Financeira/i);
+
+  const banking = getLesson('Matemática Financeira', {
+    title: 'Matemática financeira aplicada ao mercado financeiro e bancário',
+  });
+  assert.equal(banking.videoUrl, 'https://www.youtube.com/watch?v=iXyWWqCMHE4');
+});
+
+test('flags older Open Finance and PLD videos as conceptual supplements', () => {
+  const openFinance = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Open Finance, Pix, meios eletrônicos de pagamento e inovação',
+  });
+  assert.equal(openFinance.videoUrl, 'https://www.youtube.com/watch?v=XE9Qo9_0P24');
+  assert.match(openFinance.videoDescription, /antes da Resolução Conjunta nº 21\/2026/i);
+  assert.match(openFinance.videoDescription, /complemente com as mudanças recentes/i);
+
+  const pld = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF',
+  });
+  assert.equal(pld.videoUrl, 'https://www.youtube.com/watch?v=npbIrIY-uKQ');
+  assert.match(pld.videoDescription, /material conceitual de 2022/i);
+  assert.match(pld.videoDescription, /Circular BCB nº 3\.978\/2020/i);
+});
+
+test('dates CMN 5350 credit restrictions after the scheduled exam', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.350\/2026/);
+  assert.match(text, /vigência prevista para 1º\/07\/2027/);
+  assert.match(text, /não a trate como regra já vigente na data prevista da prova \(24\/01\/2027\)/);
+});
+
+test('clarifies the scope of the shared descriptive-statistics video', () => {
+  const lesson = getLesson('Matemática e Raciocínio Lógico e Quantitativo', {
+    title: 'Noções de Estatística: tendência central (moda, mediana, média simples e ponderada) e dispersão (desvio médio, amplitude, variância, desvio padrão)',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=CG_AGULJJz8');
+  assert.match(lesson.videoDescription, /média ponderada, desvio médio, amplitude e coeficiente de variação devem ser complementados pela teoria/i);
+});
+
+test('flags the older SUSEP and CNSP video as a conceptual supplement', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Regulação e supervisão dos mercados financeiro e securitário',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=QNNMFaqFgJM');
+  assert.match(lesson.videoDescription, /publicada em 2019/i);
+  assert.match(lesson.videoDescription, /complemente com a estrutura institucional, as competências e a legislação atualizadas na teoria/i);
+});
+
+test('clarifies the scope of statistics videos for dispersion and indicators', () => {
+  const dispersion = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação',
+  });
+  assert.equal(dispersion.videoUrl, 'https://www.youtube.com/watch?v=CG_AGULJJz8');
+  assert.match(dispersion.videoDescription, /coeficiente de variação e desvio médio são complementados na teoria/i);
+
+  const indicators = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Análise e interpretação de indicadores estatísticos',
+  });
+  assert.equal(indicators.videoUrl, 'https://www.youtube.com/watch?v=CG_AGULJJz8');
+  assert.match(indicators.videoDescription, /indicadores relativos, taxas, proporções e coeficiente de variação/i);
+});
+
+test('uses the CVM Educacional video for capital-market structure', () => {
+  const currentAffairs = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
+  });
+  assert.equal(currentAffairs.videoUrl, 'https://www.youtube.com/watch?v=3kkDKX6I24w');
+  assert.match(currentAffairs.videoDescription, /CVM Educacional/i);
+
+  const banking = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Mercado financeiro e de capitais: conceitos básicos e principais instrumentos',
+  });
+  assert.equal(banking.videoUrl, 'https://www.youtube.com/watch?v=3kkDKX6I24w');
+});
+
+test('uses targeted videos for customer profiling and BATNA/ZOPA negotiation', () => {
+  const profile = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Perfil, necessidades e comportamento do consumidor de produtos financeiros',
+  });
+  assert.equal(profile.videoUrl, 'https://www.youtube.com/watch?v=TaksB-e565Q');
+  assert.match(profile.videoDescription, /características, preferências e necessidades do cliente/i);
+
+  const negotiation = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Negociação: conceitos, etapas, estratégias e técnicas',
+  });
+  assert.equal(negotiation.videoUrl, 'https://www.youtube.com/watch?v=SicPh_SbRa4');
+  assert.match(negotiation.videoDescription, /BATNA e ZOPA/i);
+});
+
+test('uses a verified Estratégia lesson for public-service ethics', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Ética no serviço público e nas instituições financeiras',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=lfwsj-o8j5s');
+  assert.match(lesson.videoDescription, /princípios, deveres e conduta profissional/i);
+});
+
+test('uses verified Sebrae videos for interpersonal communication and post-sale', () => {
+  const relationship = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Comunicação interpessoal, relacionamento e técnicas de atendimento presencial e digital',
+  });
+  assert.equal(relationship.videoUrl, 'https://www.youtube.com/watch?v=BRV3IcQlkXY');
+  assert.match(relationship.videoDescription, /relações interpessoais no ambiente profissional/i);
+
+  const postSale = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Técnicas de vendas e pós-venda',
+  });
+  assert.equal(postSale.videoUrl, 'https://www.youtube.com/watch?v=dHQcRNEacvg');
+  assert.match(postSale.videoDescription, /manter contato após a venda/i);
+});
+
+test('uses a dedicated Sebrae video for client prospecting', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Prospecção, fidelização e retenção de clientes',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=5dksF6_IPE8');
+  assert.match(lesson.videoDescription, /prospecção ativa/i);
+});
+
+test('uses the Febraban Tech 2026 video for current financial trends', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Atualidades e tendências do mercado financeiro brasileiro',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=RBLuoS2sJ_c');
+  assert.match(lesson.videoDescription, /Febraban Tech 2026/i);
+});
+
+test('uses a dedicated CRM lesson video', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Gestão do relacionamento com clientes (CRM)',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=_txKUpOuBqw');
+  assert.match(lesson.videoDescription, /conceito de CRM/i);
+});
+
+test('uses an ANBIMA video for suitability of banking products', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Produtos e serviços bancários: características, benefícios e adequação ao perfil',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=KqpRcof4WBk');
+  assert.match(lesson.videoDescription, /suitability/i);
+});
+
+test('tracks the phased effective dates of CMN Resolution 5.346/2026', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Resolução CMN nº 4.966/2021',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.346, de 19\/11\/2026/);
+  assert.match(text, /DOU extra de 24\/11\/2026/);
+  assert.match(text, /demais dispositivos da Res\. 5\.346 vigoram em 1º\/01\/2027/);
+  assert.match(text, /até 31\/12\/2027/);
+  assert.match(text, /até 30\/06\/2027/);
+  assert.match(text, /submetê-lo à auditoria interna/);
+  assert.match(text, /aprovação do conselho de administração/);
+  assert.match(text, /1º\/01\/2028/);
+  assert.match(text, /regra geral da Res\. 4\.966 entrou em vigor em 1º\/01\/2025/);
+  assert.match(text, /taxa efetiva originalmente contratada gerar inconsistência/);
+  assert.match(text, /taxas praticadas no mercado para operações com características semelhantes/);
+  assert.match(text, /ativos e passivos financeiros não derivativos classificados a valor justo no resultado/);
+  assert.match(text, /novo art\. 6º-A/);
+  assert.match(text, /perdas excluídas do lucro líquido/);
+  assert.match(text, /numero=5346/);
+});
+
+test('uses a verified comprehensive LGPD video in both relevant subjects', () => {
+  const ethics = getLesson('Ética, Compliance e ESG', {
+    title: 'Proteção de dados pessoais e privacidade; noções da LGPD',
+  });
+  const digital = getLesson('Informática e Comportamentos Digitais', {
+    title: 'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções',
+  });
+  assert.equal(ethics.videoUrl, 'https://www.youtube.com/watch?v=y0RaBfcvOrQ');
+  assert.equal(digital.videoUrl, 'https://www.youtube.com/watch?v=y0RaBfcvOrQ');
+  assert.match(digital.videoDescription, /direitos dos titulares/i);
+});
+
+test('covers ANPD incident criteria, deadlines, small-agent extension and records', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /dados financeiros/);
+  assert.match(text, /três dias úteis/);
+  assert.match(text, /vinte dias úteis após a comunicação inicial/);
+  assert.match(text, /contados em dobro/);
+  assert.match(text, /pelo menos cinco anos/);
+  assert.match(text, /Lei nº 15\.352\/2026/);
+  assert.match(text, /comunicado-de-incidente-de-seguranca-cis/);
+  assert.match(text, /l13709compilado\.htm/);
+});
+
+test('covers CVM suitability factors and the five-year profile update limit', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Perfil, necessidades e comportamento do consumidor',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /custos diretos e indiretos/);
+  assert.match(text, /intervalo máximo de cinco anos/);
+  assert.match(text, /declaração expressa de ciência/);
+  assert.match(text, /resol030consolid\.pdf/);
+});
+
+test('distinguishes the 22-principle institutional summary from the 27-principle full Banestes guide', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Guia de Conduta Ética do Banestes',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /página institucional atual enumera 22 princípios/);
+  assert.match(text, /íntegra do Guia em PDF e a Carta Anual de Governança de 2025 apresentam 27 princípios/);
+  assert.match(text, /integridade, equidade, confiança, excelência e sustentabilidade/);
+  assert.match(text, /Títulos II e III/);
+  assert.ok(lesson.sourceUrl.includes('ri.banestes.com.br/docs/banestes-2020'));
+});
+
+test('updates PGBL/VGBL portability and tax-regime timing under Law 14.803/2024', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Previdência complementar aberta',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /declaração completa/);
+  assert.match(text, /contribuição ao regime oficial/);
+  assert.match(text, /PGBL para PGBL/);
+  assert.match(text, /VGBL para VGBL/);
+  assert.match(text, /não é permitida portabilidade entre PGBL e VGBL/);
+  assert.match(text, /FAQ da SUSEP PGBL\/VGBL, modificada em 22\/09\/2022/);
+  assert.match(text, /ainda afirma que os planos devem estar sujeitos ao mesmo regime tributário/);
+  assert.match(text, /Esse trecho é anterior à Lei nº 14\.803\/2024 e à IN Conjunta nº 1\/2025/);
+  assert.match(text, /Não reproduza a FAQ antiga como se fosse uma atualização normativa posterior/);
+  assert.match(text, /prazo de acumulação devem ser transferidas/);
+  assert.match(text, /Instrução Normativa Conjunta RFB\/Previc\/Susep nº 1\/2025/);
+  assert.match(text, /alterada pela nº 2\/2025/);
+  assert.match(text, /Solução de Consulta Cosit nº 172\/2026/);
+  assert.match(text, /permanece válido após a Lei nº 14\.803\/2024/);
+  assert.match(text, /data da portabilidade ou migração é o termo inicial/);
+  assert.match(text, /Lei nº 14\.803\/2024/);
+  assert.match(text, /35% até 2 anos; 30% acima de 2 até 4; 25% acima de 4 até 6; 20% acima de 6 até 8; 15% acima de 8 até 10; 10% acima de 10 anos/);
+  assert.match(text, /Em 2026, a tabela mensal básica/);
+  assert.match(text, /Lei nº 15\.270\/2025/);
+  assert.match(text, /rendimentos tributáveis de até R\$ 5\.000/);
+  assert.match(text, /rendimentos tributáveis de até R\$ 60\.000/);
+  assert.match(text, /R\$ 88\.200/);
+  assert.match(text, /múltiplas fontes de renda podem gerar imposto complementar/);
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=N5GRatfWrcA');
+  assert.ok(lesson.sourceUrl.includes('gov.br/susep'));
+});
+
+test('covers the three expected-credit-loss stages and their key triggers', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Resolução CMN nº 4.966/2021',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Estágio 1:/);
+  assert.match(text, /Estágio 2:/);
+  assert.match(text, /Estágio 3:/);
+  assert.match(text, /atraso superior a 30 dias/i);
+  assert.match(text, /até 60 dias/);
+  assert.match(text, /atraso superior a 90 dias/i);
+  assert.match(text, /sem recorrer a garantias ou colaterais/);
+  assert.match(text, /prazo inferior se houver evidência/);
+  assert.match(text, /falência ou recuperação judicial\/extrajudicial/);
+  assert.match(text, /próximos 12 meses/);
+  assert.match(text, /todo o prazo esperado do instrumento/);
+  assert.match(text, /não significa provisão automática de 100%/);
+  assert.match(text, /art\. 49, § 2º, II/);
+  assert.match(text, /provisão de 100%/);
+  assert.match(text, /amortização significativa ou melhora comprovada/);
+  assert.match(text, /recebimento efetivo/);
+  assert.match(text, /5% do patrimônio líquido/);
+});
