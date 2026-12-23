@@ -345,6 +345,12 @@ test('dates the Banestes PRSAC policy update in the financial ESG lesson', () =>
   const text = lesson.sections.map(([, body]) => body).join(' ');
   assert.match(text, /Política de Responsabilidade Social, Ambiental e Climática \(PRSAC\) foi atualizada em 25\/09\/2026/);
   assert.match(text, /ri\.banestes\.com\.br\/governanca-corporativa\/politicas-codigos-e-estatuto-social/);
+  assert.match(text, /Resolução CMN nº 4\.945\/2021/);
+  assert.match(text, /Resolução BCB nº 586\/2026/);
+  assert.match(text, /a partir de 1º\/01\/2027/);
+  assert.match(text, /data-base de 31 de dezembro e prazo máximo de 90 dias/);
+  assert.match(text, /IN BCB nº 772\/2026/);
+
 });
 
 test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () => {
