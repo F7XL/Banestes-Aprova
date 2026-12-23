@@ -338,6 +338,15 @@ test('Revisão aprofundada: Ética, Compliance e ESG recebe complementos especí
   }
 });
 
+test('dates the Banestes PRSAC policy update in the financial ESG lesson', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'ESG aplicado ao setor financeiro',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Política de Responsabilidade Social, Ambiental e Climática \(PRSAC\) foi atualizada em 25\/09\/2026/);
+  assert.match(text, /ri\.banestes\.com\.br\/governanca-corporativa\/politicas-codigos-e-estatuto-social/);
+});
+
 test('Revisão normativa: seguros considera a Lei 15.040/2024 já vigente', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', {
     title: 'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
