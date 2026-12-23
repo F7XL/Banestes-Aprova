@@ -192,6 +192,16 @@ test('tracks the Open Finance changes in Joint Resolution 21/2026', () => {
   assert.match(text, /numero=21&tipo=Resolu/);
 });
 
+test('dates the December 2026 Selic snapshot and directs candidates to recheck it', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Política monetária, Copom, Selic, inflação e taxas de juros, com seus impactos na economia',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /13,75% ao ano desde 10\/12\/2026/);
+  assert.match(text, /Comunicado BCB nº 46\.470\/2026/);
+  assert.match(text, /confira o histórico oficial do Banco Central novamente perto da prova/i);
+});
+
 test('Revisão normativa: o tópico de moedas digitais informa o estágio atual do Drex', () => {
   const lesson = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
