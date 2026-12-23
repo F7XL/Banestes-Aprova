@@ -192,6 +192,18 @@ test('tracks the Open Finance changes in Joint Resolution 21/2026', () => {
   assert.match(text, /numero=21&tipo=Resolu/);
 });
 
+test('updates Pix MED deadlines and the partial-recovery window', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /em até 80 dias da transação/i);
+  assert.match(text, /avaliam as notificações em até 7 dias/i);
+  assert.match(text, /devolução ocorre em até 96 horas após o fim da avaliação/i);
+  assert.match(text, /prazo global de até 11 dias/i);
+  assert.match(text, /devoluções parciais.*por até 90 dias/i);
+});
+
 test('dates the December 2026 Selic snapshot and directs candidates to recheck it', () => {
   const lesson = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Política monetária, Copom, Selic, inflação e taxas de juros, com seus impactos na economia',
