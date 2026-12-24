@@ -672,6 +672,48 @@ test('dates CMN 5350 credit restrictions after the scheduled exam', () => {
   assert.match(text, /não a trate como regra já vigente na data prevista da prova \(24\/01\/2027\)/);
 });
 
+test('deepens M05 Open Finance partnerships under Joint Resolution 21/2026', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Open Finance, Pix, meios eletrônicos de pagamento e inovação',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução Conjunta nº 21\/2026, vigente desde sua publicação em 26\/10\/2026/);
+  assert.match(text, /consentimento expresso, específico para cada entidade parceira/);
+  assert.match(text, /dentro de seu próprio ambiente/);
+  assert.match(text, /dados devem ser eliminados ao término/);
+  assert.match(text, /auditor independente registrado na CVM, no mínimo anualmente/);
+  assert.match(text, /solicitação e aprovação do consentimento sem redirecionamento automático/);
+});
+
+test('details CMN 5350 restrictions and exceptions in the portability lesson', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', { title: 'Portabilidade' });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /saldo vencido há 90 dias ou mais/);
+  assert.match(text, /renegociação, portabilidade ou migração/);
+  assert.match(text, /sem desembolso adicional/);
+  assert.match(text, /exposição consolidada no SFN/);
+  assert.match(text, /conta de pagamento pós-paga/);
+  assert.match(text, /garantia real suficiente, crédito consignado/);
+  assert.match(text, /vigência é posterior à data prevista da prova \(24\/01\/2027\)/);
+});
+
+test('deepens insurance duties, risk aggravation and premium default under Law 15040', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /20 dias para cobrar diferença de prêmio/);
+  assert.match(text, /aumento do prêmio superar 10%/);
+  assert.match(text, /resolver o contrato em 15 dias/);
+  assert.match(text, /prova do nexo causal/);
+  assert.match(text, /pelo menos 15 dias para purgar a mora/);
+  assert.match(text, /30 dias após a suspensão/);
+  assert.match(text, /90 dias após a última notificação ao estipulante/);
+  assert.match(text, /art\. 86, § 4º/);
+  assert.match(text, /art\. 87, §§ 4º e 5º/);
+  assert.match(text, /multa de 2%/);
+});
+
 test('clarifies the scope of the shared descriptive-statistics video', () => {
   const lesson = getLesson('Matemática e Raciocínio Lógico e Quantitativo', {
     title: 'Noções de Estatística: tendência central (moda, mediana, média simples e ponderada) e dispersão (desvio médio, amplitude, variância, desvio padrão)',
