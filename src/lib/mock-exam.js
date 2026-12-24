@@ -122,6 +122,9 @@ export function calculateSubjectBreakdown(questions, answers) {
       question.subjectName === spec.name ? [{ question, index }] : []
     );
     const correct = group.filter(({ question, index }) => answers[index] === question.correct).length;
+    const answered = group.filter(({ index }) => Number.isInteger(answers[index]) && answers[index] >= 0 && answers[index] <= 4).length;
+    const incorrect = answered - correct;
+    const unanswered = group.length - answered;
     const earnedWeight = correct * spec.weight;
     const maxWeight = group.length * spec.weight;
     return {
@@ -129,10 +132,16 @@ export function calculateSubjectBreakdown(questions, answers) {
       block: spec.block,
       weight: spec.weight,
       total: group.length,
+      answered,
       correct,
+      incorrect,
+      unanswered,
       earnedWeight,
       maxWeight,
-      accuracy: group.length ? Math.round((correct / group.length) * 100) : 0,
+      // Accuracy measures correctness among answered questions; completionAccuracy
+      // separately shows correct answers as a share of the entire discipline block.
+      accuracy: answered ? Math.round((correct / answered) * 100) : null,
+      completionAccuracy: group.length ? Math.round((correct / group.length) * 100) : 0,
       weightedScore: maxWeight ? Math.round((earnedWeight / maxWeight) * 1000) / 1000 : 0,
     };
   });
@@ -199,7 +208,9 @@ export function calculateTopicBreakdown(questions, answers) {
   return [...groups.values()]
     .map((row) => ({
       ...row,
+      // Keep the same definitions used by the subject breakdown.
       accuracy: row.answered ? Math.round((row.correct / row.answered) * 100) : null,
+      completionAccuracy: row.total ? Math.round((row.correct / row.total) * 100) : 0,
     }))
     .sort((a, b) => (a.accuracy ?? -1) - (b.accuracy ?? -1) || b.incorrect - a.incorrect || a.subject.localeCompare(b.subject) || a.topic.localeCompare(b.topic));
 }
