@@ -283,6 +283,11 @@ test('Revisão normativa: o Guia de Conduta Ética contempla os princípios ofic
   assert.match(text, /três titulares e três suplentes indicados pela Diretoria/);
   assert.match(text, /mandato de dois anos, permitida uma reeleição/);
   assert.match(text, /relato anônimo é admitido/);
+  assert.match(text, /prudência, idoneidade, sigilo, imparcialidade e prevenção de conflitos de interesses/);
+  assert.match(text, /informação clara sobre riscos e consequências dos produtos/);
+  assert.match(text, /boa-fé, transparência, diligência e lealdade/);
+  assert.match(text, /relação fiduciária/);
+  assert.match(text, /em até dez dias úteis da ocorrência ou identificação/);
 });
 
 test('Revisão normativa: a Resolução CMN 4.966 considera a alteração de 2026', () => {
