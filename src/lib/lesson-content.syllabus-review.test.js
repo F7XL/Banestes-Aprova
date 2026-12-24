@@ -518,9 +518,9 @@ test('Revisão aprofundada: Vendas e Atendimento cobre CRM, negociação e pós-
     title: 'Gestão do relacionamento com clientes (CRM)',
   });
   const crmText = crm.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
-  assert.match(crmText, /histórico de atendimento/i);
+  assert.match(crmText, /histórico de (atendimento|interações)/i);
   assert.match(crmText, /churn/i);
-  assert.match(crmText, /dados.*corretos, atualizados/i);
+  assert.match(crmText, /dados.*(corretos|exatos), atualizados/i);
 
   const negotiation = getLesson('Vendas, Negociação e Atendimento', {
     title: 'Negociação: conceitos, etapas, estratégias e técnicas',

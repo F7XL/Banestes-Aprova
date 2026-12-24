@@ -502,3 +502,52 @@ test('os 110 tópicos do edital resolvem aulas específicas, com exemplo e video
     assert.ok(lesson.videoUrl && (lesson.videoUrl.includes('youtube.com/watch?v=') || (lesson.videoUrl.includes('khanacademy.org/') && lesson.videoUrl.includes('/v/'))), `videoaula direta ausente: ${subject} — ${topic}`);
   }
 });
+
+test('guias de relacionamento e atendimento têm desenvolvimento operacional', () => {
+  const cases = [
+    {
+      subject: 'Vendas, Negociação e Atendimento',
+      title: 'Gestão do relacionamento com clientes (CRM)',
+      expected: ['CRM operacional, analítico e colaborativo', 'Jornada, funil e ciclo de vida', 'Governança, qualidade e LGPD'],
+      keywords: ['churn', 'Customer Relationship Management', 'menor privilégio'],
+    },
+    {
+      subject: 'Vendas, Negociação e Atendimento',
+      title: 'Marketing de relacionamento e experiência do cliente',
+      expected: ['Transação x relacionamento', 'Multicanalidade e omnicanalidade', 'Métricas de experiência'],
+      keywords: ['CSAT', 'CES', 'retenção'],
+    },
+    {
+      subject: 'Vendas, Negociação e Atendimento',
+      title: 'Resolução de conflitos, tratamento de reclamações e mediação',
+      expected: ['Escuta ativa e comunicação', 'Tratamento de reclamação em etapas', 'Prevenção e melhoria contínua'],
+      keywords: ['causa raiz', 'Ouvidoria', 'critérios objetivos'],
+    },
+    {
+      subject: 'Vendas, Negociação e Atendimento',
+      title: 'Canais de atendimento e transformação digital no setor bancário',
+      expected: ['Multicanalidade x omnicanalidade', 'Inclusão e acessibilidade', 'Segurança, autenticação e fraude'],
+      keywords: ['correspondentes', 'continuidade', 'credenciais'],
+    },
+    {
+      subject: 'Vendas, Negociação e Atendimento',
+      title: 'Técnicas de vendas e pós-venda',
+      expected: ['Abordagem e diagnóstico', 'Objeções e negociação', 'Adequação e conduta ética'],
+      keywords: ['manifestação livre', 'suitability', 'custos'],
+    },
+  ];
+
+  for (const item of cases) {
+    const lesson = getLesson(item.subject, { title: item.title });
+    const headings = lesson.sections.map(([heading]) => heading);
+    const content = [lesson.intro, ...lesson.sections.map(([, body]) => body)].join(' ').toLowerCase();
+    assert.ok(headings.length >= 7, `desenvolvimento insuficiente: ${item.title}`);
+    for (const heading of item.expected) {
+      assert.ok(headings.some((actual) => actual.includes(heading)), `seção ausente em ${item.title}: ${heading}`);
+    }
+    for (const keyword of item.keywords) {
+      assert.ok(content.includes(keyword.toLowerCase()), `conceito ausente em ${item.title}: ${keyword}`);
+    }
+    assert.ok(lesson.example && lesson.example.length > 80, `exemplo insuficiente: ${item.title}`);
+  }
+});
