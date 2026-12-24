@@ -761,7 +761,7 @@ test('gives a complete, date-qualified summary of CMN 5350 in banking products',
   assert.match(text, /Desde 1º\/01\/2027/);
   assert.match(text, /a partir de 1º\/07\/2027/i);
   assert.match(text, /três ou mais faturas vencidas nos últimos seis meses, em meses distintos/);
-  assert.match(text, /conta de pagamento pós-paga \(como o cartão de crédito\)/);
+  assert.match(text, /limite de crédito associado ao instrumento de pagamento pós-pago \(como o cartão de crédito\)/);
   assert.match(text, /seis faturas consecutivas/);
   assert.match(text, /data-base a partir de janeiro de 2027/);
   assert.match(text, /numero=610&tipo=Resolu/);
