@@ -527,7 +527,7 @@ test('guias de relacionamento e atendimento têm desenvolvimento operacional', (
       subject: 'Vendas, Negociação e Atendimento',
       title: 'Canais de atendimento e transformação digital no setor bancário',
       expected: ['Multicanalidade x omnicanalidade', 'Inclusão e acessibilidade', 'Segurança, autenticação e fraude'],
-      keywords: ['correspondentes', 'continuidade', 'engenharia social'],
+      keywords: ['correspondentes', 'continuidade', 'credenciais'],
     },
     {
       subject: 'Vendas, Negociação e Atendimento',
