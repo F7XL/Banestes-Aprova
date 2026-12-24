@@ -748,6 +748,13 @@ test('gives a complete, date-qualified summary of CMN 5350 in banking products',
   assert.match(text, /conta de pagamento pós-pago/);
   assert.match(text, /SCR, Open Finance/);
   assert.match(text, /telefone ou aplicativo de mensagens/);
+  assert.match(text, /Resolução BCB nº 610\/2026/);
+  assert.match(text, /Desde 1º\/01\/2027/);
+  assert.match(text, /a partir de 1º\/07\/2027/);
+  assert.match(text, /três ou mais faturas vencidas nos últimos seis meses, em meses distintos/);
+  assert.match(text, /seis faturas consecutivas/);
+  assert.match(text, /data-base a partir de janeiro de 2027/);
+  assert.match(text, /numero=610&tipo=Resolu/);
 });
 
 test('covers Pix credit initiation under BCB Resolution 603/2026 with its future effective date', () => {
