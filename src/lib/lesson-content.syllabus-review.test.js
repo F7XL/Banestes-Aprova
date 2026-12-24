@@ -192,16 +192,17 @@ test('tracks the Open Finance changes in Joint Resolution 21/2026', () => {
   assert.match(text, /numero=21&tipo=Resolu/);
 });
 
-test('updates Pix MED deadlines and the partial-recovery window', () => {
+test('updates Pix MED deadlines and distinguishes MED 2.0 from the previous flow', () => {
   const lesson = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
   });
   const text = lesson.sections.map(([, body]) => body).join(' ');
-  assert.match(text, /em até 80 dias da transação/i);
-  assert.match(text, /avaliam as notificações em até 7 dias/i);
-  assert.match(text, /devolução ocorre em até 96 horas após o fim da avaliação/i);
-  assert.match(text, /prazo global de até 11 dias/i);
-  assert.match(text, /devoluções parciais.*por até 90 dias/i);
+  assert.match(text, /até 80 dias da data do Pix/i);
+  assert.match(text, /analisam as notificações em até 7 dias/i);
+  assert.match(text, /rastrear o caminho dos recursos transferidos/i);
+  assert.match(text, /até 48 horas para devolução/i);
+  assert.match(text, /não há garantia de recuperação/i);
+  assert.doesNotMatch(text, /96 horas|prazo global de até 11 dias|por até 90 dias/i);
 });
 
 test('dates the December 2026 Selic snapshot and directs candidates to recheck it', () => {

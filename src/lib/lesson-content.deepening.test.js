@@ -56,3 +56,16 @@ test('Língua Portuguesa: ortografia é ensinada em blocos separados e conectada
   assert.ok(headings.some(x => /Integração e revisão da matéria/.test(x)));
   assert.ok(lesson.sections.every(([heading, body]) => heading && body && body.length >= 100));
 });
+
+test('M05: o MED 2.0 é explicado com os prazos atuais sem misturar o fluxo anterior', () => {
+  const lesson = getLesson('Conhecimentos Bancários e Securitários', {
+    title: 'Open Finance, Pix, meios eletrônicos e moedas digitais',
+  });
+  const medSection = lesson.sections.find(([heading]) => /Mecanismo Especial de Devolução/i.test(heading));
+  assert.ok(medSection, 'Seção do MED ausente');
+  assert.match(medSection[1], /MED 2\.0/);
+  assert.match(medSection[1], /80 dias/);
+  assert.match(medSection[1], /7 dias/);
+  assert.match(medSection[1], /48 horas/);
+  assert.doesNotMatch(medSection[1], /96 horas|até 11 dias|por até 90 dias/);
+});
