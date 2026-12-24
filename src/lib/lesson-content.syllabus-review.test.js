@@ -683,6 +683,7 @@ test('deepens M05 Open Finance partnerships under Joint Resolution 21/2026', () 
   assert.match(text, /dados devem ser eliminados ao término/);
   assert.match(text, /auditor independente registrado na CVM, no mínimo anualmente/);
   assert.match(text, /solicitação e aprovação do consentimento sem redirecionamento automático/);
+  assert.match(text, /numero=21&tipo=Resolu/);
 });
 
 test('details CMN 5350 restrictions and exceptions in the portability lesson', () => {
@@ -694,7 +695,10 @@ test('details CMN 5350 restrictions and exceptions in the portability lesson', (
   assert.match(text, /exposição consolidada no SFN/);
   assert.match(text, /conta de pagamento pós-paga/);
   assert.match(text, /garantia real suficiente, crédito consignado/);
-  assert.match(text, /vigência é posterior à data prevista da prova \(24\/01\/2027\)/);
+  assert.match(text, /Carteira 5 \(C5\)/);
+  assert.match(text, /dados mais recentes disponíveis no SCR, no Open Finance/);
+  assert.match(text, /vigência começa em 1º\/07\/2027, depois da data prevista da prova \(24\/01\/2027\)/);
+  assert.match(text, /numero=5350&tipo=RESOLU/);
 });
 
 test('deepens insurance duties, risk aggravation and premium default under Law 15040', () => {
