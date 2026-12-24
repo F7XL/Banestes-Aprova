@@ -1048,6 +1048,12 @@ test('tracks the phased effective dates of CMN Resolution 5.346/2026', () => {
   assert.match(text, /novo art\. 6º-A/);
   assert.match(text, /perdas excluídas do lucro líquido/);
   assert.match(text, /numero=5346/);
+  assert.match(text, /Resolução BCB nº 618\/2026/);
+  assert.match(text, /DOU de 14\/12\/2026/);
+  assert.match(text, /altera a Resolução BCB nº 352\/2023 e a Resolução BCB nº 15\/2020/);
+  assert.match(text, /arts\. 95-A e 108 da Resolução BCB nº 352 vigoram desde a publicação/);
+  assert.match(text, /demais dispositivos entram em vigor em 1º\/01\/2027/);
+  assert.match(text, /numero=618/);
 });
 
 test('uses a verified comprehensive LGPD video in both relevant subjects', () => {
