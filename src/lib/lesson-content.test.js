@@ -18,6 +18,18 @@ test('Ortografia não recebe blocos genéricos de outras áreas de Português', 
   }
 });
 
+test('Ortografia não repete hífen, acentuação e hiatos em blocos adicionais', () => {
+  const lesson = getLesson(portuguese, { title: 'Ortografia e acentuação' });
+  const headings = lesson.sections.map(([heading]) => heading);
+  const bodies = lesson.sections.map(([, body]) => body).join(' ').toLowerCase();
+  assert.equal(headings.length, 11, 'a aula deve ter oito blocos-base, um aprofundamento específico e dois blocos integradores');
+  assert.equal(headings.filter((heading) => /hífen/i.test(heading)).length, 1);
+  assert.equal(headings.filter((heading) => /acentuação|hiato/i.test(heading)).length, 1);
+  assert.equal(headings.filter((heading) => /grafias que confundem/i.test(heading)).length, 1);
+  assert.ok(bodies.includes('por que/porque/por quê/porquê'));
+  assert.ok(!headings.some((heading) => /hífen e prefixação|acentuação: regras de posição|hiatos e acentos diferenciais/i.test(heading)));
+});
+
 test('Crase permanece focada no conteúdo específico do tópico', () => {
   const lesson = getLesson(portuguese, { title: 'Emprego do sinal indicativo de crase' });
   const headings = lesson.sections.map(([heading]) => heading);
