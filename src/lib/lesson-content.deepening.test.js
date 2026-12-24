@@ -107,3 +107,50 @@ test('M05: CMN 4.966 lesson preserves the official 2026 transition details', () 
   assert.match(text, /Capítulo V/i);
   assert.match(text, /Resolução BCB nº 618\/2026/);
 });
+
+
+test('M06: Matemática Financeira includes worked applications and decision checks across the syllabus', () => {
+  const cases = [
+    ['Razão, proporção, porcentagem e variação percentual', /Conferência de regra de três/, /relação é direta|relação é inversa/i],
+    ['Juros simples e compostos', /Isolamento de incógnitas/, /n=J\/\(C·i\)/],
+    ['Taxas: nominal, efetiva, proporcional, equivalente e real', /Conversão completa de taxa nominal/, /26,82%/],
+    ['Capitalização e desconto simples e composto', /Comparação numérica: por dentro e por fora/, /R\$ 990/],
+    ['Valor presente e valor futuro', /Exemplo com mais de um fluxo/, /R\$ 1\.033,06/],
+    ['Séries de pagamentos (anuidades) e sistemas de amortização', /Antecipada versus postecipada/, /VP antecipado/],
+    ['Fluxo de caixa e equivalência de capitais', /Sinal do VPL e decisão/, /R\$ 41,32/],
+    ['Cálculo financeiro aplicado a crédito e investimentos', /CET como taxa que iguala fluxos/, /valor presente/],
+    ['Análise de financiamentos e empréstimos', /Leitura da evolução do saldo/, /R\$ 412/],
+    ['Matemática financeira aplicada ao mercado financeiro e bancário', /Roteiro de modelagem da operação/, /cinco decisões/],
+  ];
+  for (const [title, heading, expected] of cases) {
+    const lesson = getLesson('Matemática Financeira', { title });
+    assert.ok(lesson, 'Aula ausente: ' + title);
+    const sections = lesson.sections.map(([h, body]) => h + ' ' + body);
+    const section = sections.find(value => heading.test(value));
+    assert.ok(section, 'Aprofundamento aplicado ausente: ' + title);
+    assert.match(section, expected, 'Exemplo ou procedimento ausente: ' + title);
+    assert.ok(lesson.example, 'Exemplo-base ausente: ' + title);
+    assert.ok(lesson.videoUrl, 'Videoaula ausente: ' + title);
+  }
+});
+
+test('Língua Portuguesa: grammar and interpretation guides include applied FCC-style checks', () => {
+  const cases = [
+    ['Compreensão e interpretação de textos', /Teste de sustentação da alternativa/, /alguns.*todos|hipótese em certeza/i],
+    ['Emprego do sinal indicativo de crase', /Teste em construções frequentes/, /à medida que/],
+    ['Concordância nominal e verbal', /Pares de correção em contexto/, /Havia dois pedidos pendentes/],
+    ['Regência nominal e verbal', /Pares que a FCC costuma contrastar/, /assistiu ao treinamento/],
+    ['Pontuação', /Restrição e explicação mudam o referente/, /Os clientes que atualizaram/],
+    ['Redação: confronto e reconhecimento', /Checklist de equivalência/, /Nem todos foram aprovados/],
+    ['Ortografia e acentuação', /Escolha entre formas homófonas/, /porquê/],
+  ];
+  for (const [title, heading, expected] of cases) {
+    const lesson = getLesson('Língua Portuguesa', { title });
+    assert.ok(lesson, 'Aula ausente: ' + title);
+    const sections = lesson.sections.map(([h, body]) => h + ' ' + body);
+    const section = sections.find(value => heading.test(value));
+    assert.ok(section, 'Aprofundamento aplicado ausente: ' + title);
+    assert.match(section, expected, 'Regra ou contraste ausente: ' + title);
+    assert.ok(lesson.videoUrl, 'Videoaula ausente: ' + title);
+  }
+});
