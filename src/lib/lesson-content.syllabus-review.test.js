@@ -766,7 +766,57 @@ test('dates CMN 5350 credit restrictions after the scheduled exam', () => {
   const text = lesson.sections.map(([, body]) => body).join(' ');
   assert.match(text, /Resolução CMN nº 5\.350\/2026/);
   assert.match(text, /entra em vigor em 1º\/07\/2027/);
-  assert.match(text, /não trate essas regras como já vigentes na data prevista da prova/);
+  assert.match(text, /na prova de 24\/01\/2027, essa restrição de contratação ainda não estará vigente/i);
+});
+
+test('separa as datas de vigência das Resoluções BCB 610 e CMN 5350 para a prova', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento',
+  });
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  assert.match(text, /Resolução BCB nº 610\/2026/);
+  assert.match(text, /Na data prevista da prova \(24\/01\/2027\), já estará em vigor o dispositivo de coleta de dados/);
+  assert.match(text, /reduzir gradualmente o limite do cartão só entra em vigor em 1º\/07\/2027/);
+  assert.match(text, /Resolução CMN nº 5\.350\/2026/);
+  assert.match(text, /restrição de contratação ainda não estará vigente/);
+  assert.match(text, /Resoluções CMN nº 5\.349\/2026 e BCB nº 608\/2026/);
+  assert.match(text, /gerenciamento institucional do risco de crédito associado ao endividamento da contraparte/);
+});
+
+test('produtos bancários separa contas, crédito, cartões, investimentos e atualizações normativas', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento',
+  });
+  const headings = lesson.sections.map(([heading]) => heading);
+  for (const expected of [
+    'Contas e meios de pagamento',
+    'Crédito e modalidades',
+    'Cartões e crédito rotativo',
+    'Investimentos e riscos',
+    'Resolução BCB nº 610/2026',
+    'Resolução CMN nº 5.350/2026',
+    'Resoluções CMN nº 5.349/2026 e BCB nº 608/2026',
+  ]) {
+    assert.ok(headings.some((heading) => heading.includes(expected)), `seção ausente: ${expected}`);
+  }
+  assert.ok(lesson.example && lesson.example.length > 80);
+});
+
+test('IA aplicada ao setor bancário cobre crédito, fraude, atendimento, vieses e governança', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'IA no banco: análise de crédito, prevenção à fraude, atendimento, riscos, vieses, explicabilidade, governança, segurança, LGPD e decisões automatizadas',
+  });
+  const headings = lesson.sections.map(([heading]) => heading);
+  const text = [lesson.intro, ...lesson.sections.map(([, body]) => body)].join(' ');
+  assert.ok(headings.length >= 8);
+  assert.ok(headings.some((heading) => /Análise de crédito e risco/.test(heading)));
+  assert.ok(headings.some((heading) => /Prevenção a fraudes/.test(heading)));
+  assert.ok(headings.some((heading) => /Explicabilidade e transparência/.test(heading)));
+  assert.match(text, /falso positivo/i);
+  assert.match(text, /variáveis aparentemente neutras/);
+  assert.match(text, /inventário de modelos/);
+  assert.match(text, /art\. 20 da LGPD/);
+  assert.ok(lesson.example && lesson.example.length > 100);
 });
 
 test('deepens M05 Open Finance partnerships under Joint Resolution 21/2026', () => {
