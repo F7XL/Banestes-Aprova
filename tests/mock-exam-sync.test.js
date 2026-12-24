@@ -55,10 +55,17 @@ function fakeSupabase({ failAttemptInsert = false } = {}) {
       const builder = {
         select(columns) { state.calls.push({ table, operation: 'select-columns', columns }); return this; },
         eq(key, value) { filters[key] = value; return this; },
+        contains(key, value) { filters[key] = { __contains: value }; state.calls.push({ table, operation: 'contains', key, value }); return this; },
         in(key, value) { filters[key] = value; return this; },
         insert(value) { inserted = value; return this; },
         maybeSingle() {
-          const row = rowsFor(table).find((item) => Object.entries(filters).every(([key, value]) => item[key] === value));
+          const row = rowsFor(table).find((item) => Object.entries(filters).every(([key, value]) => {
+            if (value?.__contains) {
+              const actual = typeof item[key] === 'string' ? JSON.parse(item[key]) : item[key];
+              return Object.entries(value.__contains).every(([nestedKey, nestedValue]) => actual?.[nestedKey] === nestedValue);
+            }
+            return item[key] === value;
+          }));
           state.calls.push({ table, operation: 'maybeSingle' });
           return Promise.resolve({ data: row || null, error: null });
         },
@@ -79,9 +86,13 @@ function fakeSupabase({ failAttemptInsert = false } = {}) {
             rowsFor(table).push(...(Array.isArray(inserted) ? inserted : [inserted]));
             return Promise.resolve({ data: null, error: null }).then(resolve, reject);
           }
-          const rows = rowsFor(table).filter((item) => Object.entries(filters).every(([key, value]) =>
-            Array.isArray(value) ? value.includes(item[key]) : item[key] === value
-          ));
+          const rows = rowsFor(table).filter((item) => Object.entries(filters).every(([key, value]) => {
+            if (value?.__contains) {
+              const actual = typeof item[key] === 'string' ? JSON.parse(item[key]) : item[key];
+              return Object.entries(value.__contains).every(([nestedKey, nestedValue]) => actual?.[nestedKey] === nestedValue);
+            }
+            return Array.isArray(value) ? value.includes(item[key]) : item[key] === value;
+          }));
           return Promise.resolve({ data: rows, error: null }).then(resolve, reject);
         },
       };
@@ -153,7 +164,7 @@ test('retry after an attempt failure reuses the session and does not duplicate a
   assert.equal(supabase.state.attempts.length, 1);
 });
 
-test('retry discovers an already-created session and existing attempts after a lost response', async () => {
+test('retry discovers an already-created session by compact clientExamId after a lost response', async () => {
   const supabase = fakeSupabase();
   const first = makeRecord();
   const notes = JSON.stringify(first.notes);
@@ -169,6 +180,9 @@ test('retry discovers an already-created session and existing attempts after a l
   assert.equal(supabase.state.sessions.length, 1);
   assert.equal(supabase.state.attempts.length, 1);
   assert.equal(supabase.state.calls.filter((call) => call.operation === 'insert').length, 0);
+  const identityLookup = supabase.state.calls.find((call) => call.operation === 'contains');
+  assert.deepEqual(identityLookup.value, { clientExamId: first.id });
+  assert.equal(JSON.stringify(identityLookup.value).length < 100, true);
 });
 
 test('rejects an existing attempt with a conflicting payload instead of silently deduplicating it', async () => {
