@@ -152,6 +152,28 @@ test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', (
   assert.equal(checked, 110);
 });
 
+
+test('M04: os 12 tópicos de Ética, Compliance e ESG têm desenvolvimento específico', () => {
+  const cases = [
+    ['Ética no serviço público e nas instituições financeiras', /interesse público e finalidade|impessoalidade e igualdade/i],
+    ['Integridade, transparência, responsabilidade e conflitos de interesse', /conflito real, potencial ou aparente|accountability/i],
+    ['Prevenção e combate à corrupção, fraudes e lavagem de dinheiro', /Lei nº 12\.846\/2013|colocação.*ocultação.*integração/i],
+    ['Proteção de dados pessoais e privacidade; noções da LGPD', /bases legais|direitos do titular|decisões automatizadas/i],
+    ['ESG aplicado ao setor financeiro', /riscos ambientais e climáticos|greenwashing/i],
+    ['Sustentabilidade e responsabilidade socioambiental corporativa', /gestão de impactos|cadeia de fornecedores/i],
+    ['Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)', /abrangência e finalidade|Conselho e canais de ética/i],
+  ];
+  for (const [title, expected] of cases) {
+    const lesson = getLesson('Ética, Compliance e ESG', { title });
+    assert.ok(lesson, `Aula ausente: ${title}`);
+    assert.ok(lesson.sections.length >= 6, `Desenvolvimento insuficiente: ${title}`);
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Conteúdo específico ausente: ${title}`);
+    assert.ok(lesson.example, `Exemplo aplicado ausente: ${title}`);
+    assert.ok(lesson.videoUrl, `Videoaula complementar ausente: ${title}`);
+  }
+});
+
 test('updates PLD reporting thresholds under BCB Resolution 591/2026', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', {
     title: 'Prevenção à lavagem de dinheiro e ao financiamento do terrorismo; COAF',
