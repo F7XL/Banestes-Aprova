@@ -1434,3 +1434,85 @@ test('Auditoria cruzada: os 110 tópicos não reutilizam aulas idênticas dentro
   }
   assert.equal(fingerprints.size, 110);
 });
+
+
+test('Atualidades do Mercado Financeiro — os nove tópicos têm aula específica, exemplo e videoaula direta', () => {
+  const cases = [
+    {
+      title: 'Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores',
+      expected: /CMN|Banco Central|CVM|CNSP|Susep|Previc/,
+    },
+    {
+      title: 'Política monetária, Copom, Selic, inflação e taxas de juros, com seus impactos na economia',
+      expected: /meta Selic|juros reais|canais de transmissão/i,
+    },
+    {
+      title: 'Mercado financeiro e de capitais: conceitos, produtos, serviços e indicadores',
+      expected: /mercado primário|mercado secundário|debêntures/i,
+    },
+    {
+      title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+      expected: /MED 2\.0|Resolução Conjunta nº 21\/2026|consentimento/i,
+    },
+    {
+      title: 'Fintechs, bancos digitais, instituições de pagamento e tendências do setor bancário',
+      expected: /instituição de pagamento|fintech|banco digital/i,
+    },
+    {
+      title: 'Educação financeira, inclusão financeira e proteção do consumidor financeiro',
+      expected: /inclusão financeira|superendividamento|CET/i,
+    },
+    {
+      title: 'Finanças sustentáveis e ESG no mercado financeiro',
+      expected: /greenwashing|materialidade|riscos físicos/i,
+    },
+    {
+      title: 'Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro',
+      expected: /5,5% para 2026|1,7% em 2026|projeções condicionais/i,
+    },
+    {
+      title: 'Atualidades e tendências do mercado financeiro brasileiro',
+      expected: /tokenização|ativos digitais|inteligência artificial/i,
+    },
+  ];
+
+  assert.equal(cases.length, 9);
+  for (const { title, expected } of cases) {
+    const lesson = getLesson('Atualidades do Mercado Financeiro', { title });
+    assert.ok(lesson, `Aula ausente: ${title}`);
+    assert.ok(lesson.sections.length >= 6, `Aprofundamento insuficiente: ${title}`);
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Cobertura específica ausente: ${title}`);
+    assert.ok(lesson.example && lesson.example.length >= 60, `Exemplo aplicado ausente: ${title}`);
+    assert.match(
+      lesson.videoUrl || '',
+      /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/,
+      `Videoaula não é link direto: ${title}`,
+    );
+    assert.doesNotMatch(lesson.videoLabel || '', /busca direcionada/i);
+  }
+});
+
+test('Atualidades do Mercado Financeiro — dados macroeconômicos recentes distinguem BCB e Focus', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /IPCA de 5,5% para 2026, 5,1% para 2027 e 3,6% no segundo trimestre de 2028/);
+  assert.match(text, /expectativas Focus para o IPCA estavam em 5,2% para 2026 e 5,3% para 2027/);
+  assert.match(text, /PIB para 1,7% em 2026 e 0,7% em 2027/);
+  assert.match(text, /projeções condicionais do cenário de referência do BCB, expectativas de mercado e resultados observados/);
+});
+
+test('Atualidades do Mercado Financeiro — Open Finance separa consentimento, Pix e MED', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Open Finance organiza compartilhamento autorizado.*Pix é arranjo de pagamentos instantâneos/s);
+  assert.match(text, /pedido de devolução deve ser registrado.*80 dias/s);
+  assert.match(text, /analisam as notificações em até 7 dias/);
+  assert.match(text, /prazo de até 11 dias/);
+  assert.match(text, /Resolução Conjunta nº 21\/2026/);
+  assert.match(text, /fluxos de aprovação desacoplados/);
+});
