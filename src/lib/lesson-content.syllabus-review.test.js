@@ -214,6 +214,16 @@ test('dates the December 2026 Selic snapshot and directs candidates to recheck i
   assert.match(text, /confira o histórico oficial do Banco Central novamente perto da prova/i);
 });
 
+test('includes December 2026 BCB inflation projections and distinguishes them from targets', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', { title: 'Cenários econômico e geopolítico' });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Relatório de Política Monetária de dezembro de 2026/);
+  assert.match(text, /IPCA de 5,6% para 2026, 4,7% para 2027 e 3,6% no segundo trimestre de 2028/);
+  assert.match(text, /não metas de inflação nem compromisso de decisão futura do Copom/);
+  assert.match(text, /expectativas do mercado coletadas no Focus/);
+  assert.match(text, /publicacoes\/rpm\/202612/);
+});
+
 test('Revisão normativa: o tópico de moedas digitais informa o estágio atual do Drex', () => {
   const lesson = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
