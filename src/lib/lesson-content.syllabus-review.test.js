@@ -644,8 +644,11 @@ test('Peso 2 — atualizações normativas: LGPD, Gemini Workspace e CET', () =>
   assert.match(lgpd, /três dias úteis/);
   assert.match(lgpd, /art\. 14, II, da Resolução CD\/ANPD nº 2\/2022/);
   assert.match(lgpd, /integridade física ou moral dos titulares ou à segurança nacional/);
-  assert.match(lgpd, /Lei nº 15\.352\/2026/);
-  assert.match(lgpd, /autarquia de natureza especial/);
+  assert.match(lgpd, /Lei nº 14\.460\/2022/);
+  assert.match(lgpd, /já possuía natureza de autarquia especial/);
+  assert.match(lgpd, /Lei nº 15\.352\/2026 atualizou seu enquadramento institucional como agência reguladora/);
+  assert.match(lgpd, /incluiu expressamente no rol da Lei nº 13\.848\/2019/);
+  assert.doesNotMatch(lgpd, /Lei nº 15\.352\/2026 transformou a ANPD em autarquia/);
   assert.match(lgpd, /indicado pelo controlador e operador/);
   assert.match(lgpd, /legítimo interesse.*art\. 10/i);
   assert.match(lgpd, /não são bases gerais para tratar dados sensíveis/i);
@@ -1515,4 +1518,53 @@ test('Atualidades do Mercado Financeiro — Open Finance separa consentimento, P
   assert.match(text, /prazo de até 11 dias/);
   assert.match(text, /Resolução Conjunta nº 21\/2026/);
   assert.match(text, /fluxos de aprovação desacoplados/);
+});
+
+
+test('Informática e Comportamentos Digitais — os sete tópicos têm exemplo e videoaula direta', () => {
+  const cases = [
+    {
+      title: 'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções',
+      expected: /bases legais|dados sensíveis|Resolução CD\/ANPD nº 15\/2024/i,
+    },
+    {
+      title: 'LGPD no setor bancário: cadastro, análise de crédito, prevenção à fraude, compartilhamento de dados, proteção do crédito e decisões automatizadas',
+      expected: /proteção do crédito|art\. 11, II, g|decisão automatizada/i,
+    },
+    {
+      title: 'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
+      expected: /Windows 11 26H2|DNS|SMTP/i,
+    },
+    {
+      title: 'Segurança da informação: senhas, autenticação, vírus, malware, phishing, engenharia social, privacidade e boas práticas corporativas',
+      expected: /tríade CIA|phishing|MFA/i,
+    },
+    {
+      title: 'Google Workspace: Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Meet e Chat',
+      expected: /Gmail|Drive|Sheets|Calendar|Meet/i,
+    },
+    {
+      title: 'Inteligência Artificial: conceitos básicos, aprendizado de máquina, IA generativa, automação, chatbots, PLN, Gemini no Google Workspace',
+      expected: /supervisionado|PLN|Gemini|alucinação/i,
+    },
+    {
+      title: 'IA no banco: análise de crédito, prevenção à fraude, atendimento, riscos, vieses, explicabilidade, governança, segurança, LGPD e decisões automatizadas',
+      expected: /falso positivo|explicabilidade|art\. 20/i,
+    },
+  ];
+
+  assert.equal(cases.length, 7);
+  for (const { title, expected } of cases) {
+    const lesson = getLesson('Informática e Comportamentos Digitais', { title });
+    assert.ok(lesson, `Aula ausente: ${title}`);
+    assert.ok(lesson.sections.length >= 8, `Aprofundamento insuficiente: ${title}`);
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Cobertura específica ausente: ${title}`);
+    assert.ok(lesson.example && lesson.example.length >= 50, `Exemplo aplicado ausente: ${title}`);
+    assert.match(
+      lesson.videoUrl || '',
+      /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/,
+      `Videoaula não é link direto: ${title}`,
+    );
+  }
 });
