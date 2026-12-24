@@ -743,6 +743,8 @@ test('gives a complete, date-qualified summary of CMN 5350 in banking products',
   assert.match(text, /renegociação, portabilidade ou migração de saldos/);
   assert.match(text, /sem desembolso adicional/);
   assert.match(text, /garantias reais suficientes, crédito consignado/);
+  assert.match(text, /ativos financeiros integrantes da Carteira 5 \(C5\)/);
+  assert.match(text, /plano de recuperação judicial ou extrajudicial homologado/);
   assert.match(text, /conta de pagamento pós-pago/);
   assert.match(text, /SCR, Open Finance/);
   assert.match(text, /telefone ou aplicativo de mensagens/);
