@@ -588,7 +588,8 @@ const m01TopicDeepening = [
 ['4. Equivalência semântica','Uma reescrita equivalente preserva informação, referente, escopo, modalidade, negação e relações lógicas. Sinônimos aproximados podem alterar intensidade ou avaliação.'],
 ['5. Transformações sintáticas','Voz ativa/passiva, oração reduzida/desenvolvida, coordenação/subordinação e deslocamento de termos podem manter o núcleo informativo, mas exigem ajustes de concordância, regência e pontuação.'],
 ['6. Referência e conectivos','Ao substituir pronomes ou conectivos, confira antecedente, ambiguidade, causa, concessão, condição e conclusão. Uma referência trocada pode alterar quem pratica ou recebe a ação.'],
-['7. Protocolo de revisão','Compare sujeito, predicado, complementos, tempo/modo verbal, negação, quantificadores e pontuação. Elimine alternativas que acrescentem, omitam ou invertam informação, mesmo que pareçam gramaticalmente corretas.']
+['7. Protocolo de revisão','Compare sujeito, predicado, complementos, tempo/modo verbal, negação, quantificadores e pontuação. Elimine alternativas que acrescentem, omitam ou invertam informação, mesmo que pareçam gramaticalmente corretas.'],
+['8. Checklist de equivalência','Compare sujeito e referente, negação, quantificadores, tempo e modo verbal, conectivo, regência e pontuação. “Nem todos foram aprovados” não equivale a “todos foram reprovados”; “pode ocorrer” não equivale a “ocorrerá”. Uma frase gramaticalmente correta pode alterar o conteúdo e, por isso, não ser equivalente.']
 ]]
 ];
 const m01Specific = /portugu/i.test(subject) ? (m01TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
@@ -597,8 +598,7 @@ const m03TopicDeepening = [
 ['4. Órgãos normativos e supervisores','CMN formula diretrizes gerais; Banco Central executa a política monetária e supervisiona instituições sob sua competência; CVM regula e fiscaliza o mercado de valores mobiliários. CNSP e CNPC atuam nos segmentos de seguros e previdência complementar fechada.'],
 ['5. Seguros e previdência','Susep supervisiona seguros, capitalização e previdência aberta; Previc supervisiona entidades fechadas de previdência complementar. Não confunda CNSP/CNPC, que são normativos, com Susep/Previc, que são supervisores.'],
 ['6. Operadores e autorizações','Bancos, cooperativas, corretoras, distribuidoras, seguradoras e instituições de pagamento executam atividades conforme autorização e limites regulatórios. Uma marca ou aplicativo não define, por si só, a natureza jurídica da instituição.'],
-['7. Como classificar em prova','Pergunte se a entidade estabelece diretrizes, fiscaliza/supervisiona ou presta serviços. A mesma operação pode envolver mais de um participante, mas cada um mantém competência própria.'],
-['8. Checklist de equivalência','Compare sujeito e referente, negação, quantificadores, tempo e modo verbal, conectivo, regência e pontuação. “Nem todos foram aprovados” não equivale a “todos foram reprovados”; “pode ocorrer” não equivale a “ocorrerá”. Uma frase gramaticalmente correta pode alterar o conteúdo e, por isso, não ser equivalente.']
+['7. Como classificar em prova','Pergunte se a entidade estabelece diretrizes, fiscaliza/supervisiona ou presta serviços. A mesma operação pode envolver mais de um participante, mas cada um mantém competência própria.']
 ]],
 [/^Política monetária, Copom, Selic/i,[
 ['4. Meta Selic e taxa efetiva','A meta é definida pelo Copom; a taxa Selic efetiva resulta das operações compromissadas lastreadas em títulos públicos e pode apresentar pequenas diferenças. O Banco Central atua para manter a taxa efetiva próxima da meta.'],
