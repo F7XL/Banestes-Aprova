@@ -151,6 +151,30 @@ test('does not classify unanswered questions as errors in the mock error noteboo
 });
 
 
+test('calculates subject performance consistently with topic performance, separating blanks', () => {
+  const subject = EXAM_BLUEPRINT[0].name;
+  const exam = [
+    { subjectName: subject, correct: 1, weight: 1 },
+    { subjectName: subject, correct: 0, weight: 1 },
+    { subjectName: subject, correct: 2, weight: 1 },
+    ...Array.from({ length: 7 }, () => ({ subjectName: subject, correct: 0, weight: 1 })),
+    ...EXAM_BLUEPRINT.slice(1).flatMap((spec) => Array.from({ length: spec.count }, () => ({
+      subjectName: spec.name, correct: 0, weight: spec.weight,
+    }))),
+  ];
+  const answers = { 0: 1, 1: 2 };
+  const row = calculateSubjectBreakdown(exam, answers).find((item) => item.subject === subject);
+  assert.deepEqual(
+    { total: row.total, answered: row.answered, correct: row.correct, incorrect: row.incorrect, unanswered: row.unanswered, accuracy: row.accuracy, completionAccuracy: row.completionAccuracy },
+    { total: 10, answered: 2, correct: 1, incorrect: 1, unanswered: 8, accuracy: 50, completionAccuracy: 10 },
+  );
+  const allBlank = calculateSubjectBreakdown(exam, {}).find((item) => item.subject === subject);
+  assert.equal(allBlank.accuracy, null);
+  assert.equal(allBlank.incorrect, 0);
+  assert.equal(allBlank.unanswered, 10);
+  assert.equal(allBlank.completionAccuracy, 0);
+});
+
 test('calculates topic performance while separating wrong and unanswered questions', () => {
   const exam = [
     { subjectName: 'Português', topicTitle: 'Crase', correct: 1 },
@@ -165,7 +189,9 @@ test('calculates topic performance while separating wrong and unanswered questio
     { total: crase.total, answered: crase.answered, correct: crase.correct, incorrect: crase.incorrect, unanswered: crase.unanswered, accuracy: crase.accuracy },
     { total: 3, answered: 2, correct: 1, incorrect: 1, unanswered: 1, accuracy: 50 },
   );
+  assert.equal(crase.completionAccuracy, 33);
   assert.equal(pix.accuracy, 0);
+  assert.equal(pix.completionAccuracy, 0);
   assert.equal(pix.unanswered, 0);
 });
 
@@ -176,6 +202,7 @@ test('returns null accuracy when all questions in a topic are unanswered', () =>
   assert.equal(rows[0].accuracy, null);
   assert.equal(rows[0].incorrect, 0);
   assert.equal(rows[0].unanswered, 1);
+  assert.equal(rows[0].completionAccuracy, 0);
 });
 
 test('persists measured per-question time on existing attempt rows', () => {
