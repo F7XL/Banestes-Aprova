@@ -43,3 +43,15 @@ test('M07: Bayes example respects the base rate and false-positive rate', () => 
   assert.match(text, /1% realmente fraudulenta/);
   assert.match(text, /9\/\(9\+49,5\)≈15,4%/);
 });
+
+test('Língua Portuguesa: ortografia é ensinada em blocos separados e conectada à matéria', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Ortografia e acentuação' });
+  const headings = lesson.sections.map(([heading]) => heading);
+  assert.ok(headings.some(x => /Alfabeto e sistema ortográfico/.test(x)));
+  assert.ok(headings.some(x => /Trema: o que mudou/.test(x)));
+  assert.ok(headings.some(x => /Hífen com prefixos/.test(x)));
+  assert.ok(headings.some(x => /Acentuação: identifique/.test(x)));
+  assert.ok(headings.some(x => /Como a Língua Portuguesa funciona no texto/.test(x)));
+  assert.ok(headings.some(x => /Integração e revisão da matéria/.test(x)));
+  assert.ok(lesson.sections.every(([heading, body]) => heading && body && body.length >= 100));
+});
