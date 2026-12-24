@@ -155,7 +155,7 @@ test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', (
 
 test('M04: os 12 tópicos de Ética, Compliance e ESG têm desenvolvimento específico', () => {
   const cases = [
-    ['Ética e moral: conceitos, princípios e aplicação no ambiente organizacional', /moral reúne valores|ética examina criticamente/i],
+    ['Ética e moral: conceitos, princípios e aplicação no ambiente organizacional', /integridade, honestidade|legalidade é requisito mínimo/i],
     ['Governança corporativa: conceitos, princípios e boas práticas', /transparência, equidade|segregação de funções/i],
     ['Compliance: conceito, objetivos, controles internos, gestão de riscos, canais de denúncia e programas de integridade', /comprometimento da alta administração|risco residual/i],
     ['ESG: conceitos, fundamentos e aplicação nas organizações', /E — Ambiental|G — Governança/i],
@@ -164,9 +164,9 @@ test('M04: os 12 tópicos de Ética, Compliance e ESG têm desenvolvimento espec
     ['Integridade, transparência, responsabilidade e conflitos de interesse', /conflito real, potencial ou aparente|accountability/i],
     ['Prevenção e combate à corrupção, fraudes e lavagem de dinheiro', /Lei nº 12\.846\/2013|colocação.*ocultação.*integração/i],
     ['Proteção de dados pessoais e privacidade; noções da LGPD', /bases legais|direitos do titular|decisões automatizadas/i],
-    ['ESG aplicado ao setor financeiro', /riscos ambientais e climáticos|greenwashing/i],
+    ['ESG aplicado ao setor financeiro', /riscos físicos e de transição|greenwashing/i],
     ['Sustentabilidade e responsabilidade socioambiental corporativa', /gestão de impactos|cadeia de fornecedores/i],
-    ['Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)', /abrangência e finalidade|Conselho e canais de ética/i],
+    ['Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)', /página institucional atual enumera 22 princípios|Títulos II e III/i],
   ];
   for (const [title, expected] of cases) {
     const lesson = getLesson('Ética, Compliance e ESG', { title });
