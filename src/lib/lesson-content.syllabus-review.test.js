@@ -1410,3 +1410,27 @@ test('Matemática/Raciocínio: relações, orientação e dedução têm exemplo
     assert.match(text, expected, `Exemplo resolvido ausente em: ${title}`);
   }
 });
+
+
+test('Auditoria cruzada: os 110 tópicos não reutilizam aulas idênticas dentro da mesma disciplina', () => {
+  const fingerprints = new Map();
+  for (const [subject, topics] of publishedSyllabus) {
+    for (const title of topics) {
+      const lesson = getLesson(subject, { title });
+      const fingerprint = JSON.stringify({
+        intro: lesson.intro,
+        sections: lesson.sections,
+        example: lesson.example,
+        videoUrl: lesson.videoUrl,
+      });
+      const previous = fingerprints.get(`${subject}::${fingerprint}`);
+      assert.equal(
+        previous,
+        undefined,
+        `Aula idêntica reutilizada em ${subject}: “${previous}” e “${title}”. Verificar colisão de regex/fallback.`,
+      );
+      fingerprints.set(`${subject}::${fingerprint}`, title);
+    }
+  }
+  assert.equal(fingerprints.size, 110);
+});
