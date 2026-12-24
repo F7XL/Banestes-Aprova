@@ -7,7 +7,8 @@ test('study dashboards expose progress indicators with names and numeric values'
   const insights = readFileSync(new URL('../src/components/PerformanceInsights.jsx', import.meta.url), 'utf8');
   const mastery = readFileSync(new URL('../src/components/MasteryMap.jsx', import.meta.url), 'utf8');
 
-  assert.match(app, /role="progressbar" aria-label="Meta diária de foco" aria-valuemin=\{0\} aria-valuemax=\{100\}/);
+  assert.match(app, /role="progressbar" aria-label="Progresso da meta diária de foco" aria-valuemin=\{0\} aria-valuemax=\{dailyGoalMinutes\}/);
+  assert.match(app, /role="progressbar" aria-label="Meta diária de foco" aria-valuemin=\{0\} aria-valuemax=\{dailyGoalMinutes\}/);
   assert.match(app, /role="progressbar" aria-label=\{'Tópicos concluídos em '\+s\.name\}/);
   assert.match(app, /role="progressbar" aria-label=\{'Aproveitamento em '\+item\.name\}/);
   assert.match(insights, /role="progressbar" aria-label=\{item\.label \+ ': ' \+ item\.evidence\}/);
