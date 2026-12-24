@@ -41,7 +41,7 @@ export default function DailyStudyPlan({ userId, topics, subjects, performanceBy
       return <li className={'daily-timeline-item '+(isOverdue?'is-overdue':'')+(isDone?' is-complete':'')} key={task.id}>
         <span className="daily-timeline-marker" aria-hidden="true">{isDone?<CheckCircle2 size={18}/>:String(index+1).padStart(2,'0')}</span>
         <article className="daily-task">
-          <div className="daily-task-top"><span className={'daily-task-type '+(isOverdue?'overdue':'')}>{isOverdue&&<Clock3 size={14}/ >}{isOverdue?'Revisão vencida':'Conteúdo novo'}</span><span className={'daily-task-state '+(isDone?'complete':'pending')}>{isDone?'Concluído':'Pendente'}</span></div>
+          <div className="daily-task-top"><span className={'daily-task-type '+(isOverdue?'overdue':'')}>{isOverdue&&<Clock3 size={14}/>}{isOverdue?'Revisão vencida':'Conteúdo novo'}</span><span className={'daily-task-state '+(isDone?'complete':'pending')}>{isDone?'Concluído':'Pendente'}</span></div>
           <h3>{task.topicTitle}</h3>
           <p className="daily-task-subject">{task.subjectName}</p>
           <div className="daily-task-meta"><span><Clock3 size={15}/>{task.durationMinutes} min</span><span>{task.examQuestionCount === null ? (task.examBlock === 'specific' ? 'Conhecimento específico · peso 2' : 'Conhecimento geral · peso 1') : task.examQuestionCount+' questões previstas · peso '+(task.examBlock === 'specific' ? 2 : 1)}</span></div>
