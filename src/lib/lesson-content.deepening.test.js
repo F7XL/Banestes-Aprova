@@ -99,8 +99,8 @@ test('M05: CMN 4.966 lesson dates the CMN 5.346/2026 transition for the January 
     title: 'Resolução CMN nº 4.966/2021',
   });
   const text = lesson.sections.map(([, body]) => body).join(' ');
-  assert.match(text, /23\\/11\\/2026/);
-  assert.match(text, /1º\\/01\\/2027/);
-  assert.match(text, /31\\/12\\/2027/);
-  assert.match(text, /30\\/06\\/2027/);
+  assert.match(text, /23\/11\/2026/);
+  assert.match(text, /1º\/01\/2027/);
+  assert.match(text, /31\/12\/2027/);
+  assert.match(text, /30\/06\/2027/);
 });
