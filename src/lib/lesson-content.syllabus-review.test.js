@@ -1586,3 +1586,21 @@ test('Conhecimentos Bancários/Securitários — os 18 tópicos têm exemplo e v
     assert.ok(lesson.videoLabel && !/busca direcionada/i.test(lesson.videoLabel), `Identificação da videoaula ausente: ${title}`);
   }
 });
+
+
+test('Vendas, Negociação e Atendimento — os 13 tópicos têm exemplo e videoaula direta', () => {
+  const topics = publishedSyllabus.find(([subject]) => subject === 'Vendas, Negociação e Atendimento')[1];
+  assert.equal(topics.length, 13);
+  for (const title of topics) {
+    const lesson = getLesson('Vendas, Negociação e Atendimento', { title });
+    assert.ok(lesson, `Aula ausente: ${title}`);
+    assert.ok(lesson.sections.length >= 8, `Aprofundamento insuficiente: ${title}`);
+    assert.ok(lesson.example && lesson.example.length >= 50, `Exemplo aplicado ausente: ${title}`);
+    assert.match(
+      lesson.videoUrl || '',
+      /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/,
+      `Videoaula não é link direto: ${title}`,
+    );
+    assert.ok(lesson.videoLabel && !/busca direcionada/i.test(lesson.videoLabel), `Identificação da videoaula ausente: ${title}`);
+  }
+});
