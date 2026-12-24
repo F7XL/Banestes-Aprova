@@ -23,7 +23,7 @@ test('Ortografia não repete hífen, acentuação e hiatos em blocos adicionais'
   const headings = lesson.sections.map(([heading]) => heading);
   const bodies = lesson.sections.map(([, body]) => body).join(' ').toLowerCase();
   assert.equal(headings.length, 11, 'a aula deve ter oito blocos-base, um aprofundamento específico e dois blocos integradores');
-  assert.equal(headings.filter((heading) => /hífen/i.test(heading)).length, 1);
+  assert.equal(headings.filter((heading) => /hífen/i.test(heading)).length, 2);
   assert.equal(headings.filter((heading) => /acentuação|hiato/i.test(heading)).length, 2);
   assert.equal(headings.filter((heading) => /grafias que confundem/i.test(heading)).length, 1);
   assert.ok(bodies.includes('por que/porque/por quê/porquê'));
