@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { getLesson } from './lesson-content.js';
 
 const cases = [
+  ['Raciocínio Lógico', 'Estrutura lógica de relações arbitrárias', /entidades|atributos|dedução/i],
   ['Língua Portuguesa', 'Interpretação textual, inferência e reescrita', /inferência|coesão|pontuação/i],
   ['Atualidades do Mercado Financeiro', 'Indicadores econômicos, política monetária e inovação financeira', /Copom|Open Finance|indicadores macroeconômicos/i],
   ['Ética, Compliance e ESG', 'Ética, integridade, governança e sustentabilidade', /conflitos de interesses|programa de integridade|greenwashing/i],
@@ -13,7 +14,7 @@ const cases = [
   ['Vendas, Negociação e Atendimento', 'Atendimento, venda consultiva, negociação e CRM', /jornada|venda casada|resolução no primeiro contato/i],
 ];
 
-test('M01 e M03–M09: os guias recebem aprofundamento transversal específico da disciplina', () => {
+test('M01–M09: os guias recebem aprofundamento transversal específico da disciplina', () => {
   for (const [subject, title, expected] of cases) {
     const lesson = getLesson(subject, { title });
     assert.ok(lesson, `Aula ausente: ${subject}`);
