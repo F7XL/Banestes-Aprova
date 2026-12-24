@@ -178,7 +178,7 @@ test('M04: os 12 tópicos de Ética, Compliance e ESG têm desenvolvimento espec
     assert.match(text, expected, `Conteúdo específico ausente: ${title}`);
     assert.ok(lesson.example, `Exemplo aplicado ausente: ${title}`);
     assert.ok(lesson.videoUrl, `Videoaula complementar ausente: ${title}`);
-    assert.ok(!lesson.videoUrl.includes('youtube.com/results?search_query='), `Videoaula não direcionada: ${title}`);
+    assert.match(lesson.videoUrl, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/, `Videoaula não é link direto: ${title}`);
   }
 });
 
