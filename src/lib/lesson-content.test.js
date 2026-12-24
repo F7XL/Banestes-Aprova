@@ -21,9 +21,9 @@ test('Ortografia não recebe blocos genéricos de outras áreas de Português', 
 test('Crase permanece focada no conteúdo específico do tópico', () => {
   const lesson = getLesson(portuguese, { title: 'Emprego do sinal indicativo de crase' });
   const headings = lesson.sections.map(([heading]) => heading);
-  assert.ok(headings.includes('Teste prático'));
-  assert.ok(headings.includes('Quando ocorre'));
-  assert.ok(headings.includes('Quando não ocorre'));
+  assert.ok(headings.includes('Teste básico'));
+  assert.ok(headings.includes('Casos frequentes'));
+  assert.ok(headings.includes('Proibições e facultatividade'));
   assert.ok(!headings.includes('Compreensão, inferência e argumentação'));
   assert.ok(!headings.includes('Gramática em contexto: classes, sintaxe e relações'));
 });
