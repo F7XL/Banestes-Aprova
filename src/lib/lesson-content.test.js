@@ -487,6 +487,6 @@ test('os 110 tópicos do edital resolvem aulas específicas, com exemplo e video
     assert.ok(headings.length >= 3, `aula sem desenvolvimento suficiente: ${subject} — ${topic}`);
     assert.ok(!headings.includes('Aplicação ao tópico do edital'), `fallback genérico usado: ${subject} — ${topic}`);
     assert.ok(lesson.example && lesson.example.length > 20, `exemplo ausente: ${subject} — ${topic}`);
-    assert.ok(/youtube\\.com\\/watch\\?v=|khanacademy\\.org\\/.+\\/v\\//.test(lesson.videoUrl || ''), `videoaula direta ausente: ${subject} — ${topic}`);
+    assert.ok(lesson.videoUrl && (lesson.videoUrl.includes('youtube.com/watch?v=') || (lesson.videoUrl.includes('khanacademy.org/') && lesson.videoUrl.includes('/v/'))), `videoaula direta ausente: ${subject} — ${topic}`);
   }
 });
