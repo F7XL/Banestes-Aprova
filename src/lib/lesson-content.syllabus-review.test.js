@@ -1175,3 +1175,29 @@ test('covers the three expected-credit-loss stages and their key triggers', () =
   assert.match(text, /recebimento efetivo/);
   assert.match(text, /5% do patrimônio líquido/);
 });
+
+
+test('covers textuality, cohesion and coherence in the integrated Portuguese lesson', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Compreensão e interpretação de textos' });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(lesson.title, /textualidade/i);
+  for (const term of ['coesão', 'coerência', 'intencionalidade', 'aceitabilidade', 'situacionalidade', 'informatividade', 'intertextualidade']) {
+    assert.ok(text.toLowerCase().includes(term), `missing textuality factor: ${term}`);
+  }
+  assert.match(text, /anáfora/i);
+  assert.match(text, /catáfora/i);
+  assert.match(text, /não significa concordar com o conteúdo/i);
+  assert.match(lesson.example, /coesão referencial/i);
+});
+
+test('distinguishes the three thematic progression patterns with exam-oriented criteria', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Progressão temática' });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.equal(lesson.title, 'Progressão temática');
+  assert.match(text, /tema e rema/i);
+  assert.match(text, /progressão linear/i);
+  assert.match(text, /tema constante/i);
+  assert.match(text, /temas derivados/i);
+  assert.match(text, /rema anterior se torne o tema seguinte/i);
+  assert.match(lesson.example, /progressão linear/i);
+});
