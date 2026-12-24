@@ -1035,7 +1035,7 @@ const m04TopicDeepening = [
 const m04Specific = /ética, compliance/i.test(subject) ? (m04TopicDeepening.find(([re]) => re.test(title))?.[1] || null) : null;
 const attachVideo=lesson=>{
 const sections=lesson.sections||[];
-const specificDeepening=m01Specific||m03Specific||m04Specific||m05Specific||m06Specific||m07Specific||m08Specific||m09Specific||[];const sharedDeepening=subjectDeepening&&/ortografia e acentuação/i.test(title)?subjectDeepening:[];const deepening=[...specificDeepening,...sharedDeepening];
+const specificDeepening=m01Specific||m03Specific||m04Specific||m05Specific||m06Specific||m07Specific||m08Specific||m09Specific||[];const sharedDeepening=subjectDeepening&&sections.length<12?subjectDeepening:[];const deepening=/ortografia e acentuação/i.test(title)?[...specificDeepening,...sharedDeepening]:(specificDeepening.length?specificDeepening:sharedDeepening);
 return {...lesson,sections:[...sections,...deepening],...(selectedVideo?{videoUrl:selectedVideo.url,videoLabel:selectedVideo.label,videoDescription:selectedVideo.description}:{})};
 };
 topicGuides.push(
