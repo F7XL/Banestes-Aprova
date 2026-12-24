@@ -157,8 +157,8 @@ const cases = [
   {
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Open Finance, Pix, moedas digitais, inovação e transformação digital",
-    "url": "https://www.youtube.com/watch?v=DJOcTvZC3zc",
-    "label": "Banco Central: Drex x Pix — explicação conceitual (2023)"
+    "url": "https://www.youtube.com/watch?v=1L37pWJapgc",
+    "label": "Let’s Money: Open Finance, regulação, Pix e portabilidade — entrevista com especialista do BCB"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",
