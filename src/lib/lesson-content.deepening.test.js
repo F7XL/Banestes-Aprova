@@ -70,3 +70,40 @@ test('M05: o MED 2.0 é explicado com os prazos atuais sem misturar o fluxo ante
   assert.match(medSection[1], /prazo de até 11 dias para solicitações procedentes com recursos disponíveis/);
   assert.doesNotMatch(medSection[1], /96 horas|por até 90 dias/);
 });
+
+
+test('M05: banking and insurance topics have dedicated, substantive lesson guides', () => {
+  const cases = [
+    ['Conhecimentos Bancários/Securitários', 'Títulos de capitalização', /cota de capitalização|provisão matemática/i],
+    ['Conhecimentos Bancários/Securitários', 'Consórcio', /patrimônio próprio|contemplação por lance/i],
+    ['Conhecimentos Bancários/Securitários', 'Bancassurance', /seguradora assume o risco|venda casada/i],
+    ['Conhecimentos Bancários/Securitários', 'Captação, intermediação e aplicação de recursos financeiros', /agentes superavitários|spread bancário/i],
+    ['Conhecimentos Bancários/Securitários', 'Mercado financeiro e de capitais: conceitos básicos e principais instrumentos', /mercado primário|mercado secundário/i],
+    ['Conhecimentos Bancários/Securitários', 'Regulação e supervisão dos mercados financeiro e securitário', /CNSP|Susep|CNPC|Previc/i],
+    ['Conhecimentos Bancários/Securitários', 'Portabilidade', /portabilidade de crédito|Open Finance/i],
+  ];
+  for (const [subject, title, expected] of cases) {
+    const lesson = getLesson(subject, { title });
+    assert.ok(lesson, 'Aula ausente: ' + title);
+    assert.ok(lesson.sections.length >= 8, 'Aprofundamento insuficiente: ' + title);
+    const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+    assert.match(text, expected, 'Conteúdo específico ausente: ' + title);
+    assert.ok(lesson.example, 'Exemplo aplicado ausente: ' + title);
+    assert.ok(lesson.videoUrl, 'Videoaula ausente: ' + title);
+  }
+});
+
+test('M05: CMN 4.966 lesson preserves the official 2026 transition details', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Resolução CMN nº 4.966/2021',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.346, de 19\/11\/2026/);
+  assert.match(text, /DOU extra de 24\/11\/2026/);
+  assert.match(text, /demais dispositivos da Res\. 5\.346 vigoram em 1º\/01\/2027/);
+  assert.match(text, /até 31\/12\/2027/);
+  assert.match(text, /até 30\/06\/2027/);
+  assert.match(text, /1º\/01\/2028/);
+  assert.match(text, /Capítulo V/i);
+  assert.match(text, /Resolução BCB nº 618\/2026/);
+});
