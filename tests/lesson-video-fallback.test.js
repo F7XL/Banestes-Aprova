@@ -61,8 +61,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "Sustentabilidade e responsabilidade socioambiental corporativa",
-    "url": "https://www.youtube.com/watch?v=FfSrmw7qV9s",
-    "label": "Sebrae: ESG nas empresas"
+    "url": "https://www.youtube.com/watch?v=Nrg56zAa3JU",
+    "label": "Sebrae Talks: sustentabilidade empresarial e impacto ambiental"
   },
   {
     "subject": "Língua Portuguesa",
