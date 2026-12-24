@@ -1267,7 +1267,8 @@ const m02ExpandedGuides = [
 ['10. Conferência de contagem','Defina exatamente o que constitui um resultado distinto. Verifique se a ordem altera o resultado, se há repetição, se todas as possibilidades foram contadas e se casos sobrepostos foram evitados. Faça uma enumeração pequena como teste de sanidade.']
 ],example:'Escolher 3 pessoas entre 6 para uma comissão sem cargos: C(6,3)=6!/(3!3!)=20. Se as três funções forem presidente, vice e secretário, a ordem importa: A(6,3)=6×5×4=120.'}
 ];
-const ethicsExpandedGuide=ethicsExpandedGuides.find(x=>x.re.test(title));if(ethicsExpandedGuide)return attachVideo(ethicsExpandedGuide);\nconst m02ExpandedGuide=m02ExpandedGuides.find(x=>x.re.test(title));
+const ethicsExpandedGuide=ethicsExpandedGuides.find(x=>x.re.test(title));if(ethicsExpandedGuide)return attachVideo(ethicsExpandedGuide);
+const m02ExpandedGuide=m02ExpandedGuides.find(x=>x.re.test(title));
 if(m02ExpandedGuide)return attachVideo(m02ExpandedGuide);
 
 const priorityOneGuide=priorityOneGuides.find(x=>x.re.test(title));if(priorityOneGuide)return attachVideo(priorityOneGuide);const topicGuide=topicGuides.find(x=>x.re.test(title));if(topicGuide)return attachVideo(topicGuide);
