@@ -705,7 +705,7 @@ test('dates CMN 5350 credit restrictions after the scheduled exam', () => {
   });
   const text = lesson.sections.map(([, body]) => body).join(' ');
   assert.match(text, /Resolução CMN nº 5\.350\/2026/);
-  assert.match(text, /vigência prevista para 1º\/07\/2027/);
+  assert.match(text, /entra em vigor em 1º\/07\/2027/);
   assert.match(text, /não a trate como regra já vigente na data prevista da prova \(24\/01\/2027\)/);
 });
 
@@ -755,6 +755,16 @@ test('covers Pix credit initiation under BCB Resolution 603/2026 with its future
   assert.match(text, /numero=603&tipo=Resolu/);
 });
 
+test('explains pension portability information exchange and accumulation-period tax treatment', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Previdência complementar aberta',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Instrução Normativa Conjunta RFB\/Previc\/Susep nº 1\/2025/);
+  assert.match(text, /disciplina o intercâmbio das informações necessárias à apuração do prazo de acumulação/);
+  assert.match(text, /Solução de Consulta Cosit nº 172\/2026/);
+});
+
 test('details CMN 5350 restrictions and exceptions in the portability lesson', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', { title: 'Portabilidade' });
   const text = lesson.sections.map(([, body]) => body).join(' ');
@@ -766,7 +776,7 @@ test('details CMN 5350 restrictions and exceptions in the portability lesson', (
   assert.match(text, /garantia real suficiente, crédito consignado/);
   assert.match(text, /Carteira 5 \(C5\)/);
   assert.match(text, /dados mais recentes disponíveis no SCR, no Open Finance/);
-  assert.match(text, /disciplina o intercâmbio das informações necessárias à apuração do prazo de acumulação/);
+
   assert.match(text, /vigência começa em 1º\/07\/2027, depois da data prevista da prova \(24\/01\/2027\)/);
   assert.match(text, /numero=5350&tipo=RESOLU/);
 });
