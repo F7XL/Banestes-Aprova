@@ -604,6 +604,8 @@ test('Peso 2 — Matemática Financeira: os dez tópicos têm aprofundamento esp
     const lesson = getLesson('Matemática Financeira', { title });
     assert.ok(lesson.sections.length >= 8, `Poucas seções: ${title}`);
     assert.ok(lesson.sections.some(([heading]) => /^1\./.test(heading)), `Guia específico ausente: ${title}`);
+    const numbered = lesson.sections.map(([heading]) => heading.match(/^([0-9]+)[.]/)?.[1]).filter(Boolean);
+    assert.equal(new Set(numbered).size, numbered.length, `Numeração repetida em: ${title}`);
   }
 });
 test('Peso 2 — Probabilidade e Estatística: fórmulas e distinções fundamentais', () => {
