@@ -775,6 +775,7 @@ test('updates M09 customer relationships, consolidated debt and selective market
   const prospecting = getLesson('Vendas, Negociação e Atendimento', { title: 'Prospecção, captação e retenção de clientes' });
   const prospectingText = prospecting.sections.map(([, body]) => body).join(' ');
   assert.match(prospectingText, /Resolução BCB nº 602\/2026/);
+  assert.match(prospectingText, /para clientes pessoas naturais, inclusive empresários individuais/);
   assert.match(prospectingText, /31\/03\/2027/);
   assert.match(prospectingText, /autorização prévia, inequívoca e específica por modalidade/);
   assert.match(prospectingText, /renovada ao menos anualmente/);
