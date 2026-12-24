@@ -86,8 +86,7 @@ export async function syncMockExamRecord({ supabase, record, onSessionPersisted 
       .select('*')
       .eq('user_id', record.userId)
       .eq('session_type', 'simulated_exam')
-      .eq('started_at', record.startedAt)
-      .eq('notes', notes)
+      .contains('notes', { clientExamId: record.id })
       .maybeSingle();
     if (error) throw error;
     sessionRow = data;
