@@ -731,6 +731,15 @@ test('deepens insurance duties, risk aggravation and premium default under Law 1
   assert.match(text, /multa de 2%/);
 });
 
+test('states the exact app coverage of the Google Workspace video', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Google Workspace: Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Meet e Chat',
+  });
+  assert.match(lesson.videoDescription, /Gmail, Drive, Documentos, Planilhas, Apresentações, Forms e Meet/);
+  assert.match(lesson.videoDescription, /não substitui o estudo de Calendar e Chat/);
+  assert.match(lesson.videoDescription, /menus e recursos podem mudar conforme as atualizações do Workspace/);
+});
+
 test('dates current Windows and Ubuntu releases in the basic-IT lesson', () => {
   const lesson = getLesson('Informática e Comportamentos Digitais', {
     title: 'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
