@@ -1568,3 +1568,21 @@ test('Informática e Comportamentos Digitais — os sete tópicos têm exemplo e
     );
   }
 });
+
+
+test('Conhecimentos Bancários/Securitários — os 18 tópicos têm exemplo e videoaula direta', () => {
+  const topics = publishedSyllabus.find(([subject]) => subject === 'Conhecimentos Bancários/Securitários')[1];
+  assert.equal(topics.length, 18);
+  for (const title of topics) {
+    const lesson = getLesson('Conhecimentos Bancários/Securitários', { title });
+    assert.ok(lesson, `Aula ausente: ${title}`);
+    assert.ok(lesson.sections.length >= 8, `Aprofundamento insuficiente: ${title}`);
+    assert.ok(lesson.example && lesson.example.length >= 50, `Exemplo aplicado ausente: ${title}`);
+    assert.match(
+      lesson.videoUrl || '',
+      /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/,
+      `Videoaula não é link direto: ${title}`,
+    );
+    assert.ok(lesson.videoLabel && !/busca direcionada/i.test(lesson.videoLabel), `Identificação da videoaula ausente: ${title}`);
+  }
+});
