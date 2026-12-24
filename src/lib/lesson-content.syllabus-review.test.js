@@ -371,7 +371,7 @@ test('dates the Banestes PRSAC policy update in the financial ESG lesson', () =>
   assert.match(text, /Resolução BCB nº 586\/2026/);
   assert.match(text, /a partir de 1º\/01\/2027/);
   assert.match(text, /data-base de 31 de dezembro e prazo máximo de 90 dias/);
-  assert.match(text, /S1, S2 e S3 divulgam todas as tabelas obrigatórias/);
+  assert.match(text, /S1, S2 e S3 devem divulgar todas as tabelas obrigatórias/);
   assert.match(text, /S4 está sujeito às tabelas I, XI e XII/);
   assert.match(text, /S3 deve divulgar antes dessa data as tabelas I, III e IV/);
   assert.match(text, /S4 deve divulgar a tabela I, podendo postergar as tabelas XI e XII/);
@@ -761,7 +761,7 @@ test('updates M09 customer relationships, consolidated debt and selective market
   assert.match(serviceText, /tratamento justo e equitativo/);
   assert.match(serviceText, /cancelamento e transferência de relacionamento/);
   assert.match(serviceText, /Resolução BCB nº 601\/2026/);
-  assert.match(serviceText, /comprometimento atinge 40%/);
+  assert.match(serviceText, /comprometimento atingir 40%/);
   assert.match(serviceText, /simulador deve ser utilizado antes da contratação de crédito/);
   assert.match(serviceText, /ciência formal do cliente antes da conclusão/);
   assert.match(serviceText, /Documento Descritivo do Crédito \(DDC\)/);
