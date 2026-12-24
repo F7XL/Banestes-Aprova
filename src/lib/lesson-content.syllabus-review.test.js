@@ -692,7 +692,7 @@ test('details CMN 5350 restrictions and exceptions in the portability lesson', (
   assert.match(text, /saldo vencido há 90 dias ou mais/);
   assert.match(text, /renegociação, portabilidade ou migração/);
   assert.match(text, /sem desembolso adicional/);
-  assert.match(text, /exposição consolidada no SFN/);
+  assert.match(text, /análise deve ser consolidada no SFN/);
   assert.match(text, /conta de pagamento pós-paga/);
   assert.match(text, /garantia real suficiente, crédito consignado/);
   assert.match(text, /Carteira 5 \(C5\)/);
