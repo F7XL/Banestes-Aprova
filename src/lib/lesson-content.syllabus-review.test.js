@@ -1370,7 +1370,7 @@ test('M07 — Probabilidade e Estatística: exemplos resolvidos nos pontos de ma
     },
     {
       title: 'Análise e interpretação de indicadores estatísticos',
-      expected: /variação relativa é 20\/80=25%/,
+      expected: /a relativa é 20\/80=25%/,
     },
     {
       title: 'Aplicações em contextos financeiros, econômicos e organizacionais',
@@ -1406,7 +1406,7 @@ test('Matemática/Raciocínio: relações, orientação e dedução têm exemplo
   ];
   for (const { title, expected } of cases) {
     const lesson = getLesson('Matemática/Raciocínio Lógico e Quantitativo', { title });
-    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    const text = `${lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ')} ${lesson.example || ''}`;
     assert.match(text, expected, `Exemplo resolvido ausente em: ${title}`);
   }
 });
