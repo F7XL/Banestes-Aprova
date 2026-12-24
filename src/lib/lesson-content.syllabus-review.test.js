@@ -721,6 +721,22 @@ test('deepens M05 Open Finance partnerships under Joint Resolution 21/2026', () 
   assert.match(text, /numero=21&tipo=Resolu/);
 });
 
+test('gives a complete, date-qualified summary of CMN 5350 in banking products', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.350\/2026/);
+  assert.match(text, /entra em vigor em 1º\/07\/2027/);
+  assert.match(text, /cliente pessoa natural ou jurídica com operação vencida há 90 dias ou mais/);
+  assert.match(text, /renegociação, portabilidade ou migração de saldos/);
+  assert.match(text, /sem desembolso adicional/);
+  assert.match(text, /garantias reais suficientes, crédito consignado/);
+  assert.match(text, /conta de pagamento pós-pago/);
+  assert.match(text, /SCR, Open Finance/);
+  assert.match(text, /telefone ou aplicativo de mensagens/);
+});
+
 test('details CMN 5350 restrictions and exceptions in the portability lesson', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', { title: 'Portabilidade' });
   const text = lesson.sections.map(([, body]) => body).join(' ');
@@ -732,6 +748,7 @@ test('details CMN 5350 restrictions and exceptions in the portability lesson', (
   assert.match(text, /garantia real suficiente, crédito consignado/);
   assert.match(text, /Carteira 5 \(C5\)/);
   assert.match(text, /dados mais recentes disponíveis no SCR, no Open Finance/);
+  assert.match(text, /disciplina o intercâmbio das informações necessárias à apuração do prazo de acumulação/);
   assert.match(text, /vigência começa em 1º\/07\/2027, depois da data prevista da prova \(24\/01\/2027\)/);
   assert.match(text, /numero=5350&tipo=RESOLU/);
 });
