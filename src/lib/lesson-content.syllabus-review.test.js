@@ -1328,7 +1328,7 @@ test('Guia de Conduta Ética do Banestes aprofunda presentes, Conselho e deveres
     /treinamentos anuais/,
     /proteção contra retaliação/,
     /informação clara sobre riscos e consequências/,
-    /não realizar operações ilícitas/,
+    /recusa de operações ilícitas/,
     /boa-fé, transparência, diligência e lealdade/,
     /custódia em entidade autorizada/,
     /até dez dias úteis da ocorrência ou identificação/,
