@@ -67,5 +67,6 @@ test('M05: o MED 2.0 é explicado com os prazos atuais sem misturar o fluxo ante
   assert.match(medSection[1], /80 dias/);
   assert.match(medSection[1], /7 dias/);
   assert.match(medSection[1], /48 horas/);
-  assert.doesNotMatch(medSection[1], /96 horas|até 11 dias|por até 90 dias/);
+  assert.match(medSection[1], /prazo de até 11 dias para solicitações procedentes com recursos disponíveis/);
+  assert.doesNotMatch(medSection[1], /96 horas|por até 90 dias/);
 });
