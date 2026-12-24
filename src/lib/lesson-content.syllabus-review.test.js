@@ -241,7 +241,7 @@ test('includes December 2026 BCB inflation projections and distinguishes them fr
   assert.match(text, /IPCA de 5,5% para 2026, 5,1% para 2027 e 3,6% no segundo trimestre de 2028/);
   assert.match(text, /PIB para 1,7% em 2026 e 0,7% em 2027/);
   assert.match(text, /Focus para o IPCA estavam em 5,2% para 2026 e 5,3% para 2027/);
-  assert.match(text, /não metas de inflação nem compromisso de decisão futura do Copom/);
+  assert.match(text, /não se confundem com a meta de inflação nem constituem compromisso de decisão futura do Copom/);
   assert.match(text, /expectativas do mercado coletadas no Focus/);
   assert.match(text, /publicacoes\/rpm\/202612/);
 });
@@ -706,7 +706,7 @@ test('dates CMN 5350 credit restrictions after the scheduled exam', () => {
   const text = lesson.sections.map(([, body]) => body).join(' ');
   assert.match(text, /Resolução CMN nº 5\.350\/2026/);
   assert.match(text, /entra em vigor em 1º\/07\/2027/);
-  assert.match(text, /não a trate como regra já vigente na data prevista da prova \(24\/01\/2027\)/);
+  assert.match(text, /não trate essas regras como já vigentes na data prevista da prova/);
 });
 
 test('deepens M05 Open Finance partnerships under Joint Resolution 21/2026', () => {
