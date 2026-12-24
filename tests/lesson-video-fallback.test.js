@@ -6,8 +6,8 @@ const cases = [
   {
     "subject": "Conhecimentos Bancários/Securitários",
     "title": "Regulação e supervisão dos mercados financeiro e securitário",
-    "url": "https://www.youtube.com/watch?v=QNNMFaqFgJM",
-    "label": "TopInvest: SUSEP e CNSP — regulação e fiscalização do mercado segurador"
+    "url": "https://www.youtube.com/watch?v=-5qC2QigqKk",
+    "label": "Trajetória Concursos: órgãos normativos e supervisores do SFN e do mercado securitário"
   },
 
   {
