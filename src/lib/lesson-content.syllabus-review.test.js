@@ -737,6 +737,22 @@ test('gives a complete, date-qualified summary of CMN 5350 in banking products',
   assert.match(text, /telefone ou aplicativo de mensagens/);
 });
 
+test('covers Pix credit initiation under BCB Resolution 603/2026 with its future effective date', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Open Finance, Pix, meios eletrônicos de pagamento e inovação',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução BCB nº 603\/2026/);
+  assert.match(text, /entra em vigor em 1º\/07\/2027/);
+  assert.match(text, /autorização prévia do usuário pagador/);
+  assert.match(text, /24 horas depois da manifestação/);
+  assert.match(text, /retirada a qualquer momento, com efeito imediato/);
+  assert.match(text, /Pix agendado ou em operações de saque\/troco/);
+  assert.match(text, /devolvida, inclusive pelo MED/);
+  assert.match(text, /não podem compor o crédito rotativo/);
+  assert.match(text, /numero=603&tipo=Resolu/);
+});
+
 test('details CMN 5350 restrictions and exceptions in the portability lesson', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', { title: 'Portabilidade' });
   const text = lesson.sections.map(([, body]) => body).join(' ');
