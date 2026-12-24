@@ -870,6 +870,7 @@ test('updates M09 customer relationships, consolidated debt and selective market
   assert.match(prospectingText, /alertas semestrais sobre essa possibilidade/);
   assert.match(prospectingText, /vedado apresentar opções pré-selecionadas/);
   assert.match(prospectingText, /suitability e capacidade efetiva de pagamento/);
+  assert.match(prospectingText, /não impede que o próprio cliente procure espontaneamente um produto/);
 });
 
 test('clarifies the scope of the shared descriptive-statistics video', () => {
