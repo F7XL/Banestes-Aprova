@@ -856,6 +856,16 @@ test('uses the Febraban Tech 2026 video for current financial trends', () => {
   assert.match(lesson.videoDescription, /Febraban Tech 2026/i);
 });
 
+test('uses an official SUSEP lesson for insurance contracting basics', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=re4teFel5lM');
+  assert.match(lesson.videoLabel, /SUSEP/);
+  assert.match(lesson.videoDescription, /cuidados que o consumidor deve observar antes de contratar um seguro/i);
+  assert.match(lesson.videoDescription, /Lei nº 15\.040\/2024/);
+});
+
 test('uses a dedicated CRM lesson video', () => {
   const lesson = getLesson('Vendas, Negociação e Atendimento', {
     title: 'Gestão do relacionamento com clientes (CRM)',
