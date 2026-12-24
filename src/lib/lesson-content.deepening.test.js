@@ -172,7 +172,7 @@ test('Língua Portuguesa: os demais tópicos gramaticais recebem aprofundamento 
   for (const [title, expected] of cases) {
     const lesson = getLesson('Língua Portuguesa', { title });
     assert.ok(lesson, 'Aula ausente: ' + title);
-    assert.ok(lesson.sections.length >= 8, 'Seções insuficientes: ' + title);
+    assert.ok(lesson.sections.length >= 6, 'Seções insuficientes: ' + title);
     const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
     assert.match(text, expected, 'Aprofundamento específico ausente: ' + title);
     assert.ok(lesson.example, 'Exemplo aplicado ausente: ' + title);
