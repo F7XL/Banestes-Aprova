@@ -1036,7 +1036,12 @@ const m04Specific = /ética, compliance/i.test(subject) ? (m04TopicDeepening.fin
 const attachVideo=lesson=>{
 const sections=lesson.sections||[];
 const specificDeepening=m01Specific||m03Specific||m04Specific||m05Specific||m06Specific||m07Specific||m08Specific||m09Specific||[];const sharedDeepening=subjectDeepening&&sections.length<12?subjectDeepening:[];const deepening=/ortografia e acentuação/i.test(title)?[...specificDeepening,...sharedDeepening]:(specificDeepening.length?specificDeepening:sharedDeepening);
-return {...lesson,sections:[...sections,...deepening],...(selectedVideo?{videoUrl:selectedVideo.url,videoLabel:selectedVideo.label,videoDescription:selectedVideo.description}:{})};
+const baseNumbers=sections.map(([heading])=>Number(heading.match(/^([0-9]+)[.]/)?.[1])).filter(Boolean);
+const extraNumbers=deepening.map(([heading])=>Number(heading.match(/^([0-9]+)[.]/)?.[1])).filter(Boolean);
+const hasNumberCollision=extraNumbers.some(number=>baseNumbers.includes(number))||new Set(extraNumbers).size!==extraNumbers.length;
+let nextSectionNumber=Math.max(0,...baseNumbers,...extraNumbers);
+const normalizedDeepening=hasNumberCollision?deepening.map(([heading,body])=>{const match=heading.match(/^([0-9]+)[.] (.*)$/);return match?[\x60${++nextSectionNumber}. ${match[2]}\x60,body]:[heading,body];}):deepening;
+return {...lesson,sections:[...sections,...normalizedDeepening],...(selectedVideo?{videoUrl:selectedVideo.url,videoLabel:selectedVideo.label,videoDescription:selectedVideo.description}:{})};
 };
 topicGuides.push(
 {re:/Sistema Financeiro Nacional: estrutura/i,title:'Sistema Financeiro Nacional — estrutura e competências',intro:'O SFN organiza a intermediação financeira e a circulação de recursos. Para a prova, domine a separação entre órgãos normativos, supervisores e operadores.',sections:[['Órgãos normativos','CMN formula diretrizes gerais para moeda e crédito; CNSP estabelece diretrizes do setor de seguros; CNPC normatiza previdência complementar fechada.'],['Supervisores','Banco Central supervisiona instituições financeiras e de pagamento conforme sua competência; CVM supervisiona o mercado de valores mobiliários; Susep atua em seguros, capitalização e previdência aberta; Previc fiscaliza entidades fechadas.'],['Operadores','Bancos, cooperativas, corretoras, distribuidoras, seguradoras, entidades de previdência e instituições de pagamento executam atividades autorizadas. Operador não é órgão normativo.']],example:'A CVM não define a meta Selic; essa atribuição cabe ao Copom no Banco Central, observadas as diretrizes do CMN.'},
