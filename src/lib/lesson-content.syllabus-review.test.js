@@ -888,6 +888,14 @@ test('uses distinct videos for ESG foundations and corporate sustainability', ()
   assert.match(sustainability.videoDescription, /mensuração de impactos/i);
 });
 
+test('uses a verified official BCB video for credit portability', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', { title: 'Portabilidade' });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=2Rob35liw2I');
+  assert.match(lesson.videoLabel, /Banco Central/);
+  assert.match(lesson.videoDescription, /transferir empréstimos e financiamentos para outra instituição/i);
+  assert.match(lesson.videoDescription, /compare o CET e o prazo remanescente/i);
+});
+
 test('uses an official SUSEP lesson for insurance contracting basics', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', {
     title: 'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
