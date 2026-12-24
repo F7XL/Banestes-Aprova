@@ -1040,7 +1040,7 @@ const baseNumbers=sections.map(([heading])=>Number(heading.match(/^([0-9]+)[.]/)
 const extraNumbers=deepening.map(([heading])=>Number(heading.match(/^([0-9]+)[.]/)?.[1])).filter(Boolean);
 const hasNumberCollision=extraNumbers.some(number=>baseNumbers.includes(number))||new Set(extraNumbers).size!==extraNumbers.length;
 let nextSectionNumber=Math.max(0,...baseNumbers,...extraNumbers);
-const normalizedDeepening=hasNumberCollision?deepening.map(([heading,body])=>{const match=heading.match(/^([0-9]+)[.] (.*)$/);return match?[\x60${++nextSectionNumber}. ${match[2]}\x60,body]:[heading,body];}):deepening;
+const normalizedDeepening=hasNumberCollision?deepening.map(([heading,body])=>{const match=heading.match(/^([0-9]+)[.] (.*)$/);return match?[(++nextSectionNumber)+'. '+match[2],body]:[heading,body];}):deepening;
 return {...lesson,sections:[...sections,...normalizedDeepening],...(selectedVideo?{videoUrl:selectedVideo.url,videoLabel:selectedVideo.label,videoDescription:selectedVideo.description}:{})};
 };
 topicGuides.push(
