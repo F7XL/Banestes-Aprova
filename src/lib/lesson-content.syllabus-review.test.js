@@ -789,6 +789,8 @@ test('explains pension portability information exchange and accumulation-period 
   const text = lesson.sections.map(([, body]) => body).join(' ');
   assert.match(text, /Instrução Normativa Conjunta RFB\/Previc\/Susep nº 1\/2025/);
   assert.match(text, /disciplina o intercâmbio das informações necessárias à apuração do prazo de acumulação/);
+  assert.match(text, /a Lei nº 14\.803\/2024 deslocou a opção tributária para o momento do benefício ou do primeiro resgate/);
+  assert.match(text, /regulamentou o intercâmbio das informações necessárias à apuração do prazo de acumulação nas portabilidades/);
   assert.match(text, /Solução de Consulta Cosit nº 172\/2026/);
 });
 
