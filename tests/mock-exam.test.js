@@ -95,17 +95,63 @@ test('rejects local fallback questions from the official exam', () => {
   assert.match(result.error, /simulado oficial exige questões cadastradas no banco/);
 });
 
-test('calculates subject accuracy and weighted contribution', () => {
-  const exam = EXAM_BLUEPRINT.flatMap((spec) => Array.from({ length: spec.count }, (_, i) => ({
+test('calculates subject performance using answered questions as the accuracy denominator', () => {
+  const exam = EXAM_BLUEPRINT.flatMap((spec) => Array.from({ length: spec.count }, () => ({
     subjectName: spec.name, correct: 0, weight: spec.weight,
   })));
   const answers = Object.fromEntries(exam.map((_, i) => [i, 0]));
   answers[0] = 1;
   const rows = calculateSubjectBreakdown(exam, answers);
   assert.equal(rows[0].total, 10);
+  assert.equal(rows[0].answered, 10);
   assert.equal(rows[0].correct, 9);
+  assert.equal(rows[0].incorrect, 1);
+  assert.equal(rows[0].unanswered, 0);
   assert.equal(rows[0].accuracy, 90);
   assert.equal(rows[4].maxWeight, 30);
+});
+
+test('subject and topic performance use identical counts and answered-only accuracy', () => {
+  const exam = EXAM_BLUEPRINT.flatMap((spec) => Array.from({ length: spec.count }, (_, index) => ({
+    subjectName: spec.name,
+    topicTitle: index < 5 ? 'Fundamentos' : 'Aplicações',
+    correct: 0,
+    weight: spec.weight,
+  })));
+  const answers = {};
+  // First subject: 3 correct, 2 incorrect and 5 unanswered.
+  answers[0] = 0;
+  answers[1] = 0;
+  answers[2] = 0;
+  answers[3] = 1;
+  answers[4] = 1;
+
+  const subjectsRows = calculateSubjectBreakdown(exam, answers);
+  const topicsRows = calculateTopicBreakdown(exam, answers);
+  const subject = subjectsRows[0];
+  const topic = topicsRows.find((row) => row.subject === subject.subject && row.topic === 'Fundamentos');
+
+  assert.deepEqual(
+    { answered: subject.answered, correct: subject.correct, incorrect: subject.incorrect, unanswered: subject.unanswered, accuracy: subject.accuracy },
+    { answered: 5, correct: 3, incorrect: 2, unanswered: 5, accuracy: 60 },
+  );
+  assert.deepEqual(
+    { answered: topic.answered, correct: topic.correct, incorrect: topic.incorrect, unanswered: topic.unanswered, accuracy: topic.accuracy },
+    { answered: 5, correct: 3, incorrect: 2, unanswered: 0, accuracy: 60 },
+  );
+  assert.equal(subject.accuracy, topic.accuracy);
+});
+
+test('subject and topic accuracy are null when every question is unanswered', () => {
+  const exam = [{ subjectName: EXAM_BLUEPRINT[0].name, topicTitle: 'Interpretação', correct: 0, weight: 1 }];
+  const subject = calculateSubjectBreakdown(exam, {})[0];
+  const topic = calculateTopicBreakdown(exam, {})[0];
+  assert.equal(subject.answered, 0);
+  assert.equal(subject.correct, 0);
+  assert.equal(subject.incorrect, 0);
+  assert.equal(subject.unanswered, 1);
+  assert.equal(subject.accuracy, null);
+  assert.equal(topic.accuracy, null);
 });
 
 test('formats and calculates the four-hour countdown safely', () => {

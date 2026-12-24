@@ -121,7 +121,15 @@ export function calculateSubjectBreakdown(questions, answers) {
     const group = questions.flatMap((question, index) =>
       question.subjectName === spec.name ? [{ question, index }] : []
     );
-    const correct = group.filter(({ question, index }) => answers[index] === question.correct).length;
+    const answered = group.filter(({ index }) =>
+      Number.isInteger(answers?.[index]) && answers[index] >= 0 && answers[index] <= 4
+    ).length;
+    const correct = group.filter(({ question, index }) =>
+      Number.isInteger(answers?.[index]) && answers[index] >= 0 && answers[index] <= 4 &&
+      answers[index] === question.correct
+    ).length;
+    const incorrect = answered - correct;
+    const unanswered = group.length - answered;
     const earnedWeight = correct * spec.weight;
     const maxWeight = group.length * spec.weight;
     return {
@@ -129,10 +137,13 @@ export function calculateSubjectBreakdown(questions, answers) {
       block: spec.block,
       weight: spec.weight,
       total: group.length,
+      answered,
       correct,
+      incorrect,
+      unanswered,
       earnedWeight,
       maxWeight,
-      accuracy: group.length ? Math.round((correct / group.length) * 100) : 0,
+      accuracy: answered ? Math.round((correct / answered) * 100) : null,
       weightedScore: maxWeight ? Math.round((earnedWeight / maxWeight) * 1000) / 1000 : 0,
     };
   });

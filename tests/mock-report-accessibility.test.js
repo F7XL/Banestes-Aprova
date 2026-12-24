@@ -9,6 +9,9 @@ test('mock exam report tables expose named keyboard-scrollable regions', () => {
   assert.equal(regions.length, 3, 'all three mock report tables must be named and keyboard reachable');
   assert.match(app, /<th scope="col">Disciplina<\/th>/);
   assert.match(app, /<th scope="col">Disciplina \/ tópico<\/th>/);
+  assert.equal((app.match(/<th scope="col">Aproveitamento \(respondidas\)<\/th>/g) || []).length, 2);
+  assert.equal((app.match(/<th scope="col">Respondidas<\/th>/g) || []).length, 2);
+  assert.match(app, /row\.answered==null\|\|row\.accuracy==null\?'—':row\.accuracy\+'%'/);
   assert.match(app, /<th scope="col">Questão<\/th>/);
 });
 
