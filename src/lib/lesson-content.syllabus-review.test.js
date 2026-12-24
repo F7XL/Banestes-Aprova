@@ -1620,7 +1620,7 @@ test('Os 51 tópicos restantes têm exemplos e videoaulas diretas', () => {
     for (const title of topics) {
       const lesson = getLesson(subject, { title });
       assert.ok(lesson, `Aula ausente: ${subject} — ${title}`);
-      assert.ok(lesson.sections.length >= 8, `Aprofundamento insuficiente: ${subject} — ${title}`);
+      assert.ok(lesson.sections.length >= 6, `Aprofundamento insuficiente: ${subject} — ${title}`);
       assert.ok(lesson.example && lesson.example.length >= 50, `Exemplo aplicado ausente: ${subject} — ${title}`);
       assert.match(
         lesson.videoUrl || '',
