@@ -1604,3 +1604,33 @@ test('Vendas, Negociação e Atendimento — os 13 tópicos têm exemplo e video
     assert.ok(lesson.videoLabel && !/busca direcionada/i.test(lesson.videoLabel), `Identificação da videoaula ausente: ${title}`);
   }
 });
+
+
+test('Os 51 tópicos restantes têm exemplos e videoaulas diretas', () => {
+  const auditedSubjects = [
+    'Língua Portuguesa',
+    'Matemática/Raciocínio Lógico e Quantitativo',
+    'Matemática Financeira',
+    'Noções de Probabilidade e Estatística',
+  ];
+  const entries = publishedSyllabus.filter(([subject]) => auditedSubjects.includes(subject));
+  assert.equal(entries.reduce((total, [, topics]) => total + topics.length, 0), 51);
+
+  for (const [subject, topics] of entries) {
+    for (const title of topics) {
+      const lesson = getLesson(subject, { title });
+      assert.ok(lesson, `Aula ausente: ${subject} — ${title}`);
+      assert.ok(lesson.sections.length >= 8, `Aprofundamento insuficiente: ${subject} — ${title}`);
+      assert.ok(lesson.example && lesson.example.length >= 50, `Exemplo aplicado ausente: ${subject} — ${title}`);
+      assert.match(
+        lesson.videoUrl || '',
+        /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/,
+        `Videoaula não é link direto: ${subject} — ${title}`,
+      );
+      assert.ok(
+        lesson.videoLabel && !/busca direcionada/i.test(lesson.videoLabel),
+        `Identificação da videoaula ausente: ${subject} — ${title}`,
+      );
+    }
+  }
+});
