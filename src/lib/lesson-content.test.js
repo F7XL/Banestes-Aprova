@@ -514,7 +514,7 @@ test('guias de relacionamento e atendimento têm desenvolvimento operacional', (
     {
       subject: 'Vendas, Negociação e Atendimento',
       title: 'Marketing de relacionamento e experiência do cliente',
-      expected: ['Transação x relacionamento', 'Multicanalidade x omnicanalidade', 'Métricas de experiência'],
+      expected: ['Transação x relacionamento', 'Multicanalidade e omnicanalidade', 'Métricas de experiência'],
       keywords: ['CSAT', 'CES', 'retenção'],
     },
     {
