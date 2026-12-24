@@ -1300,3 +1300,39 @@ test('distinguishes the three thematic progression patterns with exam-oriented c
   assert.match(text, /rema anterior se torne o tema seguinte/i);
   assert.match(lesson.example, /progressão linear/i);
 });
+
+
+test('Guia de Conduta Ética do Banestes aprofunda presentes, Conselho e deveres setoriais', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
+  });
+  const sections = lesson.sections.map(([heading]) => heading);
+  const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+  for (const heading of [
+    '8. Presentes, benefícios e hospitalidades',
+    '9. Conselho de Conduta Ética: composição e deliberação',
+    '10. Conselho: canais, proteção e atribuições',
+    '11. Títulos II e III: conduta setorial e dever fiduciário',
+  ]) assert.ok(sections.includes(heading), `Seção ausente: ${heading}`);
+  for (const expected of [
+    /R\$ 100,00 no total por ano civil/,
+    /mesma pessoa física ou jurídica/,
+    /informado por escrito e entregue mediante recibo/,
+    /três titulares e três suplentes indicados pela Diretoria/,
+    /três titulares e três suplentes eleitos pelos empregados/,
+    /mandato de dois anos/,
+    /coordenador.*mandato de um ano/,
+    /maioria da totalidade dos membros/,
+    /voto de qualidade/,
+    /relato anônimo/,
+    /treinamentos anuais/,
+    /proteção contra retaliação/,
+    /informação clara sobre riscos e consequências/,
+    /não realizar operações ilícitas/,
+    /boa-fé, transparência, diligência e lealdade/,
+    /custódia em entidade autorizada/,
+    /até dez dias úteis da ocorrência ou identificação/,
+  ]) assert.match(text, expected);
+  assert.ok(lesson.sourceUrl.includes('ri.banestes.com.br/docs/banestes-2020'));
+  assert.ok(lesson.videoUrl);
+});
