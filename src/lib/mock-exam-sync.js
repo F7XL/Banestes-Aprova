@@ -83,14 +83,20 @@ export async function syncMockExamRecord({ supabase, record, onSessionPersisted 
 
   if (!sessionRow) {
     const { data, error } = await supabase.from('study_sessions')
-      .select('*')
+      .select('id,user_id,started_at,ended_at,duration_seconds,session_type,notes')
       .eq('user_id', record.userId)
       .eq('session_type', 'simulated_exam')
       .eq('started_at', record.startedAt)
-      .eq('notes', notes)
-      .maybeSingle();
+      .limit(5);
     if (error) throw error;
-    sessionRow = data;
+    sessionRow = (data || []).find((candidate) => {
+      try {
+        const candidateNotes = typeof candidate.notes === 'string' ? JSON.parse(candidate.notes) : candidate.notes;
+        return candidateNotes?.clientExamId === record.id;
+      } catch {
+        return false;
+      }
+    }) || null;
   }
 
   if (!sessionRow) {

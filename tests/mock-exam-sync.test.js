@@ -56,6 +56,7 @@ function fakeSupabase({ failAttemptInsert = false } = {}) {
         select(columns) { state.calls.push({ table, operation: 'select-columns', columns }); return this; },
         eq(key, value) { filters[key] = value; return this; },
         in(key, value) { filters[key] = value; return this; },
+        limit(value) { state.calls.push({ table, operation: 'limit', value }); return this; },
         insert(value) { inserted = value; return this; },
         maybeSingle() {
           const row = rowsFor(table).find((item) => Object.entries(filters).every(([key, value]) => item[key] === value));
@@ -153,7 +154,7 @@ test('retry after an attempt failure reuses the session and does not duplicate a
   assert.equal(supabase.state.attempts.length, 1);
 });
 
-test('retry discovers an already-created session and existing attempts after a lost response', async () => {
+test('retry discovers an already-created session by compact clientExamId after a lost response', async () => {
   const supabase = fakeSupabase();
   const first = makeRecord();
   const notes = JSON.stringify(first.notes);
@@ -169,6 +170,8 @@ test('retry discovers an already-created session and existing attempts after a l
   assert.equal(supabase.state.sessions.length, 1);
   assert.equal(supabase.state.attempts.length, 1);
   assert.equal(supabase.state.calls.filter((call) => call.operation === 'insert').length, 0);
+  assert.equal(supabase.state.calls.some((call) => call.operation === 'contains'), false);
+  assert.equal(supabase.state.calls.some((call) => call.table === 'study_sessions' && call.operation === 'limit' && call.value === 5), true);
 });
 
 test('rejects an existing attempt with a conflicting payload instead of silently deduplicating it', async () => {
