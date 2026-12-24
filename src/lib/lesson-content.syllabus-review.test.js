@@ -214,6 +214,16 @@ test('dates the December 2026 Selic snapshot and directs candidates to recheck i
   assert.match(text, /confira o histórico oficial do Banco Central novamente perto da prova/i);
 });
 
+test('uses an up-to-date Open Finance and Pix interview for M03', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=1L37pWJapgc');
+  assert.match(lesson.videoLabel, /Open Finance, regulação, Pix e portabilidade/);
+  assert.match(lesson.videoDescription, /chefe de subunidade do Banco Central responsável por Open Finance/);
+  assert.match(lesson.videoDescription, /Drex, estágio atual do piloto e alterações regulatórias posteriores à gravação são complementados na teoria/);
+});
+
 test('uses a macro and geopolitical scenario video for the economic-scenario topic', () => {
   const lesson = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro',
