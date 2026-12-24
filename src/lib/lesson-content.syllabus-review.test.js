@@ -765,6 +765,13 @@ test('gives a complete, date-qualified summary of CMN 5350 in banking products',
   assert.match(text, /seis faturas consecutivas/);
   assert.match(text, /data-base a partir de janeiro de 2027/);
   assert.match(text, /numero=610&tipo=Resolu/);
+  assert.match(text, /Resoluções CMN nº 5\.349\/2026 e BCB nº 608\/2026/);
+  assert.match(text, /entram em vigor em 1º\/07\/2027/);
+  assert.match(text, /Endividamento Total Individual \(ETI\)/);
+  assert.match(text, /Comprometimento Financeiro Individual \(CFI\)/);
+  assert.match(text, /não são fixados de forma universal/);
+  assert.match(text, /numero=5349/);
+  assert.match(text, /numero=608/);
 });
 
 test('covers Pix credit initiation under BCB Resolution 603/2026 with its future effective date', () => {
