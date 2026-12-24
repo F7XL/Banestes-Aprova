@@ -540,7 +540,7 @@ test('guias de relacionamento e atendimento têm desenvolvimento operacional', (
   for (const item of cases) {
     const lesson = getLesson(item.subject, { title: item.title });
     const headings = lesson.sections.map(([heading]) => heading);
-    const content = lesson.sections.map(([, body]) => body).join(' ').toLowerCase();
+    const content = [lesson.intro, ...lesson.sections.map(([, body]) => body)].join(' ').toLowerCase();
     assert.ok(headings.length >= 7, `desenvolvimento insuficiente: ${item.title}`);
     for (const heading of item.expected) {
       assert.ok(headings.some((actual) => actual.includes(heading)), `seção ausente em ${item.title}: ${heading}`);
