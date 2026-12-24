@@ -1336,3 +1336,77 @@ test('Guia de Conduta Ética do Banestes aprofunda presentes, Conselho e deveres
   assert.ok(lesson.sourceUrl.includes('ri.banestes.com.br/docs/banestes-2020'));
   assert.ok(lesson.videoUrl);
 });
+
+
+test('M07 — Probabilidade e Estatística: exemplos resolvidos nos pontos de maior abstração', () => {
+  const cases = [
+    {
+      title: 'Conceitos básicos de estatística e análise de dados',
+      expected: /estoque nessa data, não o total de contratos celebrados/,
+    },
+    {
+      title: 'População, amostra e técnicas de amostragem',
+      expected: /amostragem por conglomerados/,
+    },
+    {
+      title: 'Organização, representação e interpretação de dados em tabelas e gráficos',
+      expected: /45% da amostra/,
+    },
+    {
+      title: 'Medidas de tendência central: média, mediana e moda',
+      expected: /média ponderada é .*8,2/,
+    },
+    {
+      title: 'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação',
+      expected: /CVs são 20% e 15%/,
+    },
+    {
+      title: 'Probabilidade: conceitos fundamentais, eventos, espaço amostral e cálculo',
+      expected: /P\(soma 7\)=6\/36=1\/6/,
+    },
+    {
+      title: 'Distribuições de frequência e distribuição normal',
+      expected: /P\(X≤130\)≈0,9772/,
+    },
+    {
+      title: 'Análise e interpretação de indicadores estatísticos',
+      expected: /a relativa é 20\/80=25%/,
+    },
+    {
+      title: 'Aplicações em contextos financeiros, econômicos e organizacionais',
+      expected: /perda esperada é 0,02×0,40×100\.000=R\$ 800/,
+    },
+  ];
+  for (const { title, expected } of cases) {
+    const lesson = getLesson('Noções de Probabilidade e Estatística', { title });
+    const text = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
+    assert.match(text, expected, `Exemplo aplicado ausente em: ${title}`);
+  }
+
+  const dispersion = getLesson('Noções de Probabilidade e Estatística', {
+    title: 'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação',
+  });
+  assert.match(dispersion.sections.map(([, body]) => body).join(' '), /CV=s\/x̄×100%/);
+});
+
+test('Matemática/Raciocínio: relações, orientação e dedução têm exemplos completos', () => {
+  const cases = [
+    {
+      title: 'Estrutura lógica de relações arbitrárias (pessoas, lugares, objetos ou eventos fictícios); deduzir novas informações e avaliar as condições',
+      expected: /Bruno está em 1, Caio em 2 e Ana em 3/,
+    },
+    {
+      title: 'Lógica das situações: raciocínio verbal, matemático e sequencial; orientação espacial e temporal; formação de conceitos; discriminação de elementos',
+      expected: /22h45 \+ 1h50 = 00h35 do dia seguinte/,
+    },
+    {
+      title: 'Processo lógico que, de um conjunto de hipóteses, conduz a conclusões válidas',
+      expected: /a coluna P→Q fica V, F, V, V/,
+    },
+  ];
+  for (const { title, expected } of cases) {
+    const lesson = getLesson('Matemática/Raciocínio Lógico e Quantitativo', { title });
+    const text = `${lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ')} ${lesson.example || ''}`;
+    assert.match(text, expected, `Exemplo resolvido ausente em: ${title}`);
+  }
+});
