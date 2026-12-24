@@ -275,6 +275,14 @@ test('Revisão normativa: o Guia de Conduta Ética contempla os princípios ofic
   }
   assert.match(text, /nepotismo|favoritismo/i);
   assert.match(text, /assédio.*moral, sexual/i);
+  assert.match(text, /recusar presentes, favores, promessas, dinheiro, benefícios, serviços ou materiais/);
+  assert.match(text, /R\$ 100,00 no total por ano civil/);
+  assert.match(text, /somados os itens enviados pela mesma pessoa física ou jurídica/);
+  assert.match(text, /entregue mediante recibo ao Conselho/);
+  assert.match(text, /leis locais, as regras antissuborno/);
+  assert.match(text, /três titulares e três suplentes indicados pela Diretoria/);
+  assert.match(text, /mandato de dois anos, permitida uma reeleição/);
+  assert.match(text, /relato anônimo é admitido/);
 });
 
 test('Revisão normativa: a Resolução CMN 4.966 considera a alteração de 2026', () => {
