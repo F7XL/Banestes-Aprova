@@ -897,6 +897,16 @@ test('uses distinct videos for ESG foundations and corporate sustainability', ()
   assert.match(sustainability.videoDescription, /mensuração de impactos/i);
 });
 
+test('uses a regulator-focused video for the financial and insurance markets topic', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Regulação e supervisão dos mercados financeiro e securitário',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=-5qC2QigqKk');
+  assert.match(lesson.videoLabel, /órgãos normativos e supervisores/);
+  assert.match(lesson.videoDescription, /CMN, CNSP e CNPC/);
+  assert.match(lesson.videoDescription, /Banco Central, CVM, SUSEP e PREVIC/);
+});
+
 test('uses a verified official BCB video for credit portability', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', { title: 'Portabilidade' });
   assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=2Rob35liw2I');
