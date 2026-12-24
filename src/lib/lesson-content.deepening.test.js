@@ -183,8 +183,11 @@ test('Língua Portuguesa: os demais tópicos gramaticais recebem aprofundamento 
 test('Língua Portuguesa: colocação pronominal e voz passiva distinguem estruturas próximas', () => {
   const pronouns = getLesson('Língua Portuguesa', { title: 'Pronomes' });
   const pronounText = pronouns.sections.map(([, body]) => body).join(' ');
-  assert.match(pronounText, /negação|fatores atrativos/i);
+  assert.match(pronounText, /negação|palavras negativas/i);
   assert.match(pronounText, /próclise/i);
+  assert.match(pronounText, /pronomes relativos/i);
+  assert.match(pronounText, /mesóclise/i);
+  assert.match(pronounText, /em se tratando/i);
   assert.match(pronounText, /cujo.*não admite artigo/i);
 
   const voices = getLesson('Língua Portuguesa', { title: 'Vozes do verbo' });
