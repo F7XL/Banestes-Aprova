@@ -82,6 +82,7 @@ export async function syncMockExamRecord({ supabase, record, onSessionPersisted 
   }
 
   if (!sessionRow) {
+    // Keep session lookup filters compact: serialized exam notes can exceed gateway header limits.
     const { data, error } = await supabase.from('study_sessions')
       .select('id,user_id,started_at,ended_at,duration_seconds,session_type,notes')
       .eq('user_id', record.userId)
