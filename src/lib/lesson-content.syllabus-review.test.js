@@ -931,6 +931,15 @@ test('uses targeted videos for customer profiling and BATNA/ZOPA negotiation', (
   assert.match(negotiation.videoDescription, /BATNA e ZOPA/i);
 });
 
+test('uses a topic-specific lesson for the distinction between ethics and morality', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Ética e moral: conceitos, princípios e aplicação no ambiente organizacional',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=rS05UWJw_6c');
+  assert.match(lesson.videoLabel, /diferença entre ética e moral/i);
+  assert.match(lesson.videoDescription, /origem dos termos ethos e mores/i);
+});
+
 test('uses a verified Estratégia lesson for public-service ethics', () => {
   const lesson = getLesson('Ética, Compliance e ESG', {
     title: 'Ética no serviço público e nas instituições financeiras',
