@@ -6,8 +6,8 @@ const cases = [
   {
     subject: 'Conhecimentos Bancários/Securitários',
     title: 'Regulação e supervisão dos mercados financeiro e securitário',
-    url: 'https://www.youtube.com/watch?v=QNNMFaqFgJM',
-    label: 'TopInvest: SUSEP e CNSP — regulação e fiscalização do mercado segurador',
+    url: 'https://www.youtube.com/watch?v=-5qC2QigqKk',
+    label: 'Trajetória Concursos: órgãos normativos e supervisores do SFN e do mercado securitário',
   },
 
   {
@@ -37,8 +37,8 @@ const cases = [
   {
     subject: 'Atualidades do Mercado Financeiro',
     title: 'Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro',
-    url: 'https://youtu.be/qbzqGYtvW-k',
-    label: 'Banco Central: como funciona a reunião do Copom',
+    url: 'https://www.youtube.com/watch?v=o0n7CQk1EMM',
+    label: 'BTG Pactual: cenário macro 2026 — riscos geopolíticos, dólar e política monetária',
   },
   {
     subject: 'Matemática Financeira',

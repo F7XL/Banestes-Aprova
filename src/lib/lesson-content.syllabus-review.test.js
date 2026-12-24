@@ -214,6 +214,38 @@ test('dates the December 2026 Selic snapshot and directs candidates to recheck i
   assert.match(text, /confira o histórico oficial do Banco Central novamente perto da prova/i);
 });
 
+test('uses an up-to-date Open Finance and Pix interview for M03', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=1L37pWJapgc');
+  assert.match(lesson.videoLabel, /Open Finance, regulação, Pix e portabilidade/);
+  assert.match(lesson.videoDescription, /chefe de subunidade do Banco Central responsável por Open Finance/);
+  assert.match(lesson.videoDescription, /Drex, estágio atual do piloto e alterações regulatórias posteriores à gravação são complementados na teoria/);
+});
+
+test('uses a macro and geopolitical scenario video for the economic-scenario topic', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=o0n7CQk1EMM');
+  assert.match(lesson.videoLabel, /riscos geopolíticos, dólar e política monetária/);
+  assert.match(lesson.videoDescription, /expectativas de PIB e IPCA/);
+  assert.match(lesson.videoDescription, /Relatório de Política Monetária do BCB de dezembro\/2026/);
+});
+
+test('includes December 2026 BCB inflation projections and distinguishes them from targets', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', { title: 'Cenários econômico e geopolítico' });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Relatório de Política Monetária de dezembro de 2026/);
+  assert.match(text, /IPCA de 5,5% para 2026, 5,1% para 2027 e 3,6% no segundo trimestre de 2028/);
+  assert.match(text, /PIB para 1,7% em 2026 e 0,7% em 2027/);
+  assert.match(text, /Focus para o IPCA estavam em 5,2% para 2026 e 5,3% para 2027/);
+  assert.match(text, /não se confundem com a meta de inflação nem constituem compromisso de decisão futura do Copom/);
+  assert.match(text, /expectativas do mercado coletadas no Focus/);
+  assert.match(text, /publicacoes\/rpm\/202612/);
+});
+
 test('Revisão normativa: o tópico de moedas digitais informa o estágio atual do Drex', () => {
   const lesson = getLesson('Atualidades do Mercado Financeiro', {
     title: 'Open Finance, Pix, moedas digitais, inovação e transformação digital',
@@ -338,6 +370,24 @@ test('Revisão aprofundada: Ética, Compliance e ESG recebe complementos especí
   }
 });
 
+test('uses FEBRABAN material on free choice and tied sales for ethical banking offers', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Ética, transparência e responsabilidade no atendimento e na oferta',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=6I2F-1Wtkxo');
+  assert.match(lesson.videoLabel, /FEBRABAN.*liberdade de contratação e venda casada/i);
+  assert.match(lesson.videoDescription, /liberdade de escolha na contratação de produtos e serviços bancários/i);
+});
+
+test('uses the Banestes-specific ethics lesson for the Banestes Code of Conduct topic', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=SKMrISMpiok');
+  assert.match(lesson.videoLabel, /Ética, Compliance e ESG no Banestes/i);
+  assert.match(lesson.videoDescription, /Guia de Conduta|Banestes/i);
+});
+
 test('uses a direct exam-focused video for basic IT instead of a course catalogue', () => {
   const lesson = getLesson('Informática e Comportamentos Digitais', {
     title: 'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
@@ -361,6 +411,11 @@ test('dates the Banestes PRSAC policy update in the financial ESG lesson', () =>
   assert.match(text, /Resolução BCB nº 586\/2026/);
   assert.match(text, /a partir de 1º\/01\/2027/);
   assert.match(text, /data-base de 31 de dezembro e prazo máximo de 90 dias/);
+  assert.match(text, /S1, S2 e S3 devem divulgar todas as tabelas obrigatórias/);
+  assert.match(text, /S4 está sujeito às tabelas I, XI e XII/);
+  assert.match(text, /S3 deve divulgar antes dessa data as tabelas I, III e IV/);
+  assert.match(text, /S4 deve divulgar a tabela I, podendo postergar as tabelas XI e XII/);
+  assert.match(text, /a partir da data-base de 31\/12\/2028/);
   assert.match(text, /IN BCB nº 772\/2026/);
 
 });
@@ -668,8 +723,175 @@ test('dates CMN 5350 credit restrictions after the scheduled exam', () => {
   });
   const text = lesson.sections.map(([, body]) => body).join(' ');
   assert.match(text, /Resolução CMN nº 5\.350\/2026/);
-  assert.match(text, /vigência prevista para 1º\/07\/2027/);
-  assert.match(text, /não a trate como regra já vigente na data prevista da prova \(24\/01\/2027\)/);
+  assert.match(text, /entra em vigor em 1º\/07\/2027/);
+  assert.match(text, /não trate essas regras como já vigentes na data prevista da prova/);
+});
+
+test('deepens M05 Open Finance partnerships under Joint Resolution 21/2026', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Open Finance, Pix, meios eletrônicos de pagamento e inovação',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução Conjunta nº 21\/2026, vigente desde sua publicação em 26\/10\/2026/);
+  assert.match(text, /consentimento expresso, específico para cada entidade parceira/);
+  assert.match(text, /dentro de seu próprio ambiente/);
+  assert.match(text, /dados devem ser eliminados ao término/);
+  assert.match(text, /auditor independente registrado na CVM, no mínimo anualmente/);
+  assert.match(text, /solicitação e aprovação do consentimento sem redirecionamento automático/);
+  assert.match(text, /numero=21&tipo=Resolu/);
+});
+
+test('gives a complete, date-qualified summary of CMN 5350 in banking products', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.350\/2026/);
+  assert.match(text, /entra em vigor em 1º\/07\/2027/);
+  assert.match(text, /cliente pessoa natural ou jurídica com operação vencida há 90 dias ou mais/);
+  assert.match(text, /renegociação, portabilidade ou migração de saldos/);
+  assert.match(text, /sem desembolso adicional/);
+  assert.match(text, /garantias reais suficientes, crédito consignado/);
+  assert.match(text, /ativos financeiros integrantes da Carteira 5 \(C5\)/);
+  assert.match(text, /plano de recuperação judicial ou extrajudicial homologado/);
+  assert.match(text, /conta de pagamento pós-pago/);
+  assert.match(text, /SCR, Open Finance/);
+  assert.match(text, /telefone ou aplicativo de mensagens/);
+  assert.match(text, /Resolução BCB nº 610\/2026/);
+  assert.match(text, /Desde 1º\/01\/2027/);
+  assert.match(text, /a partir de 1º\/07\/2027/i);
+  assert.match(text, /três ou mais faturas vencidas nos últimos seis meses, em meses distintos/);
+  assert.match(text, /limite de crédito associado ao instrumento de pagamento pós-pago \(como o cartão de crédito\)/);
+  assert.match(text, /seis faturas consecutivas/);
+  assert.match(text, /data-base a partir de janeiro de 2027/);
+  assert.match(text, /numero=610&tipo=Resolu/);
+  assert.match(text, /Resoluções CMN nº 5\.349\/2026 e BCB nº 608\/2026/);
+  assert.match(text, /entram em vigor em 1º\/07\/2027/);
+  assert.match(text, /Endividamento Total Individual \(ETI\)/);
+  assert.match(text, /Comprometimento Financeiro Individual \(CFI\)/);
+  assert.match(text, /não são fixados de forma universal/);
+  assert.match(text, /numero=5349/);
+  assert.match(text, /numero=608/);
+});
+
+test('covers Pix credit initiation under BCB Resolution 603/2026 with its future effective date', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Open Finance, Pix, meios eletrônicos de pagamento e inovação',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução BCB nº 603\/2026/);
+  assert.match(text, /entra em vigor em 1º\/07\/2027/);
+  assert.match(text, /autorização prévia do usuário pagador/);
+  assert.match(text, /a autorização produz efeitos 24 horas após a manifestação de vontade/);
+  assert.match(text, /pode ser retirada a qualquer tempo, com efeito imediato/);
+  assert.match(text, /Pix agendado ou em operações de saque\/troco/);
+  assert.match(text, /devolvida, inclusive pelo MED/);
+  assert.match(text, /não podem compor o crédito rotativo/);
+  assert.match(text, /numero=603&tipo=Resolu/);
+  assert.match(text, /somente o participante provedor de conta transacional autorizado pelo BCB/);
+  assert.match(text, /cheque especial vinculado à conta de depósitos à vista/);
+});
+
+test('explains pension portability information exchange and accumulation-period tax treatment', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Previdência complementar aberta',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Instrução Normativa Conjunta RFB\/Previc\/Susep nº 1\/2025/);
+  assert.match(text, /disciplina o intercâmbio das informações necessárias à apuração do prazo de acumulação/);
+  assert.match(text, /a Lei nº 14\.803\/2024 deslocou a opção tributária para o momento do benefício ou do primeiro resgate/);
+  assert.match(text, /regulamentou o intercâmbio das informações necessárias à apuração do prazo de acumulação nas portabilidades/);
+  assert.match(text, /Solução de Consulta Cosit nº 172\/2026/);
+});
+
+test('details CMN 5350 restrictions and exceptions in the portability lesson', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', { title: 'Portabilidade' });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /saldo vencido há 90 dias ou mais/);
+  assert.match(text, /renegociação, portabilidade ou migração/);
+  assert.match(text, /sem desembolso adicional/);
+  assert.match(text, /análise deve ser consolidada no SFN/);
+  assert.match(text, /conta de pagamento pós-paga/);
+  assert.match(text, /garantia real suficiente, crédito consignado/);
+  assert.match(text, /Carteira 5 \(C5\)/);
+  assert.match(text, /dados mais recentes disponíveis no SCR, no Open Finance/);
+
+  assert.match(text, /vigência começa em 1º\/07\/2027, depois da data prevista da prova \(24\/01\/2027\)/);
+  assert.match(text, /numero=5350&tipo=RESOLU/);
+});
+
+test('deepens insurance duties, risk aggravation and premium default under Law 15040', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /20 dias para cobrar diferença de prêmio/);
+  assert.match(text, /aumento do prêmio superar 10%/);
+  assert.match(text, /resolver o contrato em 15 dias/);
+  assert.match(text, /prova do nexo causal/);
+  assert.match(text, /pelo menos 15 dias para purgar a mora/);
+  assert.match(text, /30 dias após a suspensão/);
+  assert.match(text, /90 dias após a última notificação ao estipulante/);
+  assert.match(text, /art\. 86, § 4º/);
+  assert.match(text, /art\. 87, §§ 4º e 5º/);
+  assert.match(text, /multa de 2%/);
+});
+
+test('states the exact app coverage of the Google Workspace video', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Google Workspace: Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Meet e Chat',
+  });
+  assert.match(lesson.videoDescription, /Gmail, Drive, Documentos, Planilhas, Apresentações, Forms e Meet/);
+  assert.match(lesson.videoDescription, /não substitui o estudo de Calendar e Chat/);
+  assert.match(lesson.videoDescription, /menus e recursos podem mudar conforme as atualizações do Workspace/);
+});
+
+test('dates current Windows and Ubuntu releases in the basic-IT lesson', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Atualização datada de 24\/12\/2026/);
+  assert.match(text, /Windows 11 26H2 é a versão corrente de disponibilidade geral para a maioria dos dispositivos existentes/);
+  assert.match(text, /26H1 para plataformas específicas/);
+  assert.match(text, /não é oferecida como atualização in-place de 24H2 ou 25H2/);
+  assert.match(text, /Ubuntu 26\.10 é uma versão intermediária com nove meses de suporte/);
+  assert.match(text, /Ubuntu 26\.04 LTS oferece cinco anos de manutenção de segurança padrão/);
+  assert.match(text, /Não existe uma única “versão do Linux” aplicável a todas as distribuições/);
+});
+
+test('updates M09 customer relationships, consolidated debt and selective marketing offers', () => {
+  const service = getLesson('Vendas, Negociação e Atendimento', { title: 'Atendimento ao cliente' });
+  const serviceText = service.sections.map(([, body]) => body).join(' ');
+  assert.match(serviceText, /Resolução CMN nº 4\.949\/2021/);
+  assert.match(serviceText, /tratamento justo e equitativo/);
+  assert.match(serviceText, /cancelamento e transferência de relacionamento/);
+  assert.match(serviceText, /Resolução BCB nº 601\/2026/);
+  assert.match(serviceText, /comprometimento atingir 40%/);
+  assert.match(serviceText, /simulador deve ser utilizado antes da contratação de crédito/);
+  assert.match(serviceText, /ciência formal do cliente antes da conclusão/);
+  assert.match(serviceText, /Documento Descritivo do Crédito \(DDC\)/);
+  assert.match(serviceText, /indício de endividamento desproporcional/);
+  assert.match(serviceText, /dívidas existentes na própria instituição/);
+  assert.match(serviceText, /tenham contratado na instituição ao menos uma das operações abrangidas/);
+  assert.match(serviceText, /após 365 dias contados do prazo de adequação de 180 dias/);
+  assert.match(serviceText, /consentimento específico para obtenção de dados via SCR e Open Finance/);
+  assert.match(serviceText, /ainda não estará vigente na data prevista da prova \(24\/01\/2027\)/);
+
+  const prospecting = getLesson('Vendas, Negociação e Atendimento', { title: 'Prospecção, captação e retenção de clientes' });
+  const prospectingText = prospecting.sections.map(([, body]) => body).join(' ');
+  assert.match(prospectingText, /Resolução BCB nº 602\/2026/);
+  assert.match(prospectingText, /para clientes pessoas naturais, inclusive empresários individuais/);
+  assert.match(prospectingText, /31\/03\/2027/);
+  assert.match(prospectingText, /autorização prévia, inequívoca e específica por modalidade/);
+  assert.match(prospectingText, /renovada ao menos anualmente/);
+  assert.match(prospectingText, /três ou mais faturas no período de seis meses/);
+  assert.match(prospectingText, /saldo devedor vencido é presumida a partir de 90 dias/);
+  assert.match(prospectingText, /revogada a qualquer tempo, com efeito imediato/);
+  assert.match(prospectingText, /alertas semestrais sobre essa possibilidade/);
+  assert.match(prospectingText, /vedado apresentar opções pré-selecionadas/);
+  assert.match(prospectingText, /suitability e capacidade efetiva de pagamento/);
+  assert.match(prospectingText, /não impede que o próprio cliente procure espontaneamente um produto/);
 });
 
 test('clarifies the scope of the shared descriptive-statistics video', () => {
@@ -680,13 +902,14 @@ test('clarifies the scope of the shared descriptive-statistics video', () => {
   assert.match(lesson.videoDescription, /média ponderada, desvio médio, amplitude e coeficiente de variação devem ser complementados pela teoria/i);
 });
 
-test('flags the older SUSEP and CNSP video as a conceptual supplement', () => {
+test('uses a current exam-focused video for financial and insurance market regulators', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', {
     title: 'Regulação e supervisão dos mercados financeiro e securitário',
   });
-  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=QNNMFaqFgJM');
-  assert.match(lesson.videoDescription, /publicada em 2019/i);
-  assert.match(lesson.videoDescription, /complemente com a estrutura institucional, as competências e a legislação atualizadas na teoria/i);
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=-5qC2QigqKk');
+  assert.match(lesson.videoDescription, /publicada em 10\/11\/2025/i);
+  assert.match(lesson.videoDescription, /CMN, CNSP e CNPC/);
+  assert.match(lesson.videoDescription, /Banco Central, CVM, SUSEP e PREVIC/);
 });
 
 test('clarifies the scope of statistics videos for dispersion and indicators', () => {
@@ -730,6 +953,15 @@ test('uses targeted videos for customer profiling and BATNA/ZOPA negotiation', (
   assert.match(negotiation.videoDescription, /BATNA e ZOPA/i);
 });
 
+test('uses a topic-specific lesson for the distinction between ethics and morality', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Ética e moral: conceitos, princípios e aplicação no ambiente organizacional',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=rS05UWJw_6c');
+  assert.match(lesson.videoLabel, /diferença entre ética e moral/i);
+  assert.match(lesson.videoDescription, /origem dos termos ethos e mores/i);
+});
+
 test('uses a verified Estratégia lesson for public-service ethics', () => {
   const lesson = getLesson('Ética, Compliance e ESG', {
     title: 'Ética no serviço público e nas instituições financeiras',
@@ -748,8 +980,9 @@ test('uses verified Sebrae videos for interpersonal communication and post-sale'
   const postSale = getLesson('Vendas, Negociação e Atendimento', {
     title: 'Técnicas de vendas e pós-venda',
   });
-  assert.equal(postSale.videoUrl, 'https://www.youtube.com/watch?v=dHQcRNEacvg');
-  assert.match(postSale.videoDescription, /manter contato após a venda/i);
+  assert.equal(postSale.videoUrl, 'https://www.youtube.com/watch?v=Y0X7zPq3eKk');
+  assert.match(postSale.videoDescription, /sete passos e técnicas para conduzir vendas/i);
+  assert.match(postSale.videoDescription, /etapas de acompanhamento e pós-venda são aprofundadas na teoria/i);
 });
 
 test('uses a dedicated Sebrae video for client prospecting', () => {
@@ -758,6 +991,7 @@ test('uses a dedicated Sebrae video for client prospecting', () => {
   });
   assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=5dksF6_IPE8');
   assert.match(lesson.videoDescription, /prospecção ativa/i);
+  assert.match(lesson.videoDescription, /O foco é a captação; fidelização e retenção são aprofundadas na teoria/i);
 });
 
 test('uses the Febraban Tech 2026 video for current financial trends', () => {
@@ -766,6 +1000,37 @@ test('uses the Febraban Tech 2026 video for current financial trends', () => {
   });
   assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=RBLuoS2sJ_c');
   assert.match(lesson.videoDescription, /Febraban Tech 2026/i);
+});
+
+test('uses distinct videos for ESG foundations and corporate sustainability', () => {
+  const esg = getLesson('Ética, Compliance e ESG', {
+    title: 'ESG: conceitos, fundamentos e aplicação nas organizações',
+  });
+  const sustainability = getLesson('Ética, Compliance e ESG', {
+    title: 'Sustentabilidade e responsabilidade socioambiental corporativa',
+  });
+  assert.equal(esg.videoUrl, 'https://www.youtube.com/watch?v=FfSrmw7qV9s');
+  assert.equal(sustainability.videoUrl, 'https://www.youtube.com/watch?v=Nrg56zAa3JU');
+  assert.notEqual(esg.videoUrl, sustainability.videoUrl);
+  assert.match(sustainability.videoDescription, /mensuração de impactos/i);
+});
+
+test('uses a verified official BCB video for credit portability', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', { title: 'Portabilidade' });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=2Rob35liw2I');
+  assert.match(lesson.videoLabel, /Banco Central/);
+  assert.match(lesson.videoDescription, /transferir empréstimos e financiamentos para outra instituição/i);
+  assert.match(lesson.videoDescription, /compare o CET e o prazo remanescente/i);
+});
+
+test('uses an official SUSEP lesson for insurance contracting basics', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=re4teFel5lM');
+  assert.match(lesson.videoLabel, /SUSEP/);
+  assert.match(lesson.videoDescription, /cuidados que o consumidor deve observar antes de contratar um seguro/i);
+  assert.match(lesson.videoDescription, /Lei nº 15\.040\/2024/);
 });
 
 test('uses a dedicated CRM lesson video', () => {
@@ -804,6 +1069,12 @@ test('tracks the phased effective dates of CMN Resolution 5.346/2026', () => {
   assert.match(text, /novo art\. 6º-A/);
   assert.match(text, /perdas excluídas do lucro líquido/);
   assert.match(text, /numero=5346/);
+  assert.match(text, /Resolução BCB nº 618\/2026/);
+  assert.match(text, /DOU de 14\/12\/2026/);
+  assert.match(text, /altera a Resolução BCB nº 352\/2023 e a Resolução BCB nº 15\/2020/);
+  assert.match(text, /arts\. 95-A e 108 da Resolução BCB nº 352 vigoram desde a publicação/);
+  assert.match(text, /demais dispositivos entram em vigor em 1º\/01\/2027/);
+  assert.match(text, /numero=618/);
 });
 
 test('uses a verified comprehensive LGPD video in both relevant subjects', () => {
@@ -910,4 +1181,30 @@ test('covers the three expected-credit-loss stages and their key triggers', () =
   assert.match(text, /amortização significativa ou melhora comprovada/);
   assert.match(text, /recebimento efetivo/);
   assert.match(text, /5% do patrimônio líquido/);
+});
+
+
+test('covers textuality, cohesion and coherence in the integrated Portuguese lesson', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Compreensão e interpretação de textos' });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(lesson.title, /textualidade/i);
+  for (const term of ['coesão', 'coerência', 'intencionalidade', 'aceitabilidade', 'situacionalidade', 'informatividade', 'intertextualidade']) {
+    assert.ok(text.toLowerCase().includes(term), `missing textuality factor: ${term}`);
+  }
+  assert.match(text, /anáfora/i);
+  assert.match(text, /catáfora/i);
+  assert.match(text, /não significa concordar com o conteúdo/i);
+  assert.match(lesson.example, /coesão referencial/i);
+});
+
+test('distinguishes the three thematic progression patterns with exam-oriented criteria', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Progressão temática' });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.equal(lesson.title, 'Progressão temática');
+  assert.match(text, /tema e rema/i);
+  assert.match(text, /progressão linear/i);
+  assert.match(text, /tema constante/i);
+  assert.match(text, /temas derivados/i);
+  assert.match(text, /rema anterior se torne o tema seguinte/i);
+  assert.match(lesson.example, /progressão linear/i);
 });

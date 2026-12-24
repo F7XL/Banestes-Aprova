@@ -6,8 +6,8 @@ const cases = [
   {
     "subject": "Conhecimentos Bancários/Securitários",
     "title": "Regulação e supervisão dos mercados financeiro e securitário",
-    "url": "https://www.youtube.com/watch?v=QNNMFaqFgJM",
-    "label": "TopInvest: SUSEP e CNSP — regulação e fiscalização do mercado segurador"
+    "url": "https://www.youtube.com/watch?v=-5qC2QigqKk",
+    "label": "Trajetória Concursos: órgãos normativos e supervisores do SFN e do mercado securitário"
   },
 
   {
@@ -61,8 +61,8 @@ const cases = [
   {
     "subject": "Ética, Compliance e ESG",
     "title": "Sustentabilidade e responsabilidade socioambiental corporativa",
-    "url": "https://www.youtube.com/watch?v=FfSrmw7qV9s",
-    "label": "Sebrae: ESG nas empresas"
+    "url": "https://www.youtube.com/watch?v=Nrg56zAa3JU",
+    "label": "Sebrae Talks: sustentabilidade empresarial e impacto ambiental"
   },
   {
     "subject": "Língua Portuguesa",
@@ -157,8 +157,8 @@ const cases = [
   {
     "subject": "Atualidades do Mercado Financeiro",
     "title": "Open Finance, Pix, moedas digitais, inovação e transformação digital",
-    "url": "https://www.youtube.com/watch?v=DJOcTvZC3zc",
-    "label": "Banco Central: Drex x Pix — explicação conceitual (2023)"
+    "url": "https://www.youtube.com/watch?v=1L37pWJapgc",
+    "label": "Let’s Money: Open Finance, regulação, Pix e portabilidade — entrevista com especialista do BCB"
   },
   {
     "subject": "Conhecimentos Bancários/Securitários",
