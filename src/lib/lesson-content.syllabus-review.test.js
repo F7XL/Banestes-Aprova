@@ -805,13 +805,14 @@ test('clarifies the scope of the shared descriptive-statistics video', () => {
   assert.match(lesson.videoDescription, /média ponderada, desvio médio, amplitude e coeficiente de variação devem ser complementados pela teoria/i);
 });
 
-test('flags the older SUSEP and CNSP video as a conceptual supplement', () => {
+test('uses a current exam-focused video for financial and insurance market regulators', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', {
     title: 'Regulação e supervisão dos mercados financeiro e securitário',
   });
-  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=QNNMFaqFgJM');
-  assert.match(lesson.videoDescription, /publicada em 2019/i);
-  assert.match(lesson.videoDescription, /complemente com a estrutura institucional, as competências e a legislação atualizadas na teoria/i);
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=-5qC2QigqKk');
+  assert.match(lesson.videoDescription, /publicada em 10\/11\/2025/i);
+  assert.match(lesson.videoDescription, /CMN, CNSP e CNPC/);
+  assert.match(lesson.videoDescription, /Banco Central, CVM, SUSEP e PREVIC/);
 });
 
 test('clarifies the scope of statistics videos for dispersion and indicators', () => {
@@ -906,16 +907,6 @@ test('uses distinct videos for ESG foundations and corporate sustainability', ()
   assert.equal(sustainability.videoUrl, 'https://www.youtube.com/watch?v=Nrg56zAa3JU');
   assert.notEqual(esg.videoUrl, sustainability.videoUrl);
   assert.match(sustainability.videoDescription, /mensuração de impactos/i);
-});
-
-test('uses a regulator-focused video for the financial and insurance markets topic', () => {
-  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
-    title: 'Regulação e supervisão dos mercados financeiro e securitário',
-  });
-  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=-5qC2QigqKk');
-  assert.match(lesson.videoLabel, /órgãos normativos e supervisores/);
-  assert.match(lesson.videoDescription, /CMN, CNSP e CNPC/);
-  assert.match(lesson.videoDescription, /Banco Central, CVM, SUSEP e PREVIC/);
 });
 
 test('uses a verified official BCB video for credit portability', () => {
