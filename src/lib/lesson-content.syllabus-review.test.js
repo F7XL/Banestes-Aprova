@@ -372,8 +372,10 @@ test('dates the Banestes PRSAC policy update in the financial ESG lesson', () =>
   assert.match(text, /a partir de 1º\/01\/2027/);
   assert.match(text, /data-base de 31 de dezembro e prazo máximo de 90 dias/);
   assert.match(text, /S1, S2 e S3 divulgam todas as tabelas obrigatórias/);
-  assert.match(text, /S4 divulga inicialmente as tabelas de governança e compromissos/);
-  assert.match(text, /postergada até a data-base de 31\/12\/2028/);
+  assert.match(text, /S4 está sujeito às tabelas I, XI e XII/);
+  assert.match(text, /S3 deve divulgar antes dessa data as tabelas I, III e IV/);
+  assert.match(text, /S4 deve divulgar a tabela I, podendo postergar as tabelas XI e XII/);
+  assert.match(text, /a partir da data-base de 31\/12\/2028/);
   assert.match(text, /IN BCB nº 772\/2026/);
 
 });
