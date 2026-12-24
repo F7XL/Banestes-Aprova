@@ -866,6 +866,19 @@ test('uses the Febraban Tech 2026 video for current financial trends', () => {
   assert.match(lesson.videoDescription, /Febraban Tech 2026/i);
 });
 
+test('uses distinct videos for ESG foundations and corporate sustainability', () => {
+  const esg = getLesson('Ética, Compliance e ESG', {
+    title: 'ESG: conceitos, fundamentos e aplicação nas organizações',
+  });
+  const sustainability = getLesson('Ética, Compliance e ESG', {
+    title: 'Sustentabilidade e responsabilidade socioambiental corporativa',
+  });
+  assert.equal(esg.videoUrl, 'https://www.youtube.com/watch?v=FfSrmw7qV9s');
+  assert.equal(sustainability.videoUrl, 'https://www.youtube.com/watch?v=Nrg56zAa3JU');
+  assert.notEqual(esg.videoUrl, sustainability.videoUrl);
+  assert.match(sustainability.videoDescription, /mensuração de impactos/i);
+});
+
 test('uses an official SUSEP lesson for insurance contracting basics', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', {
     title: 'Noções de seguros: conceitos, princípios, participantes e modalidades (pessoais e empresariais)',
