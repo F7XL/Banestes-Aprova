@@ -640,6 +640,8 @@ test('Peso 2 — atualizações normativas: LGPD, Gemini Workspace e CET', () =>
   const lgpd = getLesson('Informática e Comportamentos Digitais', {title:'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(lgpd, /Resolução CD\/ANPD nº 15\/2024/);
   assert.match(lgpd, /três dias úteis/);
+  assert.match(lgpd, /art\. 14, II, da Resolução CD\/ANPD nº 2\/2022/);
+  assert.match(lgpd, /integridade física ou moral dos titulares ou à segurança nacional/);
   assert.match(lgpd, /Lei nº 15\.352\/2026/);
   assert.match(lgpd, /autarquia de natureza especial/);
   assert.match(lgpd, /indicado pelo controlador e operador/);
