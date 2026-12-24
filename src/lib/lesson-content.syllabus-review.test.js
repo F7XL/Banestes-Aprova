@@ -155,6 +155,11 @@ test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', (
 
 test('M04: os 12 tópicos de Ética, Compliance e ESG têm desenvolvimento específico', () => {
   const cases = [
+    ['Ética e moral: conceitos, princípios e aplicação no ambiente organizacional', /moral reúne valores|ética examina criticamente/i],
+    ['Governança corporativa: conceitos, princípios e boas práticas', /transparência, equidade|segregação de funções/i],
+    ['Compliance: conceito, objetivos, controles internos, gestão de riscos, canais de denúncia e programas de integridade', /comprometimento da alta administração|risco residual/i],
+    ['ESG: conceitos, fundamentos e aplicação nas organizações', /E — Ambiental|G — Governança/i],
+    ['Desenvolvimento sustentável, Agenda 2030 e ODS', /17 Objetivos de Desenvolvimento Sustentável|três dimensões/i],
     ['Ética no serviço público e nas instituições financeiras', /interesse público e finalidade|impessoalidade e igualdade/i],
     ['Integridade, transparência, responsabilidade e conflitos de interesse', /conflito real, potencial ou aparente|accountability/i],
     ['Prevenção e combate à corrupção, fraudes e lavagem de dinheiro', /Lei nº 12\.846\/2013|colocação.*ocultação.*integração/i],
