@@ -202,7 +202,8 @@ test('updates Pix MED deadlines and distinguishes MED 2.0 from the previous flow
   assert.match(text, /rastrear o caminho dos recursos transferidos/i);
   assert.match(text, /até 48 horas para devolução/i);
   assert.match(text, /não há garantia de recuperação/i);
-  assert.doesNotMatch(text, /96 horas|prazo global de até 11 dias|por até 90 dias/i);
+  assert.match(text, /prazo de até 11 dias para solicitações procedentes com recursos disponíveis/i);
+  assert.doesNotMatch(text, /96 horas|por até 90 dias/i);
 });
 
 test('dates the December 2026 Selic snapshot and directs candidates to recheck it', () => {
