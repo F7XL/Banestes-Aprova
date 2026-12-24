@@ -835,8 +835,9 @@ test('uses verified Sebrae videos for interpersonal communication and post-sale'
   const postSale = getLesson('Vendas, Negociação e Atendimento', {
     title: 'Técnicas de vendas e pós-venda',
   });
-  assert.equal(postSale.videoUrl, 'https://www.youtube.com/watch?v=dHQcRNEacvg');
-  assert.match(postSale.videoDescription, /manter contato após a venda/i);
+  assert.equal(postSale.videoUrl, 'https://www.youtube.com/watch?v=Y0X7zPq3eKk');
+  assert.match(postSale.videoDescription, /sete passos e técnicas para conduzir vendas/i);
+  assert.match(postSale.videoDescription, /etapas de acompanhamento e pós-venda são aprofundadas na teoria/i);
 });
 
 test('uses a dedicated Sebrae video for client prospecting', () => {
