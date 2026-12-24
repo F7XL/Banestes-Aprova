@@ -574,7 +574,7 @@ test('Peso 2 — Conhecimentos Bancários: os 18 tópicos recebem aprofundamento
     const sections = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
     assert.match(sections, /[1-5]\. /, `Complemento numerado ausente: ${title}`);
     assert.ok(lesson.sections.length >= 8, `Poucas seções após aprofundamento: ${title}`);
-    const numbered = lesson.sections.map(([heading]) => heading.match(/^(\\d+)\\./)?.[1]).filter(Boolean);
+    const numbered = lesson.sections.map(([heading]) => heading.match(/^(\d+)\./)?.[1]).filter(Boolean);
     assert.equal(new Set(numbered).size, numbered.length, `Numeração repetida em: ${title}`);
   }
 });
