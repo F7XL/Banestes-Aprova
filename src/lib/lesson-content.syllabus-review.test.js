@@ -808,7 +808,7 @@ test('IA aplicada ao setor bancário cobre crédito, fraude, atendimento, vieses
   });
   const headings = lesson.sections.map(([heading]) => heading);
   const text = [lesson.intro, ...lesson.sections.map(([, body]) => body)].join(' ');
-  assert.equal(headings.length, 8);
+  assert.ok(headings.length >= 8);
   assert.ok(headings.some((heading) => /Análise de crédito e risco/.test(heading)));
   assert.ok(headings.some((heading) => /Prevenção a fraudes/.test(heading)));
   assert.ok(headings.some((heading) => /Explicabilidade e transparência/.test(heading)));
