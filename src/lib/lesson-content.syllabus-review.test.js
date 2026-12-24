@@ -143,6 +143,8 @@ test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', (
       assert.ok(lesson?.intro, `Introdução ausente: ${subject} — ${title}`);
       assert.ok(Array.isArray(lesson.sections) && lesson.sections.length >= 6, `Desenvolvimento insuficiente: ${subject} — ${title}`);
       assert.ok(lesson.sections.every(section => Array.isArray(section) && section.length === 2 && section[0] && section[1]), `Seção malformada: ${subject} — ${title}`);
+      const numbered = lesson.sections.map(([heading]) => heading.match(/^([0-9]+)[.]/)?.[1]).filter(Boolean);
+      assert.equal(new Set(numbered).size, numbered.length, `Numeração repetida: ${subject} — ${title}`);
       assert.ok(lesson.example, `Exemplo ausente: ${subject} — ${title}`);
       assert.ok(lesson.videoUrl, `Videoaula ausente: ${subject} — ${title}`);
       assert.ok(!lesson.videoUrl.includes('youtube.com/results?search_query='), `Videoaula genérica de busca: ${subject} — ${title}`);
@@ -574,6 +576,8 @@ test('Peso 2 — Conhecimentos Bancários: os 18 tópicos recebem aprofundamento
     const sections = lesson.sections.map(([heading, body]) => `${heading} ${body}`).join(' ');
     assert.match(sections, /[1-5]\. /, `Complemento numerado ausente: ${title}`);
     assert.ok(lesson.sections.length >= 8, `Poucas seções após aprofundamento: ${title}`);
+    const numbered = lesson.sections.map(([heading]) => heading.match(/^(\d+)\./)?.[1]).filter(Boolean);
+    assert.equal(new Set(numbered).size, numbered.length, `Numeração repetida em: ${title}`);
   }
 });
 
@@ -602,6 +606,8 @@ test('Peso 2 — Matemática Financeira: os dez tópicos têm aprofundamento esp
     const lesson = getLesson('Matemática Financeira', { title });
     assert.ok(lesson.sections.length >= 8, `Poucas seções: ${title}`);
     assert.ok(lesson.sections.some(([heading]) => /^1\./.test(heading)), `Guia específico ausente: ${title}`);
+    const numbered = lesson.sections.map(([heading]) => heading.match(/^([0-9]+)[.]/)?.[1]).filter(Boolean);
+    assert.equal(new Set(numbered).size, numbered.length, `Numeração repetida em: ${title}`);
   }
 });
 test('Peso 2 — Probabilidade e Estatística: fórmulas e distinções fundamentais', () => {
@@ -610,6 +616,8 @@ test('Peso 2 — Probabilidade e Estatística: fórmulas e distinções fundamen
     const lesson = getLesson('Noções de Probabilidade e Estatística', { title });
     assert.ok(lesson.sections.length >= 8, `Poucas seções: ${title}`);
     assert.ok(lesson.sections.some(([heading]) => /^1\./.test(heading)), `Guia específico ausente: ${title}`);
+    const numbered = lesson.sections.map(([heading]) => heading.match(/^([0-9]+)[.]/)?.[1]).filter(Boolean);
+    assert.equal(new Set(numbered).size, numbered.length, `Numeração repetida em: ${title}`);
   }
   const variance = getLesson('Noções de Probabilidade e Estatística', {title:'Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(variance, /n−1/);
@@ -624,6 +632,8 @@ test('Peso 2 — Informática e Vendas: todos os tópicos recebem guia específi
       const lesson=getLesson(subject,{title});
       assert.ok(lesson.sections.length>=8,`Poucas seções: ${subject} — ${title}`);
       assert.ok(lesson.sections.some(([heading])=>/^1\./.test(heading)),`Guia específico ausente: ${subject} — ${title}`);
+      const numbered=lesson.sections.map(([heading])=>heading.match(/^([0-9]+)[.]/)?.[1]).filter(Boolean);
+      assert.equal(new Set(numbered).size,numbered.length,`Numeração repetida: ${subject} — ${title}`);
     }
   }
 });
@@ -632,6 +642,8 @@ test('Peso 2 — atualizações normativas: LGPD, Gemini Workspace e CET', () =>
   const lgpd = getLesson('Informática e Comportamentos Digitais', {title:'LGPD: fundamentos, princípios, bases legais, direitos dos titulares, dados sensíveis, agentes de tratamento, encarregado, segurança, responsabilidade e sanções'}).sections.map(x=>x.join(' ')).join(' ');
   assert.match(lgpd, /Resolução CD\/ANPD nº 15\/2024/);
   assert.match(lgpd, /três dias úteis/);
+  assert.match(lgpd, /art\. 14, II, da Resolução CD\/ANPD nº 2\/2022/);
+  assert.match(lgpd, /integridade física ou moral dos titulares ou à segurança nacional/);
   assert.match(lgpd, /Lei nº 15\.352\/2026/);
   assert.match(lgpd, /autarquia de natureza especial/);
   assert.match(lgpd, /indicado pelo controlador e operador/);
