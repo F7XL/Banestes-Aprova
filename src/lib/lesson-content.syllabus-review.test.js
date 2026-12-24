@@ -370,6 +370,15 @@ test('Revisão aprofundada: Ética, Compliance e ESG recebe complementos especí
   }
 });
 
+test('uses the Banestes-specific ethics lesson for the Banestes Code of Conduct topic', () => {
+  const lesson = getLesson('Ética, Compliance e ESG', {
+    title: 'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=SKMrISMpiok');
+  assert.match(lesson.videoLabel, /Ética, Compliance e ESG no Banestes/i);
+  assert.match(lesson.videoDescription, /Guia de Conduta|Banestes/i);
+});
+
 test('uses a direct exam-focused video for basic IT instead of a course catalogue', () => {
   const lesson = getLesson('Informática e Comportamentos Digitais', {
     title: 'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
