@@ -630,6 +630,8 @@ test('Peso 2 — Informática e Vendas: todos os tópicos recebem guia específi
       const lesson=getLesson(subject,{title});
       assert.ok(lesson.sections.length>=8,`Poucas seções: ${subject} — ${title}`);
       assert.ok(lesson.sections.some(([heading])=>/^1\./.test(heading)),`Guia específico ausente: ${subject} — ${title}`);
+      const numbered=lesson.sections.map(([heading])=>heading.match(/^([0-9]+)[.]/)?.[1]).filter(Boolean);
+      assert.equal(new Set(numbered).size,numbered.length,`Numeração repetida: ${subject} — ${title}`);
     }
   }
 });
