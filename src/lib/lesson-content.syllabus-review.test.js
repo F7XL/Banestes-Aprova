@@ -726,6 +726,9 @@ test('updates M09 customer relationships, consolidated debt and selective market
   assert.match(serviceText, /cancelamento e transferência de relacionamento/);
   assert.match(serviceText, /Resolução BCB nº 601\/2026/);
   assert.match(serviceText, /comprometimento atinge 40%/);
+  assert.match(serviceText, /dívidas existentes na própria instituição/);
+  assert.match(serviceText, /após 365 dias contados do prazo de adequação de 180 dias/);
+  assert.match(serviceText, /consentimento específico para obtenção de dados via SCR e Open Finance/);
   assert.match(serviceText, /ainda não estará vigente na data prevista da prova \(24\/01\/2027\)/);
 
   const prospecting = getLesson('Vendas, Negociação e Atendimento', { title: 'Prospecção, captação e retenção de clientes' });
