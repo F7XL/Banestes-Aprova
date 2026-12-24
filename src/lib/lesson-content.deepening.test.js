@@ -81,7 +81,6 @@ test('M05: banking and insurance topics have dedicated, substantive lesson guide
     ['Conhecimentos Bancários/Securitários', 'Mercado financeiro e de capitais: conceitos básicos e principais instrumentos', /mercado primário|mercado secundário/i],
     ['Conhecimentos Bancários/Securitários', 'Regulação e supervisão dos mercados financeiro e securitário', /CNSP|Susep|CNPC|Previc/i],
     ['Conhecimentos Bancários/Securitários', 'Portabilidade', /portabilidade de crédito|Open Finance/i],
-    ['Conhecimentos Bancários/Securitários', 'Resolução CMN nº 4.966/2021', /estágio 1|estágio 2|estágio 3|Resolução CMN nº 5.346\/2026/i],
   ];
   for (const [subject, title, expected] of cases) {
     const lesson = getLesson(subject, { title });
@@ -94,13 +93,17 @@ test('M05: banking and insurance topics have dedicated, substantive lesson guide
   }
 });
 
-test('M05: CMN 4.966 lesson dates the CMN 5.346/2026 transition for the January 2027 exam', () => {
+test('M05: CMN 4.966 lesson preserves the official 2026 transition details', () => {
   const lesson = getLesson('Conhecimentos Bancários/Securitários', {
     title: 'Resolução CMN nº 4.966/2021',
   });
   const text = lesson.sections.map(([, body]) => body).join(' ');
-  assert.match(text, /23\/11\/2026/);
-  assert.match(text, /1º\/01\/2027/);
-  assert.match(text, /31\/12\/2027/);
-  assert.match(text, /30\/06\/2027/);
+  assert.match(text, /Resolução CMN nº 5\.346, de 19\/11\/2026/);
+  assert.match(text, /DOU extra de 24\/11\/2026/);
+  assert.match(text, /demais dispositivos da Res\. 5\.346 vigoram em 1º\/01\/2027/);
+  assert.match(text, /até 31\/12\/2027/);
+  assert.match(text, /até 30\/06\/2027/);
+  assert.match(text, /1º\/01\/2028/);
+  assert.match(text, /Capítulo V/i);
+  assert.match(text, /Resolução BCB nº 618\/2026/);
 });
