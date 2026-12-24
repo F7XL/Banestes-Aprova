@@ -765,7 +765,7 @@ test('covers Pix credit initiation under BCB Resolution 603/2026 with its future
   assert.match(text, /Resolução BCB nº 603\/2026/);
   assert.match(text, /entra em vigor em 1º\/07\/2027/);
   assert.match(text, /autorização prévia do usuário pagador/);
-  assert.match(text, /24 horas depois da manifestação/);
+  assert.match(text, /intervalo mínimo de 24 horas entre a habilitação e a oferta/);
   assert.match(text, /retirada a qualquer momento, com efeito imediato/);
   assert.match(text, /Pix agendado ou em operações de saque\/troco/);
   assert.match(text, /devolvida, inclusive pelo MED/);
