@@ -718,6 +718,18 @@ test('deepens insurance duties, risk aggravation and premium default under Law 1
   assert.match(text, /multa de 2%/);
 });
 
+test('dates current Windows and Ubuntu releases in the basic-IT lesson', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', {
+    title: 'Informática básica: hardware, software, sistemas operacionais (Windows e Linux básico, últimas versões), internet, intranet, navegadores, buscadores, e-mail, nuvem, redes, aplicativos de escritório',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Atualização datada de 24\/12\/2026/);
+  assert.match(text, /Windows 11 no canal de disponibilidade geral é a 26H2/);
+  assert.match(text, /Ubuntu 26\.10 é uma versão intermediária com nove meses de suporte/);
+  assert.match(text, /Ubuntu 26\.04 LTS oferece cinco anos de manutenção de segurança padrão/);
+  assert.match(text, /Não existe uma única “versão do Linux” aplicável a todas as distribuições/);
+});
+
 test('updates M09 customer relationships, consolidated debt and selective marketing offers', () => {
   const service = getLesson('Vendas, Negociação e Atendimento', { title: 'Atendimento ao cliente' });
   const serviceText = service.sections.map(([, body]) => body).join(' ');
