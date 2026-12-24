@@ -154,3 +154,42 @@ test('Língua Portuguesa: grammar and interpretation guides include applied FCC-
     assert.ok(lesson.videoUrl, 'Videoaula ausente: ' + title);
   }
 });
+
+test('Língua Portuguesa: os demais tópicos gramaticais recebem aprofundamento específico', () => {
+  const cases = [
+    ['Pronomes', /próclise|ênclise|mesóclise/i],
+    ['Vozes do verbo', /passiva sintética|índice de indeterminação do sujeito/i],
+    ['Conectivos', /concessão|conclusão|causa/i],
+    ['Coordenação e subordinação', /orações subordinadas substantivas|adjetivas|adverbiais/i],
+    ['Elementos estruturais e processos de formação de palavras', /radical|afixos|derivação/i],
+    ['Flexão nominal e verbal', /gênero e número|tempos, modos e pessoas/i],
+    ['Discurso direto, indireto e indireto livre', /discurso indireto livre|narrador|personagem/i],
+    ['Intertextualidade', /paródia|paráfrase|citação/i],
+    ['Denotação e conotação', /denotação|conotação|ambiguidade/i],
+    ['Sinonímia e antonímia', /sinonímia|antonímia|sinônimos|antônimos/i],
+  ];
+
+  for (const [title, expected] of cases) {
+    const lesson = getLesson('Língua Portuguesa', { title });
+    assert.ok(lesson, 'Aula ausente: ' + title);
+    assert.ok(lesson.sections.length >= 8, 'Seções insuficientes: ' + title);
+    const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+    assert.match(text, expected, 'Aprofundamento específico ausente: ' + title);
+    assert.ok(lesson.example, 'Exemplo aplicado ausente: ' + title);
+    assert.ok(lesson.videoUrl, 'Videoaula ausente: ' + title);
+  }
+});
+
+test('Língua Portuguesa: colocação pronominal e voz passiva distinguem estruturas próximas', () => {
+  const pronouns = getLesson('Língua Portuguesa', { title: 'Pronomes' });
+  const pronounText = pronouns.sections.map(([, body]) => body).join(' ');
+  assert.match(pronounText, /negação|fatores atrativos/i);
+  assert.match(pronounText, /próclise/i);
+  assert.match(pronounText, /cujo.*não admite artigo/i);
+
+  const voices = getLesson('Língua Portuguesa', { title: 'Vozes do verbo' });
+  const voiceText = voices.sections.map(([, body]) => body).join(' ');
+  assert.match(voiceText, /Vendem-se casas/i);
+  assert.match(voiceText, /Precisa-se de analistas/i);
+  assert.match(voiceText, /sujeito paciente/i);
+});
