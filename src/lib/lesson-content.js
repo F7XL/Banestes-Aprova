@@ -867,7 +867,8 @@ const m06TopicDeepening = [
 ['2. Rentabilidade líquida','Desconte IR, IOF quando aplicável, taxas e custos para comparar retorno líquido. Em produtos tributados, prazo pode alterar alíquota; não aplique tabela tributária sem identificar produto e regime.'],
 ['3. Risco e garantia','FGC cobre apenas produtos elegíveis, dentro de limites e condições; fundos de investimento, ações e debêntures não têm cobertura do FGC. Garantia não elimina risco de liquidez ou de mercado.'],
 ['4. Comparação de taxas','Converta taxas para mesma base temporal e regime. Uma taxa anual efetiva deve ser comparada a outra anual efetiva; percentual do CDI não é taxa prefixada.'],
-['5. Decisão financeira','A escolha depende de objetivo, prazo, liquidez, risco, tributação e custos. O maior retorno anunciado não é necessariamente o maior retorno líquido nem o mais adequado.']
+['5. Decisão financeira','A escolha depende de objetivo, prazo, liquidez, risco, tributação e custos. O maior retorno anunciado não é necessariamente o maior retorno líquido nem o mais adequado.'],
+['6. Roteiro de modelagem da operação','Traduza o enunciado em cinco decisões: (1) qual é o capital ou valor líquido; (2) qual regime e convenção de desconto; (3) qual taxa e período; (4) quais datas e fluxos; (5) qual grandeza é pedida. Só então escolha a fórmula. Ao final, confira unidade, sinal, arredondamento e plausibilidade econômica do resultado.']
 ]]
 ];
 const m07TopicDeepening = [
@@ -876,8 +877,7 @@ const m07TopicDeepening = [
 ['2. Unidade, variável e dado','Unidade estatística é elemento observado; variável é característica medida. Variáveis qualitativas classificam categorias; quantitativas discretas contam e contínuas medem. Identifique unidade de análise e escala antes de calcular.'],
 ['3. Escalas de mensuração','Nominal classifica sem ordem; ordinal possui ordem sem distâncias necessariamente iguais; intervalar tem diferenças comparáveis e zero arbitrário; razão possui zero absoluto. A escala condiciona operações e estatísticas válidas.'],
 ['4. Parâmetro e estatística','Parâmetro descreve população (μ, σ²); estatística é calculada na amostra (x̄, s²). Não use símbolos ou fórmulas amostrais como se descrevessem automaticamente toda a população.'],
-['5. Qualidade e viés','Erros de cobertura, não resposta, seleção e mensuração comprometem conclusões. Grande amostra não corrige automaticamente viés sistemático. Verifique origem, período, definição e completude dos dados.'],
-['6. Roteiro de modelagem da operação','Traduza o enunciado em cinco decisões: (1) qual é o capital ou valor líquido; (2) qual regime e convenção de desconto; (3) qual taxa e período; (4) quais datas e fluxos; (5) qual grandeza é pedida. Só então escolha a fórmula. Ao final, confira unidade, sinal, arredondamento e plausibilidade econômica do resultado.']
+['5. Qualidade e viés','Erros de cobertura, não resposta, seleção e mensuração comprometem conclusões. Grande amostra não corrige automaticamente viés sistemático. Verifique origem, período, definição e completude dos dados.']
 ]],
 [/^População, amostra/i,[
 ['1. População e amostra','População é conjunto de unidades de interesse; amostra é subconjunto observado. Censo tenta observar toda a população; amostragem coleta parte dela para inferência.'],
