@@ -468,9 +468,6 @@ return match?match[1]:null;
 })();
 const m01TopicDeepening = [
 [/Ortografia e acentuação/i,[
-['4. Hífen e prefixação','Use hífen quando o prefixo termina na mesma vogal que inicia o segundo elemento (micro-ondas) ou diante de h (anti-higiênico). Em regra, não se usa hífen quando as vogais são diferentes (autoescola) ou quando há consoantes distintas, observadas as exceções e os casos de duplicação de r/s.'],
-['5. Acentuação: regras de posição','Oxítonas são acentuadas nas terminações previstas; paroxítonas seguem o conjunto de terminações específicas; proparoxítonas são sempre acentuadas. Monossílabos tônicos têm regra própria. Classifique a sílaba tônica antes de aplicar a regra.'],
-['6. Hiatos e acentos diferenciais','I e u tônicos em hiato podem ser acentuados quando ficam sozinhos na sílaba ou acompanhados de s, com exceções como antes de nh e após ditongo em paroxítonas. Diferencie pôde/pode e pôr/por; não use acento diferencial em formas abolidas pelo Acordo.'],
 ['7. Grafias que confundem','Diferencie por que/porque/por quê/porquê, há/a, onde/aonde, mal/mau, mas/mais e sessão/seção/cessão pelo papel sintático e pelo sentido. Em questões, substitua a forma por uma expressão equivalente para testar a escolha.']
 ]],
 [/Emprego do sinal indicativo de crase|^Crase$/i,[
