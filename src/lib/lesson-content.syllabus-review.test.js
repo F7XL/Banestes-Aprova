@@ -874,6 +874,7 @@ test('uses a dedicated Sebrae video for client prospecting', () => {
   });
   assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=5dksF6_IPE8');
   assert.match(lesson.videoDescription, /prospecção ativa/i);
+  assert.match(lesson.videoDescription, /O foco é a captação; fidelização e retenção são aprofundadas na teoria/i);
 });
 
 test('uses the Febraban Tech 2026 video for current financial trends', () => {
