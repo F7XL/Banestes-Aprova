@@ -143,6 +143,8 @@ test('Revisão aprofundada: os 110 tópicos publicados geram aulas completas', (
       assert.ok(lesson?.intro, `Introdução ausente: ${subject} — ${title}`);
       assert.ok(Array.isArray(lesson.sections) && lesson.sections.length >= 6, `Desenvolvimento insuficiente: ${subject} — ${title}`);
       assert.ok(lesson.sections.every(section => Array.isArray(section) && section.length === 2 && section[0] && section[1]), `Seção malformada: ${subject} — ${title}`);
+      const numbered = lesson.sections.map(([heading]) => heading.match(/^([0-9]+)[.]/)?.[1]).filter(Boolean);
+      assert.equal(new Set(numbered).size, numbered.length, `Numeração repetida: ${subject} — ${title}`);
       assert.ok(lesson.example, `Exemplo ausente: ${subject} — ${title}`);
       assert.ok(lesson.videoUrl, `Videoaula ausente: ${subject} — ${title}`);
       assert.ok(!lesson.videoUrl.includes('youtube.com/results?search_query='), `Videoaula genérica de busca: ${subject} — ${title}`);
