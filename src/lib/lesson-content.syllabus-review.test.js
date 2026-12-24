@@ -214,6 +214,16 @@ test('dates the December 2026 Selic snapshot and directs candidates to recheck i
   assert.match(text, /confira o histórico oficial do Banco Central novamente perto da prova/i);
 });
 
+test('uses a macro and geopolitical scenario video for the economic-scenario topic', () => {
+  const lesson = getLesson('Atualidades do Mercado Financeiro', {
+    title: 'Cenários econômico e geopolítico (nacional e internacional) e reflexos no sistema financeiro',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=o0n7CQk1EMM');
+  assert.match(lesson.videoLabel, /riscos geopolíticos, dólar e política monetária/);
+  assert.match(lesson.videoDescription, /expectativas de PIB e IPCA/);
+  assert.match(lesson.videoDescription, /Relatório de Política Monetária do BCB de dezembro\/2026/);
+});
+
 test('includes December 2026 BCB inflation projections and distinguishes them from targets', () => {
   const lesson = getLesson('Atualidades do Mercado Financeiro', { title: 'Cenários econômico e geopolítico' });
   const text = lesson.sections.map(([, body]) => body).join(' ');
