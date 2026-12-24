@@ -806,6 +806,32 @@ test('tracks the phased effective dates of CMN Resolution 5.346/2026', () => {
   assert.match(text, /numero=5346/);
 });
 
+test('explains the CMN 5.350/2026 credit restriction, exceptions and future effective date', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Resolução CMN nº 5\.350\/2026/);
+  assert.match(text, /entra em vigor em 1º\/07\/2027/);
+  assert.match(text, /saldo devedor vencido por período igual ou superior a noventa dias|operação vencida há 90 dias ou mais/i);
+  assert.match(text, /renegociação, portabilidade ou migração de saldos/);
+  assert.match(text, /sem desembolso adicional/);
+  assert.match(text, /garantias reais suficientes, crédito consignado/);
+  assert.match(text, /conta de pagamento pós-pago/);
+  assert.match(text, /SCR, Open Finance/);
+  assert.match(text, /telefone ou aplicativo de mensagens/);
+});
+
+test('describes the current information exchange in pension portability without grammar ambiguity', () => {
+  const lesson = getLesson('Conhecimentos Bancários/Securitários', {
+    title: 'Previdência complementar aberta',
+  });
+  const text = lesson.sections.map(([, body]) => body).join(' ');
+  assert.match(text, /Instrução Normativa Conjunta RFB\/Previc\/Susep nº 1\/2025/);
+  assert.match(text, /disciplina o intercâmbio das informações necessárias à apuração do prazo de acumulação/);
+  assert.match(text, /Solução de Consulta Cosit nº 172\/2026/);
+});
+
 test('uses a verified comprehensive LGPD video in both relevant subjects', () => {
   const ethics = getLesson('Ética, Compliance e ESG', {
     title: 'Proteção de dados pessoais e privacidade; noções da LGPD',
