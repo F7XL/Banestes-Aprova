@@ -718,6 +718,26 @@ test('deepens insurance duties, risk aggravation and premium default under Law 1
   assert.match(text, /multa de 2%/);
 });
 
+test('updates M09 customer relationships, consolidated debt and selective marketing offers', () => {
+  const service = getLesson('Vendas, Negociação e Atendimento', { title: 'Atendimento ao cliente' });
+  const serviceText = service.sections.map(([, body]) => body).join(' ');
+  assert.match(serviceText, /Resolução CMN nº 4\.949\/2021/);
+  assert.match(serviceText, /tratamento justo e equitativo/);
+  assert.match(serviceText, /cancelamento e transferência de relacionamento/);
+  assert.match(serviceText, /Resolução BCB nº 601\/2026/);
+  assert.match(serviceText, /comprometimento atinge 40%/);
+  assert.match(serviceText, /ainda não estará vigente na data prevista da prova \(24\/01\/2027\)/);
+
+  const prospecting = getLesson('Vendas, Negociação e Atendimento', { title: 'Prospecção, captação e retenção de clientes' });
+  const prospectingText = prospecting.sections.map(([, body]) => body).join(' ');
+  assert.match(prospectingText, /Resolução BCB nº 602\/2026/);
+  assert.match(prospectingText, /31\/03\/2027/);
+  assert.match(prospectingText, /autorização prévia, inequívoca e específica por modalidade/);
+  assert.match(prospectingText, /renovada ao menos anualmente/);
+  assert.match(prospectingText, /revogada a qualquer tempo, com efeito imediato/);
+  assert.match(prospectingText, /suitability e capacidade efetiva de pagamento/);
+});
+
 test('clarifies the scope of the shared descriptive-statistics video', () => {
   const lesson = getLesson('Matemática e Raciocínio Lógico e Quantitativo', {
     title: 'Noções de Estatística: tendência central (moda, mediana, média simples e ponderada) e dispersão (desvio médio, amplitude, variância, desvio padrão)',
