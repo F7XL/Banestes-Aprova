@@ -270,6 +270,7 @@ test('Revisão normativa: o Guia de Conduta Ética contempla os princípios ofic
     'liberdade de expressão', 'administração financeira pessoal',
   ]) assert.ok(text.includes(principle), `Princípio ausente no Guia Banestes: ${principle}`);
   assert.match(text, /27 princípios/);
+  assert.match(text, /carta-anual-de-governanca-corporativa-banestes-2025-06-25-bdcgp7dw\.pdf/);
   for (const additional of ['integridade', 'equidade', 'confiança', 'excelência', 'sustentabilidade']) {
     assert.ok(text.includes(additional), `Princípio da íntegra do Guia ausente: ${additional}`);
   }
