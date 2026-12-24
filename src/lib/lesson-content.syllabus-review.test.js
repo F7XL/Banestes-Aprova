@@ -762,6 +762,10 @@ test('updates M09 customer relationships, consolidated debt and selective market
   assert.match(serviceText, /cancelamento e transferência de relacionamento/);
   assert.match(serviceText, /Resolução BCB nº 601\/2026/);
   assert.match(serviceText, /comprometimento atinge 40%/);
+  assert.match(serviceText, /simulador deve ser utilizado antes da contratação de crédito/);
+  assert.match(serviceText, /ciência formal do cliente antes da conclusão/);
+  assert.match(serviceText, /Documento Descritivo do Crédito \(DDC\)/);
+  assert.match(serviceText, /indício de endividamento desproporcional/);
   assert.match(serviceText, /dívidas existentes na própria instituição/);
   assert.match(serviceText, /tenham contratado na instituição ao menos uma das operações abrangidas/);
   assert.match(serviceText, /após 365 dias contados do prazo de adequação de 180 dias/);
@@ -777,6 +781,8 @@ test('updates M09 customer relationships, consolidated debt and selective market
   assert.match(prospectingText, /três ou mais faturas no período de seis meses/);
   assert.match(prospectingText, /saldo devedor vencido é presumida a partir de 90 dias/);
   assert.match(prospectingText, /revogada a qualquer tempo, com efeito imediato/);
+  assert.match(prospectingText, /alertas semestrais sobre essa possibilidade/);
+  assert.match(prospectingText, /vedado apresentar opções pré-selecionadas/);
   assert.match(prospectingText, /suitability e capacidade efetiva de pagamento/);
 });
 
