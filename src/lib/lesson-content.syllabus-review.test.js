@@ -370,6 +370,15 @@ test('Revisão aprofundada: Ética, Compliance e ESG recebe complementos especí
   }
 });
 
+test('uses FEBRABAN material on free choice and tied sales for ethical banking offers', () => {
+  const lesson = getLesson('Vendas, Negociação e Atendimento', {
+    title: 'Ética, transparência e responsabilidade no atendimento e na oferta',
+  });
+  assert.equal(lesson.videoUrl, 'https://www.youtube.com/watch?v=6I2F-1Wtkxo');
+  assert.match(lesson.videoLabel, /FEBRABAN.*liberdade de contratação e venda casada/i);
+  assert.match(lesson.videoDescription, /liberdade de escolha na contratação de produtos e serviços bancários/i);
+});
+
 test('uses the Banestes-specific ethics lesson for the Banestes Code of Conduct topic', () => {
   const lesson = getLesson('Ética, Compliance e ESG', {
     title: 'Guia de Conduta Ética do Banestes (o edital indica um PDF no site do banco)',
