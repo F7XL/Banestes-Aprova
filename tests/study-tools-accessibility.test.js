@@ -18,6 +18,8 @@ test('Pomodoro exposes the selected phase and expanded details state', () => {
 
   assert.match(page, /role="group" aria-label="Etapa do Pomodoro"/);
   assert.match(page, /aria-pressed=\{timer\.phase===key\}/);
-  assert.match(page, /aria-expanded=\{details\} aria-controls="pomodoro-float-details"/);
-  assert.match(page, /id="pomodoro-float-details" className="pomodoro-float-details" hidden=\{!details\}/);
+  assert.match(page, /aria-expanded=\{details\} aria-controls="pomodoro-sidebar-details"/);
+  assert.match(page, /id="pomodoro-sidebar-details" className="pomodoro-sidebar-details" hidden=\{!details\}/);
+  assert.doesNotMatch(page, /pomodoro-launcher/);
+  assert.doesNotMatch(page, /pomodoro-float-root/);
 });
