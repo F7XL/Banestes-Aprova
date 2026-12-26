@@ -472,24 +472,33 @@ a{color:var(--link)}
 }
 
 
-/* TRILORA — preferências visuais da área de estudos, salvas por usuário no navegador. */
+/* TRILORA — preferências visuais da área de estudos, salvas por usuário no navegador.
+   Padrão: #1 Violeta & Menta em modo claro. --accent é superfície de destaque, não a cor de acento.
+   A cor de acento secundária fica em --link. */
 .app{
-  --bg:#142b32;
-  --header:#10242b;
-  --card:#1d383e;
-  --surface:#193239;
-  --surface-2:#234148;
-  --accent:#29494a;
-  --border:#3a5958;
-  --text:#edf2ec;
-  --muted:#b5c4bc;
-  --primary:#d7ad63;
-  --primary-text:#1b2b27;
-  --link:#e2c17e;
-  --quiz-correct-bg:#193b32;
-  --quiz-correct-border:#69b99b;
-  --quiz-wrong-bg:#432b27;
-  --quiz-wrong-border:#d98f80;
+  color-scheme:light;
+  --bg:#f6f5f1;
+  --header:#ffffff;
+  --card:#ffffff;
+  --surface:#faf9f6;
+  --surface-2:#eeece6;
+  --accent:#eeece6;
+  --border:#e1ded6;
+  --text:#1f2233;
+  --muted:#5b6070;
+  --primary:#6735bc;
+  --primary-text:#ffffff;
+  --link:#0a745e;
+  --quiz-correct-bg:#e2f5ea;
+  --quiz-correct-border:#157a4a;
+  --quiz-correct-text:#0f5132;
+  --quiz-wrong-bg:#fce9e7;
+  --quiz-wrong-border:#b3261e;
+  --quiz-wrong-text:#8c1d18;
+  --warning:#8a5a00;
+  --warning-bg:#efe8db;
+  --success:#157a4a;
+  --danger:#b3261e;
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
@@ -528,45 +537,108 @@ a{color:var(--link)}
 /* Plano diário: o seletor fica dentro de um label .stat, fora de .stats. */
 .app .resource-card > label.stat{background:var(--surface);border:1px solid var(--border);color:var(--text)}
 .app .resource-card > label.stat select{display:block;width:100%;min-height:44px;margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--header);color:var(--text);font:inherit;color-scheme:dark}
-.app[data-theme="claro"] .resource-card > label.stat select{color-scheme:light}
+.app[data-mode="claro"] .resource-card > label.stat select{color-scheme:light}
+.app[data-mode="escuro"] .resource-card > label.stat select{color-scheme:dark}
 
 .app .quiz-option{background:var(--surface);border-color:var(--border);color:var(--muted)}
-.app .quiz-option.correct{background:var(--quiz-correct-bg);border-color:var(--quiz-correct-border);color:#d3f1e2}
-.app .quiz-option.incorrect{background:var(--quiz-wrong-bg);border-color:var(--quiz-wrong-border);color:#ffe0d8}
+.app .quiz-option.correct{background:var(--quiz-correct-bg);border-color:var(--quiz-correct-border);color:var(--quiz-correct-text)}
+.app .quiz-option.correct::after{color:var(--quiz-correct-text)}
+.app .quiz-option.incorrect{background:var(--quiz-wrong-bg);border-color:var(--quiz-wrong-border);color:var(--quiz-wrong-text)}
+.app .quiz-option.incorrect::after{color:var(--quiz-wrong-text)}
 .app .notice{background:var(--surface);border-color:var(--border);color:var(--text)}
-.app .notice.error,.app .error{background:#432b27;border-color:#d98f80;color:#ffe0d8}
+.app .notice.error,.app .error{background:var(--quiz-wrong-bg);border-color:var(--quiz-wrong-border);color:var(--quiz-wrong-text)}
 
-/* Paletas alternativas — todas preservam a hierarquia de contraste e estados. */
-.app[data-theme="azul"]{
-  --bg:#142638;--header:#102131;--card:#1d3549;--surface:#192f42;--surface-2:#25435a;
-  --accent:#294a60;--border:#3c5b70;--text:#eaf1f5;--muted:#b2c2cc;
-  --primary:#65bfd0;--primary-text:#102b36;--link:#8bd6e1;
-  --quiz-correct-bg:#173c3b;--quiz-correct-border:#65bca8;--quiz-wrong-bg:#442d2c;--quiz-wrong-border:#d99488;
-}
-.app[data-theme="sage"]{
-  --bg:#1a2d2b;--header:#142522;--card:#243c37;--surface:#203630;--surface-2:#304a40;
-  --accent:#354f43;--border:#496455;--text:#edf2e9;--muted:#bac8b9;
-  --primary:#a9c4a4;--primary-text:#1b3027;--link:#c0d8b4;
-  --quiz-correct-bg:#1b4034;--quiz-correct-border:#88c5a4;--quiz-wrong-bg:#45302b;--quiz-wrong-border:#d99a85;
-}
-.app[data-theme="claro"]{
+/* #1 Violeta & Menta — padrão recomendado */
+.app[data-palette="violeta"][data-mode="claro"]{
   color-scheme:light;
-  --bg:#edf2ef;--header:#ffffff;--card:#ffffff;--surface:#f7f9f6;--surface-2:#e8efea;
-  --accent:#e5ece6;--border:#d4dfd7;--text:#203a36;--muted:#63766e;
-  --primary:#a77b36;--primary-text:#ffffff;--link:#82602d;
-  --quiz-correct-bg:#e4f3e9;--quiz-correct-border:#70a989;--quiz-wrong-bg:#fae9e5;--quiz-wrong-border:#d48a7b;
+  --bg:#f6f5f1;--header:#ffffff;--card:#ffffff;--surface:#faf9f6;--surface-2:#eeece6;
+  --accent:#eeece6;--border:#e1ded6;--text:#1f2233;--muted:#5b6070;
+  --primary:#6735bc;--primary-text:#ffffff;--link:#0a745e;
+  --quiz-correct-bg:#e2f5ea;--quiz-correct-border:#157a4a;--quiz-correct-text:#0f5132;
+  --quiz-wrong-bg:#fce9e7;--quiz-wrong-border:#b3261e;--quiz-wrong-text:#8c1d18;
+  --warning:#8a5a00;--warning-bg:#efe8db;--success:#157a4a;--danger:#b3261e;
 }
-.app[data-theme="claro"] .sidebar{box-shadow:1px 0 0 var(--border)}
-.app[data-theme="claro"] .brand-mark{background:#e8efea}
-.app[data-theme="claro"] .nav.active,.app[data-theme="claro"] .nav:hover{background:#e8efea;color:#725322}
-.app[data-theme="claro"] .avatar{background:#e8efea;color:#725322}
-.app[data-theme="claro"] .hero{background:#e5eee8;border-color:#d0dfd5;color:#203a36}
-.app[data-theme="claro"] .hero h1,.app[data-theme="claro"] .hero p:not(.eyebrow){color:#203a36}
-.app[data-theme="claro"] .hero-icon{background:#d5e5da;color:#557b65}
-.app[data-theme="claro"] .pomodoro-float,.app[data-theme="claro"] .pomodoro-main-card,
-.app[data-theme="claro"] .pomodoro-side-card,.app[data-theme="claro"] .pomodoro-history{background:#fff;color:#203a36;border-color:#d4dfd7}
-.app[data-theme="claro"] .pomodoro-float h3,.app[data-theme="claro"] .pomodoro-float b{color:#203a36}
-.app[data-theme="claro"] .notice.error,.app[data-theme="claro"] .error{background:#fae9e5;color:#8b3328;border-color:#d48a7b}
+.app[data-palette="violeta"][data-mode="escuro"]{
+  color-scheme:dark;
+  --bg:#161930;--header:#111327;--card:#21243f;--surface:#1c1f38;--surface-2:#2b2e4d;
+  --accent:#2b2e4d;--border:#3a3e60;--text:#eceaf4;--muted:#aeb1c9;
+  --primary:#a78bfa;--primary-text:#1b1140;--link:#3fd6b4;
+  --quiz-correct-bg:#16382a;--quiz-correct-border:#6fd6a0;--quiz-correct-text:#d4f5e3;
+  --quiz-wrong-bg:#3f2329;--quiz-wrong-border:#ff8f85;--quiz-wrong-text:#ffd9d4;
+  --warning:#f0c75e;--warning-bg:#3e3b43;--success:#6fd6a0;--danger:#ff8f85;
+}
+
+/* #2 Papel & Índigo Editorial */
+.app[data-palette="indigo"][data-mode="claro"]{
+  color-scheme:light;
+  --bg:#f4f1ea;--header:#fbf9f4;--card:#fffdf9;--surface:#f8f5ee;--surface-2:#ece7dc;
+  --accent:#ece7dc;--border:#ddd6c8;--text:#1f2233;--muted:#5b5f70;
+  --primary:#2b3a8f;--primary-text:#ffffff;--link:#8b5d00;
+  --quiz-correct-bg:#e3f3e8;--quiz-correct-border:#1f7a4d;--quiz-correct-text:#14532d;
+  --quiz-wrong-bg:#fbe9e6;--quiz-wrong-border:#b3261e;--quiz-wrong-text:#8c1d18;
+  --warning:#8a5a00;--warning-bg:#efe6d6;--success:#1f7a4d;--danger:#b3261e;
+}
+.app[data-palette="indigo"][data-mode="escuro"]{
+  color-scheme:dark;
+  --bg:#17181f;--header:#121319;--card:#20222c;--surface:#1c1e27;--surface-2:#2a2d3a;
+  --accent:#2a2d3a;--border:#383c4c;--text:#eceae4;--muted:#a9abba;
+  --primary:#9aa8ff;--primary-text:#141633;--link:#e3c54b;
+  --quiz-correct-bg:#173526;--quiz-correct-border:#7fd1a0;--quiz-correct-text:#d6f5e2;
+  --quiz-wrong-bg:#3d2222;--quiz-wrong-border:#ff8f85;--quiz-wrong-text:#ffd9d4;
+  --warning:#e3c54b;--warning-bg:#3b3930;--success:#7fd1a0;--danger:#ff8f85;
+}
+
+/* #3 Floresta & Areia */
+.app[data-palette="floresta"][data-mode="claro"]{
+  color-scheme:light;
+  --bg:#f5f1e8;--header:#fbf9f3;--card:#fffdf8;--surface:#f8f5ed;--surface-2:#ebe6d8;
+  --accent:#ebe6d8;--border:#dcd5c4;--text:#1f2a24;--muted:#5c665e;
+  --primary:#2f5d45;--primary-text:#ffffff;--link:#a24c2a;
+  --quiz-correct-bg:#e2f2e6;--quiz-correct-border:#1f7a4d;--quiz-correct-text:#14532d;
+  --quiz-wrong-bg:#f9e7e2;--quiz-wrong-border:#b23a2e;--quiz-wrong-text:#8a261c;
+  --warning:#8a5a00;--warning-bg:#efe6d5;--success:#1f7a4d;--danger:#b23a2e;
+}
+.app[data-palette="floresta"][data-mode="escuro"]{
+  color-scheme:dark;
+  --bg:#151c18;--header:#101613;--card:#1e2822;--surface:#1a231e;--surface-2:#28352d;
+  --accent:#28352d;--border:#36463c;--text:#ecf1ea;--muted:#aeb9b0;
+  --primary:#8fc7a6;--primary-text:#0f2419;--link:#f0a07a;
+  --quiz-correct-bg:#173626;--quiz-correct-border:#86d7a4;--quiz-correct-text:#d8f5e2;
+  --quiz-wrong-bg:#3d2522;--quiz-wrong-border:#f29a8c;--quiz-wrong-text:#ffdcd5;
+  --warning:#e6c27a;--warning-bg:#3a3e2e;--success:#86d7a4;--danger:#f29a8c;
+}
+
+/* #4 Cobalto & Violeta Tech */
+.app[data-palette="cobalto"][data-mode="claro"]{
+  color-scheme:light;
+  --bg:#f4f6fb;--header:#ffffff;--card:#ffffff;--surface:#f8f9fd;--surface-2:#eaedf6;
+  --accent:#eaedf6;--border:#dbe0ec;--text:#161a2b;--muted:#565d73;
+  --primary:#2454d6;--primary-text:#ffffff;--link:#6d3fd6;
+  --quiz-correct-bg:#e3f5ea;--quiz-correct-border:#157a4a;--quiz-correct-text:#0f5132;
+  --quiz-wrong-bg:#fdeaf0;--quiz-wrong-border:#c0263c;--quiz-wrong-text:#8f1428;
+  --warning:#8a5a00;--warning-bg:#efe8db;--success:#157a4a;--danger:#c0263c;
+}
+.app[data-palette="cobalto"][data-mode="escuro"]{
+  color-scheme:dark;
+  --bg:#0f1320;--header:#0b0e19;--card:#181d2e;--surface:#141828;--surface-2:#222840;
+  --accent:#222840;--border:#313957;--text:#edf0f8;--muted:#a8b0c6;
+  --primary:#7ea2ff;--primary-text:#0b1433;--link:#b7a4ff;
+  --quiz-correct-bg:#143528;--quiz-correct-border:#6fd6a0;--quiz-correct-text:#d4f5e3;
+  --quiz-wrong-bg:#3d2029;--quiz-wrong-border:#ff8a9b;--quiz-wrong-text:#ffd9e0;
+  --warning:#e8c36c;--warning-bg:#353437;--success:#6fd6a0;--danger:#ff8a9b;
+}
+
+.app[data-mode="claro"] .sidebar{box-shadow:1px 0 0 var(--border)}
+.app .brand-mark,.app .avatar{background:var(--surface-2);color:var(--link)}
+.app .nav.active,.app .nav:hover{background:var(--surface-2);color:var(--link)}
+.app .hero,.app .overview-hero{background:var(--accent);border-color:var(--border);color:var(--text)}
+.app .hero h1,.app .hero p:not(.eyebrow),.app .overview-hero h1{color:var(--text)}
+.app .hero-icon{background:var(--surface-2);color:var(--link)}
+.app .pomodoro-float,.app .pomodoro-main-card,.app .pomodoro-side-card,.app .pomodoro-history,
+.app .pomodoro-launcher{background:var(--card);color:var(--text);border-color:var(--border)}
+.app .pomodoro-float h3,.app .pomodoro-float b,.app .pomodoro-float-head b{color:var(--text)}
+.app .lesson-example{background:var(--surface-2);border-left-color:var(--link)}
+.app .lesson-example b{color:var(--text)}
 
 /* Preferências de leitura e densidade, sem modificar os dados nem o layout funcional. */
 /* Os componentes legados usam tamanhos em px; zoom aplica a escala também a esses textos. */
@@ -596,7 +668,7 @@ a{color:var(--link)}
 .settings-theme-card:hover{border-color:var(--link)}
 .settings-theme-card.selected{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
 .settings-theme-preview{display:flex;gap:4px;flex:none}
-.settings-theme-preview i{width:13px;height:34px;border-radius:4px;border:1px solid #0002}
+.settings-theme-preview i{width:18px;height:18px;border-radius:50%;border:1px solid #0002}
 .settings-theme-copy{display:grid;gap:4px;min-width:0;flex:1}
 .settings-theme-copy b{font-size:12px}
 .settings-theme-copy small{font-size:10px;color:var(--muted);line-height:1.4}
@@ -676,8 +748,8 @@ a{color:var(--link)}
 .settings-username-input>span{color:var(--muted);font-weight:800}
 .settings-username-input input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text)}
 .settings-username-input button{white-space:nowrap}
-.settings-account-success{margin:12px 0 0;color:#5eae8a;font-size:12px;line-height:1.5}
-.settings-account-error{margin:12px 0 0;color:#d97777;font-size:12px;line-height:1.5}
+.settings-account-success{margin:12px 0 0;color:var(--success);font-size:12px;line-height:1.5}
+.settings-account-error{margin:12px 0 0;color:var(--danger);font-size:12px;line-height:1.5}
 @media(max-width:600px){.settings-account-details{grid-template-columns:1fr}.settings-username-input{align-items:stretch;flex-wrap:wrap}.settings-username-input input{flex:1 1 calc(100% - 28px)}.settings-username-input button{width:100%}}
 
 .settings-password-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -973,4 +1045,69 @@ body {
   .readiness-score {
     min-height: 88px;
   }
+}
+
+/* Paletas: as folhas posteriores ainda pintam a visão geral e o hero com cores fixas.
+   Estes seletores .app vencem pela especificidade e reaplicam os tokens ativos. */
+.app{
+  --tr-bg:var(--bg);
+  --tr-sidebar:var(--header);
+  --tr-header:var(--header);
+  --tr-card:var(--card);
+  --tr-card-raised:var(--surface-2);
+  --tr-card-soft:var(--surface);
+  --tr-border:var(--border);
+  --tr-text:var(--text);
+  --tr-muted:var(--muted);
+  --tr-subtle:var(--muted);
+  --tr-gold:var(--primary);
+  --tr-gold-hover:var(--primary);
+  --tr-action-text:var(--primary-text);
+  --tr-danger:var(--danger);
+  --tr-danger-bg:var(--quiz-wrong-bg);
+}
+.app .hero,.app .overview-hero,.app .overview-goal,.app .overview-priority,
+.app .overview-upcoming-row,.app .daily-capacity-control,.app .daily-plan-metrics .stat,
+.app .daily-task,.app .overview-result-stats>div,.app .overview-empty-state{
+  background:var(--card);border-color:var(--border);color:var(--text);
+}
+.app .overview-hero{background:var(--accent)}
+.app .hero h1,.app .hero p:not(.eyebrow),.app .overview-hero h1,.app .overview-goal-head,
+.app .overview-goal-head strong,.app .overview-priority h3,.app .daily-task h3,
+.app .overview-result-stats strong,.app .overview-empty-state h3,.app .stat b,
+.app .subject-card h3,.app .daily-capacity-control,.app .overview-upcoming-copy strong{
+  color:var(--text);
+}
+.app .hero .eyebrow,.app .overview-date,.app .overview-goal-foot,.app .daily-task-subject,
+.app .overview-result-progress>span,.app .overview-empty-state p{color:var(--muted)}
+.app .hero-icon,.app .overview-empty-mark,.app .daily-timeline-marker,.app .overview-upcoming-number{
+  background:var(--surface-2);color:var(--link);border-color:var(--border);
+}
+.app .primary,.app .overview-primary-action,.app .daily-task-primary{
+  background:var(--primary);border-color:var(--primary);color:var(--primary-text);
+}
+.app .secondary,.app .text-btn{color:var(--link)}
+.app .progress-line,.app .overview-progress{background:var(--surface-2)}
+.app .progress-line i,.app .overview-progress span{background:var(--primary)}
+.app .nav:hover,.app .nav.active{background:var(--surface-2);color:var(--link)}
+.app .nav.active svg,.app .daily-task-meta svg,.app .overview-open-label{color:var(--link)}
+.app .lesson-section,.app .lesson-quiz,.app .topic-body,.app .pomodoro-float{
+  background:var(--card);border-color:var(--border);color:var(--text);
+}
+.app .resource-card .resource-grid input,.app .resource-card .resource-grid select,
+.app .daily-capacity-control select{
+  background:var(--header);color:var(--text);border-color:var(--border);
+}
+.app[data-mode="claro"] .resource-card .resource-grid input,
+.app[data-mode="claro"] .resource-card .resource-grid select,
+.app[data-mode="claro"] .daily-capacity-control select,
+.app[data-mode="claro"] input,.app[data-mode="claro"] select,.app[data-mode="claro"] textarea{color-scheme:light}
+.app[data-mode="escuro"] .resource-card .resource-grid input,
+.app[data-mode="escuro"] .resource-card .resource-grid select,
+.app[data-mode="escuro"] input,.app[data-mode="escuro"] select,.app[data-mode="escuro"] textarea{color-scheme:dark}
+.app .quiz-option.correct,.app .quiz-option.correct::after{color:var(--quiz-correct-text)}
+.app .quiz-option.incorrect,.app .quiz-option.incorrect::after{color:var(--quiz-wrong-text)}
+.app .notice.error,.app .error{background:var(--quiz-wrong-bg);border-color:var(--quiz-wrong-border);color:var(--quiz-wrong-text)}
+.app button:focus-visible,.app a:focus-visible,.app input:focus-visible,.app select:focus-visible,.app summary:focus-visible{
+  outline-color:var(--link);
 }
