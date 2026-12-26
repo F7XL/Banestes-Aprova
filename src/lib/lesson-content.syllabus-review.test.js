@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getLesson } from './lesson-content.js';
+import { getLesson } from './lesson-content.test-helper.js';
 
 // Títulos copiados da relação de tópicos publicados no Supabase em 22/12/2026.
 // Esta suíte é somente de leitura: não altera tópicos, questões ou dados.
