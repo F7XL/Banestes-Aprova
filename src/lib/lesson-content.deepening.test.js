@@ -295,7 +295,7 @@ test('Língua Portuguesa: discurso relatado preserva pessoa, tempo e força da f
   const lesson = getLesson('Língua Portuguesa', { title: 'Discurso direto, indireto e indireto livre' });
   const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
   assert.match(text, /ajustes na transposição/i);
-  assert.match(text, /interrogativas indiretas/i);
+  assert.match(text, /interrogativa indireta/i);
   assert.match(text, /força ilocucionária/i);
   assert.match(text, /vozes se misturam/i);
 });
@@ -305,7 +305,7 @@ test('Língua Portuguesa: formação de palavras distingue processos próximos',
   const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
   assert.match(text, /prefixal e sufixal.*parassintética/i);
   assert.match(text, /infelizmente.*anoitecer/i);
-  assert.match(text, /derivação regressiva.*derivação imprópria/i);
+  assert.match(text, /regressiva forma substantivo.*imprópria muda a classe/i);
   assert.match(text, /justaposição.*aglutinação/i);
 });
 
