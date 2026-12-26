@@ -1156,3 +1156,24 @@ body {
 .error-notebook-entry{padding:13px;border:1px solid var(--border);border-radius:10px;display:grid;gap:7px;background:var(--card);color:var(--text)}
 .error-notebook-due-item{padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)}
 @media(max-width:620px){.quiz-option-row{flex-direction:column}.quiz-eliminate-btn{align-self:flex-start}}
+
+/* Trilora symbol — transparent mark that follows --primary / --link */
+.brand-mark{
+  overflow:hidden;
+  background:var(--surface-2, var(--accent));
+}
+.brand-mark .trilora-symbol,
+.brand-mark svg.trilora-symbol{
+  display:block;
+  width:26px;
+  height:26px;
+  flex:none;
+}
+.app .brand-mark{
+  background:var(--surface-2);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--border) 72%, transparent);
+}
+.app[data-mode="claro"] .brand-mark,
+.app[data-mode="escuro"] .brand-mark{
+  background:var(--surface-2);
+}

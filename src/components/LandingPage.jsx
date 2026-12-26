@@ -6,6 +6,7 @@ import {
   Target, X,
 } from 'lucide-react';
 import '../landing-page.css';
+import TriloraSymbol from './TriloraSymbol.jsx';
 
 const features = [
   { icon: CalendarDays, title: 'Plano de estudos', text: 'Distribua o tempo disponível e organize os assuntos que precisa estudar.' },
@@ -16,7 +17,7 @@ const features = [
 
 function Brand({ compact = false }) {
   return <a className={compact ? 'trilora-brand compact' : 'trilora-brand'} href="#inicio" aria-label="Trilora — início">
-    <img src="/trilora-symbol.svg" alt="" />
+    <TriloraSymbol />
     <span>TRILORA</span>
   </a>;
 }
@@ -111,7 +112,7 @@ export default function LandingPage({ email, setEmail, password, setPassword, au
               <div className="visual-window-top"><div className="visual-dots"><i/><i/><i/></div><span>ÁREA DE ESTUDOS · BANESTES 2026</span><div className="visual-avatar">T</div></div>
               <div className="preview-app-shell">
                 <aside className="preview-sidebar">
-                  <div className="preview-brand"><img src="/trilora-symbol.svg" alt=""/> <b>TRILORA</b></div>
+                  <div className="preview-brand"><TriloraSymbol /> <b>TRILORA</b></div>
                   <small>SEU PERCURSO</small>
                   <span className="active"><CalendarDays size={14}/> Plano de estudos</span>
                   <span><BookOpen size={14}/> Disciplinas</span>
