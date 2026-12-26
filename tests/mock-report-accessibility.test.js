@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 test('mock exam report tables expose named keyboard-scrollable regions', () => {
-  const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../src/pages/MockExamPage.jsx', import.meta.url), 'utf8');
   const regions = app.match(/className="table-wrap mock-performance-table-wrap" role="region" aria-label="[^"]+" tabIndex=\{0\}/g) || [];
 
   assert.equal(regions.length, 3, 'all three mock report tables must be named and keyboard reachable');
