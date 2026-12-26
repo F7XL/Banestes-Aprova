@@ -32,3 +32,12 @@ test('set-username synchronizes auth metadata and compensates if metadata update
   assert.match(source, /user_metadata: \{ \.\.\.\(user\.user_metadata \?\? \{\}\), username \}/);
   assert.match(source, /\.eq\("username", username\)/);
 });
+
+test('set-username uses the shared exact-origin CORS policy and rejects disallowed browser origins', () => {
+  assert.match(source, /from "\.\.\/\_shared\/edge-cors\.mjs"/);
+  assert.match(source, /originIsRejected\(origin\)/);
+  assert.match(source, /return respond\(\{ error: "origin_not_allowed" \}, 403, origin\)/);
+  assert.match(source, /corsHeadersFor\(origin\)/);
+  assert.doesNotMatch(source, /Access-Control-Allow-Origin": "\*"/);
+  assert.match(source, /req\.method === "OPTIONS"[\s\S]*?status: 204/);
+});
