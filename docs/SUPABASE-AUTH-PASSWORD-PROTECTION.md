@@ -1,16 +1,31 @@
 # Supabase Auth — leaked password protection
 
-The connected Supabase project currently reports `auth_leaked_password_protection` as a warning.
+O diagnóstico do projeto conectado registra `auth_leaked_password_protection` como aviso de segurança.
 
-**Plan requirement:** Supabase's official documentation states that leaked-password protection via HaveIBeenPwned is available on the Pro plan and above. Do not upgrade the project or incur charges without the owner's explicit approval.
+## Situação verificada em 26/12/2026
 
-For project `kcrkcnnensafhfceudob`, if the project is on Pro or above:
+- Organização Supabase: `thjxkftqgjjlzarsexsb`.
+- Plano confirmado: **Free** (`tier_free`).
+- A proteção contra senhas vazadas via HaveIBeenPwned é disponibilizada pelo Supabase nos planos Pro e superiores.
+- Portanto, o controle **não pode ser ativado no plano atual**.
+- Nenhum upgrade foi iniciado ou contratado. Não realizar upgrade pago sem autorização específica do proprietário.
 
-1. Open **Supabase Dashboard → Authentication → Sign In / Providers → Email**.
-2. Enable **Prevent use of leaked passwords**.
-3. Save the setting.
-4. Re-run the project's Security Advisor and verify that `auth_leaked_password_protection` no longer appears.
+## Como ativar se o plano for alterado no futuro
 
-On the Free plan, this control is unavailable. Keep this warning documented as a plan limitation; do not claim it is fixed. Free-plan hardening alternatives include a minimum password length of at least 8 characters and stronger character requirements, configurable in the same Email provider settings. These alternatives do not replace HIBP checking.
+1. Abrir **Supabase Dashboard → Authentication → Sign In / Providers → Email**.
+2. Habilitar **Prevent use of leaked passwords**.
+3. Salvar a configuração.
+4. Executar novamente o Security Advisor e confirmar que `auth_leaked_password_protection` deixou de aparecer.
 
-The connected Supabase tools do not expose a safe write operation for Auth project configuration. No Auth setting has been changed by this repository change.
+## Mitigações disponíveis no plano atual
+
+No plano Free, manter:
+- comprimento mínimo de senha de pelo menos 8 caracteres;
+- requisitos de complexidade de senha adequados;
+- limitação de tentativas de login, já implementada para login por nome de usuário.
+
+Essas medidas reduzem riscos, mas **não substituem** a verificação de senhas comprometidas por HaveIBeenPwned.
+
+## Limite operacional
+
+As ferramentas conectadas ao projeto não oferecem uma operação de escrita para a configuração de Auth. A alteração exige o Dashboard e, neste projeto, também depende de mudança para um plano que disponibilize o recurso.
