@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
-import { Check, Palette, Type, Rows3, Accessibility, RotateCcw, UserRound, LockKeyhole } from 'lucide-react';
-
-const themes = [
-  { id:'petroleo', name:'Petróleo & âmbar', description:'Identidade principal da TRILORA', colors:['#142b32','#1d3b40','#d7ad63'] },
-  { id:'azul', name:'Azul & ciano', description:'Visual frio, com destaque azul', colors:['#172b40','#223e55','#67c5d4'] },
-  { id:'sage', name:'Sálvia', description:'Tons verdes suaves e naturais', colors:['#1c302e','#29443d','#a9c4a4'] },
-  { id:'claro', name:'Claro', description:'Superfícies claras e contraste escuro', colors:['#edf2ef','#ffffff','#a77b36'] },
-];
+import { Check, Palette, Type, Rows3, Accessibility, RotateCcw, UserRound, LockKeyhole, Sun, Moon } from 'lucide-react';
+import { DEFAULT_PREFERENCES, MODES, PALETTES, getPaletteSwatches } from '../lib/theme-palettes.js';
 
 export default function SettingsPanel({ settings, onChange, user, onSetUsername, usernameBusy, usernameError, usernameNotice, onChangePassword, passwordBusy, passwordError, passwordNotice }) {
   const [usernameInput, setUsernameInput] = useState('');
@@ -14,7 +8,9 @@ export default function SettingsPanel({ settings, onChange, user, onSetUsername,
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const update = (patch) => onChange(current => ({ ...current, ...patch }));
-  const reset = () => onChange({ theme:'petroleo', fontSize:'normal', density:'comfortable', reduceMotion:false });
+  const reset = () => onChange({ ...DEFAULT_PREFERENCES });
+  const palette = settings.palette || DEFAULT_PREFERENCES.palette;
+  const mode = settings.mode || DEFAULT_PREFERENCES.mode;
   return <div className="settings-page">
     <div className="page-heading">
       <p className="eyebrow">PREFERÊNCIAS DA CONTA NESTE DISPOSITIVO</p>
@@ -53,13 +49,19 @@ export default function SettingsPanel({ settings, onChange, user, onSetUsername,
       {passwordNotice && <p className="settings-account-success" role="status">{passwordNotice}</p>}
     </section>
 <section className="settings-section">
-      <div className="settings-section-heading"><span><Palette size={19}/></span><div><h2>Paleta de cores</h2><p>Escolha o ambiente visual que deixa sua leitura mais confortável.</p></div></div>
-      <div className="settings-theme-grid">
-        {themes.map(theme=><button type="button" key={theme.id} className={settings.theme===theme.id?'settings-theme-card selected':'settings-theme-card'} onClick={()=>update({theme:theme.id})} aria-pressed={settings.theme===theme.id}>
-          <span className="settings-theme-preview">{theme.colors.map((color,index)=><i key={index} style={{backgroundColor:color}}/>)}</span>
-          <span className="settings-theme-copy"><b>{theme.name}</b><small>{theme.description}</small></span>
-          <span className="settings-theme-check">{settings.theme===theme.id&&<Check size={16}/>}</span>
+      <div className="settings-section-heading"><span><Palette size={19}/></span><div><h2>Paleta de cores</h2><p>Escolha a paleta da área de estudos. O modo claro ou escuro é definido à parte.</p></div></div>
+      <div className="settings-theme-grid" role="group" aria-label="Paleta de cores">
+        {PALETTES.map(item=><button type="button" key={item.id} className={palette===item.id?'settings-theme-card selected':'settings-theme-card'} onClick={()=>update({palette:item.id})} aria-pressed={palette===item.id}>
+          <span className="settings-theme-preview" aria-hidden="true">{getPaletteSwatches(item.id, mode).map((color,index)=><i key={index} style={{backgroundColor:color}}/>)}</span>
+          <span className="settings-theme-copy"><b>{item.name}{item.recommended?' · padrão':''}</b><small>{item.description}</small></span>
+          <span className="settings-theme-check">{palette===item.id&&<Check size={16}/>}</span>
         </button>)}
+      </div>
+    </section>
+    <section className="settings-section">
+      <div className="settings-section-heading"><span>{mode==='escuro'?<Moon size={19}/>:<Sun size={19}/>}</span><div><h2>Modo</h2><p>Alterne entre Claro e Escuro sem mudar a paleta escolhida.</p></div></div>
+      <div className="settings-choice-row" role="group" aria-label="Modo de exibição">
+        {MODES.map(item=><button type="button" key={item.id} className={mode===item.id?'settings-choice active':'settings-choice'} onClick={()=>update({mode:item.id})} aria-pressed={mode===item.id}>{item.name}</button>)}
       </div>
     </section>
     <section className="settings-section">

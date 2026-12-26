@@ -463,3 +463,104 @@
 .landing-back-top:active{transform:translateY(0)}
 @media(max-width:700px){.landing-back-top-section{padding:28px 20px 40px}}
 @media(prefers-reduced-motion:reduce){.landing-back-top,.landing-back-top span{transition:none!important}.landing-back-top:hover{transform:none}}
+
+/* Harmoniza a landing pública com a paleta padrão Violeta & Menta (modo escuro da página institucional). */
+.landing-page{
+  --lp-bg:#161930;
+  --lp-header:#111327;
+  --lp-card:#21243f;
+  --lp-card-2:#1c1f38;
+  --lp-blue:#a78bfa;
+  --lp-text:#eceaf4;
+  --lp-muted:#aeb1c9;
+  --lp-line:#3a3e60;
+  --lp-amber:#a78bfa;
+  --lp-amber-soft:#c4b5fd;
+  --lp-petrol:#1c1f38;
+  --lp-mint:#3fd6b4;
+  background:var(--lp-bg);
+  color:var(--lp-text);
+}
+html:has(.landing-page),body:has(.landing-page){background:#161930;color:#eceaf4}
+.landing-header{background:rgba(17,19,39,.96);border-bottom-color:var(--lp-line)}
+.trilora-brand{color:var(--lp-text)}
+.trilora-brand img{filter:drop-shadow(0 4px 12px #a78bfa22)}
+.landing-nav>a,.landing-login-link{color:var(--lp-muted)}
+.landing-header-cta,.landing-primary{
+  border-color:#a78bfa;background:#a78bfa;color:#1b1140;
+  box-shadow:0 7px 22px #a78bfa20;
+}
+.landing-header-cta:hover,.landing-primary:hover{background:#c4b5fd;border-color:#c4b5fd;color:#1b1140}
+.landing-page .landing-primary,.landing-page .landing-header-cta,
+.landing-page .landing-primary:hover,.landing-page .landing-header-cta:hover{color:#1b1140}
+.landing-secondary-button{border-color:#3a3e60;color:#eceaf4}
+.landing-secondary-button:hover{border-color:#a78bfa;background:#21243f}
+.landing-modal-close{background:#2b2e4d;color:#eceaf4}
+@media(max-width:700px){
+  .landing-nav{background:#111327;border-bottom-color:#3a3e60}
+}
+.landing-hero{
+  background:
+    radial-gradient(ellipse at 82% 36%,#a78bfa18,transparent 34%),
+    linear-gradient(116deg,#161930 0%,#1c1f38 58%,#21243f 100%);
+}
+.landing-hero h1,.landing-section-heading h2,.landing-method-copy h2,.landing-faq-heading h2,.landing-exams-copy h2,.landing-cta-panel h2{color:var(--lp-text)}
+.landing-hero h1 em,.landing-section-heading h2 em,.landing-method-copy h2 em,.landing-faq-heading h2 em,.landing-exams-copy h2 em,.landing-cta-panel h2 em{color:var(--lp-mint)}
+.landing-overline,.landing-kicker{color:var(--lp-mint)}
+.landing-overline span{background:var(--lp-mint)}
+.landing-trust-note svg,.landing-secondary svg{color:var(--lp-mint)}
+.preview-sidebar{background:#111327;color:#eceaf4}
+.preview-sidebar>span.active{background:#2b2e4d;color:#c4b5fd;box-shadow:inset 2px 0 #a78bfa}
+.preview-sidebar-course{border-top-color:#3a3e60}
+.preview-sidebar-course b{color:#c4b5fd}
+.preview-main-head>span{color:#0f5132;background:#e2f5ea}
+.preview-welcome small,.preview-next-step>span{color:#0a745e}
+.preview-target{background:#eeece6;color:#6735bc}
+.preview-subject-icon{background:#eeece6;color:#6735bc}
+.preview-subject-icon.amber{background:#e2f5ea;color:#0a745e}
+.preview-next-step{background:#eeece6}
+.preview-next-step>i>span{background:#6735bc}
+.landing-visual-caption{color:var(--lp-muted)}
+.visual-float{background:#21243f;border-color:#3a3e60}
+.visual-float>div{background:#2b2e4d;color:#c4b5fd}
+.landing-feature-card{background:linear-gradient(145deg,#21243f,#1c1f38);border-color:#3a3e60}
+.landing-feature-card:after{background:linear-gradient(90deg,var(--lp-amber),transparent 78%)}
+.landing-feature-icon{color:var(--lp-mint)}
+.landing-feature-icon span{color:#a78bfa}
+.landing-feature-route .landing-feature-card:nth-child(2):before,
+.landing-feature-route .landing-feature-card:nth-child(3):before,
+.landing-feature-route .landing-feature-card:nth-child(4):before{border-top-color:#a78bfa}
+.landing-method-section,.landing-back-top-section{background:#111327}
+.landing-journey-track:before{background:linear-gradient(#a78bfa,#3fd6b4 70%,transparent)}
+.landing-method-points .landing-step-number{border-color:#3a3e60;background:#21243f;color:#c4b5fd}
+.landing-method-points b,.landing-audience-grid h3,.landing-faq-list summary{color:var(--lp-text)}
+.landing-method-points small,.landing-audience-grid p,.landing-faq-list details p{color:var(--lp-muted)}
+.landing-edital-card,.landing-exam-card,.landing-cta-panel{background:linear-gradient(145deg,#21243f,#1c1f38);border-color:#3a3e60}
+.landing-edital-top,.landing-edital-title small,.landing-exam-tag,.landing-course-link{color:#c4b5fd}
+.landing-edital-row{border-color:#3a3e60}
+.landing-edital-row>span{background:#2b2e4d;color:#c4b5fd;border-color:#3a3e60}
+.landing-edital-row>svg{color:var(--lp-mint)}
+.landing-exam-symbol{background:#a78bfa;color:#1b1140}
+.landing-audience-section,.landing-faq-section{background:#1c1f38;border-color:#3a3e60}
+.landing-audience-grid article{background:#21243f;border-color:#3a3e60}
+.landing-audience-grid article>div{background:#2b2e4d;color:#c4b5fd}
+.landing-availability-note{color:var(--lp-muted)}
+.landing-faq-list,.landing-faq-list details{border-color:#3a3e60}
+.landing-faq-list summary svg{color:var(--lp-mint)}
+.landing-footer{background:#111327;border-color:#3a3e60}
+.landing-login-modal{background:#21243f;border-color:#3a3e60}
+.landing-login-modal input{background:#161930;border-color:#3a3e60}
+.landing-login-modal input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa22}
+.landing-login-foot svg,.landing-auth-alternate button{color:#c4b5fd}
+.landing-page a:focus-visible,.landing-page button:focus-visible,.landing-page summary:focus-visible{outline-color:#3fd6b4}
+.landing-page .landing-hero:after{background:radial-gradient(circle,#a78bfa18 0%,transparent 68%)}
+.landing-page .landing-feature-card:hover,.landing-page .landing-exam-card:hover,
+.landing-page .landing-audience-grid article:hover,.landing-page .landing-edital-card:hover{border-color:#a78bfa}
+.landing-page .landing-primary:hover,.landing-page .landing-header-cta:hover{box-shadow:0 12px 28px #a78bfa30}
+.landing-auth-switch{background:#111327;border-color:#ffffff18}
+.landing-auth-switch button.active{background:#a78bfa;color:#1b1140}
+.landing-back-top-section{border-top-color:#3a3e60}
+.landing-back-top{border-color:#3a3e60;background:linear-gradient(135deg,#21243f,#1c1f38);color:#c4b5fd}
+.landing-back-top span{border-color:#3a3e60;background:#a78bfa18;color:#c4b5fd}
+.landing-back-top:hover{background:linear-gradient(135deg,#2b2e4d,#21243f);border-color:#a78bfa;color:#eceaf4}
+.landing-back-top:hover span{background:#a78bfa2b}
