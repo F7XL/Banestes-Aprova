@@ -10,6 +10,11 @@ function optionIndex(value) {
   return null;
 }
 
+function normalizeDifficulty(value) {
+  const difficulty = String(value || '').toLowerCase();
+  return difficulty === 'easy' || difficulty === 'hard' || difficulty === 'medium' ? difficulty : 'medium';
+}
+
 function getQuestionSnapshot(question, attempt) {
   const options = Array.isArray(question?.options) ? question.options : attempt?.question?.options || [];
   const correctIndex = optionIndex(question?.correct_option ?? attempt?.correct_option ?? attempt?.question?.correct_option);
@@ -22,7 +27,39 @@ function getQuestionSnapshot(question, attempt) {
     explanation: question?.explanation || attempt?.question?.explanation || attempt?.explanation || '',
     optionExplanations: question?.option_explanations || attempt?.question?.option_explanations || null,
     sourceReference: question?.source_reference || attempt?.question?.source_reference || '',
+    difficulty: normalizeDifficulty(question?.difficulty || attempt?.difficulty || attempt?.question?.difficulty),
   };
+}
+
+function collectAttemptRows({ attempts = [], reviewAttempts = [], diagnostics = [] } = {}) {
+  return [...(Array.isArray(attempts) ? attempts : []), ...(Array.isArray(reviewAttempts) ? reviewAttempts : []), ...(Array.isArray(diagnostics) ? diagnostics : [])];
+}
+
+function buildRetryOutcomeByQuestion({ userId, attempts = [], reviewAttempts = [], diagnostics = [] } = {}) {
+  const lastErrorAt = new Map();
+  const lastCorrectAt = new Map();
+  for (const attempt of collectAttemptRows({ attempts, reviewAttempts, diagnostics })) {
+    if (!attempt || !hasSelectedOption(attempt) || (userId && attempt.user_id !== userId)) continue;
+    const questionId = String(attempt.question_id || '');
+    if (!questionId) continue;
+    const timestamp = Date.parse(attempt.attempted_at || '');
+    if (!Number.isFinite(timestamp)) continue;
+    if (attempt.is_correct === true) {
+      lastCorrectAt.set(questionId, Math.max(lastCorrectAt.get(questionId) || 0, timestamp));
+    } else {
+      lastErrorAt.set(questionId, Math.max(lastErrorAt.get(questionId) || 0, timestamp));
+    }
+  }
+  const outcomes = new Map();
+  for (const [questionId, errorAt] of lastErrorAt) {
+    const correctAt = lastCorrectAt.get(questionId) || 0;
+    outcomes.set(questionId, {
+      lastErrorAt: errorAt,
+      lastCorrectAt: correctAt || null,
+      retriedSuccessfully: correctAt > errorAt,
+    });
+  }
+  return outcomes;
 }
 
 export function buildErrorNotebookEntries({
@@ -114,7 +151,7 @@ export function buildErrorNotebookEntries({
       date: legacy.date || '', source: 'mock',
       prompt, options: [], selectedIndex: null, correctIndex: null,
       selectedAnswer: legacy.chosenAnswer, correctAnswer: legacy.correctAnswer,
-      explanation: legacy.explanation || '', retryable: false, legacy: true,
+      explanation: legacy.explanation || '', retryable: false, legacy: true, difficulty: 'medium', retriedSuccessfully: false,
     });
   }
 
@@ -123,10 +160,16 @@ export function buildErrorNotebookEntries({
     const key = entry.questionId || normalizeText(entry.prompt);
     recurrence.set(key, (recurrence.get(key) || 0) + 1);
   }
-  return entries.map((entry) => ({
-    ...entry,
-    recurrence: recurrence.get(entry.questionId || normalizeText(entry.prompt)) || 1,
-  })).sort((a, b) => Date.parse(b.date || '') - Date.parse(a.date || ''));
+  const retryOutcomes = buildRetryOutcomeByQuestion({ userId, attempts, reviewAttempts, diagnostics });
+  return entries.map((entry) => {
+    const outcome = retryOutcomes.get(entry.questionId) || {};
+    return {
+      ...entry,
+      difficulty: normalizeDifficulty(entry.difficulty),
+      recurrence: recurrence.get(entry.questionId || normalizeText(entry.prompt)) || 1,
+      retriedSuccessfully: Boolean(outcome.retriedSuccessfully),
+    };
+  }).sort((a, b) => Date.parse(b.date || '') - Date.parse(a.date || ''));
 }
 
 export function filterErrorNotebookEntries(entries, filters = {}) {
@@ -136,6 +179,9 @@ export function filterErrorNotebookEntries(entries, filters = {}) {
     if (filters.source && filters.source !== 'all' && entry.source !== filters.source) return false;
     if (filters.subjectId && filters.subjectId !== 'all' && entry.subjectId !== filters.subjectId) return false;
     if (filters.topicId && filters.topicId !== 'all' && entry.topicId !== filters.topicId) return false;
+    if (filters.difficulty && filters.difficulty !== 'all' && entry.difficulty !== filters.difficulty) return false;
+    if (filters.recurring && !(entry.recurrence > 1)) return false;
+    if (filters.pendingSuccess && entry.retriedSuccessfully) return false;
     if (cutoff && (!entry.date || Date.parse(entry.date) < cutoff)) return false;
     if (query && !normalizeText([entry.prompt, entry.topicTitle, entry.subjectName, entry.explanation].join(' ')).includes(query)) return false;
     return true;

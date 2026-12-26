@@ -93,16 +93,24 @@ test('keeps distinct answers to the same question even when timestamps match', (
   assert.equal(entries[1].recurrence, 2);
 });
 
-test('keeps distinct answers to the same question even when timestamps match', () => {
-  const timestamp = '2026-12-05T10:00:00.000Z';
+test('filters by difficulty, recurrence and questions not yet retried with a correct answer', () => {
   const entries = buildErrorNotebookEntries({
-    userId, questions, topics, subjects,
+    userId,
+    questions: [
+      { ...questions[0], difficulty: 'hard' },
+      { ...questions[1], difficulty: 'easy' },
+    ],
+    topics, subjects,
     attempts: [
-      { user_id: userId, question_id: 'q1', selected_option: 'A', is_correct: false, attempted_at: timestamp },
-      { user_id: userId, question_id: 'q1', selected_option: 'C', is_correct: false, attempted_at: timestamp },
+      { user_id: userId, question_id: 'q1', selected_option: 'A', is_correct: false, attempted_at: '2026-12-01T10:00:00.000Z' },
+      { user_id: userId, question_id: 'q1', selected_option: 'C', is_correct: false, attempted_at: '2026-12-02T10:00:00.000Z' },
+      { user_id: userId, question_id: 'q2', selected_option: 'B', is_correct: false, attempted_at: '2026-12-03T10:00:00.000Z' },
+      { user_id: userId, question_id: 'q2', selected_option: 'A', is_correct: true, attempted_at: '2026-12-04T10:00:00.000Z' },
     ],
   });
-  assert.equal(entries.length, 2);
-  assert.equal(entries[0].recurrence, 2);
-  assert.equal(entries[1].recurrence, 2);
+  assert.equal(entries.find((entry) => entry.questionId === 'q1').difficulty, 'hard');
+  assert.equal(filterErrorNotebookEntries(entries, { difficulty: 'hard' }).every((entry) => entry.questionId === 'q1'), true);
+  assert.equal(filterErrorNotebookEntries(entries, { recurring: true }).length, 2);
+  assert.equal(filterErrorNotebookEntries(entries, { pendingSuccess: true }).every((entry) => entry.questionId === 'q1'), true);
+  assert.equal(entries.find((entry) => entry.questionId === 'q2').retriedSuccessfully, true);
 });
