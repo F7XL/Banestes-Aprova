@@ -1,79 +1,109 @@
 # Operações no Supabase
 
-O frontend da TRILORA depende de um projeto Supabase já existente. Parte desse projeto está versionada neste repositório; outra parte só pode ser inspecionada ou alterada com acesso direto ao **painel** ou à **CLI** do Supabase.
+Este documento registra o estado observado do projeto Supabase `kcrkcnnensafhfceudob` em 26/12/2026. A TRILORA usa um banco remoto já existente; o Git não é, por enquanto, uma reprodução integral desse ambiente.
 
-Este arquivo registra o que o Git cobre hoje e o que ainda exige esse acesso. Não inventaria políticas RLS que não estão nos arquivos versionados.
+## Estado remoto observado
 
-## Versionado neste repositório
+- Projeto: `kcrkcnnensafhfceudob`
+- Estado: `ACTIVE_HEALTHY`
+- PostgreSQL: 17.12
+- Migrations registradas remotamente: **15**
+- Arquivos SQL em `supabase/migrations/`: **6**
+- Edge Functions ativas: `username-login` (v4), `set-username` (v2) e `trilora-research` (v4)
+- As três Edge Functions estão configuradas com verificação JWT habilitada.
 
-### Migrations (`supabase/migrations/`)
+## Histórico de migrations remoto
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| `20261215120000_add_username_auth.sql` | `profiles.username`, check de formato, índice único, função `handle_new_user` |
-| `20261216101000_trilora_ai_usage_quota.sql` | `trilora_ai_usage_daily`, RLS de leitura da própria cota, `trilora_ai_quota_status`, `consume_trilora_ai_request` |
-| `20261216193000_add_missing_fk_indexes.sql` | índices em FKs de `questions`, `source_materials`, `study_sessions`, `topic_progress` e `topics` |
-| `20261220201823_add_option_explanations.sql` | coluna JSON `questions.option_explanations` e check das alternativas A–E |
+A lista abaixo foi consultada no histórico remoto de migrations. “Arquivo no Git” indica correspondência identificada por nome/versão, não autorização para reaplicar o SQL.
 
-Essas migrations são incrementais. Elas pressupõem tabelas que já existem no projeto remoto (`profiles`, `questions` e as demais usadas pelo app).
-
-### Edge Functions (`supabase/functions/`)
-
-| Função | Pasta | Papel |
+| Versão remota | Nome registrado | Situação no Git |
 | --- | --- | --- |
-| `username-login` | `supabase/functions/username-login/` | Login por nome de usuário |
-| `trilora-research` | `supabase/functions/trilora-research/` | Pesquisa de fontes com JWT e cota diária |
+| `20261213192252` | `initial_study_platform_schema` | Não localizado |
+| `20261213192304` | `harden_auth_and_question_access` | Não localizado |
+| `20261213192627` | `seed_official_exam_subjects` | Não localizado |
+| `20261213192940` | `tighten_student_api_access_and_indexes` | Não localizado |
+| `20261213192952` | `least_privilege_student_permissions` | Não localizado |
+| `20261213193426` | `private_apostila_storage_and_catalog` | Não localizado |
+| `20261213223351` | `remove_duplicate_study_indexes` | Não localizado |
+| `20261215142858` | `add_username_auth` | Arquivo semelhante no Git, mas timestamp diferente |
+| `20261216134013` | `trilora_ai_usage_quota` | Arquivo semelhante no Git, mas timestamp diferente |
+| `20261216134100` | `trilora_ai_quota_read_policy` | Não há arquivo individual com essa versão |
+| `20261216182410` | `add_missing_fk_indexes_20261216193000` | Arquivo semelhante no Git, mas timestamp/nome diferentes |
+| `20261220201823` | `add_option_explanations` | Correspondência exata |
+| `20261222122456` | `restrict_market_briefings_grants` | Não localizado |
+| `20261226112912` | `username_login_rate_limit` | Correspondência exata |
+| `20261226120500` | `harden_backup_and_question_attempts` | Correspondência exata |
 
-Publicar ou atualizar essas funções no projeto remoto exige a CLI (`supabase functions deploy`) ou o painel.
+### Arquivos de migration atualmente versionados
 
-### Scripts de conteúdo (`scripts/`)
+1. `20261215120000_add_username_auth.sql`
+2. `20261216101000_trilora_ai_usage_quota.sql`
+3. `20261216193000_add_missing_fk_indexes.sql`
+4. `20261220201823_add_option_explanations.sql`
+5. `20261226112912_username_login_rate_limit.sql`
+6. `20261226120500_harden_backup_and_question_attempts.sql`
 
-Arquivos SQL de questões e explicações (`scripts/prioridade-2/`, `scripts/prioridade-4/`). São cargas de conteúdo, não migrations de schema.
+**Importante:** os timestamps de três arquivos antigos não correspondem aos timestamps registrados remotamente. O arquivo da cota também pode reunir alterações registradas em duas versões remotas. Não presumir equivalência apenas pelo nome. Antes de usar `supabase db push`, restaurar ambiente ou alterar o histórico, é necessário comparar o SQL original e o schema real. Não gerar migrations históricas fictícias para preencher lacunas.
 
-## Ainda depende de acesso direto ao painel ou à CLI
+## Edge Functions
 
-### 1. Dump completo do schema e das políticas RLS
+| Função | Caminho versionado | Versão remota observada | Papel |
+| --- | --- | ---: | --- |
+| `username-login` | `supabase/functions/username-login/index.ts` | 4 | Login por nome de usuário, validação JWT e limitação de tentativas |
+| `set-username` | `supabase/functions/set-username/index.ts` | 2 | Definição inicial do nome de usuário por conta autenticada |
+| `trilora-research` | `supabase/functions/trilora-research/index.ts` | 4 | Pesquisa de fontes com JWT e cota diária |
 
-O aplicativo lê e grava tabelas cujo `CREATE TABLE` e cujas políticas RLS **não** estão neste Git, entre elas:
+O código de `set-username` foi copiado da versão ativa consultada no projeto remoto. Essa cópia **não publica nem altera** a função remota. Antes de um futuro deploy, comparar o conteúdo versionado com a função ativa e executar testes de integração.
 
-- `subjects`, `topics`, `questions`
-- `topic_progress`, `question_attempts`, `study_sessions`
-- `source_materials`, `market_briefings`
-- `profiles` (além da coluna `username` adicionada depois)
+A função `set-username` atualmente usa cabeçalho CORS com origem curinga (`*`) na versão remota consultada. Uma eventual restrição de origens deve ser implementada e testada em alteração própria, sem publicar silenciosamente uma mudança de comportamento durante o simples versionamento.
 
-O bucket `private-study-materials` e as políticas de Storage também não estão dumpados aqui.
+## Schema, RLS, grants e Storage
 
-Para auditar o schema real, as políticas RLS, os grants e o Storage, use o painel (Table Editor, Authentication, Storage, Advisors) ou a CLI (`supabase db dump` e equivalentes). Até esse dump ser versionado, o Git **não** reproduz sozinho o banco de produção.
+O aplicativo lê e grava tabelas cujo `CREATE TABLE` e cujas políticas RLS não estão integralmente versionados neste Git, entre elas:
 
-A migration de username habilita o formato e o trigger em `profiles`; ela não descreve o restante das políticas dessa tabela.
+- `subjects`, `topics`, `questions`;
+- `topic_progress`, `question_attempts`, `study_sessions`;
+- `source_materials`, `market_briefings`;
+- `profiles` (além das alterações incrementais posteriores).
 
-### 2. Edge Function `set-username`
+O bucket `private-study-materials` e as políticas de Storage também não estão integralmente dumpados.
 
-`src/hooks/useAuth.js` chama `supabase.functions.invoke('set-username')` quando o estudante define o nome de usuário em Configurações.
+Para reproduzir o ambiente, ainda é necessário obter e revisar schema, policies, grants, triggers, funções, buckets e policies de Storage a partir do painel/CLI. Não inventariar políticas por suposição.
 
-No repositório **não** existe `supabase/functions/set-username/`. O código, o deploy e o histórico dessa função ficam no projeto Supabase. Qualquer alteração nela hoje passa pelo painel ou pela CLI, fora deste Git.
+## Secrets e configuração de Auth
 
-`username-login` e `trilora-research` estão versionadas; `set-username` ainda não.
+- `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` são usados no servidor pelas Edge Functions conforme o ambiente Supabase.
+- `TAVILY_API_KEY` é necessária apenas quando a pesquisa ampla da Intelligence estiver habilitada.
+- Nenhuma chave secreta deve ser adicionada ao frontend ou ao `.env.local` do Vite.
+- Proteção contra senhas vazadas é uma configuração de Auth, não uma migration SQL. A ferramenta conectada não oferece operação de escrita para essa configuração; a alteração exige o Dashboard e depende do plano contratado. Não fazer upgrade pago sem autorização específica.
 
-### 3. Secrets e configuração de Auth
+Instruções: [SUPABASE-AUTH-PASSWORD-PROTECTION.md](SUPABASE-AUTH-PASSWORD-PROTECTION.md).
 
-- Secrets das Edge Functions (`SUPABASE_SERVICE_ROLE_KEY` injetada pela plataforma, `TAVILY_API_KEY` quando a pesquisa ampla estiver ativa).
-- Confirmação de e-mail, comprimento mínimo de senha e proteção contra senhas vazadas: [SUPABASE-AUTH-PASSWORD-PROTECTION.md](SUPABASE-AUTH-PASSWORD-PROTECTION.md).
-- Aplicar as migrations versionadas no banco remoto.
+## Aplicação de migrations e publicação de funções
 
-Nenhuma dessas etapas é feita por `npm run dev`.
+As migrations e funções versionadas devem ser tratadas como fonte de revisão. A aplicação no projeto remoto é uma operação separada e deve ocorrer somente depois de:
 
-## O que o Git já permite revisar sem o painel
+1. reconciliar o histórico remoto e os arquivos SQL;
+2. conferir o schema e as policies que já existem;
+3. revisar o diff da migration;
+4. confirmar que a operação não recria objetos nem altera dados existentes;
+5. validar as funções em ambiente de teste antes de publicar.
 
-- Contrato do cliente: quais tabelas e funções o React chama.
-- Código de `username-login` e `trilora-research`.
-- SQL incremental das quatro migrations.
-- Cota diária da Intelligence (5 pedidos por usuário, dia UTC), definida na migration e no cliente (`TRILORA_DAILY_LIMIT = 5`).
+Comandos de referência, após reconciliação e autenticação na CLI:
 
-## Próximo passo de versionamento (ainda não feito neste repositório)
+```bash
+supabase migration list
+supabase db push --dry-run
+supabase functions deploy set-username
+```
 
-1. Exportar schema + RLS + Storage e gravar o dump de forma revisável.
-2. Trazer o código de `set-username` para `supabase/functions/set-username/`.
-3. Passar a publicar funções e migrations a partir desses arquivos.
+Não executar `supabase db push` em produção enquanto a divergência histórica descrita acima não estiver resolvida.
 
-Enquanto isso não ocorrer, trate o painel/CLI como a fonte do schema completo e da função `set-username`.
+## Próximos passos de governança
+
+1. Recuperar os SQLs históricos originais ou gerar um baseline revisado a partir de dump controlado.
+2. Reconciliar timestamps e nomes de migration sem reescrever o histórico remoto.
+3. Manter as três Edge Functions sob controle de versão.
+4. Automatizar deploy de funções somente após testes e revisão.
+5. Revisar RLS, grants e Storage a partir de dump real.
+6. Manter configurações de Auth e secrets documentadas sem expor valores.
