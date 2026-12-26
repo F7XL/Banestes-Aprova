@@ -191,7 +191,8 @@ export default function SubjectsPage({
     );
   }
 
-  const lesson = lessonModules.lesson.getLesson(openSubject.name, openTopic);
+  const subjectLessonData = lessonModules.subject?.resolveLessonData?.(openSubject.name, openTopic.title) || {};
+  const lesson = lessonModules.lesson.getLesson(openSubject.name, openTopic, subjectLessonData);
   const stored = topicQuestions.filter((question) => question.topic_id === openTopic.id);
   const quiz = (stored.length
     ? stored.map((question) => ({
