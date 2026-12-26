@@ -84,6 +84,47 @@ test('username-login and trilora-research share the restricted CORS helper', () 
   assert.match(researchSource, /originIsRejected\(origin\)/);
 });
 
+function responseCallsWithStatus204(source) {
+  return [...source.matchAll(/new Response\(([\s\S]*?)\)/g)]
+    .map((match) => match[0])
+    .filter((call) => /status:\s*204/.test(call));
+}
+
+test('OPTIONS preflight never pairs status 204 with a non-null body', () => {
+  for (const [label, source] of [
+    ['username-login', usernameLoginSource],
+    ['trilora-research', researchSource],
+  ]) {
+    const calls = responseCallsWithStatus204(source);
+    assert.ok(calls.length >= 1, `${label} should answer OPTIONS with status 204`);
+    for (const call of calls) {
+      assert.match(
+        call,
+        /^new Response\(\s*null\s*,/,
+        `${label} must use a null body with status 204: ${call}`,
+      );
+    }
+    assert.doesNotMatch(source, /new Response\(\s*["'`][^"'`]*["'`]\s*,\s*\{[^}]*status:\s*204/);
+    assert.match(
+      source,
+      /new Response\(null, \{ status: 204, headers: corsHeadersFor\(origin\) \}\)/,
+    );
+  }
+});
+
+test('Node Fetch accepts a 204 preflight with a null body', async () => {
+  const origin = 'https://trilora-aprova.vercel.app';
+  const response = new Response(null, { status: 204, headers: corsHeadersFor(origin) });
+  assert.equal(response.status, 204);
+  assert.equal(response.body, null);
+  assert.equal(await response.text(), '');
+  assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
+  assert.throws(
+    () => new Response('ok', { status: 204, headers: corsHeadersFor(origin) }),
+    { name: 'TypeError' },
+  );
+});
+
 test('rate limiter locks a username after five attempts in the window', async () => {
   let now = 1_000_000;
   const limiter = createLoginRateLimiter(() => now);

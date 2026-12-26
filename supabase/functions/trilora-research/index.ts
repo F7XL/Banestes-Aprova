@@ -178,7 +178,7 @@ Deno.serve(async (req: Request) => {
       headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
     });
   }
-  if (req.method === "OPTIONS") return new Response("ok", { status: 204, headers: corsHeaders });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeadersFor(origin) });
   if (req.method !== "POST") return response({ error: "method_not_allowed" }, 405, origin);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
