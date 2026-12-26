@@ -183,7 +183,7 @@ export default function SubjectsPage({
 
   if (!openTopic || !openSubject) return catalog;
 
-  if (!lessonModules?.lesson || !lessonModules?.quiz) {
+  if (!lessonModules?.lesson || !lessonModules?.quiz || lessonModules.subjectKey !== openSubject.name) {
     return (
       <div className="study-workspace">
         <p className="muted" role="status">Carregando conteúdo e questões do tópico...</p>
