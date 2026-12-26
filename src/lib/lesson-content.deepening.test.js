@@ -271,3 +271,49 @@ test('Língua Portuguesa: coordenação e subordinação diferenciam causa, expl
   assert.match(text, /reduzida.*infinitivo, gerúndio ou particípio/i);
   assert.match(text, /Não confunda oração causal subordinada com explicativa coordenada/i);
 });
+
+
+test('Língua Portuguesa: figuras de linguagem são classificadas pelo efeito contextual', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Figuras de linguagem' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /aliteração.*assonância.*onomatopeia/i);
+  assert.match(text, /anáfora.*elipse.*zeugma.*hipérbato/i);
+  assert.match(text, /ironia depende.*sentido literal.*intenção contextual/i);
+  assert.match(text, /antítese.*paradoxo/i);
+});
+
+test('Língua Portuguesa: intertextualidade exige marcas e função da retomada', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Intertextualidade' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /epígrafe.*citação.*referência/i);
+  assert.match(text, /paródia.*deslocamento crítico/i);
+  assert.match(text, /marcas concretas.*expressão retomada/i);
+  assert.match(text, /evite afirmar influência apenas porque dois textos tratam do mesmo assunto/i);
+});
+
+test('Língua Portuguesa: discurso relatado preserva pessoa, tempo e força da fala', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Discurso direto, indireto e indireto livre' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /ajustes na transposição/i);
+  assert.match(text, /interrogativa indireta/i);
+  assert.match(text, /força ilocucionária/i);
+  assert.match(text, /vozes se misturam/i);
+});
+
+test('Língua Portuguesa: formação de palavras distingue processos próximos', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Elementos estruturais e processos de formação de palavras' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /prefixal e sufixal.*parassintética/i);
+  assert.match(text, /infelizmente.*anoitecer/i);
+  assert.match(text, /regressiva forma substantivo.*imprópria muda a classe/i);
+  assert.match(text, /justaposição.*aglutinação/i);
+});
+
+test('Língua Portuguesa: flexão verbal diferencia infinitivo e particípios abundantes', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Flexão nominal e verbal' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /infinitivo pessoal e impessoal/i);
+  assert.match(text, /É importante revisarmos/i);
+  assert.match(text, /aceitado\/aceito.*entregado\/entregue/i);
+  assert.match(text, /correlação verbal/i);
+});
