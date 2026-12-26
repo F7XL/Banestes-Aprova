@@ -347,3 +347,23 @@ test('Língua Portuguesa: flexão nominal distingue gêneros e plurais compostos
   assert.match(text, /guarda-chuvas/i);
   assert.match(text, /bastante.*meio.*mesmo.*anexo.*obrigado/i);
 });
+
+
+test('Língua Portuguesa: interpretação distingue pressuposto, implicatura e modalização', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Compreensão e interpretação de textos' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /pressuposto e implicatura/i);
+  assert.match(text, /marcas linguísticas/i);
+  assert.match(text, /inferência pragmática.*cancelável/i);
+  assert.match(text, /modalizadores epistêmicos.*deônticos.*avaliativos/i);
+  assert.match(text, /responsabilidade enunciativa/i);
+});
+
+test('Língua Portuguesa: contexto histórico orienta leitura sem anacronismo ou extrapolação', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Relação do texto com seu contexto histórico' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /contexto de produção e recepção/i);
+  assert.match(text, /vocabulário histórico e anacronismo/i);
+  assert.match(text, /significado contemporâneo.*significado documentado/i);
+  assert.match(text, /contexto como evidência, não como substituto/i);
+});
