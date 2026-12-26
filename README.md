@@ -22,10 +22,11 @@ A plataforma organiza o estudo. Ela não garante aprovação.
 | Camada | Tecnologia |
 | --- | --- |
 | Interface | React 18 + Vite 6 |
+| Runtime de desenvolvimento e CI | Node.js 26 |
 | Autenticação | Supabase Auth: login por e-mail **ou** nome de usuário |
 | Banco | Postgres no Supabase |
 | Arquivos | Storage privado, bucket `private-study-materials`, URLs assinadas |
-| Funções | Edge Functions `username-login` e `trilora-research`; o cliente também chama `set-username` |
+| Funções | Edge Functions `username-login`, `set-username` e `trilora-research` |
 
 Detalhes de tabelas, filas e funções: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -36,7 +37,7 @@ O cadastro pede nome completo, nome de usuário, e-mail e senha (mínimo de 8 ca
 - se o identificador for um e-mail, o cliente chama `supabase.auth.signInWithPassword`;
 - se for um nome de usuário, o cliente chama a Edge Function `username-login`, que resolve o e-mail no servidor e devolve a sessão.
 
-Contas antigas sem nome de usuário podem defini-lo em Configurações. Esse fluxo chama a Edge Function `set-username`.
+Contas antigas sem nome de usuário podem defini-lo em Configurações. O código da Edge Function `set-username` agora está versionado em `supabase/functions/set-username/index.ts`; a versão publicada no projeto remoto continua sendo administrada separadamente.
 
 ### Sincronização de estudo
 
@@ -56,7 +57,7 @@ Disciplinas, tópicos, questões publicadas, briefings e materiais vêm do Postg
 
 ## Como rodar localmente
 
-Pré-requisito: Node.js 22 (o workflow de validação usa essa versão).
+Pré-requisito: **Node.js 26**, conforme `.nvmrc`, `package.json` e o workflow de validação.
 
 ```bash
 cp .env.example .env.local
@@ -85,16 +86,9 @@ Passo a passo e o que conferir depois de subir o app: [docs/LOCAL-DEVELOPMENT.md
 
 ## Banco e migrations
 
-As migrations versionadas estão em `supabase/migrations/`:
+O projeto remoto registra **15 migrations**. O repositório contém **seis arquivos SQL de migration**, e nem todos têm o mesmo timestamp/versão registrados no banco remoto. Essa divergência está inventariada em [docs/SUPABASE-OPERATIONS.md](docs/SUPABASE-OPERATIONS.md).
 
-| Arquivo | O que altera |
-| --- | --- |
-| `20261215120000_add_username_auth.sql` | Coluna `username` em `profiles`, formato, unicidade e trigger `handle_new_user` |
-| `20261216101000_trilora_ai_usage_quota.sql` | Tabela e funções da cota diária da TRILORA Intelligence |
-| `20261216193000_add_missing_fk_indexes.sql` | Índices de chaves estrangeiras |
-| `20261220201823_add_option_explanations.sql` | Coluna `option_explanations` em `questions` |
-
-Esses arquivos são incrementais. Eles **não** são um dump completo do schema nem das políticas RLS do projeto.
+Não execute `supabase db push` nem reaplique migrations de produção antes de reconciliar o histórico remoto com os arquivos versionados. O repositório ainda não reproduz integralmente o schema, as políticas RLS e as configurações de Storage do projeto remoto.
 
 Scripts SQL de conteúdo (questões e explicações) ficam em `scripts/`. Eles não substituem as migrations.
 
@@ -102,10 +96,10 @@ Scripts SQL de conteúdo (questões e explicações) ficam em `scripts/`. Eles n
 
 O repositório ainda não cobre tudo o que o app usa em produção. Continua sendo necessário acesso direto ao painel ou à CLI do Supabase para:
 
-1. **Dump completo do schema e das políticas RLS** — tabelas como `subjects`, `topics`, `questions`, `topic_progress`, `question_attempts`, `study_sessions`, `source_materials` e o bucket `private-study-materials` existem no projeto remoto; o Git só versiona as quatro migrations acima.
-2. **Versionamento da Edge Function `set-username`** — o cliente chama `set-username`, mas o código dessa função **não** está em `supabase/functions/`. No repositório estão apenas `username-login` e `trilora-research`.
-
-Também dependem do painel/CLI: publicar as Edge Functions, cadastrar secrets (`TAVILY_API_KEY`, chaves do projeto) e aplicar migrations no banco remoto.
+1. **Dump completo do schema e das políticas RLS** — tabelas como `subjects`, `topics`, `questions`, `topic_progress`, `question_attempts`, `study_sessions`, `source_materials` e o bucket `private-study-materials` existem no projeto remoto; o Git não reproduz todo esse estado.
+2. **Aplicação e reconciliação de migrations** — 15 versões estão registradas remotamente; seis arquivos SQL estão no Git e há divergências de versão a resolver.
+3. **Publicação de Edge Functions** — o código de `username-login`, `set-username` e `trilora-research` está versionado, mas publicar funções e configurar secrets no projeto remoto é uma operação separada.
+4. **Configuração de Auth** — proteção contra senhas vazadas e demais controles do provedor de e-mail dependem das configurações do projeto e do plano Supabase contratado.
 
 Inventário e limites: [docs/SUPABASE-OPERATIONS.md](docs/SUPABASE-OPERATIONS.md).
 
