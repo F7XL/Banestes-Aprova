@@ -34,3 +34,14 @@ test('application shell does not render a literal escaped newline between page s
   assert.doesNotMatch(app, /\\\\n\s*\{page===/);
   assert.match(app, /\}\n\s*\{page==='evolution'/);
 });
+
+test('sidebar keeps its brand and bottom controls fixed while navigation scrolls independently', () => {
+  const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
+
+  assert.match(app, /<div className="brand">[\s\S]*?<div className="sidebar-navigation">/);
+  assert.match(app, /<div className="sidebar-navigation">[\s\S]*?<div className="side-bottom">/);
+  assert.match(css, /\.sidebar\s*\{[^}]*overflow:\s*hidden/);
+  assert.match(css, /\.sidebar-navigation\s*\{[^}]*min-height:\s*0[^}]*overflow-y:\s*auto[^}]*overscroll-behavior-y:\s*contain/);
+  assert.match(css, /\.sidebar \.side-bottom\s*\{[^}]*flex:\s*0 0 auto/);
+});
