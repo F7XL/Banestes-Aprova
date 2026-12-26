@@ -198,8 +198,8 @@ test('Língua Portuguesa: colocação pronominal e voz passiva distinguem estrut
 });
 
 test('LGPD: distingue a definição de encarregado do dever de indicação previsto no art. 41', () => {
-  const lesson = getLesson('Ética, Compliance e ESG', {
-    title: 'Ética, integridade, governança e sustentabilidade',
+  const lesson = getLesson('Informática e comportamentos digitais', {
+    title: 'LGPD: fundamentos',
   });
   const text = lesson.sections.map(([, body]) => body).join(' ');
   assert.ok(text.includes('Lei nº 15.352/2026'));
