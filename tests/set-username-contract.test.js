@@ -10,6 +10,7 @@ const source = readFileSync(join(root, 'supabase/functions/set-username/index.ts
 test('set-username requires a POST request with a bearer token and validates the JWT', () => {
   assert.match(source, /req\.method !== "POST"/);
   assert.match(source, /Authorization/);
+  assert.match(source, /authorization\.replace\(\s*\/\^Bearer\\s\+\/i/);
   assert.match(source, /authClient\.auth\.getUser\(token\)/);
 });
 
