@@ -7,5 +7,5 @@ test('daily study capacity selector follows the active app theme on mobile', () 
 
   assert.match(css, /\.app \.resource-card > label\.stat\{background:var\(--surface\);border:1px solid var\(--border\);color:var\(--text\)\}/);
   assert.match(css, /\.app \.resource-card > label\.stat select\{[^}]*background:var\(--header\);color:var\(--text\);[^}]*color-scheme:dark/);
-  assert.match(css, /\.app\[data-theme="claro"\] \.resource-card > label\.stat select\{color-scheme:light\}/);
+  assert.match(css, /\.app\[data-mode="claro"\] \.resource-card > label\.stat select\{color-scheme:light\}/);
 });
