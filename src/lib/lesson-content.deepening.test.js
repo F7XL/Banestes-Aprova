@@ -367,3 +367,14 @@ test('Língua Portuguesa: contexto histórico orienta leitura sem anacronismo ou
   assert.match(text, /significado contemporâneo.*significado documentado/i);
   assert.match(text, /contexto como evidência, não como substituto/i);
 });
+
+
+test('Informática: LGPD contempla exceção de encarregado e prazo diferenciado vigente para pequenos agentes', () => {
+  const lesson = getLesson('Informática e Comportamentos Digitais', { title: 'LGPD: fundamentos' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /não são obrigados a indicar o encarregado/i);
+  assert.match(text, /disponibilizar canal de comunicação com o titular/i);
+  assert.match(text, /ANPD pode determinar.*cumprimento/i);
+  assert.match(text, /não mantém a exceção.*integridade física ou moral.*segurança nacional/i);
+  assert.match(text, /prazos.*contados em dobro/i);
+});
