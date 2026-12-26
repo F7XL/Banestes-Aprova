@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, CheckCircle2, ChevronDown, ChevronRight, Circle, Clock3, ExternalLink, Search } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Circle, ExternalLink, List, Play, Search } from 'lucide-react';
 import { splitTopicQuiz, normalizeTopicStudyStage } from '../lib/study-sequence.js';
 import { buildAdaptiveLearningPlan, selectAdaptiveQuestions } from '../lib/adaptive-learning.js';
 import { rankLessonSections } from '../lib/targeted-theory.js';
@@ -8,6 +8,8 @@ import TopicQuizQuestions from '../components/TopicQuizQuestions.jsx';
 import VerticalizedEdital from '../components/VerticalizedEdital.jsx';
 import TopicJourneyBar from '../components/TopicJourneyBar.jsx';
 import TopicCycleIndicator from '../components/TopicCycleIndicator.jsx';
+import StudyDrawer from '../components/StudyDrawer.jsx';
+import TriloraSymbol from '../components/TriloraSymbol.jsx';
 import {
   estimateReadingMinutes,
   extractLessonContrast,
@@ -16,12 +18,31 @@ import {
 } from '../lib/study-area.js';
 
 function sectionHeading(part) {
-  return /^\d+[.)]\s/.test(part.title) ? part.title : `${part.index + 1}. ${part.title}`;
+  return String(part.title || '').replace(/^\d+[.)]\s/, '');
 }
 
 function sectionAnchor(part) {
   return `study-section-${part.index}`;
 }
+
+function lessonVideoHref(lesson, videoQuery) {
+  if (lesson?.videoUrl) return lesson.videoUrl;
+  if (videoQuery) return 'https://www.youtube.com/results?search_query=' + videoQuery;
+  return null;
+}
+
+function isSearchVideoHref(href) {
+  return Boolean(href && href.includes('youtube.com/results?search_query='));
+}
+
+const THEORY_CYCLE_STEPS = [
+  { id: 'theory', label: 'Teoria' },
+  { id: 'practice', label: 'Prática' },
+  { id: 'verification', label: 'Verificação' },
+  { id: 'review', label: 'Revisão' },
+];
+
+const FONT_SIZE_CYCLE = ['small', 'normal', 'large'];
 
 export default function SubjectsPage({
   completed,
@@ -38,6 +59,7 @@ export default function SubjectsPage({
   openStudyTopic,
   performanceAttempts,
   planTopicFilter,
+  preferences,
   query,
   quizAnswers,
   quizResults,
@@ -47,10 +69,14 @@ export default function SubjectsPage({
   setQuery,
   setQuizAnswers,
   setQuizResults,
+  setExpanded,
   setSelected,
+  setStudyDrawerOpen,
   setTopicStage,
   studyCycle,
+  studyDrawerOpen = false,
   todayStudyMinutes = 0,
+  updatePreferences,
   toggleExclusiveExpanded,
   topicQuestions,
   topicStages,
@@ -327,24 +353,35 @@ export default function SubjectsPage({
       focusPercent={focusPercent}
       goalMinutes={goalMinutes}
       lesson={lesson}
+      grouped={grouped}
       mark={mark}
       mode={mode}
       onOpenTrail={() => setPage?.('plan')}
+      onOpenSubject={(subjectId) => {
+        setSelected?.(subjectId);
+        setPage?.('subjects');
+        setExpanded?.({ [subjectId]: true });
+        setStudyDrawerOpen?.(false);
+      }}
       openStudyTopic={openStudyTopic}
       openSubject={openSubject}
       openTopic={openTopic}
       practiceBlock={practiceBlock}
       practiceCount={quizParts.practice.length}
+      preferences={preferences}
       primaryTheorySections={primaryTheorySections}
       quizParts={quizParts}
       readingMinutes={readingMinutes}
       reviewIntervalDays={cycleState.scheduleByTopic?.[t.id]?.intervalDays || 1}
       setActiveSection={setActiveSection}
+      setStudyDrawerOpen={setStudyDrawerOpen}
       setTopicStage={setTopicStage}
       stage={stage}
       studyCycle={studyCycle}
+      studyDrawerOpen={studyDrawerOpen}
       todayStudyMinutes={todayStudyMinutes}
       topicStages={topicStages}
+      updatePreferences={updatePreferences}
       verificationCount={quizParts.verification.length}
       videoQuery={videoQuery}
     />
@@ -361,29 +398,42 @@ function StudyTopicView({
   examWeight,
   focusPercent,
   goalMinutes,
+  grouped = [],
   lesson,
   mark,
   mode,
   onOpenTrail,
+  onOpenSubject,
   openStudyTopic,
   openSubject,
   openTopic,
   practiceBlock,
   practiceCount,
+  preferences,
   primaryTheorySections,
   quizParts,
   readingMinutes,
   reviewIntervalDays,
   setActiveSection,
+  setStudyDrawerOpen,
   setTopicStage,
   stage,
   studyCycle,
+  studyDrawerOpen = false,
   todayStudyMinutes,
   topicStages,
+  updatePreferences,
   verificationCount,
   videoQuery,
 }) {
   const tocSections = useMemo(() => [...primaryTheorySections, ...additionalTheorySections], [primaryTheorySections, additionalTheorySections]);
+  const drawerTriggerRef = useRef(null);
+  const videoHref = lessonVideoHref(lesson, videoQuery);
+  const videoIsSearch = isSearchVideoHref(videoHref);
+  const neighborIndex = (openSubject?.items || []).findIndex((topic) => topic.id === openTopic.id);
+  const previousTopic = neighborIndex > 0 ? openSubject.items[neighborIndex - 1] : null;
+  const nextTopic = neighborIndex >= 0 ? openSubject.items[neighborIndex + 1] : null;
+  const currentCycleId = stage === 'complete' ? 'review' : stage === 'practice' || stage === 'verification' || stage === 'review' ? stage : 'theory';
 
   useEffect(() => {
     if (mode !== 'theory' || typeof IntersectionObserver === 'undefined') return undefined;
@@ -401,8 +451,200 @@ function StudyTopicView({
   }, [mode, tocSections, setActiveSection]);
 
   const scrollToSection = (part) => {
-    document.getElementById(sectionAnchor(part))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const reduceMotion = preferences?.reduceMotion || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    document.getElementById(sectionAnchor(part))?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   };
+
+  const cycleFontSize = () => {
+    updatePreferences?.((current) => {
+      const index = FONT_SIZE_CYCLE.indexOf(current.fontSize);
+      const next = FONT_SIZE_CYCLE[(index + 1) % FONT_SIZE_CYCLE.length];
+      return { ...current, fontSize: next };
+    });
+  };
+
+  const drawer = (
+    <StudyDrawer
+      open={studyDrawerOpen}
+      onClose={() => setStudyDrawerOpen?.(false)}
+      triggerRef={drawerTriggerRef}
+      tocSections={tocSections}
+      activeSection={activeSection}
+      onSelectSection={scrollToSection}
+      sectionHeading={sectionHeading}
+      sectionAnchor={sectionAnchor}
+      subject={openSubject}
+      grouped={grouped}
+      done={done}
+      currentTopicId={openTopic.id}
+      onOpenTopic={openStudyTopic}
+      onOpenSubject={onOpenSubject}
+      topicStages={topicStages}
+      performanceByTopic={studyCycle?.performanceByTopic || {}}
+      onOpenTrail={onOpenTrail}
+      stage={stage}
+      practiceCount={practiceCount}
+      verificationCount={verificationCount}
+      reviewIntervalDays={reviewIntervalDays}
+      lesson={lesson}
+      videoHref={videoHref}
+      videoActionLabel={videoIsSearch || !lesson.videoUrl ? 'Buscar videoaula' : 'Abrir videoaula'}
+      readingMinutes={readingMinutes}
+      sectionCount={tocSections.length}
+      practiceQuestionCount={practiceCount}
+      examWeight={examWeight}
+      todayStudyMinutes={todayStudyMinutes}
+      goalMinutes={goalMinutes}
+      focusPercent={focusPercent}
+      marked={Boolean(done[openTopic.id])}
+      onToggleStudied={() => mark(openTopic.id)}
+    />
+  );
+
+  if (mode === 'theory' && stage !== 'diagnostic') {
+    return (
+      <div className="study-zen">
+        <header className="study-zen-bar">
+          <div className="study-zen-bar-left">
+            <TriloraSymbol className="study-zen-logo" size={24} title="Trilora" />
+            <button type="button" className="study-zen-back" onClick={closeStudyTopic}>
+              <ArrowLeft size={16} />
+              <span>Voltar</span>
+            </button>
+            <span className="study-zen-topic">{openTopic.title}</span>
+          </div>
+          <ol className="study-zen-steps" aria-label="Etapas do ciclo">
+            {THEORY_CYCLE_STEPS.map((step, index) => (
+              <li key={step.id} className={step.id === currentCycleId ? 'is-current' : ''}>
+                {index > 0 && <span className="study-zen-steps-sep" aria-hidden="true">·</span>}
+                <span>{step.label}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="study-zen-bar-right">
+            <button
+              type="button"
+              className="study-zen-aa"
+              aria-label="Tamanho da fonte"
+              title="Tamanho da fonte"
+              onClick={cycleFontSize}
+            >
+              Aa
+            </button>
+            <button
+              ref={drawerTriggerRef}
+              type="button"
+              className="study-zen-index"
+              aria-expanded={studyDrawerOpen}
+              aria-haspopup="dialog"
+              onClick={() => setStudyDrawerOpen?.(true)}
+            >
+              <List size={16} />
+              Índice
+            </button>
+          </div>
+        </header>
+        <article className="study-reader study-zen-reader">
+          <p className="study-reader-kicker">TEORIA · {openSubject.name}</p>
+          <h1 className="lesson-title">{lesson.title}</h1>
+          <p className="lesson-intro">{lesson.intro}</p>
+          <div className="lesson-sections">
+            {diagnosticFocus.missedCount > 0 && (
+              <div className="lesson-focus-note">
+                <b>Teoria direcionada pelos seus erros</b>
+                <p>Você errou {diagnosticFocus.missedCount} questão(ões) no diagnóstico. Os tópicos com maior relação com essas questões aparecem primeiro. Todo o conteúdo continua disponível abaixo.</p>
+              </div>
+            )}
+            {primaryTheorySections.map((part) => (
+              <section className="lesson-section" id={sectionAnchor(part)} key={part.index}>
+                <h2>
+                  <span>{String(part.index + 1).padStart(2, '0')}</span>
+                  {sectionHeading(part)}
+                  {part.score > 0 && <span className="lesson-focus-tag">Prioridade pelos erros</span>}
+                </h2>
+                <p>{part.content}</p>
+              </section>
+            ))}
+            {additionalTheorySections.length > 0 && (
+              <details className="lesson-extra-sections">
+                <summary>Ver os outros {additionalTheorySections.length} tópicos da teoria</summary>
+                {additionalTheorySections.map((part) => (
+                  <section className="lesson-section" id={sectionAnchor(part)} key={part.index}>
+                    <h2>
+                      <span>{String(part.index + 1).padStart(2, '0')}</span>
+                      {sectionHeading(part)}
+                    </h2>
+                    <p>{part.content}</p>
+                  </section>
+                ))}
+              </details>
+            )}
+          </div>
+          <div className="lesson-example">
+            <b>EXEMPLO PRÁTICO</b>
+            <p>{lesson.example}</p>
+          </div>
+          {contrast && (
+            <div className="lesson-contrast">
+              <b>CERTO E ERRADO</b>
+              <p>
+                <span className="lesson-contrast-right">{contrast.right}</span>
+                <span className="lesson-contrast-wrong">{contrast.wrong}</span>
+              </p>
+            </div>
+          )}
+          {stage === 'complete' && (
+            <section className="lesson-focus-note">
+              <b>Ciclo de aprendizagem concluído</b>
+              <p>Você concluiu as etapas de aprendizagem disponíveis para este tópico.</p>
+            </section>
+          )}
+          {stage === 'theory' && (
+            <section className="study-finish-block">
+              <h2>Terminou a leitura?</h2>
+              {lesson.videoLabel && videoHref && (
+                <p className="study-finish-support">Videoaula complementar: {lesson.videoLabel}</p>
+              )}
+              <div className="study-finish-actions">
+                {videoHref && (
+                  <a className="study-video-btn" href={videoHref} target="_blank" rel="noreferrer">
+                    {videoIsSearch ? <ExternalLink size={16} /> : <Play size={16} />}
+                    {videoIsSearch ? 'Buscar videoaula' : 'Assistir videoaula'}
+                  </a>
+                )}
+                <button
+                  className="primary"
+                  type="button"
+                  onClick={() => setTopicStage(openTopic.id, quizParts.practice.length ? 'practice' : 'complete')}
+                >
+                  {quizParts.practice.length ? 'Resolver questões deste tópico →' : 'Concluir ciclo de aprendizagem'}
+                </button>
+              </div>
+            </section>
+          )}
+          <nav className="study-zen-pager" aria-label="Tópicos vizinhos">
+            <button
+              type="button"
+              className="study-zen-pager-link"
+              disabled={!previousTopic}
+              onClick={() => previousTopic && openStudyTopic(previousTopic.id, openSubject.id)}
+            >
+              <ChevronLeft size={16} /> Tópico anterior
+            </button>
+            <button
+              type="button"
+              className="study-zen-pager-link"
+              disabled={!nextTopic}
+              onClick={() => nextTopic && openStudyTopic(nextTopic.id, openSubject.id)}
+            >
+              Próximo tópico <ChevronRight size={16} />
+            </button>
+          </nav>
+        </article>
+        {drawer}
+      </div>
+    );
+  }
 
   return (
     <div className="study-workspace">
@@ -431,156 +673,6 @@ function StudyTopicView({
             reviewIntervalDays={reviewIntervalDays}
           />
           {practiceBlock}
-        </div>
-      )}
-      {mode === 'theory' && stage !== 'diagnostic' && (
-        <div className="study-theory-layout">
-          <article className="study-reader">
-            <p className="study-reader-kicker">ETAPA 1 · TEORIA · MATERIAL BASEADO NA APOSTILA E NO EDITAL</p>
-            <h1 className="lesson-title">{lesson.title}</h1>
-            <p className="study-reader-meta">
-              <span>
-                <Clock3 size={14} /> {readingMinutes} min de leitura
-              </span>
-              <span>{tocSections.length} seções</span>
-              <span>{practiceCount} questões na prática</span>
-              <span>
-                <BookOpen size={14} /> {examWeight}
-              </span>
-            </p>
-            <p className="lesson-intro">{lesson.intro}</p>
-            {tocSections.length > 0 && (
-              <div className="study-reader-toc" role="navigation" aria-label="Seções da teoria">
-                {tocSections.map((part) => (
-                  <button
-                    key={part.index}
-                    type="button"
-                    className={activeSection === sectionAnchor(part) ? 'is-active' : ''}
-                    onClick={() => scrollToSection(part)}
-                  >
-                    {sectionHeading(part)}
-                  </button>
-                ))}
-              </div>
-            )}
-            <div className="lesson-sections">
-              {diagnosticFocus.missedCount > 0 && (
-                <div className="lesson-focus-note">
-                  <b>Teoria direcionada pelos seus erros</b>
-                  <p>Você errou {diagnosticFocus.missedCount} questão(ões) no diagnóstico. Os tópicos com maior relação com essas questões aparecem primeiro. Todo o conteúdo continua disponível abaixo.</p>
-                </div>
-              )}
-              {primaryTheorySections.map((part) => (
-                <section className="lesson-section" id={sectionAnchor(part)} key={part.index}>
-                  <h2>
-                    <span>{String(part.index + 1).padStart(2, '0')}</span>
-                    {sectionHeading(part)}
-                    {part.score > 0 && <span className="lesson-focus-tag">Prioridade pelos erros</span>}
-                  </h2>
-                  <p>{part.content}</p>
-                </section>
-              ))}
-              {additionalTheorySections.length > 0 && (
-                <details className="lesson-extra-sections">
-                  <summary>Ver os outros {additionalTheorySections.length} tópicos da teoria</summary>
-                  {additionalTheorySections.map((part) => (
-                    <section className="lesson-section" id={sectionAnchor(part)} key={part.index}>
-                      <h2>
-                        <span>{String(part.index + 1).padStart(2, '0')}</span>
-                        {sectionHeading(part)}
-                      </h2>
-                      <p>{part.content}</p>
-                    </section>
-                  ))}
-                </details>
-              )}
-            </div>
-            <div className="lesson-example">
-              <b>EXEMPLO PRÁTICO</b>
-              <p>{lesson.example}</p>
-            </div>
-            {contrast && (
-              <div className="lesson-contrast">
-                <b>CERTO E ERRADO</b>
-                <p>
-                  <span className="lesson-contrast-right">{contrast.right}</span>
-                  <span className="lesson-contrast-wrong">{contrast.wrong}</span>
-                </p>
-              </div>
-            )}
-            {stage === 'complete' && (
-              <section className="lesson-focus-note">
-                <b>Ciclo de aprendizagem concluído</b>
-                <p>Você concluiu as etapas de aprendizagem disponíveis para este tópico.</p>
-              </section>
-            )}
-            {stage==='theory'&&(
-              <section className="lesson-focus-note">
-                <b>Próxima etapa: questões de fixação</b>
-                <p>Depois de construir a base com a teoria e o exemplo, você resolverá questões sobre o assunto. O nível das atividades seguintes será ajustado conforme suas respostas.</p>
-              </section>
-            )}
-            <div className="study-reader-actions">
-              <button className="mark-btn" type="button" onClick={() => mark(openTopic.id)}>
-                {done[openTopic.id] ? 'Desmarcar estudo' : 'Marcar como estudado'}
-              </button>
-              <span>Próxima etapa: questões de fixação</span>
-              {stage==='theory'&&(
-                <button className="primary" type="button" onClick={() => setTopicStage(openTopic.id,quizParts.practice.length?'practice':'complete')}>
-                  {quizParts.practice.length?'Concluir teoria e iniciar questões':'Concluir ciclo de aprendizagem'} <ChevronRight size={15} />
-                </button>
-              )}
-            </div>
-          </article>
-          <aside className="study-side-panel">
-            <TopicCycleIndicator
-              stage={stage}
-              practiceCount={practiceCount}
-              verificationCount={verificationCount}
-              reviewIntervalDays={reviewIntervalDays}
-            />
-            <section className="study-side-card">
-              <header>
-                <h2>Nesta teoria</h2>
-                <span>{tocSections.length} seções</span>
-              </header>
-              <ol className="study-side-toc">
-                {tocSections.map((part) => (
-                  <li key={part.index}>
-                    <button
-                      type="button"
-                      className={activeSection === sectionAnchor(part) ? 'is-active' : ''}
-                      onClick={() => scrollToSection(part)}
-                    >
-                      <span>{String(part.index + 1).padStart(2, '0')}</span>
-                      {part.title.replace(/^\d+[.)]\s/, '')}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </section>
-            <section className="study-side-card lesson-video">
-              <div>
-                <span className="lesson-kicker">VIDEOAULA COMPLEMENTAR</span>
-                <b>{lesson.videoLabel || (lesson.videoUrl ? 'Videoaula selecionada para este tópico' : 'Videoaula complementar')}</b>
-                <small>{lesson.videoDescription || (lesson.videoUrl ? 'Aula complementar selecionada para este tópico.' : 'Busca direcionada pelo nome da disciplina e do assunto. Confira se a aula corresponde ao edital.')}</small>
-              </div>
-              <a href={lesson.videoUrl || 'https://www.youtube.com/results?search_query=' + videoQuery} target="_blank" rel="noreferrer">
-                {lesson.videoUrl ? 'Abrir videoaula' : 'Buscar videoaula'} <ExternalLink size={14} />
-              </a>
-            </section>
-            <section className="study-side-card study-focus-goal">
-              <header>
-                <h2>Meta de foco hoje</h2>
-                <span>
-                  {todayStudyMinutes} / {goalMinutes} min
-                </span>
-              </header>
-              <div className="study-focus-track" role="progressbar" aria-label="Meta diária de foco" aria-valuemin={0} aria-valuemax={goalMinutes} aria-valuenow={Math.min(todayStudyMinutes, goalMinutes)}>
-                <i style={{ width: focusPercent + '%' }} />
-              </div>
-            </section>
-          </aside>
         </div>
       )}
     </div>
