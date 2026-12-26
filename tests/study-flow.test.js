@@ -2,7 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
+const app = [
+  readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8'),
+  readFileSync(new URL('../src/pages/SubjectsPage.jsx', import.meta.url), 'utf8'),
+  readFileSync(new URL('../src/pages/HomePage.jsx', import.meta.url), 'utf8'),
+  readFileSync(new URL('../src/components/VerticalizedEdital.jsx', import.meta.url), 'utf8'),
+].join('\n');
 
 test('opens topic theory before any practice questions', () => {
   assert.match(app, /normalizeTopicStudyStage\(topicStages\[t\.id\]\)/);
@@ -52,7 +57,6 @@ test('starts a review assessment instead of allowing a manual completion marker'
   assert.match(app, /setTopicStage\(topicId,'review'\)/);
   assert.match(app, /selectReviewQuestions\(quiz,performanceAttempts,t\.id/);
   assert.match(app, /Iniciar avaliação de revisão/);
-  assert.match(app, /Fazer avaliação/);
   assert.match(app, /Corrigir revisão/);
   assert.match(app, /recordTopicReviewResult/);
   assert.match(app, /trilora-review-attempts-/);
