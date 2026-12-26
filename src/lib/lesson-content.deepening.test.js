@@ -214,3 +214,36 @@ test('LGPD: distingue a definição de encarregado do dever de indicação previ
   assert.match(text, /controlador deverá indicar o encarregado/i);
   assert.match(text, /divulgar publicamente sua identidade e informações de contato/i);
 });
+
+
+test('Língua Portuguesa: concordância cobre estruturas especiais e contrastes de prova', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Concordância nominal e verbal' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /sujeito composto anteposto/i);
+  assert.match(text, /sujeito composto.*depois do verbo/i);
+  assert.match(text, /a maioria dos clientes compareceu\/compareceram/i);
+  assert.match(text, /20% dos clientes faltaram/i);
+  assert.match(text, /mais de um cliente reclamou/i);
+  assert.match(text, /É proibida a entrada/i);
+  assert.match(text, /Vendem-se casas.*Precisa-se de analistas/i);
+});
+
+test('Língua Portuguesa: regência distingue verbos polissêmicos e preposição dos relativos', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Regência nominal e verbal' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /implicar um custo.*implicar com alguém/i);
+  assert.match(text, /esquecer-se de.*lembrar-se de/i);
+  assert.match(text, /a pessoa a quem me dirigi/i);
+  assert.match(text, /à qual obedeci/i);
+  assert.match(text, /obedeceu às normas/i);
+});
+
+test('Língua Portuguesa: pontuação relaciona conectivos, deslocamento e estrutura oracional', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Pontuação' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /vírgula antes de mas, porém, contudo e todavia/i);
+  assert.match(text, /antes de “e”.*sujeitos diferentes/i);
+  assert.match(text, /oração adverbial anteposta.*separada por vírgula/i);
+  assert.match(text, /oração substantiva.*não é separada/i);
+  assert.match(text, /restritivas delimitam.*explicativas acrescentam/i);
+});
