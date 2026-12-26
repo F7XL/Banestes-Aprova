@@ -27,8 +27,8 @@ test('Supabase operations documentation records the migration drift and versione
   const operations = read('docs/SUPABASE-OPERATIONS.md');
   const architecture = read('docs/ARCHITECTURE.md');
 
-  assert.match(operations, /migrations registradas remotamente: \*\*15\*\*/);
-  assert.match(operations, /arquivos SQL de migration: \*\*6\*\*/);
+  assert.match(operations, /Migrations registradas remotamente: \*\*15\*\*/i);
+  assert.match(operations, /Arquivos SQL em `supabase\/migrations\/`: \*\*6\*\*/i);
   assert.match(operations, /set-username/);
   assert.match(architecture, /supabase\/functions\/set-username\/index\.ts/);
   assert.match(read('supabase/functions/set-username/index.ts'), /auth\.getUser\(token\)/);
