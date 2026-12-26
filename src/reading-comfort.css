@@ -125,6 +125,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   .pomodoro-launcher,.glossary-search,.glossary-search button{transition:none}
 }
 
+/* Área de Estudos: título e texto na mesma coluna. A Biblioteca permanece com a medida global. */
+.study-reader .lesson-intro,
+.study-reader .lesson-section p,
+.study-reader .lesson-example p,
+.study-reader .topic-body p,
+.study-reader .lesson-contrast p{
+  max-width:none;
+  margin-inline:0;
+}
+
 
 /* Ajuste fino após validação visual — medida e ritmo de leitura. */
 :root{
