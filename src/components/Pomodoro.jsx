@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import { createPortal } from 'react-dom';
 import { getLocalDateKey } from '../lib/local-date.js';
 import {Play,Pause,RotateCcw,SkipForward,Timer,X,ChevronDown,ChevronUp,BookOpen,CheckCircle2,Settings2,Target,Cloud,CloudOff} from 'lucide-react';
@@ -14,7 +14,7 @@ function readTimer(key){return normalizePomodoroState(readJson(key,null));}
 function readHistory(key){const value=readJson(key,[]);return Array.isArray(value)?value:[];}
 function getSessionSubject(row,subjects){try{const notes=JSON.parse(row.notes||'{}');if(notes.subjectName)return notes.subjectName;}catch{}return subjects.find(item=>item.id===row.subject_id)?.name||'Estudo geral';}
 
-export default function Pomodoro({userId,subjects=EMPTY_SUBJECTS,supabase,sessions=EMPTY_SESSIONS,initialGoalMinutes=120,onSessionSaved,menuOpen=false,collapsed=false}){
+export default function Pomodoro({userId,subjects=EMPTY_SUBJECTS,supabase,sessions=EMPTY_SESSIONS,initialGoalMinutes=120,onSessionSaved,menuOpen=false,collapsed=false,studyDrawerOpen=false}){
  const stateKey=STORAGE+userId,historyKey=stateKey+'-history';
  const [timer,setTimer]=useState(()=>readTimer(stateKey));
  const [history,setHistory]=useState(()=>readHistory(historyKey));
@@ -27,6 +27,7 @@ export default function Pomodoro({userId,subjects=EMPTY_SUBJECTS,supabase,sessio
  const [goal,setGoal]=useState(()=>[30,60,90,120,150,180,240,300,360].includes(Number(initialGoalMinutes))?Number(initialGoalMinutes):120);
  const [goalSaving,setGoalSaving]=useState(false),[syncError,setSyncError]=useState('');
  const [isMobile,setIsMobile]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(max-width:700px)').matches);
+ const [drawerSlot,setDrawerSlot]=useState(null);
  const completionLock=useRef(false);
  const syncingFocusIds=useRef(new Set());
  const popoverRef=useRef(null);
@@ -38,6 +39,11 @@ export default function Pomodoro({userId,subjects=EMPTY_SUBJECTS,supabase,sessio
   media.addEventListener('change',sync);
   return()=>media.removeEventListener('change',sync);
  },[]);
+ useLayoutEffect(()=>{
+  if(!studyDrawerOpen){setDrawerSlot(null);return undefined;}
+  setDrawerSlot(document.getElementById('study-drawer-pomodoro-slot'));
+  return undefined;
+ },[studyDrawerOpen]);
  useEffect(()=>{
   if(!open)return undefined;
   const onKey=(event)=>{if(event.key==='Escape'){setOpen(false);setDetails(false);}};
@@ -206,7 +212,7 @@ export default function Pomodoro({userId,subjects=EMPTY_SUBJECTS,supabase,sessio
   </section>;
 
  const headerSlot=typeof document!=='undefined'?document.getElementById('pomodoro-header-slot'):null;
- const headerChip=isMobile&&!menuOpen&&headerSlot?createPortal(
+ const headerChip=isMobile&&!menuOpen&&headerSlot&&!studyDrawerOpen?createPortal(
   <div className="pomodoro-header-chip">
    <button type="button" className="pomodoro-header-chip-main" onClick={()=>setOpen(value=>!value)} aria-expanded={open} aria-label={timer.running?`Pomodoro em andamento. Tempo restante ${formatPomodoroTime(remainingMs)}`:`Abrir Pomodoro. ${phaseLabel} ${formatPomodoroTime(remainingMs)}`}>
     <Timer size={16}/><span>{formatPomodoroTime(remainingMs)}</span>
@@ -217,7 +223,23 @@ export default function Pomodoro({userId,subjects=EMPTY_SUBJECTS,supabase,sessio
   headerSlot
  ):null;
 
- return <div className={`pomodoro-sidebar-root${collapsed?' is-collapsed':''}${open?' is-expanded':''}`} inert={menuOpen&&!isMobile} aria-hidden={menuOpen&&!isMobile}>
+ const drawerPanel=drawerSlot?createPortal(
+  <div className="pomodoro-sidebar-root pomodoro-drawer-embed is-expanded">
+   <section className="pomodoro-sidebar-popover pomodoro-drawer-panel" aria-label="Widget Pomodoro">
+    <header className="pomodoro-sidebar-head"><div><span className="pomodoro-kicker">TRILORA</span><b><Timer size={15}/> Pomodoro</b></div></header>
+    <div className="pomodoro-sidebar-tabs" role="group" aria-label="Etapa do Pomodoro">{Object.entries(LABELS).map(([key,label])=><button type="button" key={key} className={timer.phase===key?'selected':''} aria-pressed={timer.phase===key} onClick={()=>changePhase(key)}>{label}</button>)}</div>
+    <div className="pomodoro-sidebar-clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" className="pomodoro-sidebar-track"/><circle cx="50" cy="50" r="42" className="pomodoro-sidebar-progress" strokeDasharray={circumference} strokeDashoffset={circumference*(1-progress)}/></svg><div><strong>{formatPomodoroTime(remainingMs)}</strong><small>{phaseLabel}</small></div></div>
+    <div className="pomodoro-sidebar-controls">{timer.running?<button className="primary" onClick={pause}><Pause size={16}/> Pausar</button>:<button className="primary" onClick={start}><Play size={16}/> {remainingMs===POMODORO_DURATIONS[timer.phase]?'Iniciar':'Continuar'}</button>}<button className="secondary pomodoro-reset-button" onClick={reset} title="Zerar"><RotateCcw size={15}/> <span>Zerar</span></button><button className="secondary" onClick={skip} title="Pular etapa"><SkipForward size={16}/></button></div>
+    {notice&&<p className="pomodoro-sidebar-notice" role="status">{notice}</p>}
+    <button type="button" className="pomodoro-details-toggle" aria-expanded={details} aria-controls="pomodoro-sidebar-details" onClick={()=>setDetails(value=>!value)}><Settings2 size={14}/> Meta diária e acompanhamento {details?<ChevronUp size={14}/>:<ChevronDown size={14}/>}</button>
+    {detailsPanel}
+    <footer className="pomodoro-sidebar-foot"><span>{todayMinutes} min líquidos hoje · {todayCount} pomodoros</span><span>25 / 5 / 15 min</span></footer>
+   </section>
+  </div>,
+  drawerSlot
+ ):null;
+
+ return <div className={`pomodoro-sidebar-root${collapsed?' is-collapsed':''}${open?' is-expanded':''}${studyDrawerOpen?' is-parked':''}`} inert={(menuOpen&&!isMobile)||studyDrawerOpen} aria-hidden={(menuOpen&&!isMobile)||studyDrawerOpen}>
   <div className="pomodoro-sidebar-card">
    <button type="button" className="pomodoro-sidebar-summary" onClick={()=>setOpen(value=>!value)} aria-expanded={open} aria-label={`Pomodoro ${phaseLabel}. Tempo restante ${formatPomodoroTime(remainingMs)}`}>
     <span className="pomodoro-sidebar-icon"><Timer size={16}/></span>
@@ -225,7 +247,8 @@ export default function Pomodoro({userId,subjects=EMPTY_SUBJECTS,supabase,sessio
    </button>
    <button type="button" className="pomodoro-sidebar-play" onClick={timer.running?pause:start} aria-label={timer.running?'Pausar Pomodoro':'Iniciar Pomodoro'}>{timer.running?<Pause size={14}/>:<Play size={14}/>}</button>
   </div>
-  {!(isMobile&&!menuOpen)&&popover}
+  {!(isMobile&&!menuOpen)&&!studyDrawerOpen&&popover}
   {headerChip}
+  {drawerPanel}
  </div>;
 }

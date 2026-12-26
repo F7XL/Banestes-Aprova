@@ -11,8 +11,8 @@ const app = [
 
 test('opens topic theory before any practice questions', () => {
   assert.match(app, /normalizeTopicStudyStage\(topicStages\[t\.id\]\)/);
-  assert.match(app, /stage==='theory'&&/);
-  assert.match(app, /Concluir teoria e iniciar questões/);
+  assert.match(app, /stage === 'theory'/);
+  assert.match(app, /Resolver questões deste tópico →/);
   assert.match(app, /Responda às questões para fixar os conceitos estudados/);
 });
 
@@ -41,13 +41,13 @@ test('runs adaptive practice and a distinct verification stage after theory', ()
   assert.match(app, /buildAdaptiveLearningPlan/);
   assert.match(app, /selectAdaptiveQuestions\(quizParts\.practice/);
   assert.match(app, /selectAdaptiveQuestions\(quizParts\.verification/);
-  assert.match(app, /quizParts\.practice\.length\?'practice':'complete'/);
+  assert.match(app, /quizParts\.practice\.length \? 'practice' : 'complete'/);
   assert.match(app, /setTopicStage\(t\.id,'verification'\)/);
   assert.match(app, /setTopicStage\(t\.id,'complete'\)/);
 });
 
 test('does not strand topics when no practice questions are available', () => {
-  assert.match(app, /quizParts\.practice\.length\?'practice':'complete'/);
+  assert.match(app, /quizParts\.practice\.length \? 'practice' : 'complete'/);
   assert.match(app, /!activeQuiz\.length&&\(stage==='practice'\|\|stage==='verification'\)/);
   assert.match(app, /Não há questões de fixação disponíveis neste tópico/);
 });
