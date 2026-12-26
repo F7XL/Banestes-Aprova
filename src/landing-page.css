@@ -4,7 +4,7 @@
 @media(prefers-reduced-motion:reduce){.landing-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* Marca compacta usada também na navegação autenticada. */
-.brand-mark img{display:block;width:38px;height:38px;object-fit:contain;border-radius:12px}
+.brand-mark img,.brand-mark svg.trilora-symbol{display:block;width:26px;height:26px;object-fit:contain}
 
 /* Seções institucionais ampliadas — identidade Trilora */
 .landing-audience-section{background:#202f3d;border-block:1px solid #354655}
@@ -478,6 +478,8 @@
   --lp-amber-soft:#c4b5fd;
   --lp-petrol:#1c1f38;
   --lp-mint:#3fd6b4;
+  --primary:#a78bfa;
+  --link:#3fd6b4;
   background:var(--lp-bg);
   color:var(--lp-text);
 }
@@ -564,3 +566,7 @@ html:has(.landing-page),body:has(.landing-page){background:#161930;color:#eceaf4
 .landing-back-top span{border-color:#3a3e60;background:#a78bfa18;color:#c4b5fd}
 .landing-back-top:hover{background:linear-gradient(135deg,#2b2e4d,#21243f);border-color:#a78bfa;color:#eceaf4}
 .landing-back-top:hover span{background:#a78bfa2b}
+
+.trilora-brand svg.trilora-symbol{width:35px;height:35px;display:block;flex:none;filter:drop-shadow(0 4px 12px #a78bfa22)}
+.trilora-brand.compact svg.trilora-symbol{width:31px;height:31px}
+.preview-brand svg.trilora-symbol{width:23px;height:23px;display:block;flex:none}

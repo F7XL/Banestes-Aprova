@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Trilora">
+  <style>
+    .tl-primary { fill: #6735bc; }
+    .tl-accent { fill: #0a745e; }
+    @media (prefers-color-scheme: dark) {
+      .tl-primary { fill: #a78bfa; }
+      .tl-accent { fill: #3fd6b4; }
+    }
+  </style>
+  <path class="tl-primary" d="M6 17 H36 V27 H27 V55 H17 V27 H6 Z"/>
+  <path class="tl-primary" d="M33 27 V17 H40 L54 7 V17 L42 26 V27 Z"/>
+  <circle class="tl-accent" cx="54" cy="8" r="5"/>
+</svg>

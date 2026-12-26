@@ -106,3 +106,50 @@ export function getPaletteSwatches(paletteId, modeId) {
   const mode = isModeId(modeId) ? modeId : DEFAULT_MODE;
   return palette.swatches[mode];
 }
+
+export const PALETTE_BACKGROUNDS = Object.freeze({
+  violeta: Object.freeze({ claro: '#f6f5f1', escuro: '#161930' }),
+  indigo: Object.freeze({ claro: '#f4f1ea', escuro: '#17181f' }),
+  floresta: Object.freeze({ claro: '#f5f1e8', escuro: '#151c18' }),
+  cobalto: Object.freeze({ claro: '#f4f6fb', escuro: '#0f1320' }),
+});
+
+export const LANDING_THEME_COLOR = PALETTE_BACKGROUNDS.violeta.escuro;
+
+export function getPaletteBackground(paletteId, modeId) {
+  const palette = isPaletteId(paletteId) ? paletteId : DEFAULT_PALETTE;
+  const mode = isModeId(modeId) ? modeId : DEFAULT_MODE;
+  return PALETTE_BACKGROUNDS[palette][mode];
+}
+
+export function syncThemeColorMeta(color, doc = globalThis.document) {
+  if (!doc?.querySelectorAll) return;
+  const metas = [...doc.querySelectorAll('meta[name="theme-color"]')];
+  if (!metas.length) {
+    const meta = doc.createElement('meta');
+    meta.setAttribute('name', 'theme-color');
+    meta.setAttribute('content', color);
+    doc.head?.appendChild(meta);
+    return;
+  }
+  const [primary, ...rest] = metas;
+  primary.removeAttribute('media');
+  primary.setAttribute('content', color);
+  rest.forEach((meta) => meta.remove());
+}
+
+export function applyAppearanceToDocument({ palette, mode } = {}, doc = globalThis.document) {
+  if (!doc?.documentElement) return;
+  const nextPalette = isPaletteId(palette) ? palette : DEFAULT_PALETTE;
+  const nextMode = isModeId(mode) ? mode : DEFAULT_MODE;
+  doc.documentElement.dataset.palette = nextPalette;
+  doc.documentElement.dataset.mode = nextMode;
+  syncThemeColorMeta(getPaletteBackground(nextPalette, nextMode), doc);
+}
+
+export function applyLandingAppearanceToDocument(doc = globalThis.document) {
+  if (!doc?.documentElement) return;
+  doc.documentElement.dataset.palette = DEFAULT_PALETTE;
+  doc.documentElement.dataset.mode = 'escuro';
+  syncThemeColorMeta(LANDING_THEME_COLOR, doc);
+}

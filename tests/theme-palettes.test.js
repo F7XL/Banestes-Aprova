@@ -5,13 +5,19 @@ import {
   DEFAULT_MODE,
   DEFAULT_PALETTE,
   DEFAULT_PREFERENCES,
+  LANDING_THEME_COLOR,
   MODE_IDS,
+  PALETTE_BACKGROUNDS,
   PALETTE_IDS,
   PALETTES,
+  applyAppearanceToDocument,
+  applyLandingAppearanceToDocument,
+  getPaletteBackground,
   getPaletteSwatches,
   migrateLegacyTheme,
   normalizeAppearance,
   normalizePreferences,
+  syncThemeColorMeta,
 } from '../src/lib/theme-palettes.js';
 
 const PALETTE_TOKENS = {
@@ -125,5 +131,47 @@ test('app applies palette and mode attributes and migrates stored preferences th
   assert.match(app, /normalizePreferences/);
   assert.match(app, /data-palette=\{preferences\.palette\}/);
   assert.match(app, /data-mode=\{preferences\.mode\}/);
+  assert.match(app, /applyAppearanceToDocument\(\{palette:preferences\.palette,mode:preferences\.mode\}\)/);
+  assert.match(app, /applyLandingAppearanceToDocument\(\)/);
   assert.doesNotMatch(app, /data-theme=\{preferences\.theme\}/);
+});
+
+test('palette backgrounds match the published brand tokens for every palette and mode', () => {
+  for (const palette of PALETTE_IDS) {
+    for (const mode of MODE_IDS) {
+      assert.equal(getPaletteBackground(palette, mode), PALETTE_BACKGROUNDS[palette][mode]);
+      assert.equal(getPaletteBackground(palette, mode), PALETTE_TOKENS[palette][mode].bg);
+    }
+  }
+  assert.equal(getPaletteBackground('desconhecida', 'claro'), '#f6f5f1');
+  assert.equal(LANDING_THEME_COLOR, '#161930');
+});
+
+test('theme switcher writes data-palette and data-mode on the document and syncs theme-color', () => {
+  const metas = [
+    { name: 'theme-color', content: '#f6f5f1', media: '(prefers-color-scheme: light)', removeAttribute(attr) { if (attr === 'media') delete this.media; }, setAttribute(attr, value) { this[attr] = value; }, remove() { this.removed = true; } },
+    { name: 'theme-color', content: '#161930', media: '(prefers-color-scheme: dark)', removeAttribute(attr) { if (attr === 'media') delete this.media; }, setAttribute(attr, value) { this[attr] = value; }, remove() { this.removed = true; } },
+  ];
+  const doc = {
+    documentElement: { dataset: {} },
+    querySelectorAll(selector) {
+      assert.equal(selector, 'meta[name="theme-color"]');
+      return metas.filter((meta) => !meta.removed);
+    },
+  };
+
+  applyAppearanceToDocument({ palette: 'cobalto', mode: 'escuro' }, doc);
+  assert.equal(doc.documentElement.dataset.palette, 'cobalto');
+  assert.equal(doc.documentElement.dataset.mode, 'escuro');
+  assert.equal(metas[0].content, '#0f1320');
+  assert.equal(metas[0].media, undefined);
+  assert.equal(metas[1].removed, true);
+
+  applyLandingAppearanceToDocument(doc);
+  assert.equal(doc.documentElement.dataset.palette, 'violeta');
+  assert.equal(doc.documentElement.dataset.mode, 'escuro');
+  assert.equal(metas[0].content, '#161930');
+
+  syncThemeColorMeta('#f6f5f1', doc);
+  assert.equal(metas[0].content, '#f6f5f1');
 });
