@@ -94,7 +94,11 @@ test('production lazy chunks stay acyclic with the entry bundle', async () => {
 test('loads the large lesson-content module only after a study topic is opened', () => {
   const appSource = readSrc('App.jsx');
   assert.match(appSource, /const openTopic=page==='subjects'\?findOpenStudyTopic\(expanded,topics\):null/);
-  assert.match(appSource, /const needsLesson=page==='subjects'&&Boolean\(openTopic\)&&!lessonModules\?\.lesson/);
+  assert.match(appSource, /const needsLessonCore=page==='subjects'&&Boolean\(openTopic\)&&!lessonModules\?\.lesson/);
+  assert.match(appSource, /const needsSubject=page==='subjects'&&Boolean\(openTopic\)&&Boolean\(subjectKey\)/);
+  assert.match(appSource, /loadSubjectLessonContent\(subjectKey\)/);
+  const subjectsSource = readSrc('pages/SubjectsPage.jsx');
+  assert.match(subjectsSource, /lessonModules\.subjectKey !== openSubject\.name/);
   assert.match(appSource, /const needsQuiz=\['subjects','mock'\]\.includes\(page\)&&!lessonModules\?\.quiz/);
 });
 
