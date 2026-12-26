@@ -6,12 +6,14 @@ import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodor
 const LABELS={focus:'Foco',short:'Pausa curta',long:'Pausa longa'};
 const STORAGE='banestes-pomodoro-v2-';
 const HISTORY_LIMIT=100;
+const EMPTY_SESSIONS=Object.freeze([]);
+const EMPTY_SUBJECTS=Object.freeze([]);
 function readJson(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback;}catch{return fallback;}}
 function readTimer(key){return normalizePomodoroState(readJson(key,null));}
 function readHistory(key){const value=readJson(key,[]);return Array.isArray(value)?value:[];}
 function getSessionSubject(row,subjects){try{const notes=JSON.parse(row.notes||'{}');if(notes.subjectName)return notes.subjectName;}catch{}return subjects.find(item=>item.id===row.subject_id)?.name||'Estudo geral';}
 
-export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initialGoalMinutes=120,onSessionSaved,menuOpen=false}){
+export default function Pomodoro({userId,subjects=EMPTY_SUBJECTS,supabase,sessions=EMPTY_SESSIONS,initialGoalMinutes=120,onSessionSaved,menuOpen=false}){
  const stateKey=STORAGE+userId,historyKey=stateKey+'-history';
  const [timer,setTimer]=useState(()=>readTimer(stateKey));
  const [history,setHistory]=useState(()=>readHistory(historyKey));
@@ -46,7 +48,11 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
    if(!root)return;
    const panel=root.querySelector('.pomodoro-float');
    const width=panel?.offsetWidth||Math.min(340,window.innerWidth-24),height=panel?.offsetHeight||Math.min(480,window.innerHeight-24);
-   setPosition(current=>current?clampPomodoroPosition(current,{width:window.innerWidth,height:window.innerHeight},{width,height}):current);
+   setPosition(current=>{
+    if(!current)return current;
+    const next=clampPomodoroPosition(current,{width:window.innerWidth,height:window.innerHeight},{width,height});
+    return next.x===current.x&&next.y===current.y?current:next;
+   });
   };
   window.addEventListener('resize',resize);
   return()=>window.removeEventListener('resize',resize);
@@ -89,7 +95,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
   return [...history.filter(row=>!row.synced),...cloud].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,5);
  },[history,cloudSessions,subjects]);
 
- useEffect(()=>{setCloudSessions(sessions);},[sessions]);
+ useEffect(()=>{setCloudSessions(current=>current===sessions?current:sessions);},[sessions]);
  useEffect(()=>{
   for(const row of getPendingPomodoroSessions(history)){
    const times=getPomodoroSessionTimes(row);
