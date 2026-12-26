@@ -189,6 +189,13 @@ test('Língua Portuguesa: colocação pronominal e voz passiva distinguem estrut
   assert.match(pronounText, /mesóclise/i);
   assert.match(pronounText, /em se tratando/i);
   assert.match(pronounText, /cujo.*não admite artigo/i);
+  assert.match(pronounText, /onde.*aonde/i);
+  assert.match(pronounText, /concorda em gênero e número com o elemento possuído/i);
+
+  const crase = getLesson('Língua Portuguesa', { title: 'Crase' });
+  const craseText = crase.sections.map(([, body]) => body).join(' ');
+  assert.match(crase.intro, /aquele\(s\).*aquela\(s\).*aquilo/i);
+  assert.match(craseText, /à qual\/às quais/i);
 
   const voices = getLesson('Língua Portuguesa', { title: 'Vozes do verbo' });
   const voiceText = voices.sections.map(([, body]) => body).join(' ');
