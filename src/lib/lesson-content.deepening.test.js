@@ -202,8 +202,8 @@ test('LGPD: distingue a definição de encarregado do dever de indicação previ
     title: 'Ética, integridade, governança e sustentabilidade',
   });
   const text = lesson.sections.map(([, body]) => body).join(' ');
-  assert.match(text, /Lei nº 15\\.352\\/2026/);
-  assert.match(text, /art\\. 41/);
+  assert.ok(text.includes('Lei nº 15.352/2026'));
+  assert.ok(text.includes('art. 41'));
   assert.match(text, /controlador deverá indicar o encarregado/i);
   assert.match(text, /divulgar publicamente sua identidade e informações de contato/i);
 });
