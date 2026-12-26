@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getLesson } from './lesson-content.js';
+import { getLesson } from './lesson-content.test-helper.js';
 
 const subject = 'Matemática/Raciocínio Lógico e Quantitativo';
 const topics = [
