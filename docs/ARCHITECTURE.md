@@ -7,7 +7,7 @@ Este documento descreve o comportamento observado no código atual do repositór
 ```
 Navegador (React 18 + Vite 6)
   ├─ Supabase Auth (sessão JWT)
-  ├─ Postgres via @supabase/supabase-js (chave anônima pública)
+  ├─ Postgres via @supabase/supabase-js (chave publicável)
   ├─ Storage privado (URL assinada)
   ├─ Edge Functions
   └─ localStorage (cache por usuário + filas offline)
@@ -21,6 +21,7 @@ O cliente Supabase só é criado quando `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANO
 - Sem sessão: `src/components/LandingPage.jsx`.
 - Com sessão: área de estudos em `src/App.jsx` (visão geral, disciplinas, plano, evolução, mapa de domínio, caderno de erros, simulado, biblioteca, configurações).
 - Build: Vite 6 com `@vitejs/plugin-react`. React e React DOM vão para o chunk `react-vendor`; `lucide-react` vai para `icons`.
+- Runtime local e CI: Node.js 26, conforme `.nvmrc` e `.github/workflows/validate.yml`.
 
 ## Autenticação
 
@@ -35,34 +36,30 @@ Implementação principal: `src/hooks/useAuth.js`.
 | Troca de senha | revalida a senha atual com o e-mail da sessão e chama `updateUser` |
 | Encerrar sessão | `supabase.auth.signOut` |
 
-Regras de nome de usuário no cliente: 3 a 20 caracteres, `^[a-z0-9][a-z0-9._-]{2,19}$`. A migration `20261215120000_add_username_auth.sql` replica o formato em `profiles` e cria índice único em `lower(username)`.
+Regras de nome de usuário no cliente: 3 a 20 caracteres, `^[a-z0-9][a-z0-9._-]{2,19}$`. A migration de username replica o formato em `profiles` e cria índice único em `lower(username)`.
 
-### Edge Function `username-login`
+### Edge Functions
 
-Código versionado em `supabase/functions/username-login/index.ts`.
+| Função | Código | Responsabilidade |
+| --- | --- | --- |
+| `username-login` | `supabase/functions/username-login/index.ts` | Resolve o username no servidor, aplica rate limit e autentica com senha. |
+| `set-username` | `supabase/functions/set-username/index.ts` | Valida o JWT, confirma que a conta ainda não possui username e atualiza perfil/metadados. |
+| `trilora-research` | `supabase/functions/trilora-research/index.ts` | Pesquisa fontes e consome a cota diária. |
 
-1. Recebe `username` e `password`.
-2. Usa a service role no servidor para ler `profiles.username` e obter o e-mail em Auth.
-3. Autentica com a chave anônima (`signInWithPassword`).
-4. Devolve `access_token` e `refresh_token`.
+O código de `set-username` foi versionado a partir da versão 2 ativa no projeto remoto. A cópia no Git não altera a função publicada. Comparar e testar antes de publicar uma atualização.
 
 A service role não vai para o navegador.
 
-### Edge Function `set-username`
+### TRILORA Intelligence
 
-O cliente chama essa função em Configurações quando a conta ainda não tem `user_metadata.username`. O código-fonte **não** está neste repositório. Ver [SUPABASE-OPERATIONS.md](SUPABASE-OPERATIONS.md).
+A função `trilora-research`:
 
-### Edge Function `trilora-research`
+- exige JWT válido (`auth.getUser`);
+- consome a cota diária com `consume_trilora_ai_request` (somente `service_role`);
+- limita a 5 solicitações por usuário por dia UTC (`trilora_ai_usage_daily`);
+- usa o catálogo aberto Radar Concursos e, se `TAVILY_API_KEY` existir no servidor, busca na web.
 
-Código versionado em `supabase/functions/trilora-research/index.ts`. A interface está em `src/components/TriloraIntelligence.jsx`.
-
-- Exige JWT válido (`auth.getUser`).
-- Consome a cota diária com `consume_trilora_ai_request` (somente `service_role`).
-- Limite: 5 solicitações por usuário por dia UTC (`trilora_ai_usage_daily`).
-- Fontes: catálogo aberto Radar Concursos e, se `TAVILY_API_KEY` existir no servidor, busca na web.
-- Detalhes de ativação: [TRILORA-INTELLIGENCE-RESEARCH.md](TRILORA-INTELLIGENCE-RESEARCH.md).
-
-O componente `src/components/TriloraIntelligence.jsx` chama essa função. Em `src/App.jsx`, o item de navegação TRILORA Intelligence abre hoje o diálogo “Em breve”; `App.jsx` não importa esse componente na árvore atual.
+A interface está em `src/components/TriloraIntelligence.jsx`. Em `src/App.jsx`, o item de navegação TRILORA Intelligence abre hoje o diálogo “Em breve”; `App.jsx` não importa esse componente na árvore atual.
 
 ## Postgres — o que o app lê e grava
 
@@ -89,7 +86,7 @@ Escritas feitas pelo cliente autenticado:
 
 A cota da Intelligence é lida pelo cliente (`trilora_ai_quota_status`) e consumida só no servidor.
 
-O schema completo e as políticas RLS **não** estão dumpados neste Git. As migrations versionadas cobrem só alterações pontuais. Ver [SUPABASE-OPERATIONS.md](SUPABASE-OPERATIONS.md).
+O histórico remoto de migrations contém 15 versões. O repositório possui seis arquivos SQL e ainda há divergência de timestamps e de cobertura histórica. O schema completo e as políticas RLS não estão dumpados neste Git. Consulte [SUPABASE-OPERATIONS.md](SUPABASE-OPERATIONS.md) antes de qualquer operação de migration.
 
 ## Storage privado
 
@@ -147,4 +144,4 @@ Além do banco, o frontend traz aulas, quizzes, glossário, plano intensivo e ma
 
 ## Testes
 
-`npm test` executa `node --test` sobre `tests/` e os `*.test.js` em `src/lib/`. O workflow `.github/workflows/validate.yml` roda `npm ci`, `npm test` e `npm run build` no Node 22.
+`npm test` executa `node --test` sobre `tests/` e os `*.test.js` em `src/lib/`. O workflow `.github/workflows/validate.yml` usa Node.js 26, roda `npm ci`, `npm run lint`, `npm test` e `npm run build`.
