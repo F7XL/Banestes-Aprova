@@ -317,3 +317,33 @@ test('Língua Portuguesa: flexão verbal diferencia infinitivo e particípios ab
   assert.match(text, /aceitado\/aceito.*entregado\/entregue/i);
   assert.match(text, /correlação verbal/i);
 });
+
+
+test('Língua Portuguesa: semântica lexical distingue polissemia, homonímia e ambiguidade', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Denotação e conotação' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /polissemia x homonímia/i);
+  assert.match(text, /sentidos relacionados/i);
+  assert.match(text, /ambiguidade lexical.*ambiguidade sintática/i);
+  assert.match(text, /campo lexical.*campo semântico/i);
+});
+
+test('Língua Portuguesa: relações lexicais orientam substituição sem perda de sentido', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Sinonímia e antonímia' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /paronímia e homonímia/i);
+  assert.match(text, /ratificar\/retificar/i);
+  assert.match(text, /hiperônimo.*hipônimo/i);
+  assert.match(text, /regência, colocação, formalidade/i);
+});
+
+test('Língua Portuguesa: flexão nominal distingue gêneros e plurais compostos', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Flexão nominal e verbal' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /comuns de dois gêneros/i);
+  assert.match(text, /sobrecomuns/i);
+  assert.match(text, /epicenos/i);
+  assert.match(text, /plural dos compostos/i);
+  assert.match(text, /guarda-chuvas/i);
+  assert.match(text, /bastante.*meio.*mesmo.*anexo.*obrigado/i);
+});
