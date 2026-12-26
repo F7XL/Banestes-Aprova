@@ -247,3 +247,27 @@ test('Língua Portuguesa: pontuação relaciona conectivos, deslocamento e estru
   assert.match(text, /oração substantiva.*não é separada/i);
   assert.match(text, /restritivas delimitam.*explicativas acrescentam/i);
 });
+
+
+test('Língua Portuguesa: conectivos distinguem relações próximas e valores contextuais', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Conectivos' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /mas.*oposição coordenativa/i);
+  assert.match(text, /embora.*concessão subordinativa/i);
+  assert.match(text, /razão de um fato.*justificativa de uma fala/i);
+  assert.match(text, /pois.*explicação.*pois.*valor conclusivo/i);
+  assert.match(text, /caso e para que.*subjuntivo/i);
+  assert.match(text, /à medida que.*proporção/i);
+});
+
+test('Língua Portuguesa: coordenação e subordinação diferenciam causa, explicação e funções oracionais', () => {
+  const lesson = getLesson('Língua Portuguesa', { title: 'Coordenação e subordinação' });
+  const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
+  assert.match(text, /aditivas somam.*adversativas contrapõem/i);
+  assert.match(text, /oração causal.*oração explicativa/i);
+  assert.match(text, /substituição por “isso”/i);
+  assert.match(text, /restritivas delimitam.*explicativas acrescentam/i);
+  assert.match(text, /orações subordinadas adverbiais.*causa, consequência, condição, concessão/i);
+  assert.match(text, /reduzida.*infinitivo, gerúndio ou particípio/i);
+  assert.match(text, /Não confunda oração causal subordinada com explicativa coordenada/i);
+});
