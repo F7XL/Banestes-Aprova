@@ -1,9 +1,10 @@
 import React from 'react';
 import { CheckCircle2, ChevronRight, Clock3 } from 'lucide-react';
 import DailyStudyPlan from '../components/DailyStudyPlan.jsx';
+import StudyConsistencyCard from '../components/StudyConsistencyCard.jsx';
 import { EXAM_BLUEPRINT } from '../lib/mock-exam.js';
 
-export default function HomePage({completed, dailyGoalMinutes, dailyGoalProgress, dailyPlanErrorCounts, done, effectiveMaxDailyMinutes, grouped, masteryMap, openStudyTopic, setExpanded, setPage, setSelected, startTopicReview, studyCycle, subjects, todayAccuracy, todayAttempts, todayCorrect, todayDate, todayReviews, todayStudyMinutes, todayStudyRows, topics, total, userId}){
+export default function HomePage({completed, dailyGoalMinutes, dailyGoalProgress, dailyPlanErrorCounts, done, effectiveMaxDailyMinutes, grouped, masteryMap, openStudyTopic, performanceAttempts = [], setExpanded, setPage, setSelected, startTopicReview, studyCycle, studySessions = [], subjects, todayAccuracy, todayAttempts, todayCorrect, todayDate, todayReviews, todayStudyMinutes, todayStudyRows, topics, total, userId}){
  return (<>
 <section className="overview-hero" aria-labelledby="overview-title">
  <div className="overview-hero-main">
@@ -29,7 +30,7 @@ export default function HomePage({completed, dailyGoalMinutes, dailyGoalProgress
  {studyCycle.upcoming.length>1&&<div className="overview-upcoming"><h3>Na sequência</h3><div className="overview-upcoming-list">{studyCycle.upcoming.filter(item=>item.topicId!==studyCycle.dueReviews[0]?.topicId&&!studyCycle.dueReviews.some(review=>review.topicId===item.topicId)).slice(0,3).map((item,index)=><button type="button" className="overview-upcoming-row" key={item.cycleIndex} onClick={()=>openStudyTopic(item.topicId,item.subjectId)}><span className="overview-upcoming-number">{index+1}</span><span className="overview-upcoming-copy"><small>{item.subjectName}</small><strong>{item.topicTitle}</strong></span><span className="overview-open-label">Abrir <ChevronRight size={16}/></span></button>)}</div></div>}
  <p className="hint">As revisões vencidas têm prioridade. Se perder um dia, retome por esta próxima atividade, sem acumular carga.</p>
 </section>
-<DailyStudyPlan key={userId} userId={userId} topics={topics} subjects={subjects} performanceByTopic={studyCycle.performanceByTopic} masteryTopics={masteryMap.topics} dueReviews={studyCycle.dueReviews} errorCountsByTopic={dailyPlanErrorCounts} completed={done} blueprint={EXAM_BLUEPRINT} defaultMinutes={Math.min(120,effectiveMaxDailyMinutes)} featuredTopicId={studyCycle.dueReviews[0]?.topicId||null} onOpenTopic={openStudyTopic} onStartReview={startTopicReview}/>
+<StudyConsistencyCard userId={userId} sessions={studySessions} attempts={performanceAttempts}/><DailyStudyPlan key={userId} userId={userId} topics={topics} subjects={subjects} performanceByTopic={studyCycle.performanceByTopic} masteryTopics={masteryMap.topics} dueReviews={studyCycle.dueReviews} errorCountsByTopic={dailyPlanErrorCounts} completed={done} blueprint={EXAM_BLUEPRINT} defaultMinutes={Math.min(120,effectiveMaxDailyMinutes)} featuredTopicId={studyCycle.dueReviews[0]?.topicId||null} onOpenTopic={openStudyTopic} onStartReview={startTopicReview}/>
 <section className="resource-card overview-result" aria-labelledby="overview-result-title">
  <div className="section-head"><div><p className="eyebrow">ACOMPANHAMENTO</p><h2 id="overview-result-title">Resultado de hoje</h2></div>{todayStudyRows.length||todayAttempts.length||todayReviews.length?<span className="pill">Atividade registrada</span>:<span className="pill">Comece por aqui</span>}</div>
  <div className="overview-result-progress"><div className="overview-progress" role="progressbar" aria-label="Meta diária de foco" aria-valuemin={0} aria-valuemax={dailyGoalMinutes} aria-valuenow={Math.min(dailyGoalMinutes,todayStudyMinutes)}><span style={{width:dailyGoalProgress+'%'}}/></div><span>{todayStudyMinutes} de {dailyGoalMinutes} min de foco</span></div>

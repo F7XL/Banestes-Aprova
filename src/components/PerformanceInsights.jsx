@@ -21,6 +21,10 @@ export default function PerformanceInsights({ dashboard, masteryMap, onOpenTopic
       <p className="hint" style={{ marginTop: 12 }}>{readiness.disclaimer} A confiança aumenta conforme a quantidade de respostas, simulados e tópicos avaliados.</p>
     </section>
     <section className="resource-card">
+      <div className="section-head"><div><p className="eyebrow">TIPO DE ESTUDO</p><h2>Teoria, questões e revisão</h2></div><span className="pill">Pomodoro · 42 dias</span></div>
+      {dashboard?.studyTypes?.seconds ? <div style={{ display: 'grid', gap: 12 }}>{dashboard.studyTypes.types.map((item) => <div key={item.id}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><b>{item.label}</b><small>{item.percent}% · {item.minutes} min</small></div><div className="progress-line" role="progressbar" aria-label={'Tempo em ' + item.label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.percent}><i style={{ width: item.percent + '%' }} /></div></div>)}</div> : <p className="muted">Conclua blocos de Pomodoro marcando Teoria, Questões ou Revisão para ver a divisão do tempo.</p>}
+    </section>
+    <section className="resource-card">
       <div className="section-head"><div><p className="eyebrow">DIAGNÓSTICO AUTOMÁTICO</p><h2>O que seus dados mostram</h2></div><span className="pill">42 dias × 42 dias anteriores</span></div>
       <div className="stats" style={{ marginBottom: 14 }}>
         <div className="stat"><span>Variação de acertos</span><b>{dashboard?.comparison?.accuracyDelta == null ? '—' : (dashboard.comparison.accuracyDelta > 0 ? '+' : '') + dashboard.comparison.accuracyDelta + ' p.p.'}</b><small>comparação entre períodos equivalentes</small></div>

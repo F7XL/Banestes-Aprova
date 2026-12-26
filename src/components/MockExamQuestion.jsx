@@ -13,6 +13,7 @@ export default function MockExamBoard({
   currentIndex = 0,
   onSelect,
   onNavigate,
+  renderQuestionExtra,
 }) {
   const [eliminatedByQuestion, setEliminatedByQuestion] = useState({});
   const current = questions[currentIndex];
@@ -75,6 +76,7 @@ export default function MockExamBoard({
         onSelect={(optionIndex) => selectOption(index, optionIndex)}
         onToggleEliminate={(optionIndex) => toggleEliminate(index, optionIndex)}
       />
+      {renderQuestionExtra?.(question, index)}
       {finished && <><AlternativeExplanations explanations={question.optionExplanations} generalExplanation={question.explanation} resultLabel={answers[index] === question.correct ? 'Você acertou esta questão.' : 'Você errou esta questão.'} /><small className="muted" style={{ display: 'block', marginTop: 6 }}>Tópico: {question.topicTitle} · Peso {question.weight}</small></>}
     </article>)}
   </>;
