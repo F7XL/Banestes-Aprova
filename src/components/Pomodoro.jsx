@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import { getLocalDateKey } from '../lib/local-date.js';
 import {Play,Pause,RotateCcw,SkipForward,Timer,X,ChevronDown,ChevronUp,BookOpen,CheckCircle2,Settings2,Target,Cloud,CloudOff} from 'lucide-react';
-import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodoroRemainingMs,formatPomodoroTime,getDailyFocusMinutes,isPomodoroSession,POMODORO_SESSION_TYPES,clampPomodoroPosition,getPendingPomodoroSessions,getPomodoroSessionTimes} from '../lib/pomodoro.js';
+import {POMODORO_DURATIONS,createPomodoroState,normalizePomodoroState,getPomodoroRemainingMs,formatPomodoroTime,getDailyFocusMinutes,isPomodoroSession,POMODORO_SESSION_TYPES,POMODORO_STUDY_TYPES,POMODORO_STUDY_TYPE_LABELS,normalizePomodoroStudyType,buildPomodoroSessionNotes,clampPomodoroPosition,getPendingPomodoroSessions,getPomodoroSessionTimes} from '../lib/pomodoro.js';
 
 const LABELS={focus:'Foco',short:'Pausa curta',long:'Pausa longa'};
 const STORAGE='banestes-pomodoro-v2-';
@@ -17,6 +17,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
  const [history,setHistory]=useState(()=>readHistory(historyKey));
  const [cloudSessions,setCloudSessions]=useState(sessions);
  const [subjectId,setSubjectId]=useState('');
+ const [studyType,setStudyType]=useState(()=>normalizePomodoroStudyType(readTimer(stateKey).studyType));
  const [notice,setNotice]=useState('');
  const [open,setOpen]=useState(false),[details,setDetails]=useState(false);
  const [now,setNow]=useState(()=>Date.now());
@@ -98,7 +99,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
     id:row.id,user_id:userId,subject_id:row.subjectId||null,
     started_at:times.startedAt,ended_at:times.endedAt,duration_seconds:1500,
     session_type:'study',
-    notes:JSON.stringify({source:'pomodoro',subjectName,focusMinutes:25}),
+    notes:buildPomodoroSessionNotes({subjectName,studyType:row.studyType||studyType}),
     local_pending:true,
    });
   }
@@ -115,29 +116,29 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
   if(timer.phase==='focus'){
    const startedAt=timer.focusStartedAt||new Date(now-POMODORO_DURATIONS.focus).toISOString();
    const localId='local-'+Date.now();
-   const entry={id:localId,date:completedAt,startedAt,endedAt:completedAt,subject:subject?.name||'Estudo geral',subjectId:subject?.id||null,minutes:25,synced:false};
+   const entry={id:localId,date:completedAt,startedAt,endedAt:completedAt,subject:subject?.name||'Estudo geral',subjectId:subject?.id||null,studyType:normalizePomodoroStudyType(studyType),minutes:25,synced:false};
    setHistory(previous=>[entry,...previous].slice(0,HISTORY_LIMIT));
    onSessionSaved?.({
     id:localId,user_id:userId,subject_id:subject?.id||null,
     started_at:startedAt,ended_at:completedAt,duration_seconds:1500,
     session_type:'study',
-    notes:JSON.stringify({source:'pomodoro',subjectName:subject?.name||'Estudo geral',focusMinutes:25}),
+    notes:buildPomodoroSessionNotes({subjectName:subject?.name||'Estudo geral',studyType}),
     local_pending:true,
    });
    setNotice('Bloco de foco concluído. Faça uma pausa.');
-   void persistFocusSession({id:localId,startedAt,endedAt:completedAt,subjectId:subject?.id||null,subjectName:subject?.name||'Estudo geral'});
+   void persistFocusSession({id:localId,startedAt,endedAt:completedAt,subjectId:subject?.id||null,subjectName:subject?.name||'Estudo geral',studyType});
   }else setNotice('Pausa concluída. Volte aos estudos.');
   const cycles=timer.phase==='focus'?timer.cycles+1:timer.cycles;
   const next=timer.phase==='focus'?(cycles%4===0?'long':'short'):'focus';
-  setTimer({ ...createPomodoroState(),phase:next,remainingMs:POMODORO_DURATIONS[next],cycles });
- },[timer.running,remainingMs,timer.phase,timer.cycles,timer.focusStartedAt,now,subject?.id,subject?.name]);
+  setTimer({ ...createPomodoroState(),phase:next,remainingMs:POMODORO_DURATIONS[next],cycles,studyType:normalizePomodoroStudyType(studyType) });
+ },[timer.running,remainingMs,timer.phase,timer.cycles,timer.focusStartedAt,now,subject?.id,subject?.name,studyType]);
 
- async function persistFocusSession({id,startedAt,endedAt,subjectId:chosenSubjectId,subjectName}){
+ async function persistFocusSession({id,startedAt,endedAt,subjectId:chosenSubjectId,subjectName,studyType:sessionStudyType}){
   if(!supabase||!userId)return false;
   if(syncingFocusIds.current.has(id))return false;
   syncingFocusIds.current.add(id);
   try{
-   const notes=JSON.stringify({source:'pomodoro',subjectName,focusMinutes:25});
+   const notes=buildPomodoroSessionNotes({subjectName,studyType:sessionStudyType||studyType});
    const existing=await supabase.from('study_sessions').select('*').eq('user_id',userId).eq('ended_at',endedAt).eq('session_type','study').eq('notes',notes).limit(1).maybeSingle();
    if(existing.error)throw existing.error;
    let data=existing.data;
@@ -165,7 +166,7 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
   for(const row of getPendingPomodoroSessions(history)){
    const times=getPomodoroSessionTimes(row);
    if(!times)continue;
-   await persistFocusSession({id:row.id,...times,subjectId:row.subjectId||null,subjectName:row.subject||'Estudo geral'});
+   await persistFocusSession({id:row.id,...times,subjectId:row.subjectId||null,subjectName:row.subject||'Estudo geral',studyType:row.studyType||studyType});
   }
  }
 
@@ -188,12 +189,12 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
   setTimer(value=>{
    const cycles=value.phase==='focus'?value.cycles+1:value.cycles;
    const next=value.phase==='focus'?(cycles%4===0?'long':'short'):'focus';
-   return {...createPomodoroState(),phase:next,remainingMs:POMODORO_DURATIONS[next],cycles};
+   return {...createPomodoroState(),phase:next,remainingMs:POMODORO_DURATIONS[next],cycles,studyType:normalizePomodoroStudyType(studyType)};
   });
  }
  function changePhase(phase){
   completionLock.current=false;setNotice('');
-  setTimer(value=>({...createPomodoroState(),phase,remainingMs:POMODORO_DURATIONS[phase],cycles:value.cycles}));
+  setTimer(value=>({...createPomodoroState(),phase,remainingMs:POMODORO_DURATIONS[phase],cycles:value.cycles,studyType:normalizePomodoroStudyType(studyType)}));
  }
  async function changeGoal(value){
   const next=Number(value);if(![30,60,90,120,150,180,240,300,360].includes(next))return;
@@ -219,6 +220,8 @@ export default function Pomodoro({userId,subjects=[],supabase,sessions=[],initia
    <div id="pomodoro-float-details" className="pomodoro-float-details" hidden={!details}>
     <label htmlFor="pomodoro-subject"><BookOpen size={14}/> Matéria estudada</label>
     <select id="pomodoro-subject" value={subjectId} onChange={event=>setSubjectId(event.target.value)}><option value="">Estudo geral</option>{subjects.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>
+    <label htmlFor="pomodoro-study-type"><BookOpen size={14}/> Tipo de estudo</label>
+    <select id="pomodoro-study-type" value={studyType} onChange={event=>{const next=normalizePomodoroStudyType(event.target.value);setStudyType(next);setTimer(value=>({...value,studyType:next}));}}>{POMODORO_STUDY_TYPES.map(type=><option key={type} value={type}>{POMODORO_STUDY_TYPE_LABELS[type]}</option>)}</select>
     <div className="pomodoro-goal-head"><label htmlFor="pomodoro-goal"><Target size={14}/> Meta diária de foco</label><span>{todayMinutes}/{goal} min</span></div>
     <select id="pomodoro-goal" value={goal} onChange={event=>changeGoal(event.target.value)} disabled={goalSaving}>{[30,60,90,120,150,180,240,300,360].map(value=><option key={value} value={value}>{value>=60?Math.floor(value/60)+'h'+(value%60?' '+value%60+'min':''):value+' minutos'} por dia</option>)}</select>
     <div className="pomodoro-goal-track" role="progressbar" aria-label="Meta diária de foco" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={Math.min(todayMinutes,goal)} aria-valuetext={todayMinutes+' de '+goal+' minutos'}><i style={{width:goalProgress+'%'}}/></div>

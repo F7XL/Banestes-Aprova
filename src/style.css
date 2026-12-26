@@ -961,3 +961,36 @@ body {
     min-height: 88px;
   }
 }
+
+.mock-exam-focus-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.mock-exam-focus-bar small{color:var(--muted);font-size:12px}
+.mock-exam-question-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.mock-exam-confidence{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mock-exam-confidence span{color:var(--muted);font-size:11px;font-weight:700}
+.mock-exam-confidence button{min-height:36px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:12px;font-weight:700}
+.mock-exam-confidence button.selected{border-color:var(--link);background:var(--accent);color:var(--text)}
+.mock-exam-review-flag{display:inline-flex;align-items:center;gap:7px;color:var(--text);font-size:12px;font-weight:700}
+.mock-exam-question-jump{position:relative}
+.mock-exam-question-jump small{position:absolute;right:3px;bottom:2px;font-size:8px;line-height:1;color:var(--link)}
+.mock-exam-question-jump.review-later i{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--link)}
+.mock-exam-navigator-legend i.review-later{border-radius:50%;background:var(--link);border-color:var(--link)}
+.mock-exam-correction-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.mock-exam-correction-insights{margin:0 0 14px;width:100%}
+.study-consistency-goals{display:grid;gap:12px;margin-top:8px}
+.study-consistency-goal-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.study-consistency-config{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(140px,.8fr) minmax(140px,.8fr);gap:12px;margin-top:16px}
+.study-consistency-config fieldset{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:0}
+.study-consistency-config legend,.study-consistency-config label{color:var(--muted);font-size:12px;font-weight:700}
+.study-consistency-config input[type="number"]{display:block;width:100%;margin-top:6px;min-height:40px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--header);color:var(--text)}
+.study-consistency-weekdays{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.study-consistency-weekdays label{display:inline-flex;align-items:center;gap:5px;color:var(--text);font-weight:600}
+.app.mock-focus-active .sidebar,
+.app.mock-focus-active .topbar,
+.app.mock-focus-active .mobile-bottom-nav,
+.app.mock-focus-active .pomodoro-float-root{display:none}
+.app.mock-focus-active .main{margin-left:0}
+.app.mock-focus-active .content{max-width:980px;padding-top:18px}
+@media(max-width:700px){
+ .study-consistency-config{grid-template-columns:minmax(0,1fr)}
+ .mock-exam-question-meta{align-items:flex-start;flex-direction:column}
+}

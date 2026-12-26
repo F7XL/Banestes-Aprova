@@ -3,10 +3,71 @@ import { getLocalDateKey } from './local-date.js';
 export const POMODORO_DURATIONS = Object.freeze({ focus: 25 * 60 * 1000, short: 5 * 60 * 1000, long: 15 * 60 * 1000 });
 export const POMODORO_STORAGE_VERSION = 2;
 export const POMODORO_SESSION_TYPES = Object.freeze(['study', 'pomodoro_focus']);
+export const POMODORO_STUDY_TYPES = Object.freeze(['teoria', 'questoes', 'revisao']);
+export const POMODORO_STUDY_TYPE_LABELS = Object.freeze({
+  teoria: 'Teoria',
+  questoes: 'Questões',
+  revisao: 'Revisão',
+});
 const PHASES = new Set(Object.keys(POMODORO_DURATIONS));
 
+export function normalizePomodoroStudyType(value) {
+  return POMODORO_STUDY_TYPES.includes(value) ? value : 'teoria';
+}
+
+export function parsePomodoroNotes(notes) {
+  try {
+    const parsed = typeof notes === 'string' ? JSON.parse(notes || '{}') : (notes || {});
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function getPomodoroStudyType(row) {
+  if (!row) return null;
+  const notes = parsePomodoroNotes(row.notes);
+  if (notes.studyType) return normalizePomodoroStudyType(notes.studyType);
+  if (row.studyType) return normalizePomodoroStudyType(row.studyType);
+  return isPomodoroSession(row) ? 'teoria' : null;
+}
+
+export function buildPomodoroSessionNotes({ subjectName = 'Estudo geral', studyType = 'teoria', focusMinutes = 25 } = {}) {
+  return JSON.stringify({
+    source: 'pomodoro',
+    subjectName,
+    focusMinutes,
+    studyType: normalizePomodoroStudyType(studyType),
+  });
+}
+
+export function summarizePomodoroStudyTypes(sessions = [], { now = Date.now(), windowDays = 42 } = {}) {
+  const cutoff = now - windowDays * 24 * 60 * 60 * 1000;
+  const totals = { teoria: 0, questoes: 0, revisao: 0 };
+  for (const row of Array.isArray(sessions) ? sessions : []) {
+    if (!isPomodoroSession(row)) continue;
+    const time = Date.parse(row.started_at);
+    if (!Number.isFinite(time) || time < cutoff || time > now) continue;
+    const type = getPomodoroStudyType(row) || 'teoria';
+    totals[type] += Math.max(0, Number(row.duration_seconds) || 0);
+  }
+  const seconds = totals.teoria + totals.questoes + totals.revisao;
+  const percent = (value) => (seconds ? Math.round((value / seconds) * 100) : 0);
+  return {
+    seconds,
+    minutes: Math.round(seconds / 60),
+    types: POMODORO_STUDY_TYPES.map((id) => ({
+      id,
+      label: POMODORO_STUDY_TYPE_LABELS[id],
+      seconds: totals[id],
+      minutes: Math.round(totals[id] / 60),
+      percent: percent(totals[id]),
+    })),
+  };
+}
+
 export function createPomodoroState() {
-  return { version: POMODORO_STORAGE_VERSION, phase: 'focus', remainingMs: POMODORO_DURATIONS.focus, running: false, endsAt: null, focusStartedAt: null, cycles: 0 };
+  return { version: POMODORO_STORAGE_VERSION, phase: 'focus', remainingMs: POMODORO_DURATIONS.focus, running: false, endsAt: null, focusStartedAt: null, cycles: 0, studyType: 'teoria' };
 }
 
 export function normalizePomodoroState(value, now = Date.now()) {
@@ -18,11 +79,11 @@ export function normalizePomodoroState(value, now = Date.now()) {
   if (value.running) {
     const endsAt = Number(value.endsAt);
     if (!Number.isFinite(endsAt) || endsAt <= now) {
-      return { version: POMODORO_STORAGE_VERSION, phase: value.phase, remainingMs: 0, running: true, endsAt: now, focusStartedAt: value.focusStartedAt || null, cycles };
+      return { version: POMODORO_STORAGE_VERSION, phase: value.phase, remainingMs: 0, running: true, endsAt: now, focusStartedAt: value.focusStartedAt || null, cycles, studyType: normalizePomodoroStudyType(value.studyType) };
     }
-    return { version: POMODORO_STORAGE_VERSION, phase: value.phase, remainingMs: Math.min(duration, Math.max(0, endsAt - now)), running: true, endsAt, focusStartedAt: value.focusStartedAt || null, cycles };
+    return { version: POMODORO_STORAGE_VERSION, phase: value.phase, remainingMs: Math.min(duration, Math.max(0, endsAt - now)), running: true, endsAt, focusStartedAt: value.focusStartedAt || null, cycles, studyType: normalizePomodoroStudyType(value.studyType) };
   }
-  return { version: POMODORO_STORAGE_VERSION, phase: value.phase, remainingMs: rawRemaining, running: false, endsAt: null, focusStartedAt: value.focusStartedAt || null, cycles };
+  return { version: POMODORO_STORAGE_VERSION, phase: value.phase, remainingMs: rawRemaining, running: false, endsAt: null, focusStartedAt: value.focusStartedAt || null, cycles, studyType: normalizePomodoroStudyType(value.studyType) };
 }
 
 export function getPomodoroRemainingMs(state, now = Date.now()) {

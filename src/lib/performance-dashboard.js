@@ -1,6 +1,8 @@
 import { hasSelectedOption } from './attempt-utils.js';
 import { dedupePerformanceAttempts } from './performance-data.js';
 import { getLocalDateKey } from './local-date.js';
+import { buildStudyConsistency } from './study-consistency.js';
+import { summarizePomodoroStudyTypes } from './pomodoro.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -11,7 +13,7 @@ function startOfWeek(timestamp) {
   return date;
 }
 
-export function buildPerformanceDashboard({ subjects = [], topics = [], questions = [], attempts = [], mockHistory = [], sessions = [], now = Date.now() }) {
+export function buildPerformanceDashboard({ subjects = [], topics = [], questions = [], attempts = [], mockHistory = [], sessions = [], now = Date.now(), restWeekdays, weeklyHourGoal, weeklyQuestionGoal } = {}) {
   subjects = Array.isArray(subjects) ? subjects : [];
   topics = Array.isArray(topics) ? topics : [];
   questions = Array.isArray(questions) ? questions : [];
@@ -167,5 +169,7 @@ export function buildPerformanceDashboard({ subjects = [], topics = [], question
       const previous = ordered.at(-2);
       return { current: current || null, previous: previous || null, scoreDelta: current && previous ? Math.round((current.score - previous.score) * 100) / 100 : null };
     })(),
+    consistency: buildStudyConsistency({ sessions, attempts, restWeekdays, weeklyHourGoal, weeklyQuestionGoal, now }),
+    studyTypes: summarizePomodoroStudyTypes(sessions, { now }),
   };
 }

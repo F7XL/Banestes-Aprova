@@ -16,6 +16,6 @@ test('builds accessible question navigation states without treating invalid answ
 
 test('summarizes progress safely for complete, partial and empty exams', () => {
   const items = buildMockQuestionNavigation([{ id: 'q1' }, { id: 'q2' }, { id: 'q3' }], { 0: 0, 1: 4 });
-  assert.deepEqual(summarizeMockQuestionNavigation(items), { total: 3, answered: 2, unanswered: 1, progress: 67 });
-  assert.deepEqual(summarizeMockQuestionNavigation([]), { total: 0, answered: 0, unanswered: 0, progress: 0 });
+  assert.deepEqual(summarizeMockQuestionNavigation(items), { total: 3, answered: 2, unanswered: 1, reviewLater: 0, markedConfidence: 0, progress: 67 });
+  assert.deepEqual(summarizeMockQuestionNavigation([]), { total: 0, answered: 0, unanswered: 0, reviewLater: 0, markedConfidence: 0, progress: 0 });
 });

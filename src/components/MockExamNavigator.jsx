@@ -1,10 +1,11 @@
 import React, { useMemo } from 'react';
 import { buildMockQuestionNavigation, summarizeMockQuestionNavigation } from '../lib/mock-exam-navigation.js';
+import { getMockConfidenceLabel } from '../lib/mock-exam-confidence.js';
 
-export default function MockExamNavigator({ questions, answers, currentIndex, onNavigate }) {
+export default function MockExamNavigator({ questions, answers, currentIndex, onNavigate, confidence, reviewFlags }) {
   const items = useMemo(
-    () => buildMockQuestionNavigation(questions, answers, currentIndex),
-    [questions, answers, currentIndex],
+    () => buildMockQuestionNavigation(questions, answers, currentIndex, { confidence, reviewFlags }),
+    [questions, answers, currentIndex, confidence, reviewFlags],
   );
   const summary = summarizeMockQuestionNavigation(items);
 
@@ -12,7 +13,7 @@ export default function MockExamNavigator({ questions, answers, currentIndex, on
     <summary>
       <span className="mock-exam-navigator-copy">
         <b>Mapa das questões</b>
-        <small>{summary.answered} respondidas · {summary.unanswered} em branco · {summary.total} no total</small>
+        <small>{summary.answered} respondidas · {summary.unanswered} em branco · {summary.reviewLater} para revisar · {summary.total} no total</small>
       </span>
       <span className="mock-exam-navigator-progress">{summary.progress}% concluído</span>
     </summary>
@@ -24,16 +25,18 @@ export default function MockExamNavigator({ questions, answers, currentIndex, on
         {items.map((item) => <button
           key={item.questionId || item.index}
           type="button"
-          className={'mock-exam-question-jump ' + item.status}
+          className={'mock-exam-question-jump ' + item.status + (item.confidence ? ' confidence-' + item.confidence : '') + (item.reviewLater ? ' review-later' : '')}
           aria-label={item.ariaLabel}
           aria-current={item.current ? 'step' : undefined}
           onClick={() => onNavigate(item.index)}
-        >{item.number}</button>)}
+        ><span>{item.number}</span>{item.confidence && <small>{getMockConfidenceLabel(item.confidence).slice(0, 1)}</small>}{item.reviewLater && <i aria-hidden="true"/>}</button>)}
       </div>
       <div className="mock-exam-navigator-legend">
         <span><i className="answered"/> Respondida</span>
         <span><i className="unanswered"/> Em branco</span>
         <span><i className="current"/> Questão atual</span>
+        <span><i className="review-later"/> Revisar depois</span>
+        <span>C / D / U = Certeza, Dúvida, Chute</span>
       </div>
     </div>
   </details>;
