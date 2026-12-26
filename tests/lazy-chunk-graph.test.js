@@ -97,3 +97,32 @@ test('loads the large lesson-content module only after a study topic is opened',
   assert.match(appSource, /const needsLesson=page==='subjects'&&Boolean\(openTopic\)&&!lessonModules\?\.lesson/);
   assert.match(appSource, /const needsQuiz=\['subjects','mock'\]\.includes\(page\)&&!lessonModules\?\.quiz/);
 });
+
+test('production build emits one independent lazy chunk for each discipline lesson module', async () => {
+  const outDir = mkdtempSync(join(tmpdir(), 'trilora-discipline-chunks-'));
+  try {
+    await build({
+      configFile: join(repoRoot, 'vite.config.js'),
+      root: repoRoot,
+      logLevel: 'error',
+      build: { outDir, emptyOutDir: true },
+    });
+
+    const assetsDir = join(outDir, 'assets');
+    const files = readdirSync(assetsDir).filter((name) => name.endsWith('.js'));
+    const disciplineChunks = files.filter((name) =>
+      /^m0[1-9]-(portuguese|logic|market|ethics|banking|financial-math|statistics|digital|sales)-/.test(name),
+    );
+    assert.equal(disciplineChunks.length, 9, `expected nine independent discipline chunks, got ${disciplineChunks.join(', ')}`);
+
+    const emittedSource = files.map((name) => readFileSync(join(assetsDir, name), 'utf8')).join('\n');
+    for (const chunkName of [
+      'm01-portuguese', 'm02-logic', 'm03-market', 'm04-ethics', 'm05-banking',
+      'm06-financial-math', 'm07-statistics', 'm08-digital', 'm09-sales',
+    ]) {
+      assert.match(emittedSource, new RegExp(`import\\(["']\\./${chunkName}-[^"']+\\.js["']\\)`), `${chunkName} must be reached through a dynamic import`);
+    }
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
+  }
+});
