@@ -1,21 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.0";
-
-const allowedOrigins = new Set([
-  "https://trilora-aprova.vercel.app",
-  "https://banestes-aprova-ysf113w63-corporate-office.vercel.app",
-  "https://banestes-aprova-theta.vercel.app",
-]);
-
-function corsHeadersFor(origin: string | null): Record<string, string> {
-  const headers: Record<string, string> = {
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Vary": "Origin",
-  };
-  if (origin && allowedOrigins.has(origin)) headers["Access-Control-Allow-Origin"] = origin;
-  return headers;
-}
+import { corsHeadersFor, originIsRejected } from "../_shared/edge-cors.mjs";
 
 function response(body: unknown, status = 200, origin: string | null = null) {
   return new Response(JSON.stringify(body), {
@@ -187,7 +172,7 @@ async function searchWeb(query: string, kind: string, apiKey: string) {
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("Origin");
   const corsHeaders = corsHeadersFor(origin);
-  if (origin && !allowedOrigins.has(origin)) {
+  if (originIsRejected(origin)) {
     return new Response(JSON.stringify({ error: "origin_not_allowed" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },

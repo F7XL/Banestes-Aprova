@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 test('study dashboards expose progress indicators with names and numeric values', () => {
-  const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
+  const home = readFileSync(new URL('../src/pages/HomePage.jsx', import.meta.url), 'utf8');
+  const evolution = readFileSync(new URL('../src/pages/EvolutionPage.jsx', import.meta.url), 'utf8');
   const insights = readFileSync(new URL('../src/components/PerformanceInsights.jsx', import.meta.url), 'utf8');
   const mastery = readFileSync(new URL('../src/components/MasteryMap.jsx', import.meta.url), 'utf8');
 
-  assert.match(app, /role="progressbar" aria-label="Progresso da meta diária de foco" aria-valuemin=\{0\} aria-valuemax=\{dailyGoalMinutes\}/);
-  assert.match(app, /role="progressbar" aria-label="Meta diária de foco" aria-valuemin=\{0\} aria-valuemax=\{dailyGoalMinutes\}/);
-  assert.match(app, /role="progressbar" aria-label=\{'Tópicos concluídos em '\+s\.name\}/);
-  assert.match(app, /role="progressbar" aria-label=\{'Aproveitamento em '\+item\.name\}/);
+  assert.match(home, /role="progressbar" aria-label="Progresso da meta diária de foco" aria-valuemin=\{0\} aria-valuemax=\{dailyGoalMinutes\}/);
+  assert.match(home, /role="progressbar" aria-label="Meta diária de foco" aria-valuemin=\{0\} aria-valuemax=\{dailyGoalMinutes\}/);
+  assert.match(home, /role="progressbar" aria-label=\{'Tópicos concluídos em '\+s\.name\}/);
+  assert.match(evolution, /role="progressbar" aria-label=\{'Aproveitamento em '\+item\.name\}/);
   assert.match(insights, /role="progressbar" aria-label=\{item\.label \+ ': ' \+ item\.evidence\}/);
   assert.match(insights, /role="progressbar" aria-label=\{'Aproveitamento em ' \+ subject\.name\}/);
   assert.match(mastery, /role="progressbar" aria-label=\{'Cobertura de ' \+ subject\.subjectName\}/);

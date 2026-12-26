@@ -259,6 +259,19 @@ a{color:var(--link)}
 .plan-topic-results{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 1px 12px;color:var(--muted);font-size:12px}
 .plan-topic-results b{color:var(--text)}
 @media(max-width:600px){.plan-topic-filters{grid-template-columns:1fr}.plan-topic-status{min-height:42px}}
+.verticalized-edital{margin:0 0 22px}
+.verticalized-edital-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.verticalized-edital-list{display:grid;gap:9px}
+.verticalized-edital-subject{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
+.verticalized-edital-subject h3{margin:0;font:inherit}
+.verticalized-edital-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:0;background:transparent;text-align:left;color:var(--text)}
+.verticalized-edital-toggle b{display:block;font-size:12px}
+.verticalized-edital-toggle small{display:block;margin-top:3px}
+.verticalized-edital-topics{list-style:none;margin:0;padding:5px 12px;border-top:1px solid var(--border)}
+.verticalized-edital-topics li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid #edf1f2}
+.verticalized-edital-topics li:last-child{border-bottom:0}
+.verticalized-edital-topics b{display:block;font-size:11px}
+.verticalized-edital-topics small{display:block;margin-top:3px}
 
 
 /* Calendário adaptativo: um dia aberto por vez, com foco no conteúdo atual. */
