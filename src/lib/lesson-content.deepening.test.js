@@ -373,7 +373,7 @@ test('Informática: LGPD contempla exceção de encarregado e prazo diferenciado
   const lesson = getLesson('Informática e Comportamentos Digitais', { title: 'LGPD: fundamentos' });
   const text = lesson.sections.map(([heading, body]) => heading + ' ' + body).join(' ');
   assert.match(text, /filiação a sindicato ou a organização de caráter religioso/i);
-  assert.match(text, /não são obrigados a indicar o encarregado/i);
+  assert.match(text, /não são obrigados a indicar encarregado/i);
   assert.match(text, /disponibilizar canal de comunicação com o titular/i);
   assert.match(text, /ANPD pode determinar.*cumprimento/i);
   assert.match(text, /não mantém a exceção.*integridade física ou moral.*segurança nacional/i);
