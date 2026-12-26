@@ -81,7 +81,6 @@ const m07TopicDeepening = [
 ['6. Exemplo de perda esperada','Uma carteira tem exposição de R$ 100.000, probabilidade estimada de inadimplência de 2% e perda em caso de inadimplência de 40% da exposição. Pela simplificação EL=PD×LGD×EAD, a perda esperada é 0,02×0,40×100.000=R$ 800. É uma estimativa agregada, não previsão certa de qual cliente deixará de pagar.']
 ]]
 ];
-const m06Specific = /matemática financeira/i.test(subject) ? (m06TopicDeepening.find(entry => entry && entry[0] instanceof RegExp && entry[0].test(title))?.[1] || null) : null;
 const m07Specific = /probabilidade e estatística/i.test(subject) ? (m07TopicDeepening.find(entry => entry && entry[0] instanceof RegExp && entry[0].test(title))?.[1] || null) : null;
 return { specificDeepening: m07Specific };
 }
